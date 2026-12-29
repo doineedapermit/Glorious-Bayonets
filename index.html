@@ -11,27 +11,32 @@
 <body>
 <canvas id="table"></canvas><canvas id="over"></canvas>
 <div id="ui">
-  <header id="top" hidden>
+  <header id="top" class="paper" hidden>
     <div class="army me"><i class="flag"></i><div><b></b><span class="bar"><s></s></span></div><strong>0</strong></div>
-    <div id="turn"><b>Turn 1</b><span>First to 30</span></div>
+    <div id="turn"><b>Turn 1</b><span></span></div>
     <div class="army foe"><strong>0</strong><div><b></b><span class="bar"><s></s></span></div><i class="flag"></i></div>
   </header>
-  <nav id="corner"><button id="bGfx" title="Graphics">High</button><button id="bHelp" title="How to play" aria-label="How to play">?</button></nav>
+  <nav id="corner" hidden><button id="bMenu">Menu</button></nav>
+  <div id="says" hidden></div>
   <div id="note" role="status"></div>
-  <div id="ring"></div>
-  <section id="card" hidden></section>
+  <section id="sheet" class="paper" hidden></section>
+  <div id="faces" hidden></div>
+  <section id="panel" class="paper" hidden></section>
+  <section id="attack" class="paper" hidden></section>
+  <aside id="guide" class="paper" hidden></aside>
   <footer id="foot" hidden>
-    <div id="orders"></div>
-    <div id="acts"><button id="bUndo">Undo</button><button id="bAuto">Suggest</button><button id="bGo" class="gold">Battle</button></div>
+    <div id="tray"></div>
+    <div id="acts"><button id="bOrders">Orders</button><button id="bUndo">Undo</button><button id="bAuto">Suggest</button><button id="bGo" class="main">Battle</button></div>
+    <button id="bSkip" hidden>Skip</button>
   </footer>
-  <button id="bSkip" hidden>Skip</button>
 </div>
-<div id="tip" hidden></div>
-<main id="setup" class="sheet" hidden></main>
+<div id="carry" hidden></div>
+<div id="tip" class="paper" hidden></div>
+<main id="setup" hidden></main>
 <div id="modal" class="veil" hidden></div>
 <div id="load"><h1>Glorious Bayonets</h1><p>Shaping the land</p><span class="bar"><s></s></span></div>
 <script src="sim.js"></script><script src="ai.js"></script><script src="lib/three.js"></script>
 <script src="art/kit.js"></script><script src="art/shade.js"></script><script src="art/men.js"></script><script src="art/fx.js"></script><script src="art/skies.js"></script><script src="art/grow.js"></script><script src="art/troops.js"></script><script src="art/table.js"></script>
-<script src="main.js"></script>
+<script src="desk.js"></script><script src="main.js"></script>
 </body>
 </html>

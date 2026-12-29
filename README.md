@@ -6,9 +6,19 @@ A turn-based strategy game set in 1805 to 1815. Both sides give secret orders, t
 
 It is a plain website with no build step. Put the folder on any web host, such as Vercel with the "Other" preset, or run `npx serve` here and open the address it prints.
 
+## How to play a turn
+
+1. Choose your army on the title page, buy regiments, then drag their cards onto the two lit rows. "Place for me" does it for you.
+2. Click a regiment. Green tiles show where it can go, red seals show whom it can hit and for how much. Click a tile to move, click an enemy to attack.
+3. Drag from a green tile, or use the round arrows, to choose which way it faces. The panel below it has formations, reserves, brigades and "Fire at will" (it shoots the first enemy it sees).
+4. The list on the left shows your orders in the order they happen. Cancel or move them up there.
+5. "Suggest" fills in the rest. "Battle" (Space) plays the turn.
+
+A short guide runs in the first battle. The Menu button has the rules, the keys, the graphics level and the guide again.
+
 ## Rules in short
 
-- Each regiment can get one maneuver order (move, turn, change formation, swap with the reserve) and one fire order (volley, hold fire, charge) a turn.
+- Each regiment can get one maneuver order (move, turn, change formation, swap with the reserve) and one fire order (volley, fire at will, charge) a turn.
 - Each side has 12 orders a turn. A brigade, neighbours of the same kind and formation, moves together for one order.
 - There is no luck. Hits take cohesion first, then health. Attacks from the side do +1, from behind +2.
 - Hold the flags to score. The first to 30 wins, or the side that destroys 60% of the enemy army. A battle lasts at most 15 turns.
@@ -19,7 +29,9 @@ It is a plain website with no build step. Put the folder on any web host, such a
 |---|---|
 | `sim.js` | All rules, units, prices and the map. No drawing and no chance, so it can also run on a server. |
 | `ai.js` | The computer commander. It only sees the board at the start of the turn, never your orders. |
-| `main.js`, `style.css`, `index.html` | Screens, orders and playback |
+| `desk.js` | The title page, the army page, emblems, flags and tooltips |
+| `main.js`, `style.css`, `index.html` | Orders, controls, panels and playback |
+| `pictures/` | Portraits, title scenes, formation pictures, map and paper, all rendered from the game's own soldiers or drawn in code |
 | `art/` | The 3D battlefield, all made in code |
 | `tools/balance.js` | Plays many computer battles: `node tools/balance.js [battles per pair] [points]` |
 | `tools/check.js` | Tests the rules with random and illegal orders, then compares the AI levels |
@@ -29,4 +41,4 @@ It is a plain website with no build step. Put the folder on any web host, such a
 
 Online play, 2v2 and 3v3, custom maps, generals, weather, and the other nations.
 
-Uses [three.js](https://threejs.org) (MIT) and the fonts Forum and Alegreya Sans (SIL Open Font License).
+Uses [three.js](https://threejs.org) (MIT) and the fonts Forum, Alegreya and Alegreya Sans (SIL Open Font License).
