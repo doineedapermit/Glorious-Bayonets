@@ -43,3 +43,7 @@ A short guide runs in the first battle. The Menu button has the rules, the keys,
 Online play, 2v2 and 3v3, custom maps, generals, weather, and the other nations.
 
 Uses [three.js](https://threejs.org) (MIT) and the fonts Forum, Alegreya and Alegreya Sans (SIL Open Font License).
+
+## Credits
+
+Symbols (`icons.js`) are from [game-icons.net](https://game-icons.net) by Lorc, Delapouite and others, used under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The wear and blood on hurt portraits come from `tools/pictures/wounds.py`.

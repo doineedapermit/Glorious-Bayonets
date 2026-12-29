@@ -11,7 +11,7 @@ const NATIONS = {
 };
 const TRAITS = {
   steady: ['Steady', '+1 volley damage if it has not moved this turn'],
-  stubborn: ['Stubborn', 'The first time cohesion breaks, 2 points come straight back'],
+  stubborn: ['Stubborn', 'The first time morale breaks, 2 points come straight back'],
   rush: ['Rush', '+2 damage on its first charge of the battle'],
   elan: ['Élan', 'Its first charge from attack column is a free order'],
   aim: ['Range Drill', '+1 shooting damage'],
@@ -21,8 +21,8 @@ const TRAITS = {
   rugged: ['Rugged', 'Woods and streams do not stop it'],
   rifle: ['Rifles', '+1 range'],
   canister: ['Canister', '+2 damage to neighbouring tiles'],
-  disorg: ['Disorganized', 'Gets back only half its cohesion each turn'],
-  breaks: ['Breakable', 'Loses a company each turn at zero cohesion'],
+  disorg: ['Disorganized', 'Gets back only half its morale each turn'],
+  breaks: ['Breakable', 'Loses a company each turn at zero morale'],
   cumber: ['Cumbersome', 'Can move or fire in a turn, not both'],
 };
 const U_ = (n, name, cls, cost, hp, coh, range, speed, traits, max = 12) => ({ n, name, cls, cost, hp, coh, range, speed, tr: traits ? traits.split(' ') : [], max });
@@ -60,7 +60,7 @@ const FORMS = {
   col: { name: 'Attack column', move: 2, arc: 'thin', shot: 1, take: 1, hit: 0, push: 1, tip: 'Moves 2, +1 charge damage. Takes +1 from shooting.' },
   march: { name: 'March column', move: 2, arc: '', shot: 0, take: 1, hit: 2, push: 0, diag: 1, road: 1, tip: 'Moves 2, or 3 along a road, also diagonally. Cannot fight.' },
   square: { name: 'Square', move: 0, arc: 'all', shot: 1, take: 1, hit: 0, push: 0, tip: 'No flanks, stops cavalry. Cannot move, takes +1 from shooting.' },
-  open: { name: 'Open order', move: 1, arc: 'half', shot: 1, take: -1, hit: 2, push: 0, tip: 'Takes 1 less from shooting while cohesion is full. Weak to charges.' },
+  open: { name: 'Open order', move: 1, arc: 'half', shot: 1, take: -1, hit: 2, push: 0, tip: 'Takes 1 less from shooting while morale is full. Weak to charges.' },
   cline: { name: 'Line', move: 9, arc: '', shot: 0, take: 1, hit: 0, push: 1, tip: '+1 charge damage. Takes +1 from shooting.' },
   ech: { name: 'Echelon', move: 9, arc: '', shot: 0, take: 0, hit: 0, push: 0, diag: 1, tip: 'Moves and charges diagonally. No charge bonus.' },
   limb: { name: 'Limbered', move: 1, arc: '', shot: 0, take: 1, hit: 1, push: 0, road: 1, tip: 'The only way to move guns. Cannot fire.' },
