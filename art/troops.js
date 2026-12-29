@@ -35,11 +35,11 @@ Object.assign(GUNS, {
   linstock(k) { k.mat('wood').rod([-9, 0, 0], [7, 0, 0], .2, '#7b5835', 5); k.mat('iron').rod([7, 0, 0], [8.4, .4, 0], .16, '#4a4648', 4); },
 });
 const C3 = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, hex(v)]));
-const F = { fr: C3({ b: '#2b4796', w: '#efe8d8', r: '#bb2f2c' }), gb: C3({ b: '#26376f', w: '#efe8d8', r: '#b52c2c' }), ru: C3({ w: '#efe6d0', g: '#35613f', k: '#1f1b1c', y: '#dba83c' }), ot: C3({ r: '#b22a28', w: '#f0e8d6', g: '#2f6b45' }) };
+const F = { fr: C3({ b: '#2b4796', w: '#efe8d8', r: '#bb2f2c' }), gb: C3({ b: '#26376f', w: '#efe8d8', r: '#b52c2c' }), ru: C3({ w: '#f2ecdf', b: '#2c4c9c', r: '#bd2f2b' }), ot: C3({ r: '#b22a28', w: '#f0e8d6', g: '#2f6b45' }) };
 const FLAGS = {
   fr: (u, v) => u < .34 ? F.fr.b : u < .67 ? F.fr.w : F.fr.r,
   gb: (u, v) => { const x = abs(u - .5) * 1.33, y = abs(v - .5), d = abs(x - y * 1.33); return x < .085 || y < .1 ? F.gb.r : x < .15 || y < .17 ? F.gb.w : d < .07 ? F.gb.r : d < .16 ? F.gb.w : F.gb.b; },
-  ru: (u, v) => { const x = abs(u - .5), y = abs(v - .5); return x * x + y * y < .035 ? F.ru.y : abs(x - y) < .11 ? F.ru.w : F.ru.g; },
+  ru: (u, v) => v < .334 ? F.ru.w : v < .667 ? F.ru.b : F.ru.r,
   ot: (u, v) => { const a = u - .42, b = v - .5, m = a * a + b * b, n = (a - .09) ** 2 + b * b; return m < .06 && n > .04 ? F.ot.w : (u - .66) ** 2 + b * b < .006 ? F.ot.w : F.ot.r; },
 };
 // ---------- uniforms ----------
