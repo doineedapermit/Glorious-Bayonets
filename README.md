@@ -1,6 +1,6 @@
 # Glorious Bayonets
 
-A turn-based strategy game set in 1805 to 1815. Both sides give secret orders, then everything plays out at the same time. This is the first small demo: two maps, four nations, you against the computer.
+A turn-based strategy game set in 1805 to 1815. Both sides give secret orders, then everything plays out at the same time. This is the first small demo: two maps, four nations, you against the computer or against a friend on another device.
 
 ## Play
 
@@ -30,6 +30,8 @@ A short guide runs in the first battle. The Menu button has the rules, the keys,
 | `sim.js` | All rules, units, prices and the maps. No drawing and no chance, so it can also run on a server. |
 | `ai.js` | The computer commander. It only sees the board at the start of the turn, never your orders. |
 | `desk.js` | The title page, the army page, emblems, flags and tooltips |
+| `duel.js` | One battle on two devices: turning the board round, and checking what the other side sent |
+| `net.js`, `config.js` | Rooms for two players over Supabase Realtime. Only live messages, no tables |
 | `main.js`, `style.css`, `index.html` | Orders, controls, panels and playback |
 | `pictures/` | Portraits, title scenes, formation pictures, map and paper, all rendered from the game's own soldiers or drawn in code |
 | `art/` | The 3D battlefield, all made in code |
@@ -40,10 +42,16 @@ A short guide runs in the first battle. The Menu button has the rules, the keys,
 
 ## Not in the demo yet
 
-Online play, 2v2 and 3v3, custom maps, generals, weather, and the other nations.
+2v2 and 3v3, custom maps, generals, weather, and the other nations.
 
 Uses [three.js](https://threejs.org) (MIT) and the fonts Forum, Alegreya and Alegreya Sans (SIL Open Font License).
 
 ## Credits
 
 Symbols (`icons.js`) are from [game-icons.net](https://game-icons.net) by Lorc, Delapouite and others, used under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The wear and blood on hurt portraits come from `tools/pictures/wounds.py`.
+
+## Playing a friend
+
+Press **Play a friend**, make a room and send the link. Both players buy an army, line up and give orders in secret. Each device sends a fingerprint of its choice first and the choice itself only when the other one is locked in too, so nobody can peek. Both devices then work out the same turn themselves. Closing or reloading the page does not lose the battle.
+
+`node tools/duel-check.js` plays many battles the way two devices would and checks that they never disagree.
