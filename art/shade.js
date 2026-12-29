@@ -27,11 +27,11 @@ function paintPuffs() {
   const t = new T.DataArrayTexture(d, S, S, 4); t.format = T.RGBAFormat; t.type = T.UnsignedByteType; t.magFilter = T.LinearFilter; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; return t;
 }
 // ---------- things every shader knows ----------
-const U = { uVP: { value: new T.Matrix4() }, uSVP: { value: new T.Matrix4() }, uCam: { value: new T.Vector3() }, uSun: { value: new T.Vector3(-.5, .7, -.4) }, uSunC: { value: new T.Vector3(3, 2.6, 2) }, uSky: { value: new T.Vector3() }, uGnd: { value: new T.Vector3() }, uHaze: { value: new T.Vector4() }, uHazeD: { value: new T.Vector2(900, 2600) }, uTime: { value: 0 }, uWind: { value: new T.Vector2(1, .25) }, uWet: { value: 0 }, uLP: { value: Array.from({ length: 10 }, () => new T.Vector4(0, -999, 0, 1)) }, uLC: { value: Array.from({ length: 10 }, () => new T.Vector3()) }, uDet: { value: null }, uPuff: { value: null }, uSh: { value: null }, uShPx: { value: 1 / 2048 }, uBones: { value: null }, uNight: { value: 0 }, uBump: { value: 1 }, uCloud: { value: .3 },
+const U = { uVP: { value: new T.Matrix4() }, uSVP: { value: new T.Matrix4() }, uCam: { value: new T.Vector3() }, uSun: { value: new T.Vector3(-.5, .7, -.4) }, uSunC: { value: new T.Vector3(3, 2.6, 2) }, uSky: { value: new T.Vector3() }, uGnd: { value: new T.Vector3() }, uHaze: { value: new T.Vector4() }, uHazeD: { value: new T.Vector2(900, 2600) }, uTime: { value: 0 }, uFar: { value: 1 }, uWind: { value: new T.Vector2(1, .25) }, uWet: { value: 0 }, uLP: { value: Array.from({ length: 10 }, () => new T.Vector4(0, -999, 0, 1)) }, uLC: { value: Array.from({ length: 10 }, () => new T.Vector3()) }, uDet: { value: null }, uPuff: { value: null }, uSh: { value: null }, uShPx: { value: 1 / 2048 }, uBones: { value: null }, uNight: { value: 0 }, uBump: { value: 1 }, uCloud: { value: .3 },
   uGlow: { value: null }, uGlowB: { value: new T.Vector4() }, uBeam: { value: new T.Vector4() } }; // night: a map of lamplight on the ground, where it lies, and the lighthouse beam (x, z, angle, reach)
 const noGlow = new T.DataTexture(new Uint8Array(1), 1, 1, T.RedFormat); noGlow.needsUpdate = true; U.uGlow.value = noGlow;
 const HEAD = `precision highp float;precision highp int;precision highp sampler2D;precision highp sampler2DArray;precision highp sampler2DShadow;
-uniform mat4 uVP,uSVP;uniform vec3 uCam,uSun,uSunC,uSky,uGnd;uniform vec4 uHaze;uniform vec2 uHazeD,uWind;uniform float uTime,uWet,uShPx,uNight,uBump,uCloud;uniform vec4 uLP[10];uniform vec3 uLC[10];`;
+uniform mat4 uVP,uSVP;uniform vec3 uCam,uSun,uSunC,uSky,uGnd;uniform vec4 uHaze;uniform vec2 uHazeD,uWind;uniform float uFar,uTime,uWet,uShPx,uNight,uBump,uCloud;uniform vec4 uLP[10];uniform vec3 uLC[10];`;
 const VNOISE = `float hh(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hh(i),hh(i+vec2(1,0)),f.x),mix(hh(i+vec2(0,1)),hh(i+vec2(1,1)),f.x),f.y);}float fb(vec2 p){return vn(p)*.5+vn(p*2.03+7.)*.27+vn(p*4.1+3.)*.15+vn(p*8.3)*.08;}`;
 const LAMPS = `uniform sampler2D uGlow;uniform vec4 uGlowB,uBeam;vec3 lamps(vec3 P,vec3 N,float wrap){vec3 c=vec3(0);if(uGlowB.z>0.){float g=texture(uGlow,(P.xz-uGlowB.xy)/uGlowB.zw).r;c+=vec3(3.1,1.95,.92)*g*g*(.62+.38*N.y)*exp(-max(P.y,0.)*.012);}if(uBeam.w>0.){vec2 b=P.xz-uBeam.xy;float r=length(b),q=dot(b,vec2(cos(uBeam.z),sin(uBeam.z)))/max(r,1.);c+=vec3(3.3,2.95,2.1)*smoothstep(.945,.972,q)*smoothstep(uBeam.w,uBeam.w*.86,r)*(.55+.45*N.y);}for(int i=0;i<10;i++){vec3 d=uLP[i].xyz-P;float r=uLP[i].w,q=dot(d,d);if(q>r*r*9.)continue;float k=r*r/(q+r*r*.12)*max(0.,1.-q/(r*r*9.));c+=uLC[i]*k*.12*clamp((dot(N,d)/sqrt(q+1.)+wrap)/(1.+wrap),0.,1.);}return c/(1.+max(c.r,max(c.g,c.b))*.16);}`;
 const LIGHT = VNOISE + `uniform sampler2DShadow uSh;
@@ -57,7 +57,7 @@ in vec4 iP;in vec4 iQ;
 #endif
 ${LIN}void main(){vec3 p,n;vI=vec4(0);vec3 col=aC.rgb;
 #ifdef BONES
-int o=int(iA.x);mat4x3 A=bone(o+int(aB.x)),B=bone(o+int(aB.y));float w=aB.z/255.;p=A*vec4(position,1)*w+B*vec4(position,1)*(1.-w);n=A*vec4(aN.xyz,0)*w+B*vec4(aN.xyz,0)*(1.-w);{float c=cos(iB.w),s=sin(iB.w);p*=.68;p=vec3(p.x*c-p.z*s,p.y,p.x*s+p.z*c)+iB.xyz;n=vec3(n.x*c-n.z*s,n.y,n.x*s+n.z*c);}vI=iA;
+int o=int(iA.x);mat4x3 A=bone(o+int(aB.x)),B=bone(o+int(aB.y));float w=aB.z/255.;p=A*vec4(position,1)*w+B*vec4(position,1)*(1.-w);n=A*vec4(aN.xyz,0)*w+B*vec4(aN.xyz,0)*(1.-w);{float c=cos(iB.w),s=sin(iB.w);p*=.5*clamp(uFar,1.,1.3);p=vec3(p.x*c-p.z*s,p.y,p.x*s+p.z*c)+iB.xyz;n=vec3(n.x*c-n.z*s,n.y,n.x*s+n.z*c);}vI=iA;
 #elif defined(INST)
 float c=cos(iQ.x),s=sin(iQ.x);vec3 q=position*vec3(iP.w,iP.w*iQ.y,iP.w);p=vec3(q.x*c-q.z*s,q.y,q.x*s+q.z*c)+iP.xyz;n=vec3(aN.x*c-aN.z*s,aN.y,aN.x*s+aN.z*c);col*=iQ.w>1.5?vec3(1):mix(vec3(1),vec3(1.22,.92,.66),iQ.w);col*=.8+iQ.z*.4;
 #else
@@ -93,7 +93,11 @@ float sh=shadowAt(vP,normalize(vN));vec3 c=surface(vP,N,a,vA,gl,me,L==2||L==5||L
 #endif
 
 #ifdef BONES
-float who=floor(fract(vI.x)*8.+.5);{vec3 V=normalize(uCam-vP);float rim=pow(1.-max(dot(N,V),0.),3.),live=1.-vI.z,on=step(.5,who);vec3 key=uSunC*.20+uSky*.55+vec3(.10,.11,.15)*uNight;c+=a*key*vA*live*(1.+on*.75);c+=(uSunC*.10+uSky*.12+vec3(.05,.045,.03))*rim*max(N.y*.6+.5,0.)*vA*live*(.35+a*2.)*(1.+on*1.2);}
+float who=floor(fract(vI.x)*8.+.5);{vec3 V=normalize(uCam-vP);float rim=pow(1.-max(dot(N,V),0.),3.),live=1.-vI.z,on=step(.5,who);vec3 key=(uSunC*.20+uSky*.55)*(1.+(uFar-1.)*1.5)+vec3(.10,.11,.15)*uNight;c+=a*key*vA*live*(1.+on*.75);c+=(uSunC*.10+uSky*.12+vec3(.05,.045,.03))*rim*max(N.y*.6+.5,0.)*vA*live*(.35+a*2.)*(1.+on*1.2);}
+#endif
+
+#ifdef BONES
+{float l=dot(vC,vec3(.3,.6,.1));c+=max(vec3(0),vC-l*.8)*(uFar-1.)*2.6*(1.-vI.z)*vA;}
 #endif
 c+=vC*em*em*mix(.6,9.,uNight);c+=vec3(1.,.8,.55)*vI.y*.2;
 c=haze(c,vP);

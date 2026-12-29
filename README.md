@@ -33,6 +33,7 @@ A short guide runs in the first battle. The Menu button has the rules, the keys,
 | `main.js`, `style.css`, `index.html` | Orders, controls, panels and playback |
 | `pictures/` | Portraits, title scenes, formation pictures, map and paper, all rendered from the game's own soldiers or drawn in code |
 | `art/` | The 3D battlefield, all made in code |
+| `tools/pictures/` | Makes the pictures again: `render.js portraits`, `render.js scenes`, `forms.js`, `wood.py`. Figures are modelled in `sculpt.js` and `scenes.js`, `ink.py` draws them as ink and wash. Needs playwright, and Python with numpy, scipy, opencv and pillow |
 | `tools/balance.js` | Plays many computer battles: `node tools/balance.js [battles per pair] [points]` |
 | `tools/check.js` | Tests the rules with random and illegal orders, then compares the AI levels |
 | `tools/trace.js` | Writes one battle out in words |

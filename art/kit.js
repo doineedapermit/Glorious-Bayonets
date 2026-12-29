@@ -56,7 +56,8 @@ class Kit {
     return this;
   }
   // a turned shape round the y axis: profile [[radius, height], ...] from bottom to top. Sharp corners stay sharp.
-  lathe(pr, seg, col, o = {}) { seg = this.few(seg, o.a1 == null ? 5 : 2); if (this.lo > 1 && pr.length > 7) pr = pr.filter((q, i) => !i || i === pr.length - 1 || i % 2 === 0 || q[2]);
+  lathe(pr, seg, col, o = {}) { seg = this.few(seg, o.a1 == null ? 5 : 2); if (this.lo > 1 && pr.length > 3) { const all = pr.reduce((t, q, i) => i ? t + hyp(q[0] - pr[i - 1][0], q[1] - pr[i - 1][1]) : 0, 0), keep = [pr[0]]; for (let i = 1; i < pr.length; i++) { const l = keep[keep.length - 1]; if (hyp(pr[i][0] - l[0], pr[i][1] - l[1]) > all * (this.lo > 2 ? .2 : .13) || i === pr.length - 1) keep.push(pr[i]); } pr = keep; }
+    if (ART.fine && !this.lo && o.sharp === -1 && pr.length > 2) { const q = pr, out = []; for (let i = 0; i < q.length - 1; i++) for (let j = 0; j < 7; j++) { const t = j / 7, A = q[Math.max(0, i - 1)], B = q[i], C = q[i + 1], D = q[Math.min(q.length - 1, i + 2)]; out.push([0, 1].map(e => Math.max(e ? -99 : 0, B[e] + .5 * t * (C[e] - A[e] + t * (2 * A[e] - 5 * B[e] + 4 * C[e] - D[e] + t * (3 * (B[e] - C[e]) + D[e] - A[e])))))); } out.push(q[q.length - 1]); pr = out; }
     const c0 = this.tone(col), a0 = o.a0 || 0, a1 = o.a1 == null ? PI * 2 : o.a1, nrm = pr.slice(1).map((q, i) => { const dr = q[0] - pr[i][0], dy = q[1] - pr[i][1], l = hyp(dr, dy) || 1; return [dy / l, -dr / l]; }), uo = this.r() * 50; let L = 0;
     for (let i = 0; i < nrm.length; i++) {
       const A = pr[i], B = pr[i + 1], n = nrm[i], sm = (a, b) => a && b && a[0] * b[0] + a[1] * b[1] > (o.sharp || .72) ? [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] : null, na = sm(nrm[i - 1], n) || n, nb = sm(n, nrm[i + 1]) || n, l = hyp(B[0] - A[0], B[1] - A[1]), ca = A[2] ? hex(A[2]) : c0, cb = A[2] ? hex(A[2]) : c0, ed = l < (o.edge || 0) ? .22 : 0, base = this.p.length / 3;
@@ -66,7 +67,7 @@ class Kit {
     return this;
   }
   cyl(r0, r1, h, seg, col, b = Math.min(r0, r1) * .14) { return this.lathe([[0, 0], [r0 - b, 0], [r0, b], [r1, h - b], [r1 - b, h], [0, h]], seg, col, { edge: b * 1.7, sharp: .8 }); }
-  few(n, least = 4) { return this.lo ? Math.min(n, Math.max(least, Math.ceil(n * (this.lo > 1 ? .42 : .62)))) : n; }
+  few(n, least = 4) { if (ART.fine && !this.lo) return n > 4 ? Math.max(n * 4, 24) : n; if (this.lo > 2) return least < 4 ? 2 : 5; return this.lo ? Math.min(n, Math.max(least, Math.ceil(n * (this.lo > 1 ? .42 : .62)))) : n; }
   ball(r, seg, col, sy = 1) { if (this.lo && r * hyp(this.M[0], this.M[1], this.M[2]) < (this.lo > 1 ? .95 : .45)) { this.tone(col); return this; } seg = this.few(seg, 5); const p = []; for (let i = 0; i <= seg / 2; i++) { const a = -PI / 2 + PI * i / (seg / 2); p.push([Math.max(0, cos(a) * r), sin(a) * r * sy]); } return this.lathe(p, seg, col, { sharp: -1 }); }
   // a flat outline in x and y given some thickness in z, with bevelled rims
   slab(poly, d, col, bev = .6, edge = .2) { if (this.lo > 1) bev = 0;
@@ -78,7 +79,7 @@ class Kit {
     let L = 0; for (let i = 0; i < n; i++) { const j = (i + 1) % n, N = nr[i], l = hyp(P0[j][0] - P0[i][0], P0[j][1] - P0[i][1]), z = Z - bev, f = [[P0[i], -z, L], [P0[j], -z, L + l], [P0[j], z, L + l], [P0[i], z, L]].map(([p, zz, u]) => this.v(p[0], p[1], zz, N[0], N[1], 0, c, u, zz)); this.q(f[0], f[1], f[2], f[3]); L += l; }
     return this;
   }
-  tube(pts, r, col, seg = 5, caps = true) { // a pipe, rope or branch through points; r may be a function of 0..1
+  tube(pts, r, col, seg = 5, caps = true) { if (ART.fine && !this.lo && seg > 3) seg = Math.max(seg * 3, 14); // a pipe, rope or branch through points; r may be a function of 0..1
     if (this.lo) { seg = Math.min(seg, this.lo > 1 ? 3 : 4); const st = this.lo > 1 ? 3 : 2; if (pts.length > 8) pts = pts.filter((q, i) => i % st === 0 || i === pts.length - 1); }
     const c = this.tone(col), n = pts.length, R = typeof r === 'function' ? r : () => r; let up = [0, 1, 0], L = 0; const base = this.p.length / 3;
     for (let i = 0; i < n; i++) { const d = norm(sub(pts[Math.min(n - 1, i + 1)], pts[Math.max(0, i - 1)])); let s = cross(d, up); if (hyp(...s) < .1) s = cross(d, [1, 0, 0]); s = norm(s); up = norm(cross(s, d)); if (i) L += hyp(...sub(pts[i], pts[i - 1])); const q = R(i / (n - 1)); for (let j = 0; j <= seg; j++) { const a = j / seg * PI * 2, x = cos(a), y = sin(a), N = [s[0] * x + up[0] * y, s[1] * x + up[1] * y, s[2] * x + up[2] * y]; this.v(pts[i][0] + N[0] * q, pts[i][1] + N[1] * q, pts[i][2] + N[2] * q, ...N, c, L, a * q); } }
@@ -142,6 +143,24 @@ class Kit {
     for (let i = 0; i < n; i++) { const p = this.p.slice(i * 3, i * 3 + 3), N = this.n.slice(i * 3, i * 3 + 3); let hit = 0, tot = 0; for (const d of dirs) { const w = dot(d, N); if (w < .12) continue; tot += w; for (let s = 1; s <= far; s++) { const k = v * (.7 + s * 1.05), y = p[1] + N[1] * v * 1.1 + d[1] * k; if (y < floor) { hit += w * .75; break; } const q = at3(p[0] + N[0] * v * 1.1 + d[0] * k, y, p[2] + N[2] * v * 1.1 + d[2] * k); if (q < 0) break; if (G[q]) { hit += w * (1 - (s - 1) / far * .8); break; } } } this.c[i * 4 + 3] = 255 * Math.pow(clamp(1 - hit / (tot || 1) * (o.k || .95)), 1.15); }
     return this;
   }
+  // a body made of oval sections, one after another. A section is [centre, half-axis at 0, half-axis at a quarter turn, colour, bones].
+  // o.a0, o.a1: only part of the way round. o.ends: 1 closes both ends, 2 only the last. o.disp(angle, u): folds in the cloth
+  loft(rings, seg, col, o = {}) {
+    const nv = ART.fine ? Math.max(1, Math.round(ART.fine * (o.fine || 1))) : 1, a0 = o.a0 || 0, a1 = o.a1 == null ? PI * 2 : o.a1, open = o.a1 != null, c0 = this.tone(col), n = (rings.length - 1) * nv, S = [], sq = o.sq || 0;
+    if (nv > 1 && !o.hard) seg = Math.max(seg, open ? 30 : 56);
+    const mid = (k, i, t) => { const P = q => rings[clamp(q, 0, rings.length - 1)][k], a = P(i - 1), b = P(i), c = P(i + 1), d = P(i + 2); return [0, 1, 2].map(e => { const m = (c[e] - a[e]) * .5, l = (d[e] - b[e]) * .5, t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * b[e] + (t3 - 2 * t2 + t) * m + (3 * t2 - 2 * t3) * c[e] + (t3 - t2) * l; }); };
+    for (let i = 0; i <= n; i++) { const j = Math.min(rings.length - 2, i / nv | 0), t = i / nv - j, r = nv > 1 && !o.hard ? [mid(0, j, t), mid(1, j, t), mid(2, j, t)] : [0, 1, 2].map(k => rings[j][k].map((v, e) => lerp(v, rings[j + 1][k][e], t))), A = rings[j], B = rings[j + 1], bn = t < .5 ? A[4] : B[4]; S.push([r, t ? (A[3] && B[3] ? mix(A[3], B[3], t) : A[3]) : A[3], A[4] && B[4] && t && A[4][0] === B[4][0] && A[4][1] === B[4][1] ? [A[4][0], A[4][1], lerp(A[4][2], B[4][2], t), 0] : bn]); }
+    const pt = (i, a) => { const [o_, u, w] = S[clamp(i, 0, n)][0]; let c = cos(a), s = sin(a); if (sq) { const f = 1 / Math.pow(Math.pow(Math.abs(c), sq) + Math.pow(Math.abs(s), sq), 1 / sq); c *= f; s *= f; } const k = o.disp ? 1 + o.disp(a, i / n) : 1; return [o_[0] + (u[0] * c + w[0] * s) * k, o_[1] + (u[1] * c + w[1] * s) * k, o_[2] + (u[2] * c + w[2] * s) * k]; };
+    const base = this.p.length / 3, flip = dot(cross(S[0][0][1], S[0][0][2]), sub(S[n][0][0], S[0][0][0])) > 0 ? 1 : -1;
+    for (let i = 0; i <= n; i++) for (let j = 0; j <= seg; j++) { const a = a0 + (a1 - a0) * j / seg, e = .02, p = pt(i, a), da = sub(pt(i, a + e), pt(i, a - e)), di = sub(pt(i + 1, a), pt(i - 1, a)); let N = cross(da, di); if (hyp(...N) < 1e-7) N = [0, -flip, 0]; N = norm(N.map(v => v * flip)); const c = o.col ? hex(o.col(a, i / n, p)) || c0 : S[i][1] ? hex(S[i][1]) : c0; this.v(...p, ...N, c, p[1] + p[0] * .3, a * 2, S[i][2] || this.bn); }
+    for (let i = 0; i < n; i++) for (let j = 0; j < seg; j++) { const a = base + i * (seg + 1) + j; flip > 0 ? this.q(a, a + 1, a + seg + 2, a + seg + 1) : this.q(a, a + seg + 1, a + seg + 2, a + 1); }
+    if (o.ends) for (const e of o.ends === 2 ? [n] : [0, n]) { const d = norm(sub(S[e][0][0], S[e ? e - 1 : 1][0][0])), c = o.lid ? hex(o.lid) : S[e][1] ? hex(S[e][1]) : c0, m = this.v(...S[e][0][0], ...d, c, 0, 0, S[e][2] || this.bn), k = []; for (let j = 0; j < seg; j++) k.push(this.v(...pt(e, a0 + (a1 - a0) * j / seg), ...d, c, 0, 0, S[e][2] || this.bn)); for (let j = 0; j < seg; j++) { const x = k[j], y = k[(j + 1) % seg]; (e ? 1 : -1) * flip > 0 ? this.t(m, x, y) : this.t(m, y, x); } }
+    return this;
+  }
+  // a flat strap laid along points that each know which way is out: [point, outward]
+  strap(pts, w, col, th = 0, edge) { const c = this.tone(col), n = pts.length, base = this.p.length / 3, W = typeof w === 'function' ? w : () => w, tx = [], fine = ART.fine && n > 2 ? 6 : 1, P = []; if (fine > 1) { for (let i = 0; i < (n - 1) * fine; i++) { const j = i / fine | 0, t = i / fine - j, q = k => pts[clamp(k, 0, n - 1)], cr = e => [0, 1, 2].map(a => { const [A, B, C, D] = [q(j - 1)[e][a], q(j)[e][a], q(j + 1)[e][a], q(j + 2)[e][a]]; return B + .5 * t * (C - A + t * (2 * A - 5 * B + 4 * C - D + t * (3 * (B - C) + D - A))); }); P.push([cr(0), norm(cr(1))]); } P.push(pts[n - 1]); } else P.push(...pts);
+    const m = P.length; for (let i = 0; i < m; i++) { const d = sub(P[Math.min(m - 1, i + 1)][0], P[Math.max(0, i - 1)][0]), s = norm(cross(d, P[i][1])), h = W(i / (m - 1)) / 2, N = P[i][1]; for (const e of [-1, 1]) this.v(P[i][0][0] + s[0] * h * e + N[0] * th, P[i][0][1] + s[1] * h * e + N[1] * th, P[i][0][2] + s[2] * h * e + N[2] * th, ...N, c, i * 2, e); if (th && this.lo < 2) { for (const e of [-1, 1]) for (const g of [0, 1]) this.v(P[i][0][0] + s[0] * h * e + N[0] * th * g, P[i][0][1] + s[1] * h * e + N[1] * th * g, P[i][0][2] + s[2] * h * e + N[2] * th * g, s[0] * e, s[1] * e, s[2] * e, c, i * 2, g); } }
+    const k = th && this.lo < 2 ? 6 : 2; for (let i = 0; i < m - 1; i++) { const a = base + i * k, f = (x, y) => { this.t(a + x, a + y, a + k + y); this.t(a + x, a + k + y, a + k + x); }; f(0, 1); if (k === 6) { f(2, 3); f(5, 4); } } return this; }
   // put coarser versions of the same model behind this one: every version has its own stretch of the index
   with(...ks) { this.parts = this.parts || [[0, this.i.length]]; for (const k of ks) { const n = this.p.length / 3, s = this.i.length, push = (a, b) => { for (let i = 0; i < b.length; i++) a.push(b[i]); }; push(this.p, k.p); push(this.n, k.n); push(this.c, k.c); push(this.m, k.m); push(this.b, k.b); push(this.u, k.u); for (let i = 0; i < k.i.length; i++) this.i.push(k.i[i] + n); this.parts.push([s, k.i.length]); } return this; }
   geo(inst = 0) {
