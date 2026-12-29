@@ -1,6 +1,6 @@
 # Glorious Bayonets
 
-A turn-based strategy game set in 1805 to 1815. Both sides give secret orders, then everything plays out at the same time. This is the first small demo: one map, four nations, you against the computer.
+A turn-based strategy game set in 1805 to 1815. Both sides give secret orders, then everything plays out at the same time. This is the first small demo: two maps, four nations, you against the computer.
 
 ## Play
 
@@ -10,7 +10,7 @@ It is a plain website with no build step. Put the folder on any web host, such a
 
 1. Choose your army on the title page, buy regiments, then drag their cards onto the two lit rows. "Place for me" does it for you.
 2. Click a regiment. Green tiles show where it can go, red seals show whom it can hit and for how much. Click a tile to move, click an enemy to attack.
-3. Drag from a green tile, or use the round arrows, to choose which way it faces. The panel below it has formations, reserves, brigades and "Fire at will" (it shoots the first enemy it sees).
+3. Facing is part of the move: hold on the tile and pull toward the way it should face (on a phone, tap the tile again to turn it). The round buttons by the cards are always in the same place: red for shooting and charging, green for moving, formation, reserve and brigade. Regiments with "Quick March" get two moves a turn, and those with "Fast Loading" get two shots.
 4. The list on the left shows your orders in the order they happen. Cancel or move them up there.
 5. "Suggest" fills in the rest. "Battle" (Space) plays the turn.
 
@@ -27,7 +27,7 @@ A short guide runs in the first battle. The Menu button has the rules, the keys,
 
 | File | What it does |
 |---|---|
-| `sim.js` | All rules, units, prices and the map. No drawing and no chance, so it can also run on a server. |
+| `sim.js` | All rules, units, prices and the maps. No drawing and no chance, so it can also run on a server. |
 | `ai.js` | The computer commander. It only sees the board at the start of the turn, never your orders. |
 | `desk.js` | The title page, the army page, emblems, flags and tooltips |
 | `main.js`, `style.css`, `index.html` | Orders, controls, panels and playback |

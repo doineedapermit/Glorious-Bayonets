@@ -6,11 +6,14 @@ const rnd = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15,
 const worth = u => { const t = S.typeOf(u); return t.cost / 100; };
 // how much a blow of d hurts: cohesion counts for less than lives
 function pain(t, d) { if (d <= 0) return 0; const c = min(t.coh, d), h = min(t.hp, d - c), T = S.typeOf(t); return worth(t) * (c * .55 * (t.coh - c <= 0 ? 1.35 : 1) + h * 1.15 + (h >= t.hp ? 1.6 : 0)) * (T.gun ? 1.25 : 1); }
+// how much longer the way to a flag is than it looks, for troops of this kind: round the river, over the bridge
+const WAYS = new Map(); function detour(u, i, x, y) { const key = MAP.id + u.k + i; let d = WAYS.get(key); if (!d) { d = new Float32Array(W * H).fill(99); const q = MAP.goals[i], l = []; if (S.allows(S.typeOf(u), S.land(q.x, q.y))) { d[q.y * W + q.x] = 0; l.push([q.x, q.y]); } for (let n = 0; n < l.length; n++) { const [a, b] = l[n], v = d[b * W + a] + 1; for (const [p, r] of DIR) { const X = a + p, Y = b + r; if (S.on(X, Y) && S.allows(S.typeOf(u), S.land(X, Y)) && d[Y * W + X] > v) { d[Y * W + X] = v; l.push([X, Y]); } } } for (let k = 0; k < d.length; k++) if (d[k] < 99) d[k] = max(0, d[k] - abs(k % W - q.x) - abs((k / W | 0) - q.y)); WAYS.set(key, d); } return d[y * W + x]; }
 const strike = (t, d) => { const c = min(t.coh, d); t.coh -= c; t.hp -= d - c; };
 function turnTo(x, y, foes, u) { // the facing that covers the most danger
   let best = u.f, bv = -1; for (let f = 0; f < 4; f++) { const [fx, fy] = DIR[f]; let v = f === u.f ? .02 : 0; for (const e of foes) { const dx = e.x - x, dy = e.y - y, d = max(abs(dx), abs(dy)); if (!d) continue; const a = dx * fx + dy * fy, b = abs(dx * fy - dy * fx); v += (a > 0 && a >= b ? 1 : a >= 0 && b > a ? .15 : -.5) * (S.typeOf(e).horse ? 1.2 : 1) / (d * d); } if (v > bv + 1e-6 || bv === -1) { bv = v; best = f; } } return best; }
 // how good it is for u to end the turn at x, y, facing f in this formation
 function place(c, u, x, y, f, form) { if (form === 'limb' && !(x === u.x && y === u.y && f === u.f)) return max(spot(c, u, x, y, f, 'mass'), spot(c, u, x, y, f, 'spread')) - .35; return spot(c, u, x, y, f, form); }
+const g0x = (c, u) => c.x0[u.id]; // each regiment looks first to the flag on its own side of the field
 function spot(c, u, x, y, f, form) {
   const { g, foes, mood, goals } = c, T = S.typeOf(u), F = FORMS[form], was = [u.x, u.y, u.f, u.form]; u.x = x; u.y = y; u.f = f; u.form = form; const wu = worth(u), front = g.front[y * W + x], res = front >= 0 && front !== u.id; let v = 0, need = 0, close = 99;
   let good = 0, bad = 0; const cov = S.cover(g, x, y); for (const e of foes) { const d = max(abs(e.x - x), abs(e.y - y)), E = S.typeOf(e); close = min(close, d); if (d > 6) continue;
@@ -22,9 +25,9 @@ function spot(c, u, x, y, f, form) {
     else if (!E.gun && d <= 2 && (E.has.rush || E.has.shock)) bad += pain(u, 2 + side + F.hit) * .16; }
   v += good * .75 * mood.push - bad * .6 * c.fear / mood.push;
   // ground worth having
-  let pull = 0; for (const q of goals) { const d = max(abs(q.x - x), abs(q.y - y)) + .25 * (abs(q.x - x) + abs(q.y - y)); const w = q.w * (T.gun ? .45 : T.horse ? .7 : 1); pull = max(pull, w * (1 - d / 16)); if (d === 0 && !T.gun && !res) v += q.v * (q.own ? .8 : 1.5); } v += pull * wu * 2.6;
+  let pull = 0; for (const q of goals) { const d = max(abs(q.x - x), abs(q.y - y)) + .25 * (abs(q.x - x) + abs(q.y - y)) + min(16, detour(u, q.i, x, y)); const w = q.w * (T.gun ? .45 : T.horse ? .7 : 1) * (1 + (MAP.lane || 0) * max(0, 1 - abs(g0x(c, u) - q.x) / 5)); pull = max(pull, w * (1 - d / 16)); if (d === 0 && !T.gun && !res) v += q.v * (q.own ? .8 : 1.5); } v += pull * wu * 2.6;
   if (T.gun) { v += S.land(x, y) === 'H' ? .9 : 0; if (close <= 2) v -= 1.6; const w = c.mid; v += -.06 * max(0, abs(x - w[0]) + abs(y - w[1]) - 4); if (form === 'limb') v -= close <= 5 ? 1.5 : 0; }
-  else { v += cov * .22 + (S.land(x, y) === 'H' && !T.horse ? .3 : 0) - (S.land(x, y) === 'S' ? .5 : 0); }
+  else { v += cov * .22 + (S.land(x, y) === 'H' && !T.horse ? .3 : 0) - ('SF'.includes(S.land(x, y)) ? .5 : 0); }
   // stay together, and close in
   let mates = 0; for (const [a, b] of DIR) { const t = S.at(g, x + a, y + b); if (t && t.side === u.side && t.id !== u.id) mates++; } v += min(2, mates) * .09 * (T.foot ? 1 : .4); v -= max(0, close - (c.fear < .6 ? 1 : 2)) * .12 * mood.push * wu; if (res) v -= .12;
   // the right shape for the distance
@@ -34,8 +37,8 @@ function spot(c, u, x, y, f, form) {
 function plan(g0, side, o = {}) {
   const g = S.clone(g0), mine = g.units.filter(u => u.side === side && !u.dead), foes = g.units.filter(u => u.side !== side && !u.dead && !u.back); if (!mine.length || !foes.length) return [];
   const nat = S.typeOf(mine[0]).n, mood = { ...(MOOD[nat]) }, R = rnd((o.seed || 1) * 97 + g.turn * 13 + side), level = o.level == null ? 1 : o.level; mood.push *= .92 + R() * .16; if (o.push) mood.push *= o.push; const behind = g.score[1 - side] - g.score[side], poor = g.own.reduce((n, s, i) => n + (s === side ? -1 : 1) * MAP.goals[i].v, 0), fear = max(.12, min(1, 1.05 - g.turn * .045 - max(0, behind) * .05 - max(0, poor) * .08));
-  const goals = MAP.goals.map((q, i) => ({ ...q, own: g.own[i] === side, w: g.own[i] === side ? q.v * .5 + .1 : q.v * .75 + .6 })), mid = [0, 0]; for (const u of mine) { mid[0] += u.x / mine.length; mid[1] += u.y / mine.length; }
-  const c = { g, foes, mood, goals, mid, side, fear }, orders = []; let left = S.CAP - (level < .5 ? 5 : level < 1 ? 2 : 0); const best = new Map(), noise = level < .5 ? 1.1 : level < 1 ? .4 : .06, dirty = new Set(mine.map(u => u.id));
+  const goals = MAP.goals.map((q, i) => ({ ...q, i, own: g.own[i] === side, w: g.own[i] === side ? q.v * .5 + .1 : q.v * .75 + .6 })), mid = [0, 0]; for (const u of mine) { mid[0] += u.x / mine.length; mid[1] += u.y / mine.length; }
+  const c = { x0: g0.units.map(u => u.x), g, foes, mood, goals, mid, side, fear }, orders = []; let left = S.CAP - (level < .5 ? 5 : level < 1 ? 2 : 0); const best = new Map(), noise = level < .5 ? 1.1 : level < 1 ? .4 : .06, dirty = new Set(mine.map(u => u.id));
   const attack = u => { let b = null; if (S.canFire(u) && u.foe < 0) { const T = S.typeOf(u); for (const t of foes) { if (t.hp <= 0 || t.back) continue;
       if (FORMS[u.form].shot && t.foe < 0 && S.canShootAt(g, u, t.x, t.y)) { const v = pain(t, S.shotDamage(g, u, t)) * (.95 + (S.dist(u, t) === 1 ? .1 : 0)); if (!b || v > b.v) b = { v, o: { k: 'fire', us: [u.id], t: t.id, x: t.x, y: t.y } }; }
       if (S.canCharge(g, u, t)) { const d = S.chargeDamage(g, u, t); if (!d) continue; const we = { ...u }, B = S.behind(g, u), mineHit = 1 + (T.has.melee ? 1 : 0) + (B ? 1 : 0) + (T.horse && (t.form === 'open' || S.typeOf(t).gun) ? 1 : 0), tb = S.behind(g, t), his = 1 + (S.typeOf(t).has.melee ? 1 : 0) + (tb ? 1 : 0); let v = pain(t, d + mineHit) * 1.02 - pain(we, his) * .8; if (t.coh + t.hp - d - mineHit > u.coh + u.hp + 1) v -= .8; if (S.typeOf(t).gun) v += .8; v *= .8 + mood.push * .25; const free = T.has.elan && !u.used && u.form === 'col'; if (free) v += .3; v += (1 - fear) * .7; if (v > .2 && (!b || v > b.v)) b = { v, o: { k: 'charge', us: [u.id], ts: [t.id], free } }; } }
