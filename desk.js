@@ -14,7 +14,7 @@ const ICON = {
   ok: svg('<path d="m3 12.500 3-3 4 4L18.500 4l3 2.700L10.200 19.800z"/>'), up: svg('<path d="M12 5 21 17H3z"/>'), face: svg('<path d="M12 2.500 22 19l-10-4.200L2 19z"/>'),
   back: svg('<path d="M10 3 1.500 12 10 21v-5.500h12v-7H10z"/>'), still: svg('<path d="M5 3h5v18H5zM14 3h5v18h-5z"/>'), once: svg('<path d="M9 2h6v20h-5V8L6 9.500V5z"/>'), bars: svg('<path d="M3 5h18v2.600H3zM3 10.700h18v2.600H3zM3 16.400h18V19H3z"/>') };
 const picture = {}; // the same emblems for the canvas above the field
-for (const [k, c] of [...['inf', 'heavy', 'cav', 'light', 'mil', 'gun', 'fire', 'man', 'charge', 'hold', 'swap', 'form', 'right', 'ok'].map(k => [k, '#fbf3df'])]) { const i = new Image(); i.src = 'data:image/svg+xml,' + encodeURIComponent(ICON[k].replace('<svg', `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" fill="${c}"`)); picture[k] = i; }
+for (const [k, c] of [...['inf', 'heavy', 'cav', 'light', 'mil', 'gun', 'fire', 'man', 'charge', 'hold', 'swap', 'form', 'right', 'ok', 'halt', 'behind', 'hills', 'x'].map(k => [k, '#fbf3df'])]) { const i = new Image(); i.src = 'data:image/svg+xml,' + encodeURIComponent(ICON[k].replace('<svg', `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" fill="${c}"`)); picture[k] = i; }
 const FLAG = {}, FLAGPIC = {}; for (const n in ART.FLAGS) { const w = 132, h = 88, q = 3, c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'), d = x.createImageData(w, h); for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const s = [0, 0, 0]; for (let a = 0; a < q; a++) for (let b = 0; b < q; b++) { const p = ART.FLAGS[n]((i + a / q) / w, (j + b / q) / h); for (let k = 0; k < 3; k++) s[k] += p[k] / q / q; } const l = 1 + Math.sin(i / w * 9 - .6) * .075; d.data.set([s[0] * l, s[1] * l, s[2] * l * .98, 255], (j * w + i) * 4); } x.putImageData(d, 0, 0); FLAG[n] = c.toDataURL(); FLAGPIC[n] = c; }
 const flag = n => `<i class="flag" style="background-image:url(${FLAG[n]})"></i>`;
 
@@ -37,10 +37,25 @@ const line = (c, i, n, m, name) => `<div class="ln ${c} ${n ? '' : 'nil'}">${ICO
 const bars = (t, u) => { const b = best(t); return `<div class="lines">${line(u && u.hp <= t.hp / 3 ? 'c1 low' : 'c1', 'heart', u ? u.hp : t.hp, u ? t.hp : 6, 'Health')}${line('c2', 'drum', u ? u.coh : t.coh, u ? t.coh : 6, 'Morale')}${line('c3', 'fire', b.fire, 6, 'Shooting')}${line('c4', 'charge', b.charge, 6, 'Charge')}<div class="two">${line('c5', 'reach', b.reach, 3, 'Range')}${line('c6', 'man', b.move, 3, 'Moves')}</div></div>`; };
 // the picture suffers with the regiment: worn, then bloodied, then a skull
 const hurt = (hp, m) => hp <= 0 ? 'w4' : hp <= m / 3 ? 'w3' : hp <= m * .6 ? 'w2' : hp < m ? 'w1' : '', WOUND = `<i class="wound"></i><i class="bones">${ICON.skull}</i>`;
+// what the ground does. go: foot, horse, guns, Rugged troops: 1 passes freely, 0 stops there, -1 cannot enter. The facts are [symbol, good/slow/bad/plain, words]
+const GROUND = {
+  '.': { i: 'grass', go: [1, 1, 1, 1], f: [['man', 'good', 'Easy to cross'], ['behind', 'plain', 'No cover']] },
+  R: { i: 'road', go: [1, 1, 1, 1], f: [['man', 'good', '<b>+1 tile</b> in march column and for limbered guns'], ['behind', 'plain', 'No cover']] },
+  B: { i: 'bridge', go: [1, 1, 1, 1], f: [['man', 'good', 'Crosses the stream without stopping'], ['behind', 'plain', 'No cover']] },
+  C: { i: 'crops', go: [1, 1, 1, 1], f: [['man', 'good', 'Easy to cross'], ['behind', 'good', 'Soft cover: <b>1 less damage</b>'], ['blind', 'slow', 'Blocks the view to what is behind']] },
+  H: { i: 'hills', go: [1, 1, 1, 1], f: [['man', 'good', 'Easy to cross'], ['reach', 'good', '<b>+1 range</b> shooting down, sees over everything'], ['charge', 'good', 'Charges from below do <b>1 less</b>'], ['blind', 'slow', 'Blocks the view to what is behind']] },
+  W: { i: 'woods', go: [0, 0, 0, 1], f: [['halt', 'slow', '<b>Slow:</b> the move ends here'], ['behind', 'good', 'Soft cover: <b>1 less damage</b>'], ['blind', 'slow', 'Blocks the view to what is behind']] },
+  S: { i: 'stream', go: [0, 0, 0, 1], f: [['halt', 'slow', '<b>Slow:</b> the move ends here'], ['behind', 'plain', 'No cover']] },
+  V: { i: 'village', go: [1, -1, -1, 1], f: [['x', 'bad', '<b>No horses or guns</b>'], ['behind', 'good', 'Hard cover: <b>2 less damage</b>'], ['blind', 'slow', 'Blocks the view to what is behind']] } };
+const WHO = [['inf', 'Foot'], ['cav', 'Horse'], ['gun', 'Guns'], ['tree', 'Rugged']], WAY = { '1': ['good', 'ok', 'passes'], '0': ['slow', 'halt', 'stops there'], '-1': ['bad', 'x', 'cannot enter'] };
+const passes = c => `<div class="passes">${GROUND[c].go.map((v, i) => i === 3 && v === GROUND[c].go[0] ? '' : `<span class="${WAY[v][0]}" title="${WHO[i][1]} ${WAY[v][2]}"><i>${ICON[WHO[i][0]]}<em>${ICON[WAY[v][1]]}</em></i>${WHO[i][1]}</span>`).join('')}</div>`;
+// town: what is left of a village's walls, 3 when whole
+const ground = (c, { name, worth, town = 3 } = {}) => { const G = GROUND[c], wreck = c === 'V' && !town; return `<div class="earth"><h4>${ICON[wreck ? 'ruin' : G.i]}${name || S.LAND[c]}</h4>${worth ? `<div class="fact gold">${ICON.flag}<span><b>${worth === 1 ? '1 point' : `${worth} points`}</b> each turn you hold it</span></div>` : ''}${G.f.map(([i, k, s]) => `<div class="fact ${k}">${ICON[i]}<span>${wreck && i === 'behind' ? 'Wrecked: only <b>1 less damage</b>' : s}</span></div>`).join('')}${c === 'V' && town > 0 && town < 3 ? `<div class="fact slow">${ICON.canister}<span>Walls damaged: ${town} of 3 left</span></div>` : ''}${c === '.' ? '' : passes(c)}</div>`; };
+const atlas = () => `<div class="atlas">${'WSCHVRB'.split('').map(c => ground(c)).join('')}</div>`;
 const about = t => `<h4>${t.name}</h4><p class="kind">${KIND[t.cls]}, ${t.cost} points</p>${bars(t)}${t.tr.length ? traits(t) : ''}`;
 
 // ---------- the small slip of paper that follows the mouse ----------
-const tip = (html, x, y) => { const t = $('#tip'); t.hidden = !html; if (!html) return; t.innerHTML = html; const w = t.offsetWidth, h = t.offsetHeight; t.style.left = clamp(x + 18, 8, innerWidth - w - 8) + 'px'; t.style.top = clamp(y + 18 + h > innerHeight - 8 ? y - h - 14 : y + 18, 8, innerHeight - h - 8) + 'px'; };
+const tip = (html, x, y, above) => { const t = $('#tip'); t.hidden = !html; if (!html) return; t.innerHTML = html; const w = t.offsetWidth, h = t.offsetHeight; t.style.left = clamp(x + 18, 8, innerWidth - w - 8) + 'px'; t.style.top = clamp(above && y - h - 14 > 8 || y + 18 + h > innerHeight - 8 ? y - h - 14 : y + 18, 8, innerHeight - h - 8) + 'px'; };
 const tipOn = (el, html, side) => { el.onpointerenter = e => { if (e.pointerType !== 'mouse') return; const r = el.getBoundingClientRect(), s = typeof html === 'function' ? html() : html; if (!s) return; if (side === 'up') { tip(s, 0, 0); const t = $('#tip'); t.style.left = clamp(r.left + r.width / 2 - t.offsetWidth / 2, 8, innerWidth - t.offsetWidth - 8) + 'px'; t.style.top = Math.max(8, r.top - t.offsetHeight - 8) + 'px'; } else if (side === 'side') { tip(s, 0, 0); const t = $('#tip'), right = r.right + 8 + t.offsetWidth < innerWidth - 8; t.style.left = (right ? r.right + 8 : r.left - 8 - t.offsetWidth) + 'px'; t.style.top = clamp(r.top, 8, innerHeight - t.offsetHeight - 8) + 'px'; } else tip(s, r.right - 10, r.top - 10); }; el.onpointerleave = () => tip(''); };
 const modal = (html, cls = '') => { const m = $('#modal'); m.hidden = !html; m.innerHTML = html ? `<div class="box paper ${cls}" role="dialog">${html}</div>` : ''; };
 
@@ -76,5 +91,5 @@ function muster() { const el = $('#setup'), n = k => opts.list.filter(q => q ===
   $('#sClock').onclick = () => { opts.clock = CLOCK[(CLOCK.indexOf(opts.clock || 0) + 1) % CLOCK.length]; keep(); }; tipOn($('#sClock'), 'How long you have to give orders each turn. When the time is up, the battle starts with the orders you have given. Click to change it.');
   $('#sBack').onclick = () => { page = 'title'; draw(); }; $('#sAuto').onclick = () => { opts.pick = (opts.pick || 0) + 1; opts.list = AI.army(opts.me, opts.gold, opts.pick); keep(); }; $('#sClear').onclick = () => { opts.list = []; keep(); }; $('#sGo').onclick = () => go(false); }
 
-window.DESK = { ICON, picture, FLAG, FLAGPIC, flag, LORE, KIND, ARMY, face, about, traits, seals, bars, hurt, WOUND, CLOCK, clockText, tip, tipOn, modal, setup, clamp };
+window.DESK = { ICON, picture, FLAG, FLAGPIC, flag, LORE, KIND, ARMY, face, about, ground, atlas, GROUND, traits, seals, bars, hurt, WOUND, CLOCK, clockText, tip, tipOn, modal, setup, clamp };
 })();

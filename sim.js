@@ -201,5 +201,5 @@ function ahead(g, o) { for (const id of o.us) { const u = g.units[id]; if (u.dea
   else if (o.k === 'swap') { const u = g.units[o.us[0]], k = u.y * W + u.x, a = g.units[g.front[k]], b = g.units[g.back[k]]; u.mv++; if (b) { g.front[k] = b.id; g.back[k] = a.id; b.back = false; a.back = true; b.f = a.f; if (a.foe >= 0) { b.foe = a.foe; for (const q of g.units) if (q.foe === a.id) q.foe = b.id; a.foe = -1; } } }
   else for (const id of o.us) g.units[id].sh++;
   return g; }
-const RULES = { DIR, ALL8, CAP, GOAL, LAST, BREAK, NATIONS, TRAITS, TYPES, FORMS, LAND, TIPS, MAP, W, H, newGame, place, typeOf, clone, at, behind, land, townHp, cover, dist, rangeTo, inArc, canShootAt, flank, shotDamage, canCharge, chargeDamage, meleeDamage, speedOf, reach, near, lift, drop, free, mayEnter, canMan, canFire, costOf, brigade, formsOf, firstForm, resolve, lossOf, ahead, on };
+const RULES = { DIR, ALL8, CAP, GOAL, LAST, BREAK, NATIONS, TRAITS, TYPES, FORMS, LAND, TIPS, MAP, W, H, newGame, place, typeOf, clone, at, behind, land, townHp, cover, dist, rangeTo, inArc, canShootAt, flank, shotDamage, canCharge, chargeDamage, meleeDamage, speedOf, reach, near, lift, drop, free, mayEnter, stops, canMan, canFire, costOf, brigade, formsOf, firstForm, resolve, lossOf, ahead, on };
 if (typeof module !== 'undefined') module.exports = RULES;
