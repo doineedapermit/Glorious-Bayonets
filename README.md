@@ -83,6 +83,7 @@ Press **Play a friend**, make a room and send the link. Both players buy an army
 `node tools/duel-check.js` plays many battles the way two devices would and checks that they never disagree.
 
 ## Badges, facing and sound
-- Every regiment has a badge: its symbol, health as the outer ring and first number, morale as the inner ring and second number. The point shows which way it looks.
+- Every regiment has a small tag behind it: its symbol, health as the upper bar, morale as the lower one. The arrowhead on the ground shows which way it looks. Dots at the end of the tag: green for a maneuver order, red for a fire order.
+- While a turn plays, only the regiments that act carry a tag, and the camera shows one fight after another. The losses appear over the regiment that was hit.
 - After you click a tile the regiment looks at the cursor, and the next click sets it. To turn one that stands still, click it twice, then point and click. Q and E work too. A second click on another tile replaces its move.
 - `sound.js` makes every sound from noise and tones, so there are no sound files.

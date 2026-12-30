@@ -323,3 +323,6 @@ button.tool.shape.shape{padding:10px}button.tool.shut.shut{background:radial-gra
 @media(min-width:700px){.box.menu{width:min(1000px,100%)}.menu .how{grid-template-columns:26px 1fr 26px 1fr}}
 @media(max-height:480px){.menu .how.how{font-size:12.5px;gap:2px 9px;line-height:1.1}.box.menu{gap:5px}}
 @media(min-width:700px) and (min-height:481px) and (max-height:680px){.plates{grid-template-columns:repeat(5,1fr);gap:6px 12px}.plates i{width:58px;height:73px}.plates b{font-size:16px}.plates em,.plates u{font-size:12.5px}.plates s{display:none}}
+
+/* watching a turn: nothing but the field, the score and Skip */
+.watch #foot{background:none;border-color:transparent;box-shadow:none;pointer-events:none}.watch #tray,.watch #need{visibility:hidden}.watch #bSkip{pointer-events:auto}
