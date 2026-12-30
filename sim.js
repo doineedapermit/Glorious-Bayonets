@@ -125,7 +125,7 @@ const UPS = {
   mounts: { name: 'Fine Horses', cost: 12, tip: 'Rides 1 tile farther', ok: t => t.horse, set: t => { t.speed++; } },
   team: { name: 'Strong Teams', cost: 18, tip: 'Can move and fire in the same turn', ok: t => t.gun && !!t.has.cumber, no: 'cumber' },
 };
-for (const k of Object.keys(TYPES)) for (const w in UPS) { const t = TYPES[k], q = UPS[w]; if (!q.ok(t)) continue; const c = { ...t, cost: t.cost + q.cost, tr: t.tr.filter(r => r !== q.no).concat(q.tr || []), base: k, up: w }; if (q.set) q.set(c); Object.defineProperty(TYPES, k + '+' + w, { value: ready(k + '+' + w, c), enumerable: false }); }
+for (const k of Object.keys(TYPES)) for (const w in UPS) { const t = TYPES[k], q = UPS[w]; if (!q.ok(t)) continue; const c = { ...t, cost: t.cost + q.cost, tr: t.tr.filter(r => r !== q.no).concat(q.tr || []), base: k, up: w }; if (q.set) q.set(c); Object.defineProperty(TYPES, k + '+' + w, { value: ready(k, c), enumerable: false }); }
 const plain = k => k.split('+')[0], upsOf = k => Object.keys(UPS).filter(w => TYPES[plain(k) + '+' + w]);
 
 // move: tiles per order (0 = turn only). arc: how wide it shoots. shot: base volley. take: extra damage from shooting. hit: extra damage from charges. rush: extra charge damage
