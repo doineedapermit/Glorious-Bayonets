@@ -51,6 +51,7 @@ const TRAITS = {
   load: ['Fast Loading', '2 fire orders a turn'],
   rifle: ['Rifles', '+1 range'],
   canister: ['Canister', '+2 damage to neighbouring tiles'],
+  lob: ['High Fire', 'Fires over regiments, woods and houses, but not at a neighbouring tile'],
   disorg: ['Disorganized', 'Gets back only half its morale each turn'],
   breaks: ['Breakable', 'Loses a company each turn at zero morale'],
   cumber: ['Cumbersome', 'Can move or fire in a turn, not both'],
@@ -61,44 +62,71 @@ const TYPES = {
   frLeg: U_('fr', 'Light Infantry', 'inf', 90, 6, 4, 1, 1, 'elan skirm', 6),
   frVolt: U_('fr', 'Voltigeurs', 'light', 78, 4, 3, 1, 1, 'aim skirm rugged quick', 4),
   frGuard: U_('fr', 'Old Guard', 'inf', 166, 6, 5, 1, 1, 'elan shock melee', 3),
+  frGren: U_('fr', 'Oudinot\'s Grenadiers', 'inf', 122, 6, 4, 1, 1, 'elan shock', 4),
+  frPol: U_('fr', 'Vistula Legion', 'inf', 104, 6, 4, 1, 1, 'elan stubborn', 3),
   frLancer: U_('fr', 'Lancers', 'cav', 82, 4, 3, 0, 4, 'shock', 4),
   frHus: U_('fr', 'Hussars', 'cav', 91, 4, 4, 0, 4, 'rugged', 4),
   frDrag: U_('fr', 'Dragoons', 'heavy', 126, 6, 4, 0, 3, 'rush', 6),
   frCuir: U_('fr', 'Cuirassiers', 'heavy', 182, 6, 5, 0, 3, 'shock melee', 4),
   frGun: U_('fr', '12-Pounder Battery', 'gun', 186, 6, 3, 5, 1, 'canister cumber', 4),
   frHorse: U_('fr', 'Horse Artillery', 'gun', 142, 4, 3, 3, 2, 'canister quick', 2),
+  frHow: U_('fr', 'Howitzers', 'gun', 130, 4, 3, 4, 1, 'lob cumber', 2),
   gbLine: U_('gb', 'Line Infantry', 'inf', 106, 6, 4, 1, 1, 'steady'),
   gbLight: U_('gb', '52nd Light Infantry', 'inf', 117, 6, 4, 1, 1, 'steady skirm', 4),
   gbPort: U_('gb', 'Portuguese Line', 'inf', 79, 6, 3, 1, 1, '', 6),
   gbRifle: U_('gb', '95th Rifles', 'light', 137, 4, 3, 1, 1, 'rifle aim skirm rugged', 3),
   gbHigh: U_('gb', 'Highlanders', 'inf', 153, 6, 5, 1, 1, 'steady melee', 4),
   gbGuard: U_('gb', 'Foot Guards', 'inf', 177, 6, 5, 1, 1, 'steady load', 3),
+  gbBrun: U_('gb', 'Black Brunswickers', 'inf', 108, 6, 4, 1, 1, 'rush skirm', 3),
+  gbKgl: U_('gb', 'German Hussars', 'cav', 112, 4, 4, 0, 4, 'melee rugged', 3),
   gbDrag: U_('gb', 'Light Dragoons', 'cav', 99, 4, 4, 0, 4, 'melee', 4),
   gbGreys: U_('gb', 'Scots Greys', 'heavy', 130, 6, 4, 0, 3, 'shock', 3),
   gbGun: U_('gb', '9-Pounder Battery', 'gun', 144, 6, 3, 4, 1, 'canister cumber', 2),
   gbHorse: U_('gb', 'Royal Horse Artillery', 'gun', 142, 4, 3, 3, 2, 'canister quick', 2),
+  gbRock: U_('gb', 'Rocket Troop', 'gun', 130, 4, 3, 4, 2, 'lob quick disorg', 1),
   ruMil: U_('ru', 'Opolchenie Militia', 'mil', 48, 6, 3, 1, 1, 'disorg breaks', 8),
   ruLine: U_('ru', 'Musketeers', 'inf', 128, 6, 4, 1, 1, 'stubborn'),
   ruJag: U_('ru', 'Jägers', 'light', 80, 4, 3, 1, 1, 'aim skirm rugged', 6),
   ruGren: U_('ru', 'Pavlovsky Grenadiers', 'inf', 166, 6, 5, 1, 1, 'stubborn melee', 4),
+  ruGuard: U_('ru', 'Preobrazhensky Guard', 'inf', 176, 6, 5, 1, 1, 'stubborn shock', 2),
   ruCos: U_('ru', 'Cossacks', 'cav', 94, 4, 3, 0, 4, 'rush disorg rugged', 4),
   ruHus: U_('ru', 'Hussars', 'cav', 94, 4, 4, 0, 4, 'melee', 4),
+  ruUhl: U_('ru', 'Uhlans', 'cav', 96, 4, 4, 0, 4, 'shock', 4),
   ruDrag: U_('ru', 'Dragoons', 'heavy', 123, 6, 4, 0, 3, 'rush', 5),
   ruCuir: U_('ru', 'Cuirassiers', 'heavy', 184, 6, 5, 0, 3, 'shock melee', 3),
   ruGun: U_('ru', 'Heavy Battery', 'gun', 183, 6, 3, 5, 1, 'canister cumber', 5),
   ruHorse: U_('ru', 'Horse Artillery', 'gun', 150, 4, 3, 3, 2, 'canister quick', 3),
+  ruUni: U_('ru', 'Unicorns', 'gun', 150, 6, 3, 4, 1, 'lob cumber', 3),
   otIrr: U_('ot', 'Irregulars', 'mil', 68, 6, 3, 1, 1, 'rush disorg rugged'),
   otNiz: U_('ot', 'Nizam-ı Cedid', 'inf', 70, 6, 4, 1, 1, 'breaks'),
   otArn: U_('ot', 'Arnauts', 'light', 68, 4, 3, 1, 1, 'aim skirm rugged disorg', 6),
   otJan: U_('ot', 'Janissaries', 'inf', 134, 6, 4, 1, 1, 'rush melee rugged', 6),
+  otBost: U_('ot', 'Bostancı Guard', 'inf', 128, 6, 5, 1, 1, 'shock', 3),
+  otBos: U_('ot', 'Bosnian Frontiersmen', 'light', 78, 4, 3, 1, 1, 'melee skirm rugged', 6),
   otDeli: U_('ot', 'Deli Horsemen', 'cav', 108, 4, 3, 0, 4, 'rush disorg rugged', 6),
   otTat: U_('ot', 'Tatar Horse', 'cav', 74, 4, 3, 0, 4, 'rugged disorg', 6),
   otMam: U_('ot', 'Mamluks', 'cav', 160, 6, 4, 0, 4, 'shock melee disorg', 2),
   otSip: U_('ot', 'Sipahi', 'heavy', 140, 6, 4, 0, 3, 'rush shock', 4),
   otGun: U_('ot', 'Field Battery', 'gun', 140, 6, 2, 4, 1, 'canister cumber', 3),
   otHorse: U_('ot', 'Rapid Guns', 'gun', 110, 4, 2, 3, 2, 'canister quick', 2),
+  otHum: U_('ot', 'Humbaracı Mortars', 'gun', 130, 6, 2, 4, 1, 'lob cumber', 2),
 };
-for (const k in TYPES) { const t = TYPES[k]; t.key = k; t.has = {}; for (const r of t.tr) t.has[r] = 1; t.horse = t.cls === 'cav' || t.cls === 'heavy'; t.gun = t.cls === 'gun'; t.men = t.gun ? t.has.quick ? 6 : t.range > 4 ? 12 : 8 : t.horse ? t.hp < 6 ? 400 : 600 : t.hp < 6 ? 400 : 600; t.am = t.gun ? 6 : t.range ? 4 : 0; t.foot = !t.horse && !t.gun; }
+const ready = (k, t) => { t.key = k; t.has = {}; for (const r of t.tr) t.has[r] = 1; t.horse = t.cls === 'cav' || t.cls === 'heavy'; t.gun = t.cls === 'gun'; t.men = t.gun ? t.has.quick ? 6 : t.range > 4 ? 12 : 8 : t.horse ? t.hp < 6 ? 400 : 600 : t.hp < 6 ? 400 : 600; t.am = t.gun ? 6 : t.range ? 4 : 0; t.foot = !t.horse && !t.gun; return t; };
+for (const k in TYPES) ready(k, TYPES[k]);
+// The armoury: a regiment can be bought with one of these for a few points more. An upgraded regiment is a type of its own, written
+// 'frLine+vet', that does not show up when the types are listed
+const UPS = {
+  vet: { name: 'Veterans', cost: 12, tip: '+1 morale', ok: () => true, set: t => { t.coh++; } },
+  drill: { name: 'Musketry Drill', cost: 20, tip: '+1 shooting damage', ok: t => t.foot && !t.has.aim, tr: 'aim' },
+  bay: { name: 'Bayonet Drill', cost: 34, tip: '+1 damage in melee, takes 1 less when charged', ok: t => t.foot && !t.has.melee, tr: 'melee' },
+  rifle: { name: 'Rifles', cost: 32, tip: 'Shoots 1 tile farther', ok: t => t.cls === 'light' && !t.has.rifle, tr: 'rifle' },
+  pion: { name: 'Pioneers', cost: 8, tip: 'Woods, water and swamp do not hold it', ok: t => t.foot && !t.has.rugged, tr: 'rugged' },
+  lance: { name: 'Lances', cost: 14, tip: '+2 damage on every charge', ok: t => t.horse && !t.has.shock, tr: 'shock' },
+  mounts: { name: 'Fine Horses', cost: 12, tip: 'Rides 1 tile farther', ok: t => t.horse, set: t => { t.speed++; } },
+  team: { name: 'Strong Teams', cost: 18, tip: 'Can move and fire in the same turn', ok: t => t.gun && !!t.has.cumber, no: 'cumber' },
+};
+for (const k of Object.keys(TYPES)) for (const w in UPS) { const t = TYPES[k], q = UPS[w]; if (!q.ok(t)) continue; const c = { ...t, cost: t.cost + q.cost, tr: t.tr.filter(r => r !== q.no).concat(q.tr || []), base: k, up: w }; if (q.set) q.set(c); Object.defineProperty(TYPES, k + '+' + w, { value: ready(k + '+' + w, c), enumerable: false }); }
+const plain = k => k.split('+')[0], upsOf = k => Object.keys(UPS).filter(w => TYPES[plain(k) + '+' + w]);
 
 // move: tiles per order (0 = turn only). arc: how wide it shoots. shot: base volley. take: extra damage from shooting. hit: extra damage from charges. rush: extra charge damage
 const FORMS = {
@@ -176,15 +204,15 @@ const dist = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 // ---------- shooting ----------
 const rangeTo = (u, x, y) => { const t = typeOf(u), F = FORMS[u.form]; return t.range + (t.has.rifle ? 1 : 0) + (F.far || 0) + (t.range && land(u.x, u.y) === 'H' && land(x, y) !== 'H' ? 1 : 0); };
 function inArc(u, x, y) { const [fx, fy] = FACE[u.f], dx = x - u.x, dy = y - u.y, a = dx * fx + dy * fy, b = Math.abs(dx * fy - dy * fx), k = FORMS[u.form].arc; return k === 'all' ? true : k === 'wide' ? a > 0 && b <= a : k === 'half' ? a >= 0 && (a > 0 || b > 0) : k === 'thin' ? a > 0 && b === 0 : k === 'slim' ? a > 0 && b * 2 <= a : false; }
-function clear(g, u, x, y) { const n = Math.max(Math.abs(x - u.x), Math.abs(y - u.y)); if (n < 2 || land(u.x, u.y) === 'H') return true; const wall = (X, Y) => { if ('WCVHTK'.includes(land(X, Y))) return true; const f = g.front[Y * W + X]; return f >= 0 && !(typeOf(u).gun && g.units[f].side === u.side); };
+function clear(g, u, x, y) { const n = Math.max(Math.abs(x - u.x), Math.abs(y - u.y)); if (n < 2 || land(u.x, u.y) === 'H' || typeOf(u).has.lob) return true; const wall = (X, Y) => { if ('WCVHTK'.includes(land(X, Y))) return true; const f = g.front[Y * W + X]; return f >= 0 && !(typeOf(u).gun && g.units[f].side === u.side); };
   // a line that runs exactly between two tiles is only blocked if both are, so both ends of it see the same
   for (let i = 1; i < n; i++) { const a = u.x + (x - u.x) * i / n, b = u.y + (y - u.y) * i / n, e = 1e-6; if (wall(Math.round(a - e), Math.round(b - e)) && wall(Math.round(a + e), Math.round(b + e))) return false; } return true; }
-const canShootAt = (g, u, x, y) => { if (u.back || u.foe >= 0 || u.dead || u.am <= 0) return false; const d = Math.max(Math.abs(x - u.x), Math.abs(y - u.y)); if (d > 2 && g.sky === 'fog' && g.turn <= FOG) return false; return d > 0 && d <= rangeTo(u, x, y) && inArc(u, x, y) && clear(g, u, x, y); };
+const canShootAt = (g, u, x, y) => { if (u.back || u.foe >= 0 || u.dead || u.am <= 0) return false; const d = Math.max(Math.abs(x - u.x), Math.abs(y - u.y)); if (d > 2 && g.sky === 'fog' && g.turn <= FOG) return false; return d > (typeOf(u).has.lob ? 1 : 0) && d <= rangeTo(u, x, y) && inArc(u, x, y) && clear(g, u, x, y); };
 // which side of the target is hit: 0 front, 1 side, 2 rear
 function flank(t, x, y) { if (t.form === 'square') return 0; const [fx, fy] = FACE[t.f], a = (x - t.x) * fx + (y - t.y) * fy, b = Math.abs((x - t.x) * fy - (y - t.y) * fx); return a > 0 && a >= b ? 0 : a < 0 && -a > b ? 2 : 1; }
 function shotDamage(g, u, t, hold) { const T = typeOf(u), F = FORMS[u.form], G = FORMS[t.form]; let d = (hold ? Math.min(1, F.shot) : F.shot) + (T.has.aim ? 1 : 0) + (T.has.steady && !u.moved ? 1 : 0) + (T.has.canister && dist(u, t) === 1 ? 2 : 0) + sideOf(g, t, u.x, u.y) + (t.form === 'open' && t.coh < typeOf(t).coh ? 0 : G.take); if (t.form === 'col' && taught(g, t, 'colonne')) d--; if (T.gun && u.form === 'mass' && taught(g, u, 'batterie') && g.units.some(q => q !== u && !q.dead && q.side === u.side && q.form === 'mass' && dist(q, u) <= 1)) d++; if (T.gun && !t.moved && typeOf(t).foot && taught(g, t, 'crest')) d--; const c = cover(g, t.x, t.y), far = dist(u, t); d -= c; if (far > 3) d--; if (far > 1 && (g.smoke[u.y * W + u.x] || g.smoke[t.y * W + t.x])) d--; if (g.sky === 'rain' && !T.gun) d--; return Math.max(c > 1 ? 0 : 1, d); }
 // an enemy who steps in front of the target takes the shot
-function inWay(g, u, t) { const n = Math.max(Math.abs(t.x - u.x), Math.abs(t.y - u.y)); for (let i = 1; i < n; i++) { const a = u.x + (t.x - u.x) * i / n, b = u.y + (t.y - u.y) * i / n, l = [-1e-6, 1e-6].map(e => at(g, Math.round(a + e), Math.round(b + e))).filter(e => e && e.side !== u.side && canShootAt(g, u, e.x, e.y)); if (l.length) return l.sort((p, q) => p.coh + p.hp - q.coh - q.hp || p.id - q.id)[0]; } return null; }
+function inWay(g, u, t) { if (typeOf(u).has.lob) return null; const n = Math.max(Math.abs(t.x - u.x), Math.abs(t.y - u.y)); for (let i = 1; i < n; i++) { const a = u.x + (t.x - u.x) * i / n, b = u.y + (t.y - u.y) * i / n, l = [-1e-6, 1e-6].map(e => at(g, Math.round(a + e), Math.round(b + e))).filter(e => e && e.side !== u.side && canShootAt(g, u, e.x, e.y)); if (l.length) return l.sort((p, q) => p.coh + p.hp - q.coh - q.hp || p.id - q.id)[0]; } return null; }
 // aiming ahead: an enemy who is not in range or in view yet, but could be by the time the order is carried out
 const canAim = (g, u, t) => !u.dead && !u.back && u.foe < 0 && !t.dead && !t.back && t.foe < 0 && typeOf(u).range > 0 && !!FORMS[u.form].shot && !canShootAt(g, u, t.x, t.y) && u.am > 0 && dist(u, t) <= rangeTo(u, t.x, t.y) + 3 && (t.x - u.x) * FACE[u.f][0] + (t.y - u.y) * FACE[u.f][1] >= 0;
 // ---------- charging ----------
@@ -318,5 +346,5 @@ function ahead(g, o) { for (const id of o.us) { const u = g.units[id]; if (u.dea
   else if (o.k === 'lead') g.gen[g.units[o.us[0]].side] = o.us[0];
   else for (const id of o.us) { g.units[id].sh++; g.units[id].hold = o.k === 'hold'; }
   return g; }
-const RULES = { TIRED, VOICE, RIDE, FAR, SKY, FOG, SKILLS, POINTS, skillsOf, spentOn, trained, taught, breakOf, voiceOf, ammoOf, sideOf, real, seat, genOf, capOf, canLead, free0, DIR, FACE, opposite, ALL8, CAP, get GOAL() { return goalOf(); }, get LAST() { return lastOf(); }, BREAK, NATIONS, TRAITS, TYPES, FORMS, LAND, MAP, MAPS, use, allows, get W() { return W; }, get H() { return H; }, sized, MOST, newGame, place, typeOf, clone, at, behind, land, townHp, cover, dist, rangeTo, inArc, canShootAt, flank, shotDamage, canCharge, chargeDamage, meleeDamage, speedOf, reach, near, engaged, who, room, clashDamage, fix, lift, drop, trade, mateOf, canAim, swing, pathCost, pinched, tilesLeft, nimble, free, mayEnter, stops, most, canMan, canFire, costOf, brigade, formsOf, firstForm, resolve, lossOf, ahead, on };
+const RULES = { UPS, plain, upsOf, TIRED, VOICE, RIDE, FAR, SKY, FOG, SKILLS, POINTS, skillsOf, spentOn, trained, taught, breakOf, voiceOf, ammoOf, sideOf, real, seat, genOf, capOf, canLead, free0, DIR, FACE, opposite, ALL8, CAP, get GOAL() { return goalOf(); }, get LAST() { return lastOf(); }, BREAK, NATIONS, TRAITS, TYPES, FORMS, LAND, MAP, MAPS, use, allows, get W() { return W; }, get H() { return H; }, sized, MOST, newGame, place, typeOf, clone, at, behind, land, townHp, cover, dist, rangeTo, inArc, canShootAt, flank, shotDamage, canCharge, chargeDamage, meleeDamage, speedOf, reach, near, engaged, who, room, clashDamage, fix, lift, drop, trade, mateOf, canAim, swing, pathCost, pinched, tilesLeft, nimble, free, mayEnter, stops, most, canMan, canFire, costOf, brigade, formsOf, firstForm, resolve, lossOf, ahead, on };
 if (typeof module !== 'undefined') module.exports = RULES;
