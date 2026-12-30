@@ -7,7 +7,7 @@ const isInt = (v, a, b) => Number.isInteger(v) && v >= a && v <= b, back = S.opp
 const goal = i => { const q = S.MAP.goals[i]; return S.MAP.goals.findIndex(t => t.x === W - 1 - q.x && t.y === H - 1 - q.y); }, other = s => s < 0 ? s : 1 - s;
 
 // the same board from the other side of the table
-function flip(g) { S.use(g.map, g.sky); return { ...g, gen: [g.gen[1], g.gen[0]], smoke: g.smoke.slice().reverse(), units: g.units.map(u => ({ ...u, side: 1 - u.side, x: X(u.x), y: Y(u.y), f: back(u.f) })), front: g.front.slice().reverse(), back: g.back.slice().reverse(), att: g.att.slice().reverse(), att2: g.att2.slice().reverse(), town: Object.fromEntries(Object.entries(g.town).map(([k, v]) => [N - 1 - k, v])), own: g.own.map((_, i) => other(g.own[goal(i)])), score: [g.score[1], g.score[0]], worth: [g.worth[1], g.worth[0]], nations: [g.nations[1], g.nations[0]], over: g.over && { ...g.over, win: other(g.over.win) } }; }
+function flip(g) { S.use(g.map, g.sky); return { ...g, school: [g.school[1], g.school[0]], gen: [g.gen[1], g.gen[0]], smoke: g.smoke.slice().reverse(), units: g.units.map(u => ({ ...u, side: 1 - u.side, x: X(u.x), y: Y(u.y), f: back(u.f) })), front: g.front.slice().reverse(), back: g.back.slice().reverse(), att: g.att.slice().reverse(), att2: g.att2.slice().reverse(), town: Object.fromEntries(Object.entries(g.town).map(([k, v]) => [N - 1 - k, v])), own: g.own.map((_, i) => other(g.own[goal(i)])), score: [g.score[1], g.score[0]], worth: [g.worth[1], g.worth[0]], nations: [g.nations[1], g.nations[0]], over: g.over && { ...g.over, win: other(g.over.win) } }; }
 const flipOrder = o => { const q = { ...o }; if (o.from) q.from = [X(o.from[0]), Y(o.from[1])]; if (o.path) q.path = o.path.map(([x, y]) => [X(x), Y(y)]); if (o.f != null) q.f = back(o.f); if (o.x != null) { q.x = X(o.x); q.y = Y(o.y); } return q; };
 const flipEvent = e => { const q = { ...e }; if (e.x != null) { q.x = X(e.x); q.y = Y(e.y); } if (e.p) q.p = e.p.map(([x, y]) => [X(x), Y(y)]); if (e.f != null) q.f = back(e.f); if (e.side != null) q.side = 1 - e.side; if (e.e === 'take') q.i = goal(e.i); return q; };
 const view = (g, side) => side ? flip(g) : S.clone(g);
@@ -27,7 +27,7 @@ function one(P, o) { if (!o || typeof o !== 'object' || !Array.isArray(o.us) || 
   if (o.k === 'charge') { if (!Array.isArray(o.ts) || o.ts.length !== U.length) return null; const l = U.map((q, i) => [q, foe(o.ts[i])]).filter(([q, e]) => e && S.canFire(q) && S.canCharge(P, q, e)).slice(0, Math.max(1, nat.wave)); if (!l.length || l[0][0] !== u) return null; const r = { k: 'charge', us: l.map(q => q[0].id), ts: l.map(q => q[1].id) }; if (o.free && l.length === 1 && t.has.elan && !u.used && u.form === 'col') r.free = true; return r; }
   return null; }
 // an army that fits the agreed size, or null
-function army(a, gold) { if (!a || !Object.prototype.hasOwnProperty.call(S.NATIONS, a.n) || !Array.isArray(a.l) || !a.l.length || a.l.length > 24) return null; const n = {}; let sum = 0; for (const k of a.l) { if (typeof k !== 'string' || !Object.prototype.hasOwnProperty.call(S.TYPES, k)) return null; const t = S.TYPES[k]; n[k] = (n[k] || 0) + 1; sum += t.cost; if (t.n !== a.n || n[k] > t.max) return null; } return sum <= gold ? { n: a.n, l: a.l.slice() } : null; }
+function army(a, gold) { if (!a || !Object.prototype.hasOwnProperty.call(S.NATIONS, a.n) || !Array.isArray(a.l) || !a.l.length || a.l.length > 24) return null; const n = {}; let sum = 0; for (const k of a.l) { if (typeof k !== 'string' || !Object.prototype.hasOwnProperty.call(S.TYPES, k)) return null; const t = S.TYPES[k]; n[k] = (n[k] || 0) + 1; sum += t.cost; if (t.n !== a.n || n[k] > t.max) return null; } return sum <= gold ? { n: a.n, l: a.l.slice(), d: S.schoolsOf(a.n).includes(a.d) ? a.d : S.schoolsOf(a.n)[0] } : null; }
 const lineOf = g => g.units.filter(u => u.side === 0).sort((a, b) => a.back - b.back).map( // whoever stands in front comes first
   u => [u.id, u.x, u.y, u.form, +(g.gen[0] === u.id)]);
 // puts side 0 where its owner wants it. If anything is wrong with the list, the usual line-up stays
@@ -35,14 +35,14 @@ function lineUp(g, l) { const mine = g.units.filter(u => u.side === 0), seen = [
 
 // ---------- the battle itself, on the true board ----------
 // a, b: what the host and the guest sent
-const muster = (a, b, map, sky) => S.newGame([a.l, b.l], [a.n, b.n], map, sky);
+const muster = (a, b, map, sky) => S.newGame([a.l, b.l], [a.n, b.n], map, sky, [a.d, b.d]);
 function deploy(g, a, b) { S.use(g.map, g.sky); lineUp(g, a); const q = flip(g); lineUp(q, b); return flip(q); }
 function turn(g, a, b) { S.use(g.map, g.sky); const plans = [legal(g, a), legal(flip(g), b).map(flipOrder)], log = [], G = S.clone(g); S.resolve(G, plans, log); return { g: G, plans, log }; }
 const see = (r, side) => side ? { g: flip(r.g), plans: [r.plans[1].map(flipOrder), r.plans[0].map(flipOrder)], log: r.log.map(flipEvent) } : { ...r, g: S.clone(r.g) };
 const fnv = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0).toString(36); };
-const mark = g => fnv(JSON.stringify([g.turn, g.sky, g.gen, [...g.smoke].join(''), g.score, g.own, Object.entries(g.town).sort(), g.units.map(u => [u.k, u.x, u.y, u.f, u.form, u.hp, u.coh, +u.back, u.foe, +u.dead, +u.used, +u.stood, u.tire, u.am])]));
+const mark = g => fnv(JSON.stringify([g.turn, g.sky, g.school, g.gen, [...g.smoke].join(''), g.score, g.own, Object.entries(g.town).sort(), g.units.map(u => [u.k, u.x, u.y, u.f, u.form, u.hp, u.coh, +u.back, u.foe, +u.dead, +u.used, +u.stood, u.tire, u.am])]));
 // two devices can only play together with the same rules
-const EDITION = fnv(JSON.stringify([S.NATIONS, S.TYPES, S.FORMS, S.MAPS, S.CAP, S.GOAL, S.LAST, S.BREAK, S.TIRED, S.VOICE, S.RIDE, S.FAR, S.SKY]) + [S.real, S.capOf, S.costOf, S.canLead, S.seat, S.speedOf, S.resolve, S.ahead, S.reach, S.fix, S.lift, S.drop, S.mateOf, S.canCharge, S.clashDamage, S.meleeDamage, S.canShootAt, S.shotDamage, S.chargeDamage, legal, one].map(String).join());
+const EDITION = fnv(JSON.stringify([S.NATIONS, S.TYPES, S.FORMS, S.MAPS, S.CAP, S.GOAL, S.LAST, S.BREAK, S.TIRED, S.VOICE, S.RIDE, S.FAR, S.SKY, S.SCHOOLS]) + [S.newGame, S.breakOf, S.real, S.capOf, S.costOf, S.canLead, S.seat, S.speedOf, S.resolve, S.ahead, S.reach, S.fix, S.lift, S.drop, S.mateOf, S.canCharge, S.clashDamage, S.meleeDamage, S.canShootAt, S.shotDamage, S.chargeDamage, legal, one].map(String).join());
 const DUEL = { flip, flipOrder, flipEvent, view, legal, army, lineOf, lineUp, muster, deploy, turn, see, mark, EDITION };
 if (typeof module !== 'undefined') module.exports = DUEL; else window.DUEL = DUEL;
 })();
