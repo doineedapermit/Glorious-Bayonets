@@ -93,7 +93,7 @@ float sh=shadowAt(vP,normalize(vN));vec3 c=surface(vP,N,a,vA,gl,me,L==2||L==5||L
 #endif
 
 #ifdef BONES
-float who=floor(fract(vI.x)*8.+.5);{vec3 V=normalize(uCam-vP);float rim=pow(1.-max(dot(N,V),0.),3.),live=1.-vI.z,on=step(.5,who);vec3 key=(uSunC*.20+uSky*.55)*(1.+(uFar-1.)*1.5)+vec3(.10,.11,.15)*uNight;c+=a*key*vA*live*(1.+on*.75);c+=(uSunC*.10+uSky*.12+vec3(.05,.045,.03))*rim*max(N.y*.6+.5,0.)*vA*live*(.35+a*2.)*(1.+on*1.2);}
+float who=floor(fract(vI.x)*8.+.5);{vec3 V=normalize(uCam-vP);float rim=pow(1.-max(dot(N,V),0.),3.),live=1.-vI.z,on=step(.5,who);vec3 key=(uSunC*.20+uSky*.55)*(1.+(uFar-1.)*1.5)+vec3(.10,.11,.15)*uNight;c+=a*key*vA*live*(1.+on*.75);c+=(uSunC*.10+uSky*.12+vec3(.05,.045,.03))*rim*max(N.y*.6+.5,0.)*vA*live*(.35+a*2.)*(1.+on*1.2);if(who>3.5)c+=vec3(1.,.66,.18)*(.10+rim*.75+max(N.y,0.)*.10)*(uSunC.g*.2+.35)*live;}
 #endif
 
 #ifdef BONES

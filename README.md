@@ -27,7 +27,7 @@ A short guide runs in the first battle. The Menu button has the rules, the keys,
 - Slow ground (woods, streams, fords, swamp, thick forest) holds a regiment for the rest of the turn and all of the next: no move, charge or new formation. It can turn and shoot. Rugged troops are not held by woods and water.
 - A shot can be aimed ahead at an enemy who is not in range yet. It is fired only if they are in range and view when the order comes up. An enemy who steps in between takes it instead.
 - Fire at will stays on, over the turns, until the regiment shoots, moves, gets another fire order or is hit by guns.
-- Two regiments can share a tile, one in front and one behind it. In the line-up, put one on the other; click the tile again to change who is in front. In battle the pair moves on one order, as fast as the slower one, and *Front and back* swaps them, in a melee too. *Move as a pair* off sends only the front one.
+- Two regiments can share a tile, one in front and one behind it. In the line-up, put one on the other; click the tile again to change who is in front. In battle the pair moves on one order, as fast as the slower one, and *Front and back* swaps them, in a melee too. *Front*, *Both* and *Back* above the order buttons choose who gets the order. Formations can be chosen in the line-up too.
 - Each side has 12 orders a turn. A brigade, neighbours of the same kind and formation, moves together for one order.
 - There is no luck. Hits take cohesion first, then health. Attacks from the side do +1, from behind +2.
 - Hold the flags to score. The first to 30 wins, or the side that destroys 60% of the enemy army. A battle lasts at most 15 turns.
