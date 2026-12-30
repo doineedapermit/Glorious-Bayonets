@@ -272,3 +272,5 @@ button.tool.shape.shape{padding:10px}button.tool.shut.shut{background:radial-gra
 
 .hint{display:grid!important;grid-template-columns:30px 1fr;gap:11px;align-items:start}.hint svg{width:30px;height:30px;color:#8a5a1c}
 .modes{align-self:center}.lore .go{align-items:center;flex-wrap:wrap;justify-content:flex-end}.modes button{height:44px!important;padding:0 14px!important}
+.modes{border:1px solid rgba(226,191,115,.6)!important;background:rgba(32,23,14,.7)!important}.modes button{background:none!important;color:#d9c79c!important;border:0!important;box-shadow:none!important}.modes button.on{background:#efe0bd!important;color:#2b1e11!important}
+@media(max-width:699px) and (min-height:520px){.lore .go{display:grid!important;grid-template-columns:1fr 1fr;width:100%;gap:9px}.lore .go .modes,.lore .go .main{grid-column:1/-1;width:100%}.lore .go .modes button{flex:1}.lore .go .quiet{height:46px;width:100%}.lore .go .main{height:54px}}
