@@ -25,6 +25,7 @@ A short guide runs in the first battle. The Menu button has the rules, the keys,
 - Turning up to a quarter is free on the march. Turning further takes a tile of movement, except for horse and light troops.
 - A charge uses movement that is left. A regiment that has marched all the way cannot charge that turn.
 - Slow ground (woods, streams, fords, swamp, thick forest) holds a regiment for the rest of the turn and all of the next: no move, charge or new formation. It can turn and shoot. Rugged troops are not held by woods and water.
+- Muskets reach 1 tile, rifles 2, light guns 3 and heavy guns (French 12-pounders, Russian Heavy Battery) 4. A massed battery and a hill each add 1.
 - A shot can be aimed ahead at an enemy who is not in range yet. It is fired only if they are in range and view when the order comes up. An enemy who steps in between takes it instead.
 - Fire at will stays on, over the turns, until the regiment shoots, moves, gets another fire order or is hit by guns.
 - Two regiments can share a tile, one in front and one behind it. In the line-up, put one on the other; click the tile again to change who is in front. In battle the pair moves on one order, as fast as the slower one, and *Front and back* swaps them, in a melee too. *Front*, *Both* and *Back* above the order buttons choose who gets the order. Formations can be chosen in the line-up too.
