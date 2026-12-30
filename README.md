@@ -20,7 +20,7 @@ The Menu button has the rules, the keys, the graphics level and the guide.
 
 - Each regiment can get one maneuver order (move, turn, change formation, swap with the reserve) and one fire order (volley, fire at will, charge) a turn.
 - A regiment can face eight ways, straight or towards a corner. Its front is what it can hit; from the side it takes 1 more damage, from behind 2 more.
-- Melee is fought on one tile. It starts with a charge, or when two regiments run into each other: both then stop, take the damage of a charge from the front and are locked. Every turn both lose at least 1, and nobody in it can shoot, rest or change formation. Up to two regiments a side: a second one joins as the reserve and adds 1 damage. It ends when one side is destroyed or steps back with a maneuver order, never forward through the enemy. Guns cannot step back.
+- Melee is fought on one tile. It starts with a charge, or when two regiments run into each other: both then stop, take the damage of a charge from the front and are locked. In the realistic game the side with less morale is thrown back at the end of the turn, except in a village, in a redoubt or on a bridge. Every turn both lose at least 1, and nobody in it can shoot, rest or change formation. Up to two regiments a side: a second one joins as the reserve and adds 1 damage. It ends when one side is destroyed or steps back with a maneuver order, never forward through the enemy. Guns cannot step back.
 - Anyone can step diagonally, but it is longer: 2 tiles of movement, or 1 then 2 for march columns, echelons and skirmishers in open order. A single step is always possible. Nobody squeezes past the corner of a cliff or deep river, or between two enemies.
 - A regiment can face any way at the end of its march.
 - A charge uses movement that is left. A regiment that has marched all the way cannot charge that turn.
@@ -32,17 +32,25 @@ The Menu button has the rules, the keys, the graphics level and the guide.
 - Any bought regiment can get one upgrade: click it in your army row. The list is `UPS` in `sim.js`.
 - Each side has 12 orders a turn, 16 on the big map. A brigade, neighbours of the same kind and formation, moves together for one order.
 - There is no luck. Hits take cohesion first, then health. Attacks from the side do +1, from behind +2.
-- Hold the flags to score. The first to 30 wins, or the side that destroys 60% of the enemy army. A battle lasts at most 15 turns.
+- Hold the flags to score. The first to 30 wins, or the side that destroys 60% of the enemy army (see *Retreat* for the realistic game). A battle lasts at most 15 turns.
 
 ## Classic and Realistic
 
 The title page has a switch. Classic is the rules above. Realistic adds what a general had to reckon with. One tile stands for about 150 metres and one turn for about five minutes.
 
+- **Rout:** a regiment without morale runs two tiles towards its own side and takes no orders until it rallies: 1 morale a turn, 3 near the general, none with the enemy next to it. Every rout costs it 1 morale for good, at most 2. Cavalry that breaks somebody rides on after him, unless the general is near.
+- **Retreat:** an army gives way when it has lost half (a running regiment counts as half lost). Then the winner is settled, but two more turns are played: the beaten side saves what reaches its own edge, the winner rides down what he can.
+- **Fresh reserves:** a regiment that has not fought yet gives its neighbours 1 morale a turn, even close to the enemy.
+- **Recovery:** 2 morale a turn with no enemy next to it, 1 for disorganized troops, none on a turn it was hit by cannon.
+- **Cannon:** no direct fire through your own men, except from a hill. Howitzers, mortars, unicorns and rockets fire over everybody. Canister does +2 next to the guns and +1 two tiles away. Round shot also takes 1 morale from the reserve behind its target. Open order does not stop it. Guns do 1 less to other guns.
+- **Steady lines:** a line at full morale that is on fire at will throws horses back from its front.
+- **Squares:** an attack column can still form square after it has moved.
+- **Thin ranks:** at half health or less a regiment shoots 1 weaker.
 - **General:** he rides with one regiment. Men within 2 tiles of him regain 1 morale a turn even close to the enemy. Orders to regiments more than 5 tiles away cost 2. If his regiment is destroyed the army has 8 orders a turn instead of 12.
 - **Tiredness:** after 2 turns of melee a regiment is tired: 1 less damage in charges and melee, and horses are 2 tiles slower. Rest brings it back.
-- **Smoke:** a shot from or into a tile where men fired last turn does 1 less at more than 1 tile.
+- **Smoke:** a shot from or into a tile where men fired last turn does 1 less at more than 1 tile. Guns are not blinded by their own smoke.
 - **Panic:** when a regiment is destroyed, the ones beside it lose 2 morale.
-- **Weather:** fair, rain (muskets do 1 less, horses and horse guns are slower) or morning fog (nobody shoots farther than 2 tiles until turn 5).
+- **Weather:** fair, rain (muskets do 1 less, round shot does 1 less beyond 1 tile, horses and horse guns are slower) or morning fog (nobody shoots farther than 2 tiles until turn 5).
 - **Training:** 4 points to spend on skills before the battle. Three skills belong to each country, five are open to all. The list is `SKILLS` in `sim.js`. You see what the enemy chose after the battle.
 
 **Tutorial** on the title page is a small battle that explains the orders, then each of these rules on the turn it first matters.
