@@ -32,29 +32,45 @@ const TRAITS = {
 const U_ = (n, name, cls, cost, hp, coh, range, speed, traits, max = 12) => ({ n, name, cls, cost, hp, coh, range, speed, tr: traits ? traits.split(' ') : [], max });
 const TYPES = {
   frLine: U_('fr', 'Line Infantry', 'inf', 79, 6, 4, 1, 1, 'elan'),
+  frLeg: U_('fr', 'Light Infantry', 'inf', 95, 6, 4, 1, 1, 'elan skirm', 6),
   frVolt: U_('fr', 'Voltigeurs', 'light', 88, 4, 3, 1, 1, 'aim skirm rugged quick', 4),
   frGuard: U_('fr', 'Old Guard', 'inf', 165, 6, 5, 1, 1, 'elan shock melee', 3),
-  frLancer: U_('fr', 'Lancers', 'cav', 145, 6, 3, 0, 3, 'shock', 4),
-  frCuir: U_('fr', 'Cuirassiers', 'heavy', 165, 6, 5, 0, 2, 'melee', 4),
-  frGun: U_('fr', '12-Pounder Battery', 'gun', 165, 6, 3, 4, 1, 'canister cumber', 4),
+  frLancer: U_('fr', 'Lancers', 'cav', 145, 6, 3, 0, 4, 'shock', 4),
+  frHus: U_('fr', 'Hussars', 'cav', 120, 4, 4, 0, 4, 'rugged', 4),
+  frDrag: U_('fr', 'Dragoons', 'heavy', 140, 6, 4, 0, 3, '', 6),
+  frCuir: U_('fr', 'Cuirassiers', 'heavy', 165, 6, 5, 0, 3, 'melee', 4),
+  frGun: U_('fr', '12-Pounder Battery', 'gun', 165, 6, 3, 5, 1, 'canister cumber', 4),
+  frHorse: U_('fr', 'Horse Artillery', 'gun', 150, 4, 3, 3, 2, 'canister quick', 2),
   gbLine: U_('gb', 'Line Infantry', 'inf', 109, 6, 4, 1, 1, 'steady'),
+  gbLight: U_('gb', '52nd Light Infantry', 'inf', 135, 6, 4, 1, 1, 'steady skirm', 4),
+  gbPort: U_('gb', 'Portuguese Line', 'inf', 72, 6, 3, 1, 1, '', 6),
   gbRifle: U_('gb', '95th Rifles', 'light', 142, 4, 3, 1, 1, 'rifle aim skirm rugged', 3),
   gbHigh: U_('gb', 'Highlanders', 'inf', 140, 6, 5, 1, 1, 'steady melee', 4),
   gbGuard: U_('gb', 'Foot Guards', 'inf', 185, 6, 5, 1, 1, 'steady load', 3),
-  gbGreys: U_('gb', 'Scots Greys', 'heavy', 165, 6, 4, 0, 2, 'shock', 3),
-  gbGun: U_('gb', '9-Pounder Battery', 'gun', 130, 6, 3, 3, 1, 'canister cumber', 2),
+  gbDrag: U_('gb', 'Light Dragoons', 'cav', 120, 4, 4, 0, 4, 'melee', 4),
+  gbGreys: U_('gb', 'Scots Greys', 'heavy', 165, 6, 4, 0, 3, 'shock', 3),
+  gbGun: U_('gb', '9-Pounder Battery', 'gun', 130, 6, 3, 4, 1, 'canister cumber', 2),
+  gbHorse: U_('gb', 'Royal Horse Artillery', 'gun', 155, 4, 3, 3, 2, 'canister quick', 2),
   ruMil: U_('ru', 'Opolchenie Militia', 'mil', 45, 6, 3, 1, 1, 'disorg breaks', 8),
   ruLine: U_('ru', 'Musketeers', 'inf', 123, 6, 4, 1, 1, 'stubborn'),
+  ruJag: U_('ru', 'Jägers', 'light', 85, 4, 3, 1, 1, 'aim skirm rugged', 6),
   ruGren: U_('ru', 'Pavlovsky Grenadiers', 'inf', 150, 6, 5, 1, 1, 'stubborn melee', 4),
-  ruCos: U_('ru', 'Cossacks', 'cav', 140, 4, 3, 0, 3, 'shock rugged quick', 4),
-  ruCuir: U_('ru', 'Cuirassiers', 'heavy', 165, 6, 5, 0, 2, 'melee', 3),
-  ruGun: U_('ru', 'Heavy Battery', 'gun', 172, 6, 3, 4, 1, 'canister cumber', 5),
+  ruCos: U_('ru', 'Cossacks', 'cav', 140, 4, 3, 0, 4, 'shock rugged', 4),
+  ruHus: U_('ru', 'Hussars', 'cav', 120, 4, 4, 0, 4, 'melee', 4),
+  ruDrag: U_('ru', 'Dragoons', 'heavy', 140, 6, 4, 0, 3, '', 5),
+  ruCuir: U_('ru', 'Cuirassiers', 'heavy', 165, 6, 5, 0, 3, 'melee', 3),
+  ruGun: U_('ru', 'Heavy Battery', 'gun', 172, 6, 3, 5, 1, 'canister cumber', 5),
+  ruHorse: U_('ru', 'Horse Artillery', 'gun', 150, 4, 3, 3, 2, 'canister quick', 3),
   otIrr: U_('ot', 'Irregulars', 'mil', 55, 6, 3, 1, 1, 'rush disorg rugged'),
   otNiz: U_('ot', 'Nizam-ı Cedid', 'inf', 68, 6, 4, 1, 1, 'breaks'),
+  otArn: U_('ot', 'Arnauts', 'light', 80, 4, 3, 1, 1, 'aim skirm rugged disorg', 6),
   otJan: U_('ot', 'Janissaries', 'inf', 104, 6, 4, 1, 1, 'rush melee rugged', 6),
-  otDeli: U_('ot', 'Deli Horsemen', 'cav', 125, 4, 3, 0, 3, 'rush disorg quick rugged', 6),
-  otSip: U_('ot', 'Sipahi', 'heavy', 165, 6, 4, 0, 2, 'rush shock', 4),
-  otGun: U_('ot', 'Field Battery', 'gun', 115, 6, 2, 3, 1, 'canister cumber', 3),
+  otDeli: U_('ot', 'Deli Horsemen', 'cav', 125, 4, 3, 0, 4, 'rush disorg rugged', 6),
+  otTat: U_('ot', 'Tatar Horse', 'cav', 85, 4, 3, 0, 4, 'rugged disorg', 6),
+  otMam: U_('ot', 'Mamluks', 'cav', 165, 6, 4, 0, 4, 'shock melee disorg', 2),
+  otSip: U_('ot', 'Sipahi', 'heavy', 165, 6, 4, 0, 3, 'rush shock', 4),
+  otGun: U_('ot', 'Field Battery', 'gun', 115, 6, 2, 4, 1, 'canister cumber', 3),
+  otHorse: U_('ot', 'Rapid Guns', 'gun', 130, 4, 2, 3, 2, 'canister quick', 2),
 };
 for (const k in TYPES) { const t = TYPES[k]; t.key = k; t.has = {}; for (const r of t.tr) t.has[r] = 1; t.horse = t.cls === 'cav' || t.cls === 'heavy'; t.gun = t.cls === 'gun'; t.foot = !t.horse && !t.gun; }
 
@@ -144,7 +160,7 @@ function pathCost(u, from, path) { let c = 0, odd = 0, [x, y] = from; path.forEa
 const pinched = (g, u, x, y, X, Y) => 'DK'.includes(land(X, y)) || 'DK'.includes(land(x, Y)) || !!who(g, X, y, 1 - u.side) && !!who(g, x, Y, 1 - u.side);
 // Turning on the march: up to a quarter is free. More than that costs a tile, except for horse and light troops. cost: what the way has taken
 const swing = (u, cost, f) => { const d = (f - u.f + 8) % 8; return typeOf(u).horse || typeOf(u).cls === 'light' || Math.min(d, 8 - d) <= 2 || cost < speedOf(u) ? f : d <= 4 ? (u.f + 2) % 8 : (u.f + 6) % 8; };
-function speedOf(u) { const t = typeOf(u), m = FORMS[u.form].move; return t.horse ? t.speed : m; }
+function speedOf(u) { const t = typeOf(u), m = FORMS[u.form].move; return t.horse ? t.speed : t.gun && m ? t.speed : m; }
 const near = (g, x, y, side) => { for (const [a, b] of ALL8) if (who(g, x + a, y + b, 1 - side)) return true; return false; };
 const mayEnter = (g, u, x, y) => on(x, y) && allows(typeOf(u), land(x, y));
 const stops = (u, x, y) => { const c = land(x, y); return c === 'M' || c === 'T' || (c === 'W' || c === 'S' || c === 'F') && !typeOf(u).has.rugged; };
