@@ -53,6 +53,8 @@ const TRAITS = {
   lob: ['High Fire', 'Fires over regiments, woods and houses'],
   disorg: ['Disorganized', 'Gets back only half its morale each turn'],
   breaks: ['Breakable', 'Loses a company each turn at zero morale'],
+  calm: ['In Hand', 'Halts and closes up after it has broken an enemy. It is never carried away'],
+  wild: ['Headlong', 'Always rides on after men it has broken, even with the general near. They lose 1 health more, but it is blown for three turns'],
   cumber: ['Cumbersome', 'Can move or fire in a turn, not both'],
 };
 const U_ = (n, name, cls, cost, hp, coh, range, speed, traits, max = 12) => ({ n, name, cls, cost, hp, coh, range, speed, tr: traits ? traits.split(' ') : [], max });
@@ -66,7 +68,7 @@ const TYPES = {
   frLancer: U_('fr', 'Lancers', 'cav', 82, 4, 3, 0, 4, 'shock', 4),
   frHus: U_('fr', 'Hussars', 'cav', 91, 4, 4, 0, 4, 'rugged', 4),
   frDrag: U_('fr', 'Dragoons', 'heavy', 126, 6, 4, 0, 3, 'rush', 6),
-  frCuir: U_('fr', 'Cuirassiers', 'heavy', 182, 6, 5, 0, 3, 'shock melee', 4),
+  frCuir: U_('fr', 'Cuirassiers', 'heavy', 182, 6, 5, 0, 3, 'shock melee calm', 4),
   frGun: U_('fr', '12-Pounder Battery', 'gun', 189, 6, 3, 5, 1, 'canister cumber', 4),
   frHorse: U_('fr', 'Horse Artillery', 'gun', 142, 4, 3, 3, 2, 'canister quick', 2),
   frHow: U_('fr', 'Howitzers', 'gun', 146, 4, 3, 4, 1, 'lob cumber', 2),
@@ -77,9 +79,9 @@ const TYPES = {
   gbHigh: U_('gb', 'Highlanders', 'inf', 149, 6, 5, 1, 1, 'steady melee', 4),
   gbGuard: U_('gb', 'Foot Guards', 'inf', 170, 6, 5, 1, 1, 'steady load', 3),
   gbBrun: U_('gb', 'Black Brunswickers', 'inf', 100, 6, 4, 1, 1, 'rush skirm', 3),
-  gbKgl: U_('gb', 'German Hussars', 'cav', 112, 4, 4, 0, 4, 'melee rugged', 3),
-  gbDrag: U_('gb', 'Light Dragoons', 'cav', 99, 4, 4, 0, 4, 'melee', 4),
-  gbGreys: U_('gb', 'Scots Greys', 'heavy', 126, 6, 4, 0, 3, 'shock', 3),
+  gbKgl: U_('gb', 'German Hussars', 'cav', 112, 4, 4, 0, 4, 'melee rugged calm', 3),
+  gbDrag: U_('gb', 'Light Dragoons', 'cav', 99, 4, 4, 0, 4, 'melee wild', 4),
+  gbGreys: U_('gb', 'Scots Greys', 'heavy', 126, 6, 4, 0, 3, 'shock wild', 3),
   gbGun: U_('gb', '9-Pounder Battery', 'gun', 144, 6, 3, 4, 1, 'canister cumber', 2),
   gbHorse: U_('gb', 'Royal Horse Artillery', 'gun', 138, 4, 3, 3, 2, 'canister quick', 2),
   gbRock: U_('gb', 'Rocket Troop', 'gun', 126, 4, 3, 4, 2, 'lob quick disorg', 1),
@@ -88,11 +90,11 @@ const TYPES = {
   ruJag: U_('ru', 'Jägers', 'light', 80, 4, 3, 1, 1, 'aim skirm rugged', 6),
   ruGren: U_('ru', 'Pavlovsky Grenadiers', 'inf', 166, 6, 5, 1, 1, 'stubborn melee', 4),
   ruGuard: U_('ru', 'Preobrazhensky Guard', 'inf', 176, 6, 5, 1, 1, 'stubborn shock', 2),
-  ruCos: U_('ru', 'Cossacks', 'cav', 94, 4, 3, 0, 4, 'rush disorg rugged', 4),
+  ruCos: U_('ru', 'Cossacks', 'cav', 94, 4, 3, 0, 4, 'rush disorg rugged wild', 4),
   ruHus: U_('ru', 'Hussars', 'cav', 94, 4, 4, 0, 4, 'melee', 4),
   ruUhl: U_('ru', 'Uhlans', 'cav', 96, 4, 4, 0, 4, 'shock', 4),
   ruDrag: U_('ru', 'Dragoons', 'heavy', 123, 6, 4, 0, 3, 'rush', 5),
-  ruCuir: U_('ru', 'Cuirassiers', 'heavy', 184, 6, 5, 0, 3, 'shock melee', 3),
+  ruCuir: U_('ru', 'Cuirassiers', 'heavy', 184, 6, 5, 0, 3, 'shock melee calm', 3),
   ruGun: U_('ru', 'Heavy Battery', 'gun', 183, 6, 3, 5, 1, 'canister cumber', 5),
   ruHorse: U_('ru', 'Horse Artillery', 'gun', 150, 4, 3, 3, 2, 'canister quick', 3),
   ruUni: U_('ru', 'Unicorns', 'gun', 150, 6, 3, 4, 1, 'lob cumber', 3),
@@ -102,9 +104,9 @@ const TYPES = {
   otJan: U_('ot', 'Janissaries', 'inf', 134, 6, 4, 1, 1, 'rush melee rugged', 6),
   otBost: U_('ot', 'Bostancı Guard', 'inf', 128, 6, 5, 1, 1, 'shock', 3),
   otBos: U_('ot', 'Bosnian Frontiersmen', 'light', 78, 4, 3, 1, 1, 'melee skirm rugged', 6),
-  otDeli: U_('ot', 'Deli Horsemen', 'cav', 108, 4, 3, 0, 4, 'rush disorg rugged', 6),
-  otTat: U_('ot', 'Tatar Horse', 'cav', 74, 4, 3, 0, 4, 'rugged disorg', 6),
-  otMam: U_('ot', 'Mamluks', 'cav', 160, 6, 4, 0, 4, 'shock melee disorg', 2),
+  otDeli: U_('ot', 'Deli Horsemen', 'cav', 108, 4, 3, 0, 4, 'rush disorg rugged wild', 6),
+  otTat: U_('ot', 'Tatar Horse', 'cav', 74, 4, 3, 0, 4, 'rugged disorg wild', 6),
+  otMam: U_('ot', 'Mamluks', 'cav', 160, 6, 4, 0, 4, 'shock melee disorg wild', 2),
   otSip: U_('ot', 'Sipahi', 'heavy', 140, 6, 4, 0, 3, 'rush shock', 4),
   otGun: U_('ot', 'Field Battery', 'gun', 145, 6, 2, 4, 1, 'canister cumber', 3),
   otHorse: U_('ot', 'Rapid Guns', 'gun', 110, 4, 2, 3, 2, 'canister quick', 2),
@@ -122,6 +124,7 @@ const UPS = {
   pion: { name: 'Pioneers', cost: 8, tip: 'Woods, water and swamp do not hold it', ok: t => t.foot && !t.has.rugged, tr: 'rugged' },
   lance: { name: 'Lances', cost: 14, tip: '+2 damage on every charge', ok: t => t.horse && !t.has.shock, tr: 'shock' },
   mounts: { name: 'Fine Horses', cost: 12, tip: 'Rides 1 tile farther', ok: t => t.horse, set: t => { t.speed++; } },
+  hand: { name: 'Riding School', cost: 10, tip: 'Halts after it has broken an enemy, never carried away', ok: t => t.horse && !t.has.calm, tr: 'calm', no: 'wild' },
   team: { name: 'Strong Teams', cost: 18, tip: 'Can move and fire in the same turn', ok: t => t.gun && !!t.has.cumber, no: 'cumber' },
 };
 for (const k of Object.keys(TYPES)) for (const w in UPS) { const t = TYPES[k], q = UPS[w]; if (!q.ok(t)) continue; const c = { ...t, cost: t.cost + q.cost, tr: t.tr.filter(r => r !== q.no).concat(q.tr || []), base: k, up: w }; if (q.set) q.set(c); Object.defineProperty(TYPES, k + '+' + w, { value: ready(k, c), enumerable: false }); }
@@ -345,7 +348,7 @@ function resolve(g, plans, log) {
   if (real(g)) { if (g.flee >= 0) for (const u of g.units) if (u.side === g.flee && !u.dead && u.x >= 0) { if (u.y === (u.side ? 0 : H - 1) && u.foe < 0) { lift(g, u); say({ e: 'leave', u: u.id, x: u.x, y: u.y }); u.x = u.y = -1; u.left = u.back = true; u.run = u.hold = false; if (u.coh < 1) u.coh = 1; } else if (u.coh <= 1 || u.hp * 2 <= typeOf(u).hp) u.coh = 0; }
     const gone = [], after = []; for (const u of g.units) { if (u.dead || u.x < 0) continue; if (u.coh > 0) { u.run = false; continue; } const first = !u.run, chased = u.foe >= 0 || near(g, u.x, u.y, u.side); if (first) u.scar = Math.min(2, (u.scar || 0) + 1); u.run = true; u.hold = false; const by = u.foe >= 0 ? g.units[u.foe] : null; if (chased) hurt(u, 1); if (u.dead) continue; if (first) gone.push(u); const p = away(g, u, typeOf(u).gun ? 0 : 2); if (p.length > 1) { if (by && typeOf(by).horse) after.push([by, u, p]); lift(g, u); drop(g, u, ...p[p.length - 1]); if (!u.back) u.f = u.side ? 0 : 4; } if (first || p.length > 1) say({ e: 'rout', u: u.id, p, f: u.f, x: u.x, y: u.y, back: u.back, eng: engaged(g, u), first }); }
     // horses that have broken somebody ride on after him until they are blown, unless the general is near enough to call them back
-    for (const [h, u, p] of after) { if (h.dead || h.run || h.foe >= 0 || h.back) continue; const q = genOf(g, h.side); if (q && dist(q, h) <= voiceOf(g, h.side)) continue; const from = [h.x, h.y], [X, Y] = p[1]; if (p.length < 3 || g.front[Y * W + X] >= 0 || !mayEnter(g, h, X, Y)) continue; const b = behind(g, h); lift(g, h); drop(g, h, X, Y); if (b) say1('up', b); h.f = toward(h, ...p[2]); h.tire = 3; h.hot = 0; say({ e: 'chase', u: h.id, p: [from, [X, Y]], x: X, y: Y, f: h.f }); if (!u.dead) hurt(u, 1); }
+    for (const [h, u, p] of after) { if (h.dead || h.run || h.foe >= 0 || h.back) continue; const q = genOf(g, h.side), wild = typeOf(h).has.wild; if (typeOf(h).has.calm || !wild && q && dist(q, h) <= voiceOf(g, h.side)) continue; const from = [h.x, h.y], [X, Y] = p[1]; if (p.length < 3 || g.front[Y * W + X] >= 0 || !mayEnter(g, h, X, Y)) continue; const b = behind(g, h); lift(g, h); drop(g, h, X, Y); if (b) say1('up', b); h.f = toward(h, ...p[2]); h.tire = 3; h.hot = 0; say({ e: 'chase', u: h.id, p: [from, [X, Y]], x: X, y: Y, f: h.f }); if (!u.dead) hurt(u, wild ? 2 : 1); }
     for (const u of gone) for (const t of g.units) if (!t.dead && !t.run && t.side === u.side && t.x >= 0 && dist(t, u) <= 1 && t.coh > 1) { t.coh--; say({ e: 'panic', u: t.id, coh: t.coh }); } }
   // who fought gets tired, who did not gets his breath back. The smoke of this turn hangs over the next
   g.smoke.fill(0); for (const u of g.units) { if (u.dead) continue; if (u.fresh) u.fresh--; u.tire = Math.max(u.hardy ? -1 : 0, Math.min(4, u.tire + (real(g) && u.hot || -1))); if (u.shot) { g.smoke[u.y * W + u.x] = 1; u.spent = true; } delete u.hot; delete u.shot; }
