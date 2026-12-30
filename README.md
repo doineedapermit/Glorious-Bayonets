@@ -21,6 +21,7 @@ A short guide runs in the first battle. The Menu button has the rules, the keys,
 - Each regiment can get one maneuver order (move, turn, change formation, swap with the reserve) and one fire order (volley, fire at will, charge) a turn.
 - A regiment can face eight ways, straight or towards a corner. Its front is what it can hit; from the side it takes 1 more damage, from behind 2 more.
 - Melee is fought on one tile. It starts with a charge, or when two regiments run into each other: both then stop, take the damage of a charge from the front and are locked. Every turn both lose at least 1, and nobody in it can shoot, rest or change formation. Up to two regiments a side: a second one joins as the reserve and adds 1 damage. It ends when one side is destroyed or steps back with a maneuver order, never forward through the enemy. Guns cannot step back.
+- Two regiments can share a tile, one in front and one behind it. In the line-up, put one on the other; click the tile again to change who is in front. In battle the pair moves on one order, as fast as the slower one, and *Front and back* swaps them, in a melee too. *Move as a pair* off sends only the front one.
 - Each side has 12 orders a turn. A brigade, neighbours of the same kind and formation, moves together for one order.
 - There is no luck. Hits take cohesion first, then health. Attacks from the side do +1, from behind +2.
 - Hold the flags to score. The first to 30 wins, or the side that destroys 60% of the enemy army. A battle lasts at most 15 turns.
