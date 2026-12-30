@@ -231,8 +231,8 @@ const stepCost = (easy, odd, speed) => Math.min(easy && !odd ? 1 : 2, speed);
 function pathCost(u, from, path) { let c = 0, odd = 0, [x, y] = from; path.forEach(([X, Y], i) => { if (X !== x && Y !== y) { c += stepCost(nimble(u), odd, i ? 9 : speedOf(u)); odd ^= 1; } else c++; x = X; y = Y; }); return c; }
 // nobody squeezes past the corner of a cliff or a deep river, or between two enemies
 const pinched = (g, u, x, y, X, Y) => 'DK'.includes(land(X, y)) || 'DK'.includes(land(x, Y)) || !!who(g, X, y, 1 - u.side) && !!who(g, x, Y, 1 - u.side);
-// Turning on the march: up to a quarter is free. More than that costs a tile, except for horse and light troops. cost: what the way has taken
-const swing = (u, cost, f) => { const d = (f - u.f + 8) % 8; return typeOf(u).horse || typeOf(u).cls === 'light' || Math.min(d, 8 - d) <= 2 || cost < speedOf(u) ? f : d <= 4 ? (u.f + 2) % 8 : (u.f + 6) % 8; };
+// a regiment may turn any way it likes at the end of its march
+const swing = (u, cost, f) => f;
 function speedOf(u) { const t = typeOf(u), m = FORMS[u.form].move; const mud = MAP.sky === 'rain' ? 1 : 0; return t.horse ? Math.max(1, t.speed - mud - (u.tire >= TIRED ? 2 : 0)) : t.gun && m ? Math.max(1, t.speed - mud) : m + (u.fresh > 0 && (u.form === 'col' || u.form === 'march') ? 1 : 0); }
 const near = (g, x, y, side) => { for (const [a, b] of ALL8) if (who(g, x + a, y + b, 1 - side)) return true; return false; };
 const mayEnter = (g, u, x, y) => on(x, y) && allows(typeOf(u), land(x, y));

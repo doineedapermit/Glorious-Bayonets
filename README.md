@@ -22,7 +22,7 @@ The Menu button has the rules, the keys, the graphics level and the guide.
 - A regiment can face eight ways, straight or towards a corner. Its front is what it can hit; from the side it takes 1 more damage, from behind 2 more.
 - Melee is fought on one tile. It starts with a charge, or when two regiments run into each other: both then stop, take the damage of a charge from the front and are locked. Every turn both lose at least 1, and nobody in it can shoot, rest or change formation. Up to two regiments a side: a second one joins as the reserve and adds 1 damage. It ends when one side is destroyed or steps back with a maneuver order, never forward through the enemy. Guns cannot step back.
 - Anyone can step diagonally, but it is longer: 2 tiles of movement, or 1 then 2 for march columns, echelons and skirmishers in open order. A single step is always possible. Nobody squeezes past the corner of a cliff or deep river, or between two enemies.
-- Turning up to a quarter is free on the march. Turning further takes a tile of movement, except for horse and light troops.
+- A regiment can face any way at the end of its march.
 - A charge uses movement that is left. A regiment that has marched all the way cannot charge that turn.
 - Slow ground (woods, streams, fords, swamp, thick forest) holds a regiment for the rest of the turn and all of the next: no move, charge or new formation. It can turn and shoot. Rugged troops are not held by woods and water.
 - Muskets reach 1 tile, rifles 2, horse guns 3, field guns 4 and heavy guns (French 12-pounders, Russian Heavy Battery) 5. A massed battery and a hill each add 1.
@@ -82,5 +82,5 @@ Press **Play a friend**, make a room and send the link. Both players buy an army
 
 ## Badges, facing and sound
 - Every regiment has a badge: its symbol, health as the outer ring and first number, morale as the inner ring and second number. The point shows which way it looks.
-- Turn a regiment with the compass, the gold arrow in front of it, or Q and E. A second click on another tile replaces its move.
+- After you click a tile the regiment looks at the cursor, and the next click sets it. To turn one that stands still, click it twice, then point and click. Q and E work too. A second click on another tile replaces its move.
 - `sound.js` makes every sound from noise and tones, so there are no sound files.
