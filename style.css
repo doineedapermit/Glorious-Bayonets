@@ -267,4 +267,5 @@ button.tool.shape.shape{padding:10px}button.tool.shut.shut{background:radial-gra
 @media(max-width:699px) and (min-height:520px){.muster .who h1{font-size:17px}.cards .unit h3{font-size:min(14px,calc((60cqw - 8px)/var(--c,12)*2.02))!important;line-height:1}.cards .unit .ln{height:9px}.cards .unit .lines{gap:0}.cards .unit .count{padding:0}.cards .unit .count button{height:23px}.cards .unit .txt{padding-top:1px}}
 @media(max-height:519px){.cards .unit h3{font-size:min(17px,calc((60cqw - 8px)/var(--c,12)*2.2))!important}}
 @media(max-width:699px) and (min-height:520px){.muster>header .field:has([data-o^=gold]){flex:1 1 44%!important}.muster>header .timer:not(.sky),.muster>header .timer.sky{flex:1 1 20%!important}.muster>header .timer button{min-width:0}}
-@media(min-width:700px) and (max-width:1560px) and (min-height:520px){#part{bottom:calc(100% + 58px)}}
+@media(min-width:700px) and (max-width:1560px) and (min-height:520px){#part{left:50%;transform:translateX(-50%);bottom:calc(100% + 58px)}}
+@media(min-width:1561px) and (min-height:520px){#part{left:calc(50% + 404px)}}
