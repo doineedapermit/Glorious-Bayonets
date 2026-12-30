@@ -269,3 +269,6 @@ button.tool.shape.shape{padding:10px}button.tool.shut.shut{background:radial-gra
 @media(max-width:699px) and (min-height:520px){.muster>header .field:has([data-o^=gold]){flex:1 1 44%!important}.muster>header .timer:not(.sky),.muster>header .timer.sky{flex:1 1 20%!important}.muster>header .timer button{min-width:0}}
 @media(min-width:700px) and (max-width:1560px) and (min-height:520px){#part{left:50%;transform:translateX(-50%);bottom:calc(100% + 58px)}}
 @media(min-width:1561px) and (min-height:520px){#part{left:calc(50% + 404px)}}
+
+.hint{display:grid!important;grid-template-columns:30px 1fr;gap:11px;align-items:start}.hint svg{width:30px;height:30px;color:#8a5a1c}
+.modes{align-self:center}.lore .go{align-items:center;flex-wrap:wrap;justify-content:flex-end}.modes button{height:44px!important;padding:0 14px!important}
