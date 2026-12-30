@@ -1,6 +1,6 @@
 # Glorious Bayonets
 
-A turn-based strategy game set in 1805 to 1815. Both sides give secret orders, then everything plays out at the same time. This is the first small demo: two maps, four nations, you against the computer or against a friend on another device.
+A turn-based strategy game set in 1805 to 1815. Both sides give secret orders, then everything plays out at the same time. This is the first small demo: three maps, four nations, you against the computer or against a friend on another device.
 
 ## Play
 
@@ -29,7 +29,8 @@ The Menu button has the rules, the keys, the graphics level and the guide.
 - A shot can be aimed ahead at an enemy who is not in range yet. It is fired only if they are in range and view when the order comes up. An enemy who steps in between takes it instead.
 - Fire at will stays on, over the turns, until the regiment shoots, moves, gets another fire order or is hit by guns.
 - Two regiments can share a tile, one in front and one behind it. In the line-up, put one on the other; click the tile again to change who is in front. In battle the pair moves on one order, as fast as the slower one, and *Front and back* swaps them, in a melee too. *Front*, *Both* and *Back* above the order buttons choose who gets the order. Formations can be chosen in the line-up too.
-- Each side has 12 orders a turn. A brigade, neighbours of the same kind and formation, moves together for one order.
+- Any bought regiment can get one upgrade: click it in your army row. The list is `UPS` in `sim.js`.
+- Each side has 12 orders a turn, 16 on the big map. A brigade, neighbours of the same kind and formation, moves together for one order.
 - There is no luck. Hits take cohesion first, then health. Attacks from the side do +1, from behind +2.
 - Hold the flags to score. The first to 30 wins, or the side that destroys 60% of the enemy army. A battle lasts at most 15 turns.
 
@@ -66,7 +67,7 @@ The title page has a switch. Classic is the rules above. Realistic adds what a g
 
 ## Not in the demo yet
 
-2v2 and 3v3, custom maps, bigger maps, historical battles, scouting, and the other nations.
+2v2 and 3v3, custom maps, historical battles, scouting, and the other nations.
 
 Uses [three.js](https://threejs.org) (MIT) and the fonts Forum, Alegreya and Alegreya Sans (SIL Open Font License).
 

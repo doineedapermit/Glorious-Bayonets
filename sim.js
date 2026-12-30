@@ -38,7 +38,7 @@ const POINTS = 4, SKILLS = {
 // a list of skills this country may have, within the points; anything else counts as none
 const trained = (n, l) => Array.isArray(l) && l.length <= POINTS && new Set(l).size === l.length && l.every(k => typeof k === 'string' && skillsOf(n).includes(k)) && spentOn(l) <= POINTS ? l.slice() : [];
 const TRAITS = {
-  steady: ['Steady', '+1 volley damage if it has not moved this turn'],
+  steady: ['Steady', '+1 volley damage if it has not moved this turn. Rain does not spoil its fire'],
   stubborn: ['Stubborn', 'The first time morale breaks, 2 points come straight back'],
   rush: ['Rush', '+2 damage on its first charge of the battle'],
   elan: ['Élan', 'Its first charge from attack column is a free order'],
@@ -58,32 +58,32 @@ const TRAITS = {
 };
 const U_ = (n, name, cls, cost, hp, coh, range, speed, traits, max = 12) => ({ n, name, cls, cost, hp, coh, range, speed, tr: traits ? traits.split(' ') : [], max });
 const TYPES = {
-  frLine: U_('fr', 'Line Infantry', 'inf', 86, 6, 4, 1, 1, 'elan'),
+  frLine: U_('fr', 'Line Infantry', 'inf', 88, 6, 4, 1, 1, 'elan'),
   frLeg: U_('fr', 'Light Infantry', 'inf', 90, 6, 4, 1, 1, 'elan skirm', 6),
   frVolt: U_('fr', 'Voltigeurs', 'light', 78, 4, 3, 1, 1, 'aim skirm rugged quick', 4),
   frGuard: U_('fr', 'Old Guard', 'inf', 166, 6, 5, 1, 1, 'elan shock melee', 3),
   frGren: U_('fr', 'Oudinot\'s Grenadiers', 'inf', 122, 6, 4, 1, 1, 'elan shock', 4),
-  frPol: U_('fr', 'Vistula Legion', 'inf', 104, 6, 4, 1, 1, 'elan stubborn', 3),
+  frPol: U_('fr', 'Vistula Legion', 'inf', 108, 6, 4, 1, 1, 'elan stubborn', 3),
   frLancer: U_('fr', 'Lancers', 'cav', 82, 4, 3, 0, 4, 'shock', 4),
   frHus: U_('fr', 'Hussars', 'cav', 91, 4, 4, 0, 4, 'rugged', 4),
   frDrag: U_('fr', 'Dragoons', 'heavy', 126, 6, 4, 0, 3, 'rush', 6),
   frCuir: U_('fr', 'Cuirassiers', 'heavy', 182, 6, 5, 0, 3, 'shock melee', 4),
-  frGun: U_('fr', '12-Pounder Battery', 'gun', 186, 6, 3, 5, 1, 'canister cumber', 4),
+  frGun: U_('fr', '12-Pounder Battery', 'gun', 189, 6, 3, 5, 1, 'canister cumber', 4),
   frHorse: U_('fr', 'Horse Artillery', 'gun', 142, 4, 3, 3, 2, 'canister quick', 2),
-  frHow: U_('fr', 'Howitzers', 'gun', 130, 4, 3, 4, 1, 'lob cumber', 2),
-  gbLine: U_('gb', 'Line Infantry', 'inf', 106, 6, 4, 1, 1, 'steady'),
-  gbLight: U_('gb', '52nd Light Infantry', 'inf', 117, 6, 4, 1, 1, 'steady skirm', 4),
+  frHow: U_('fr', 'Howitzers', 'gun', 146, 4, 3, 4, 1, 'lob cumber', 2),
+  gbLine: U_('gb', 'Line Infantry', 'inf', 103, 6, 4, 1, 1, 'steady'),
+  gbLight: U_('gb', '52nd Light Infantry', 'inf', 112, 6, 4, 1, 1, 'steady skirm', 4),
   gbPort: U_('gb', 'Portuguese Line', 'inf', 79, 6, 3, 1, 1, '', 6),
-  gbRifle: U_('gb', '95th Rifles', 'light', 137, 4, 3, 1, 1, 'rifle aim skirm rugged', 3),
-  gbHigh: U_('gb', 'Highlanders', 'inf', 153, 6, 5, 1, 1, 'steady melee', 4),
-  gbGuard: U_('gb', 'Foot Guards', 'inf', 177, 6, 5, 1, 1, 'steady load', 3),
-  gbBrun: U_('gb', 'Black Brunswickers', 'inf', 108, 6, 4, 1, 1, 'rush skirm', 3),
+  gbRifle: U_('gb', '95th Rifles', 'light', 133, 4, 3, 1, 1, 'rifle aim skirm rugged', 3),
+  gbHigh: U_('gb', 'Highlanders', 'inf', 149, 6, 5, 1, 1, 'steady melee', 4),
+  gbGuard: U_('gb', 'Foot Guards', 'inf', 170, 6, 5, 1, 1, 'steady load', 3),
+  gbBrun: U_('gb', 'Black Brunswickers', 'inf', 100, 6, 4, 1, 1, 'rush skirm', 3),
   gbKgl: U_('gb', 'German Hussars', 'cav', 112, 4, 4, 0, 4, 'melee rugged', 3),
   gbDrag: U_('gb', 'Light Dragoons', 'cav', 99, 4, 4, 0, 4, 'melee', 4),
-  gbGreys: U_('gb', 'Scots Greys', 'heavy', 130, 6, 4, 0, 3, 'shock', 3),
+  gbGreys: U_('gb', 'Scots Greys', 'heavy', 126, 6, 4, 0, 3, 'shock', 3),
   gbGun: U_('gb', '9-Pounder Battery', 'gun', 144, 6, 3, 4, 1, 'canister cumber', 2),
-  gbHorse: U_('gb', 'Royal Horse Artillery', 'gun', 142, 4, 3, 3, 2, 'canister quick', 2),
-  gbRock: U_('gb', 'Rocket Troop', 'gun', 130, 4, 3, 4, 2, 'lob quick disorg', 1),
+  gbHorse: U_('gb', 'Royal Horse Artillery', 'gun', 138, 4, 3, 3, 2, 'canister quick', 2),
+  gbRock: U_('gb', 'Rocket Troop', 'gun', 126, 4, 3, 4, 2, 'lob quick disorg', 1),
   ruMil: U_('ru', 'Opolchenie Militia', 'mil', 48, 6, 3, 1, 1, 'disorg breaks', 8),
   ruLine: U_('ru', 'Musketeers', 'inf', 128, 6, 4, 1, 1, 'stubborn'),
   ruJag: U_('ru', 'Jägers', 'light', 80, 4, 3, 1, 1, 'aim skirm rugged', 6),
@@ -107,7 +107,7 @@ const TYPES = {
   otTat: U_('ot', 'Tatar Horse', 'cav', 74, 4, 3, 0, 4, 'rugged disorg', 6),
   otMam: U_('ot', 'Mamluks', 'cav', 160, 6, 4, 0, 4, 'shock melee disorg', 2),
   otSip: U_('ot', 'Sipahi', 'heavy', 140, 6, 4, 0, 3, 'rush shock', 4),
-  otGun: U_('ot', 'Field Battery', 'gun', 140, 6, 2, 4, 1, 'canister cumber', 3),
+  otGun: U_('ot', 'Field Battery', 'gun', 145, 6, 2, 4, 1, 'canister cumber', 3),
   otHorse: U_('ot', 'Rapid Guns', 'gun', 110, 4, 2, 3, 2, 'canister quick', 2),
   otHum: U_('ot', 'Humbaracı Mortars', 'gun', 130, 6, 2, 4, 1, 'lob cumber', 2),
 };
@@ -150,7 +150,7 @@ const LAND = { '.': 'Open ground', R: 'Road', W: 'Woods', C: 'Tall crops', H: 'H
 // Every map looks the same from both sides, turned half round, with the bridge in the exact middle. The rows give its size. goal, last, cap: points to win, turns and orders, where they differ from the usual. own: who holds a flag at the start
 const turned = top => { const back = top.slice(0, -1).map(r => [...r].reverse().join('')).reverse(); return [...top, ...back]; };
 const MAPS = {
-  velden: { name: 'The Bridge at Velden', text: 'Open fields, a shallow stream, one bridge and two footbridges. Anyone can wade across, but it holds them up.', rows: turned(['..W....R...WW..', '.......R.......', '.CC....R....HH.', '.CC.W..R..WHHH.', '.......RV...H..', 'SSSBSS.B.SSBSSS']), goals: [{ x: 7, y: 5, v: 2, name: 'The bridge', own: -1 }, { x: 12, y: 3, v: 1, name: 'North hill', own: 1 }, { x: 2, y: 7, v: 1, name: 'South hill', own: 0 }] },
+  velden: { name: 'The Bridge at Velden', text: 'Open fields, a village at the crossing, a shallow stream, one bridge and two footbridges. Anyone can wade across, but it holds them up.', rows: turned(['..W....R...WW..', '.......R.......', '.CC....R....HH.', '.CC.W.HRH.WHHH.', '..W.C.VRV.C.W..', 'SSSBSS.B.SSBSSS']), goals: [{ x: 7, y: 5, v: 2, name: 'The bridge', own: -1 }, { x: 12, y: 3, v: 1, name: 'North hill', own: 1 }, { x: 2, y: 7, v: 1, name: 'South hill', own: 0 }] },
   orlau: { deep: true, lane: 1.6, name: 'The Gorge at Orlau', text: 'A deep river nobody can swim. One bridge, slow fords beside it, behind the swamp and on both flanks. A cliff guards each side.', river: [[-3, 2.500], [-1, 2.850], [1, 3], [2.300, 3], [3.050, 3.250], [3.350, 3.900], [4.050, 4.150], [4.800, 4.200], [5.300, 4.700], [6, 4.980], [7, 5]], rows: turned(['.......R.......', '..W....R.......', '.....T.R..CC...', 'DFFDTT.R.HH....', '...FMF.R.W..K..', '.E.MMDFBFDMM.E.']), goals: [{ x: 7, y: 5, v: 2, name: 'The bridge', own: -1 }, { x: 13, y: 5, v: 1, name: 'North redoubt', own: 1 }, { x: 1, y: 5, v: 1, name: 'South redoubt', own: 0 }] },
   marien: { goal: 45, last: 20, cap: 16, name: 'The Plain of Marienfeld', text: 'A wide plain for a great battle. A winding stream, two villages at the bridge, a hill and a redoubt for each side. There is room to go round, and never enough men to be everywhere.', river: [[-3, 8.3], [0, 8], [4, 8.05], [6, 7.7], [7.4, 7.1], [10, 7]], rows: turned([
     '.....WW...R.....W....',
@@ -210,7 +210,7 @@ function clear(g, u, x, y) { const n = Math.max(Math.abs(x - u.x), Math.abs(y - 
 const canShootAt = (g, u, x, y) => { if (u.back || u.foe >= 0 || u.dead || u.am <= 0) return false; const d = Math.max(Math.abs(x - u.x), Math.abs(y - u.y)); if (d > 2 && g.sky === 'fog' && g.turn <= FOG) return false; return d > (typeOf(u).has.lob ? 1 : 0) && d <= rangeTo(u, x, y) && inArc(u, x, y) && clear(g, u, x, y); };
 // which side of the target is hit: 0 front, 1 side, 2 rear
 function flank(t, x, y) { if (t.form === 'square') return 0; const [fx, fy] = FACE[t.f], a = (x - t.x) * fx + (y - t.y) * fy, b = Math.abs((x - t.x) * fy - (y - t.y) * fx); return a > 0 && a >= b ? 0 : a < 0 && -a > b ? 2 : 1; }
-function shotDamage(g, u, t, hold) { const T = typeOf(u), F = FORMS[u.form], G = FORMS[t.form]; let d = (hold ? Math.min(1, F.shot) : F.shot) + (T.has.aim ? 1 : 0) + (T.has.steady && !u.moved ? 1 : 0) + (T.has.canister && dist(u, t) === 1 ? 2 : 0) + sideOf(g, t, u.x, u.y) + (t.form === 'open' && t.coh < typeOf(t).coh ? 0 : G.take); if (t.form === 'col' && taught(g, t, 'colonne')) d--; if (T.gun && u.form === 'mass' && taught(g, u, 'batterie') && g.units.some(q => q !== u && !q.dead && q.side === u.side && q.form === 'mass' && dist(q, u) <= 1)) d++; if (T.gun && !t.moved && typeOf(t).foot && taught(g, t, 'crest')) d--; const c = cover(g, t.x, t.y), far = dist(u, t); d -= c; if (far > 3) d--; if (far > 1 && (g.smoke[u.y * W + u.x] || g.smoke[t.y * W + t.x])) d--; if (g.sky === 'rain' && !T.gun) d--; return Math.max(c > 1 ? 0 : 1, d); }
+function shotDamage(g, u, t, hold) { const T = typeOf(u), F = FORMS[u.form], G = FORMS[t.form]; let d = (hold ? Math.min(1, F.shot) : F.shot) + (T.has.aim ? 1 : 0) + (T.has.steady && !u.moved ? 1 : 0) + (T.has.canister && dist(u, t) === 1 ? 2 : 0) + sideOf(g, t, u.x, u.y) + (t.form === 'open' && t.coh < typeOf(t).coh ? 0 : G.take); if (t.form === 'col' && taught(g, t, 'colonne')) d--; if (T.gun && u.form === 'mass' && taught(g, u, 'batterie') && g.units.some(q => q !== u && !q.dead && q.side === u.side && q.form === 'mass' && dist(q, u) <= 1)) d++; if (T.gun && !t.moved && typeOf(t).foot && taught(g, t, 'crest')) d--; const c = cover(g, t.x, t.y), far = dist(u, t); d -= c; if (far > 3) d--; if (far > 1 && (g.smoke[u.y * W + u.x] || g.smoke[t.y * W + t.x])) d--; if (g.sky === 'rain' && !T.gun && !T.has.steady) d--; return Math.max(c > 1 ? 0 : 1, d); }
 // an enemy who steps in front of the target takes the shot
 function inWay(g, u, t) { if (typeOf(u).has.lob) return null; const n = Math.max(Math.abs(t.x - u.x), Math.abs(t.y - u.y)); for (let i = 1; i < n; i++) { const a = u.x + (t.x - u.x) * i / n, b = u.y + (t.y - u.y) * i / n, l = [-1e-6, 1e-6].map(e => at(g, Math.round(a + e), Math.round(b + e))).filter(e => e && e.side !== u.side && canShootAt(g, u, e.x, e.y)); if (l.length) return l.sort((p, q) => p.coh + p.hp - q.coh - q.hp || p.id - q.id)[0]; } return null; }
 // aiming ahead: an enemy who is not in range or in view yet, but could be by the time the order is carried out
