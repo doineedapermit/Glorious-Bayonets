@@ -344,3 +344,4 @@ button.tool.tool{border-radius:3px;background:rgba(24,18,12,.92)!important;box-s
 #note{background:radial-gradient(closest-side,rgba(14,10,6,.62),rgba(14,10,6,.38) 60%,transparent);padding:12px 60px;text-shadow:0 1px 3px #0c0804}
 #load em{font:italic 400 min(23px,5.2vw)/1.45 Alegreya,serif;text-align:center;color:#ead9b4;padding:0 20px}#load p{font-size:15px!important;opacity:.7;margin-top:18px}#load .bar{height:2px;border:0;background:rgba(226,191,115,.25)}
 .reg.run .pic{filter:grayscale(.85) brightness(.6)}.reg.run{opacity:.85}
+.reg.away{pointer-events:none;opacity:.4}
