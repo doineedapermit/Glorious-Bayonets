@@ -1,7 +1,7 @@
 // Throws random and illegal orders at the rules, then compares the AI levels: node tools/check.js
 const AI=require('../ai.js'),S=require('../sim.js');
 // invariants + skill ladder
-const maps=Object.keys(S.MAPS);let bad=0,n=0;const N=Object.keys(S.NATIONS);const W=S.W;
+const maps=Object.keys(S.MAPS);let bad=0,n=0;const N=Object.keys(S.NATIONS);let W;S.sized(()=>W=S.W);
 function chk(g){for(const u of g.units){const k=u.y*W+u.x;if(!u.dead&&!S.mayEnter(g,u,u.x,u.y))bad++,console.log('forbidden ground',u.k,S.land(u.x,u.y));if(u.dead){if([g.front,g.back,g.att,g.att2].some(l=>l.includes(u.id)))bad++,console.log('dead on board',u.id);}else if(![g.front,g.back,g.att,g.att2].some(l=>l[k]===u.id))bad++,console.log('lost',u.id,u.back,g.front[k],g.back[k]);if(!u.dead&&u.foe>=0&&g.units[u.foe].dead)bad++,console.log('foe dead');if(u.coh<0||(!u.dead&&u.hp<=0))bad++,console.log('neg')}for(let k=0;k<g.front.length;k++){if(g.back[k]>=0&&g.front[k]<0)bad++,console.log('back alone');if(g.back[k]>=0&&g.units[g.back[k]].side!==g.units[g.front[k]].side)bad++,console.log('mixed')}}
 const R=(()=>{let s=5;return()=>(s=s*48271%2147483647)/2147483647})(),pick=a=>a[R()*a.length|0];
 function junk(g,side){const o=[];for(let i=0;i<14;i++){const u=pick(g.units.filter(u=>u.side===side)),v=pick(g.units),r=R();if(!u.dead&&r<.5){const q=[...S.reach(g,u).values()];if(q.length)o.push({k:'move',us:[u.id,...S.brigade(g,u).map(x=>x.id).filter(i=>i!==u.id)],from:[u.x,u.y],path:pick(q),f:R()*4|0});}else o.push(pick([{k:'form',us:[u.id],form:pick(Object.keys(S.FORMS)),f:R()*4|0},{k:'swap',us:[u.id]},{k:'hold',us:[u.id]},{k:'fire',us:[u.id],t:v.id,x:v.x,y:v.y},{k:'charge',us:[u.id],ts:[v.id]}]));}return o}

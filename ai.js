@@ -1,6 +1,7 @@
 // The computer commander. It sees only the board as it stands at the start of the turn, never the other side's orders.
 (() => {
-const S = typeof module !== 'undefined' ? require('./sim.js') : RULES, { W, H, DIR, FORMS, MAP } = S, abs = Math.abs, max = Math.max, min = Math.min;
+const S = typeof module !== 'undefined' ? require('./sim.js') : RULES, { DIR, FORMS, MAP } = S, abs = Math.abs, max = Math.max, min = Math.min;
+let W, H; S.sized(() => { W = S.W; H = S.H; });
 const MOOD = { fr: { push: 1.15, col: 1 }, gb: { push: .8, col: 0 }, ru: { push: 1, col: 0 }, ot: { push: 1.6, col: 1 } };
 const rnd = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const worth = u => { const t = S.typeOf(u); return t.cost / 100; };
@@ -26,7 +27,7 @@ function spot(c, u, x, y, f, form) {
     else if (!E.gun && d <= 2 && (E.has.rush || E.has.shock)) bad += pain(u, 2 + side + F.hit) * .16; }
   v += good * .75 * mood.push - bad * .6 * c.fear / mood.push;
   // ground worth having
-  let pull = 0; for (const q of goals) { const d = max(abs(q.x - x), abs(q.y - y)) + .25 * (abs(q.x - x) + abs(q.y - y)) + min(16, detour(u, q.i, x, y)); const w = q.w * (T.gun ? .45 : T.horse ? .7 : 1) * (1 + (MAP.lane || 0) * max(0, 1 - abs(g0x(c, u) - q.x) / 5)); pull = max(pull, w * (1 - d / 16)); if (d === 0 && !T.gun && !res) v += q.v * (q.own ? .8 : 1.5); } v += pull * wu * 2.6;
+  let pull = 0; for (const q of goals) { const d = max(abs(q.x - x), abs(q.y - y)) + .25 * (abs(q.x - x) + abs(q.y - y)) + min(W + 1, detour(u, q.i, x, y)); const w = q.w * (T.gun ? .45 : T.horse ? .7 : 1) * (1 + (MAP.lane || 0) * max(0, 1 - abs(g0x(c, u) - q.x) / 5)); pull = max(pull, w * (1 - d / (W + 1))); if (d === 0 && !T.gun && !res) v += q.v * (q.own ? .8 : 1.5); } v += pull * wu * 2.6;
   if (T.gun) { v += S.land(x, y) === 'H' ? .9 : 0; if (close <= 2) v -= 1.6; const w = c.mid; v += -.06 * max(0, abs(x - w[0]) + abs(y - w[1]) - 4); if (form === 'limb') v -= close <= 5 ? 1.5 : 0; }
   else { v += cov * .22 + (S.land(x, y) === 'H' && !T.horse ? .3 : 0) - ('SF'.includes(S.land(x, y)) ? .5 : 0); }
   // stay together, and close in
@@ -75,7 +76,7 @@ const MIX = {
   ru: [['ruLine', 6], ['ruJag', 1.6], ['ruGun', 2.2], ['ruHorse', .7], ['ruCuir', .7], ['ruDrag', .7], ['ruHus', .6], ['ruMil', 1.6], ['ruCos', 1], ['ruGren', .9]],
   ot: [['otJan', 4], ['otNiz', 3], ['otArn', 1.6], ['otDeli', 2], ['otTat', 1.4], ['otMam', .7], ['otSip', 1], ['otIrr', 3], ['otGun', 1], ['otHorse', .5]],
 };
-function army(nat, gold, seed = 0) { const R = rnd(seed * 31 + nat.charCodeAt(0) * 7 + nat.charCodeAt(1)), want = MIX[nat].map(([k, n]) => [k, seed ? n * (.35 + R() * 1.4) : n]), out = [], have = {}; for (;;) { let b = null; for (const [k, n] of want) { const t = S.TYPES[k]; if (t.cost > gold || (have[k] || 0) >= t.max) continue; const q = n - (have[k] || 0) * (want.reduce((a, w) => a + w[1], 0) / 12); const v = (n + .01) / ((have[k] || 0) + 1); if (!b || v > b[1]) b = [k, v]; } if (!b || out.length >= 24) return out; have[b[0]] = (have[b[0]] || 0) + 1; out.push(b[0]); gold -= S.TYPES[b[0]].cost; } }
+function army(nat, gold, seed = 0) { const R = rnd(seed * 31 + nat.charCodeAt(0) * 7 + nat.charCodeAt(1)), want = MIX[nat].map(([k, n]) => [k, seed ? n * (.35 + R() * 1.4) : n]), out = [], have = {}; for (;;) { let b = null; for (const [k, n] of want) { const t = S.TYPES[k]; if (t.cost > gold || (have[k] || 0) >= t.max) continue; const q = n - (have[k] || 0) * (want.reduce((a, w) => a + w[1], 0) / 12); const v = (n + .01) / ((have[k] || 0) + 1); if (!b || v > b[1]) b = [k, v]; } if (!b || out.length >= S.MOST) return out; have[b[0]] = (have[b[0]] || 0) + 1; out.push(b[0]); gold -= S.TYPES[b[0]].cost; } }
 // what the computer trains its men in: one thing of its own country first, then whatever fits
 function skills(nat, seed = 0) { const R = rnd(seed * 17 + nat.charCodeAt(0)), l = S.skillsOf(nat), own = l.filter(k => S.SKILLS[k].n), out = [own[R() * own.length | 0]]; for (let i = 0; i < 40; i++) { const left = S.POINTS - S.spentOn(out); if (!left) break; const from = R() < .5 ? own : l, k = from[R() * from.length | 0]; if (!out.includes(k) && S.SKILLS[k].cost <= left) out.push(k); } return out; }
 const AI = { plan, army, skills, MIX }; if (typeof module !== 'undefined') module.exports = AI; else window.AI = AI;

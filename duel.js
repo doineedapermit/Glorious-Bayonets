@@ -2,7 +2,7 @@
 // There is one true board, with the host at the bottom. The guest looks at it turned half round, so both see their own army
 // at the bottom. Orders are always sent as their owner sees them and checked again before they are used.
 (() => {
-const S = typeof module !== 'undefined' ? require('./sim.js') : RULES, { W, H } = S, N = W * H;
+const S = typeof module !== 'undefined' ? require('./sim.js') : RULES; let W, H, N; S.sized(() => { W = S.W; H = S.H; N = W * H; });
 const isInt = (v, a, b) => Number.isInteger(v) && v >= a && v <= b, back = S.opposite, X = x => x < 0 ? x : W - 1 - x, Y = y => y < 0 ? y : H - 1 - y;
 const goal = i => { const q = S.MAP.goals[i]; return S.MAP.goals.findIndex(t => t.x === W - 1 - q.x && t.y === H - 1 - q.y); }, other = s => s < 0 ? s : 1 - s;
 
@@ -27,7 +27,7 @@ function one(P, o) { if (!o || typeof o !== 'object' || !Array.isArray(o.us) || 
   if (o.k === 'charge') { if (!Array.isArray(o.ts) || o.ts.length !== U.length) return null; const l = U.map((q, i) => [q, foe(o.ts[i])]).filter(([q, e]) => e && S.canFire(q) && S.canCharge(P, q, e)).slice(0, Math.max(1, nat.wave)); if (!l.length || l[0][0] !== u) return null; const r = { k: 'charge', us: l.map(q => q[0].id), ts: l.map(q => q[1].id) }; if (o.free && l.length === 1 && t.has.elan && !u.used && u.form === 'col') r.free = true; return r; }
   return null; }
 // an army that fits the agreed size, or null
-function army(a, gold) { if (!a || !Object.prototype.hasOwnProperty.call(S.NATIONS, a.n) || !Array.isArray(a.l) || !a.l.length || a.l.length > 24) return null; const n = {}; let sum = 0; for (const k of a.l) { if (typeof k !== 'string' || !Object.prototype.hasOwnProperty.call(S.TYPES, k)) return null; const t = S.TYPES[k]; n[k] = (n[k] || 0) + 1; sum += t.cost; if (t.n !== a.n || n[k] > t.max) return null; } return sum <= gold ? { n: a.n, l: a.l.slice(), d: S.trained(a.n, a.d) } : null; }
+function army(a, gold) { if (!a || !Object.prototype.hasOwnProperty.call(S.NATIONS, a.n) || !Array.isArray(a.l) || !a.l.length || a.l.length > S.MOST) return null; const n = {}; let sum = 0; for (const k of a.l) { if (typeof k !== 'string' || !Object.prototype.hasOwnProperty.call(S.TYPES, k)) return null; const t = S.TYPES[k]; n[k] = (n[k] || 0) + 1; sum += t.cost; if (t.n !== a.n || n[k] > t.max) return null; } return sum <= gold ? { n: a.n, l: a.l.slice(), d: S.trained(a.n, a.d) } : null; }
 const lineOf = g => g.units.filter(u => u.side === 0).sort((a, b) => a.back - b.back).map( // whoever stands in front comes first
   u => [u.id, u.x, u.y, u.form, +(g.gen[0] === u.id)]);
 // puts side 0 where its owner wants it. If anything is wrong with the list, the usual line-up stays

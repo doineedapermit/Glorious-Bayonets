@@ -3,7 +3,7 @@
 const DIR = [[0, -1], [1, 0], [0, 1], [-1, 0]], ALL8 = [[0, -1], [1, 0], [0, 1], [-1, 0], [1, -1], [1, 1], [-1, 1], [-1, -1]];
 // the eight ways a regiment can face, clockwise from the enemy side: straight or towards a corner
 const FACE = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]], opposite = f => (f + 4) % 8;
-const CAP = 12, GOAL = 30, LAST = 15, BREAK = .6;
+const MOST = 28, CAP = 12, GOAL = 30, LAST = 15, BREAK = .6;
 
 // What a general has to reckon with. One tile is about 150 metres and one turn about five minutes
 const TIRED = 2, VOICE = 2, RIDE = 6, FAR = 5; // tired from here on; how far his presence steadies men, how far he rides in one order, and from where on an order needs a second rider
@@ -57,26 +57,26 @@ const TRAITS = {
 };
 const U_ = (n, name, cls, cost, hp, coh, range, speed, traits, max = 12) => ({ n, name, cls, cost, hp, coh, range, speed, tr: traits ? traits.split(' ') : [], max });
 const TYPES = {
-  frLine: U_('fr', 'Line Infantry', 'inf', 84, 6, 4, 1, 1, 'elan'),
-  frLeg: U_('fr', 'Light Infantry', 'inf', 88, 6, 4, 1, 1, 'elan skirm', 6),
-  frVolt: U_('fr', 'Voltigeurs', 'light', 76, 4, 3, 1, 1, 'aim skirm rugged quick', 4),
-  frGuard: U_('fr', 'Old Guard', 'inf', 163, 6, 5, 1, 1, 'elan shock melee', 3),
+  frLine: U_('fr', 'Line Infantry', 'inf', 86, 6, 4, 1, 1, 'elan'),
+  frLeg: U_('fr', 'Light Infantry', 'inf', 90, 6, 4, 1, 1, 'elan skirm', 6),
+  frVolt: U_('fr', 'Voltigeurs', 'light', 78, 4, 3, 1, 1, 'aim skirm rugged quick', 4),
+  frGuard: U_('fr', 'Old Guard', 'inf', 166, 6, 5, 1, 1, 'elan shock melee', 3),
   frLancer: U_('fr', 'Lancers', 'cav', 82, 4, 3, 0, 4, 'shock', 4),
   frHus: U_('fr', 'Hussars', 'cav', 91, 4, 4, 0, 4, 'rugged', 4),
   frDrag: U_('fr', 'Dragoons', 'heavy', 126, 6, 4, 0, 3, 'rush', 6),
   frCuir: U_('fr', 'Cuirassiers', 'heavy', 182, 6, 5, 0, 3, 'shock melee', 4),
-  frGun: U_('fr', '12-Pounder Battery', 'gun', 181, 6, 3, 5, 1, 'canister cumber', 4),
-  frHorse: U_('fr', 'Horse Artillery', 'gun', 139, 4, 3, 3, 2, 'canister quick', 2),
-  gbLine: U_('gb', 'Line Infantry', 'inf', 108, 6, 4, 1, 1, 'steady'),
-  gbLight: U_('gb', '52nd Light Infantry', 'inf', 120, 6, 4, 1, 1, 'steady skirm', 4),
-  gbPort: U_('gb', 'Portuguese Line', 'inf', 82, 6, 3, 1, 1, '', 6),
-  gbRifle: U_('gb', '95th Rifles', 'light', 138, 4, 3, 1, 1, 'rifle aim skirm rugged', 3),
-  gbHigh: U_('gb', 'Highlanders', 'inf', 155, 6, 5, 1, 1, 'steady melee', 4),
-  gbGuard: U_('gb', 'Foot Guards', 'inf', 180, 6, 5, 1, 1, 'steady load', 3),
-  gbDrag: U_('gb', 'Light Dragoons', 'cav', 102, 4, 4, 0, 4, 'melee', 4),
-  gbGreys: U_('gb', 'Scots Greys', 'heavy', 135, 6, 4, 0, 3, 'shock', 3),
+  frGun: U_('fr', '12-Pounder Battery', 'gun', 186, 6, 3, 5, 1, 'canister cumber', 4),
+  frHorse: U_('fr', 'Horse Artillery', 'gun', 142, 4, 3, 3, 2, 'canister quick', 2),
+  gbLine: U_('gb', 'Line Infantry', 'inf', 106, 6, 4, 1, 1, 'steady'),
+  gbLight: U_('gb', '52nd Light Infantry', 'inf', 117, 6, 4, 1, 1, 'steady skirm', 4),
+  gbPort: U_('gb', 'Portuguese Line', 'inf', 79, 6, 3, 1, 1, '', 6),
+  gbRifle: U_('gb', '95th Rifles', 'light', 137, 4, 3, 1, 1, 'rifle aim skirm rugged', 3),
+  gbHigh: U_('gb', 'Highlanders', 'inf', 153, 6, 5, 1, 1, 'steady melee', 4),
+  gbGuard: U_('gb', 'Foot Guards', 'inf', 177, 6, 5, 1, 1, 'steady load', 3),
+  gbDrag: U_('gb', 'Light Dragoons', 'cav', 99, 4, 4, 0, 4, 'melee', 4),
+  gbGreys: U_('gb', 'Scots Greys', 'heavy', 130, 6, 4, 0, 3, 'shock', 3),
   gbGun: U_('gb', '9-Pounder Battery', 'gun', 144, 6, 3, 4, 1, 'canister cumber', 2),
-  gbHorse: U_('gb', 'Royal Horse Artillery', 'gun', 146, 4, 3, 3, 2, 'canister quick', 2),
+  gbHorse: U_('gb', 'Royal Horse Artillery', 'gun', 142, 4, 3, 3, 2, 'canister quick', 2),
   ruMil: U_('ru', 'Opolchenie Militia', 'mil', 48, 6, 3, 1, 1, 'disorg breaks', 8),
   ruLine: U_('ru', 'Musketeers', 'inf', 128, 6, 4, 1, 1, 'stubborn'),
   ruJag: U_('ru', 'Jägers', 'light', 80, 4, 3, 1, 1, 'aim skirm rugged', 6),
@@ -119,14 +119,24 @@ const firstForm = t => t.gun ? 'limb' : t.horse ? 'cline' : t.cls === 'light' ? 
 // . grass  R road  W woods  C crops  H hill  V village  S stream  B bridge
 // D deep river  F ford  K cliffs  M swamp  T thick forest  E redoubt
 const LAND = { '.': 'Open ground', R: 'Road', W: 'Woods', C: 'Tall crops', H: 'Hill', V: 'Village', S: 'Stream', B: 'Bridge', D: 'Deep river', F: 'Ford', K: 'Cliffs', M: 'Swamp', T: 'Thick forest', E: 'Redoubt' };
-// every map is 15 by 11 and looks the same from both sides, turned half round. own: who holds a flag at the start
-const turned = top => { const back = top.slice(0, 5).map(r => [...r].reverse().join('')).reverse(); return [...top, ...back]; };
+// Every map looks the same from both sides, turned half round, with the bridge in the exact middle. The rows give its size. goal, last, cap: points to win, turns and orders, where they differ from the usual. own: who holds a flag at the start
+const turned = top => { const back = top.slice(0, -1).map(r => [...r].reverse().join('')).reverse(); return [...top, ...back]; };
 const MAPS = {
-  velden: { name: 'The Bridge at Velden', text: 'Open fields, a shallow stream and one bridge. Anyone can cross anywhere, but the bridge is quicker.', rows: turned(['..W....R...WW..', '.......R.......', '.CC....R....HH.', '.CC.W..R..WHHH.', '.......RV...H..', 'SSSSSS.B.SSSSSS']), goals: [{ x: 7, y: 5, v: 2, name: 'The bridge', own: -1 }, { x: 12, y: 3, v: 1, name: 'North hill', own: 1 }, { x: 2, y: 7, v: 1, name: 'South hill', own: 0 }] },
-  orlau: { lane: 1.6, name: 'The Gorge at Orlau', text: 'A deep river nobody can swim. One bridge, slow fords beside it and on both flanks, and a swamp path for rugged troops. Cliffs split the field.', river: [[-3, 2.500], [-1, 2.850], [1, 3], [2.300, 3], [3.050, 3.250], [3.350, 3.900], [4.050, 4.150], [4.800, 4.200], [5.300, 4.700], [6, 4.980], [7, 5]], rows: turned(['.......R.......', '..W....R.......', '.....T.R..CC...', 'DFFDTT.R.HHK...', '...DMD.R.W.KK..', '.E.MMDFBFDMM.E.']), goals: [{ x: 7, y: 5, v: 2, name: 'The bridge', own: -1 }, { x: 13, y: 5, v: 1, name: 'North redoubt', own: 1 }, { x: 1, y: 5, v: 1, name: 'South redoubt', own: 0 }] } };
-const MAP = { w: 15, h: 11 }, W = MAP.w, H = MAP.h; let T0 = '';
+  velden: { name: 'The Bridge at Velden', text: 'Open fields, a shallow stream, one bridge and two footbridges. Anyone can wade across, but it holds them up.', rows: turned(['..W....R...WW..', '.......R.......', '.CC....R....HH.', '.CC.W..R..WHHH.', '.......RV...H..', 'SSSBSS.B.SSBSSS']), goals: [{ x: 7, y: 5, v: 2, name: 'The bridge', own: -1 }, { x: 12, y: 3, v: 1, name: 'North hill', own: 1 }, { x: 2, y: 7, v: 1, name: 'South hill', own: 0 }] },
+  orlau: { deep: true, lane: 1.6, name: 'The Gorge at Orlau', text: 'A deep river nobody can swim. One bridge, slow fords beside it, behind the swamp and on both flanks. A cliff guards each side.', river: [[-3, 2.500], [-1, 2.850], [1, 3], [2.300, 3], [3.050, 3.250], [3.350, 3.900], [4.050, 4.150], [4.800, 4.200], [5.300, 4.700], [6, 4.980], [7, 5]], rows: turned(['.......R.......', '..W....R.......', '.....T.R..CC...', 'DFFDTT.R.HH....', '...FMF.R.W..K..', '.E.MMDFBFDMM.E.']), goals: [{ x: 7, y: 5, v: 2, name: 'The bridge', own: -1 }, { x: 13, y: 5, v: 1, name: 'North redoubt', own: 1 }, { x: 1, y: 5, v: 1, name: 'South redoubt', own: 0 }] },
+  marien: { goal: 45, last: 20, cap: 16, name: 'The Plain of Marienfeld', text: 'A wide plain for a great battle. A winding stream, two villages at the bridge, a hill and a redoubt for each side. There is room to go round, and never enough men to be everywhere.', river: [[-3, 8.3], [0, 8], [4, 8.05], [6, 7.7], [7.4, 7.1], [10, 7]], rows: turned([
+    '.....WW...R.....W....',
+    '..........R..........',
+    '.CC....W..R.......HH.',
+    '.CC.......R..W...HHHH',
+    '.CC...HH..R.......HH.',
+    '......HH..R..WW......',
+    'W..E......RVV.SSSSSSS',
+    '......SSSSBSSSS......']), goals: [{ x: 10, y: 7, v: 2, name: 'The bridge', own: -1 }, { x: 18, y: 3, v: 1, name: 'North hill', own: 1 }, { x: 2, y: 11, v: 1, name: 'South hill', own: 0 }, { x: 3, y: 6, v: 1, name: 'North redoubt', own: 1 }, { x: 17, y: 8, v: 1, name: 'South redoubt', own: 0 }] } };
+const MAP = { w: 15, h: 11 }, SIZED = []; let W = 15, H = 11, T0 = ''; // SIZED: who wants to know when a map of another size comes into play
 // the map in play. MAP stays the same object, so everybody who holds it sees the change
-function use(id, sky) { const m = MAPS[id] ? id : 'velden'; MAP.sky = SKY[sky] ? sky : 'fair'; if (MAP.id === m) return MAP; for (const k in MAP) if (k !== 'w' && k !== 'h' && k !== 'sky') delete MAP[k]; Object.assign(MAP, MAPS[m], { id: m }); T0 = MAP.rows.join(''); return MAP; }
+function use(id, sky) { const m = MAPS[id] ? id : 'velden'; MAP.sky = SKY[sky] ? sky : 'fair'; if (MAP.id === m) return MAP; for (const k in MAP) if (k !== 'w' && k !== 'h' && k !== 'sky') delete MAP[k]; Object.assign(MAP, MAPS[m], { id: m }); T0 = MAP.rows.join(''); const w = MAP.rows[0].length, h = MAP.rows.length; if (w !== W || h !== H) { MAP.w = W = w; MAP.h = H = h; for (const f of SIZED) f(); } return MAP; }
+const sized = f => { SIZED.push(f); f(); }, goalOf = () => MAP.goal || GOAL, lastOf = () => MAP.last || LAST, middle = () => (W - 1) / 2;
 use('velden'); const on = (x, y) => x >= 0 && y >= 0 && x < W && y < H, land = (x, y) => T0[y * W + x];
 // who may stand where: D and K nobody, V foot, E foot and guns, M and T only rugged troops
 const allows = (t, c) => c === 'D' || c === 'K' ? false : c === 'V' ? !!t.foot : c === 'E' ? !t.horse : c === 'M' || c === 'T' ? !!t.has.rugged : true;
@@ -137,19 +147,19 @@ function newGame(armies, nations, map = MAP.id, sky = 'fair', skills = []) { use
   return g;
 }
 // where the general starts: with the foot nearest to the middle
-function seat(g, side) { let b = -1, v = 1e9; if (g.sky === 'plain') return b; for (const u of g.units) if (u.side === side && !u.dead && u.x >= 0) { const q = Math.abs(u.x - 7) + (typeOf(u).foot ? 0 : 20) - (side ? -u.y : u.y) * .1; if (q < v) { v = q; b = u.id; } } return b; }
+function seat(g, side) { let b = -1, v = 1e9; if (g.sky === 'plain') return b; for (const u of g.units) if (u.side === side && !u.dead && u.x >= 0) { const q = Math.abs(u.x - middle()) + (typeOf(u).foot ? 0 : 20) - (side ? -u.y : u.y) * .1; if (q < v) { v = q; b = u.id; } } return b; }
 const real = g => g.sky !== 'plain';
 const taught = (g, u, k) => g.skills[u.side].includes(k), breakOf = (g, side) => g.skills[side].includes('kutuzov') ? .67 : BREAK, voiceOf = (g, side) => g.skills[side].includes('empereur') ? VOICE + 1 : VOICE, ammoOf = u => typeOf(u).am && typeOf(u).am + (u.more || 0);
 // the side of the target that is hit, as it counts for damage
 const sideOf = (g, t, x, y) => { const f = flank(t, x, y); return f === 1 && t.form === 'line' && taught(g, t, 'thin') ? 0 : f; };
 const genOf = (g, side) => g.gen[side] >= 0 && !g.units[g.gen[side]].dead ? g.units[g.gen[side]] : null;
 // how many orders there are: fewer once he has fallen
-const capOf = (g, side) => !real(g) || genOf(g, side) ? CAP : CAP - 4;
+const capOf = (g, side) => !real(g) || genOf(g, side) ? MAP.cap || CAP : (MAP.cap || CAP) - 4;
 const canLead = (g, u) => { const q = genOf(g, u.side); return !!q && q !== u && !u.dead && u.x >= 0 && dist(q, u) <= RIDE; };
 const rank = k => ({ inf: 0, mil: 0, light: 1, gun: 2, cav: 3, heavy: 3 })[TYPES[k].cls];
 function place(g, side) { // a sensible first line-up: foot in the middle, guns behind the centre, horse on the wings
   const y0 = side ? 1 : H - 2, y1 = side ? 0 : H - 1, us = g.units.filter(u => u.side === side), put = (u, xs, ys) => { for (const y of ys) for (const x of xs) if (g.front[y * W + x] < 0 && allows(typeOf(u), land(x, y))) { g.front[y * W + x] = u.id; u.x = x; u.y = y; return true; } return false; };
-  const mid = [...Array(W).keys()].sort((a, b) => Math.abs(a - 7) - Math.abs(b - 7) || a - b), wing = mid.slice().reverse();
+  const mid = [...Array(W).keys()].sort((a, b) => Math.abs(a - middle()) - Math.abs(b - middle()) || a - b), wing = mid.slice().reverse();
   for (const u of us) { const t = typeOf(u); put(u, t.horse ? wing.filter(x => x > 0 && x < W - 1).concat(0, W - 1) : mid, t.gun ? [y1, y0] : [y0, y1]); }
 }
 const typeOf = u => TYPES[u.k];
@@ -295,7 +305,7 @@ function resolve(g, plans, log) {
   // who fought gets tired, who did not gets his breath and his cartridges back. The smoke of this turn hangs over the next
   g.smoke.fill(0); for (const u of g.units) { if (u.dead) continue; if (u.fresh) u.fresh--; u.tire = Math.max(u.hardy ? -1 : 0, Math.min(4, u.tire + (real(g) && u.hot || -1))); if (u.shot) g.smoke[u.y * W + u.x] = 1; else if (typeOf(u).am && u.am < ammoOf(u) && !g.units.some(t => !t.dead && t.side !== u.side && dist(t, u) <= 2)) u.am = Math.min(ammoOf(u), u.am + 2); delete u.hot; delete u.shot; }
   MAP.goals.forEach((q, i) => { const t = at(g, q.x, q.y); if (t && !typeOf(t).gun && t.foe < 0) { if (g.own[i] !== t.side) say({ e: 'take', i, side: t.side }); g.own[i] = t.side; } if (g.own[i] >= 0) g.score[g.own[i]] += q.v; });
-  const lost = [0, 1].map(s => lossOf(g, s)); g.turn++; const gone = lost.map((l, s) => l >= breakOf(g, s)); if (gone[0] || gone[1]) g.over = { win: gone[0] && gone[1] ? lost[0] < lost[1] ? 0 : lost[1] < lost[0] ? 1 : -1 : gone[0] ? 1 : 0, why: 'break' }; else if (Math.max(...g.score) >= GOAL || g.turn > LAST) g.over = { win: g.score[0] > g.score[1] ? 0 : g.score[1] > g.score[0] ? 1 : lost[0] < lost[1] ? 0 : lost[1] < lost[0] ? 1 : -1, why: g.turn > LAST ? 'time' : 'ground' };
+  const lost = [0, 1].map(s => lossOf(g, s)); g.turn++; const gone = lost.map((l, s) => l >= breakOf(g, s)); if (gone[0] || gone[1]) g.over = { win: gone[0] && gone[1] ? lost[0] < lost[1] ? 0 : lost[1] < lost[0] ? 1 : -1 : gone[0] ? 1 : 0, why: 'break' }; else if (Math.max(...g.score) >= goalOf() || g.turn > lastOf()) g.over = { win: g.score[0] > g.score[1] ? 0 : g.score[1] > g.score[0] ? 1 : lost[0] < lost[1] ? 0 : lost[1] < lost[0] ? 1 : -1, why: g.turn > lastOf() ? 'time' : 'ground' };
   for (const u of g.units) { u.mv = u.sh = u.went = 0; u.moved = false; if (u.bog) u.bog--; if (u.foe >= 0 || u.back || !FORMS[u.form].shot) u.hold = false; }
   return g;
 }
@@ -308,5 +318,5 @@ function ahead(g, o) { for (const id of o.us) { const u = g.units[id]; if (u.dea
   else if (o.k === 'lead') g.gen[g.units[o.us[0]].side] = o.us[0];
   else for (const id of o.us) { g.units[id].sh++; g.units[id].hold = o.k === 'hold'; }
   return g; }
-const RULES = { TIRED, VOICE, RIDE, FAR, SKY, FOG, SKILLS, POINTS, skillsOf, spentOn, trained, taught, breakOf, voiceOf, ammoOf, sideOf, real, seat, genOf, capOf, canLead, free0, DIR, FACE, opposite, ALL8, CAP, GOAL, LAST, BREAK, NATIONS, TRAITS, TYPES, FORMS, LAND, MAP, MAPS, use, allows, W, H, newGame, place, typeOf, clone, at, behind, land, townHp, cover, dist, rangeTo, inArc, canShootAt, flank, shotDamage, canCharge, chargeDamage, meleeDamage, speedOf, reach, near, engaged, who, room, clashDamage, fix, lift, drop, trade, mateOf, canAim, swing, pathCost, pinched, tilesLeft, nimble, free, mayEnter, stops, most, canMan, canFire, costOf, brigade, formsOf, firstForm, resolve, lossOf, ahead, on };
+const RULES = { TIRED, VOICE, RIDE, FAR, SKY, FOG, SKILLS, POINTS, skillsOf, spentOn, trained, taught, breakOf, voiceOf, ammoOf, sideOf, real, seat, genOf, capOf, canLead, free0, DIR, FACE, opposite, ALL8, CAP, get GOAL() { return goalOf(); }, get LAST() { return lastOf(); }, BREAK, NATIONS, TRAITS, TYPES, FORMS, LAND, MAP, MAPS, use, allows, get W() { return W; }, get H() { return H; }, sized, MOST, newGame, place, typeOf, clone, at, behind, land, townHp, cover, dist, rangeTo, inArc, canShootAt, flank, shotDamage, canCharge, chargeDamage, meleeDamage, speedOf, reach, near, engaged, who, room, clashDamage, fix, lift, drop, trade, mateOf, canAim, swing, pathCost, pinched, tilesLeft, nimble, free, mayEnter, stops, most, canMan, canFire, costOf, brigade, formsOf, firstForm, resolve, lossOf, ahead, on };
 if (typeof module !== 'undefined') module.exports = RULES;
