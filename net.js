@@ -9,7 +9,7 @@ const print = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256'
 const int = (v, a, b) => Number.isInteger(v) && v >= a && v <= b, isId = s => typeof s === 'string' && /^[A-Z0-9]{10}$/.test(s), isHash = s => typeof s === 'string' && /^[0-9a-f]{64}$/.test(s);
 const cleanName = s => typeof s !== 'string' ? '' : [...s.slice(0, 80).replace(/[\p{C}\p{Zl}\p{Zp}<>&"]/gu, '').replace(/\s+/g, ' ').trim()].slice(0, 14).join('').trim();
 const cleanCode = s => { s = String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); return /^[A-Z0-9]{6}$/.test(s) ? s : null; };
-const cleanRules = o => o && typeof o === 'object' && Object.prototype.hasOwnProperty.call(MAPS, o.map) && [1200, 1600, 2000].includes(o.gold) && [0, 30, 60, 90, 120, 180].includes(o.clock) ? { map: o.map, gold: o.gold, clock: o.clock } : null;
+const cleanRules = o => o && typeof o === 'object' && Object.prototype.hasOwnProperty.call(MAPS, o.map) && [1200, 1600, 2000].includes(o.gold) && [0, 30, 60, 90, 120, 180].includes(o.clock) && Object.prototype.hasOwnProperty.call(RULES.SKY, o.sky) ? { map: o.map, gold: o.gold, clock: o.clock, sky: o.sky } : null;
 
 // the line to the other device: Supabase Realtime, public broadcast only. It keeps trying until it is closed
 function wire(code, on) {
