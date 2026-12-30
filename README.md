@@ -57,9 +57,11 @@ The title page has a switch. Classic is the rules above. Realistic adds what a g
 | `duel.js` | One battle on two devices: turning the board round, and checking what the other side sent |
 | `net.js`, `config.js` | Rooms for two players over Supabase Realtime. Only live messages, no tables |
 | `main.js`, `style.css`, `index.html` | Orders, controls, panels and playback |
-| `pictures/` | Portraits, title scenes, formation pictures, map and paper, all rendered from the game's own soldiers or drawn in code |
+| `pictures/` | Portraits and title scenes, cropped from historical prints and paintings (every source is in `pictures/CREDITS.md`), plus formation pictures, map and paper made in code |
+| `credits.js` | The "Art credits" page. Written from `pictures/CREDITS.md` by `tools/plates/credits.py`; not edited by hand |
+| `tools/plates/` | Crops the historical pictures again from their sources |
 | `art/` | The 3D battlefield, all made in code |
-| `tools/pictures/` | Makes the pictures again: `render.js portraits`, `render.js scenes`, `forms.js`, `wood.py`. Figures are modelled in `sculpt.js` and `scenes.js`, `ink.py` draws them as ink and wash. Needs playwright, and Python with numpy, scipy, opencv and pillow |
+| `tools/pictures/` | Makes the pictures again: `forms.js`, `wood.py`. Figures are modelled in `sculpt.js` and `scenes.js`, `ink.py` draws them as ink and wash. Needs playwright, and Python with numpy, scipy, opencv and pillow |
 | `tools/balance.js` | Plays many computer battles: `node tools/balance.js [battles per pair] [points]` |
 | `tools/check.js` | Tests the rules with random and illegal orders, then compares the AI levels |
 | `tools/trace.js` | Writes one battle out in words |
