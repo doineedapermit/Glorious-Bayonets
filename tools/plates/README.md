@@ -20,4 +20,4 @@ Scan names in the settings:
 
 `cx`, `top` and `w` are the centre, top edge and width of the crop, as fractions of the scan. The height follows from the 4:5 shape. The narrow shop card shows only the middle half of the width, so keep the face near the centre.
 
-Optional: `fix` paints over small marks, `bg` joins stained blank paper to the clean tone, `fill` covers paper outside the cut edge of a print, `lift` lightens a face lost in printed shadow, `face` thins over-inked red skin, `bl` sets how deep the blacks go, `pre` softens print dots, and `sat`, `con`, `gam` and `sharp` adjust the look.
+Optional: `dab` tints a spot where the colour has rubbed off, `fix` paints over small marks, `bg` joins stained blank paper to the clean tone, `fill` covers paper outside the cut edge of a print, `lift` lightens a face lost in printed shadow, `face` thins over-inked red skin, `bl` sets how deep the blacks go, `pre` softens print dots, and `sat`, `con`, `gam` and `sharp` adjust the look.

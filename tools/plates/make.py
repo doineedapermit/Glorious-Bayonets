@@ -12,6 +12,10 @@ def make(k):
     if c.get('pre'): im=cv2.GaussianBlur(im,(0,0),c['pre'])
     if S<1: im=cv2.GaussianBlur(im,(0,0),.45/S)
     o=np.clip(cv2.warpAffine(im,(T@M)[:2],(1200,1500),flags=cv2.INTER_LANCZOS4 if S>1 else cv2.INTER_AREA,borderMode=cv2.BORDER_REPLICATE),0,1)
+    if c.get('dab'): # colour rubbed off the print: tint the pale spot with the median colour around it
+        x,y,rx,ry=c['dab'];h_,w_=o.shape[:2];yy,xx=np.mgrid[0:h_,0:w_];e=((xx/w_-x)/rx)**2+((yy/h_-y)/ry)**2
+        lo,hi=o.min(2),o.max(2);near=(e<2)&(hi-lo>.3);m=((e<1)&(hi-lo<.3)&(hi>.45)).astype(np.float32)
+        m=cv2.GaussianBlur(cv2.dilate(m,np.ones((13,13))),(0,0),3)[...,None];o=o*(1-m)+np.median(o[near],0)*(.95+.6*(hi-hi[m[...,0]>.5].mean()))[...,None]*m
     for x0,y0,x1,y1 in c.get('fix',[]): # small stains / pencil / cut edges, in fractions of the crop
         m=np.zeros(o.shape[:2],np.uint8);m[int(y0*1500):int(y1*1500),int(x0*1200):int(x1*1200)]=255
         o=cv2.inpaint((o*255).astype(np.uint8),m,9,cv2.INPAINT_TELEA).astype(np.float32)/255

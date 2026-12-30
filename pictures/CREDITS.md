@@ -1,6 +1,6 @@
 # Picture credits
 
-Every picture listed here is a crop of a real historical print, drawing or painting. No figure was redrawn. The crops were colour-balanced to one paper tone, cleaned of stains on the blank paper, lightly sharpened and given a fine paper grain. A few faces lost in printed shadow were lightened. The settings are in `tools/plates/`.
+Every picture listed here is a crop of a real historical print, drawing or painting. No figure was redrawn. The crops were colour-balanced to one paper tone, cleaned of stains on the blank paper, lightly sharpened and given a fine paper grain. A few faces lost in printed shadow were lightened, and a spot of rubbed-off colour on the sleeve of frLancer was tinted back to match the cloth around it. The settings are in `tools/plates/`.
 
 "NYPL" is The New York Public Library Digital Collections, The Vinkhuijzen Collection of Military Uniforms (catalogue b14896507), collected by H. J. Vinkhuijzen (1843-1910). The library's item pages could not be opened from the machine that made these files. The rights line for NYPL items is therefore the library's general statement for this collection (no known US copyright restrictions, CC0 dedication of its scans), as reported by web search. It still has to be confirmed on each item page.
 

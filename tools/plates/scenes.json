@@ -1,3 +1,5 @@
-{"scene-gb":{"f":"sc/wat.jpg","x":0.005,"w":0.99,"top":0.03,"gam":0.9,"sat":1.1},
-"scene-ru":{"f":"sc/kozak.jpg","x":0.0,"w":1.0,"top":0.215},
-"scene-ot":{"f":"sc/giaour.jpg","x":0.0,"w":1.0,"top":0.10,"gam":0.86,"sat":1.1}}
+{
+"scene-gb": {"f": "sc/wat.jpg", "x": 0.005, "w": 0.99, "top": 0.03, "gam": 0.9, "sat": 1.1},
+"scene-ru": {"f": "sc/kozak.jpg", "x": 0.0, "w": 1.0, "top": 0.215},
+"scene-ot": {"f": "sc/giaour.jpg", "x": 0.0, "w": 1.0, "top": 0.004, "gam": 0.86, "sat": 1.1}
+}
