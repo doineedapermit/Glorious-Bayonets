@@ -87,7 +87,7 @@ float gl=clamp(vM.y/255.*(.6+t.b*.8),0.,1.),me=vM.z/255.,em=vM.w/255.;vec3 a=vC*
 float w=uWet*(.45+.55*max(N.y,0.));a*=1.-.35*w*(1.-me);gl=mix(gl,max(gl,.62),w*.8);
 a=mix(a,vec3(.018,.015,.014)*(.5+t.r),vI.z*.93);gl*=1.-vI.z*.6;
 #ifdef LEAF
-vec3 G=N;N=normalize(vN);float sh=shadowAt(vP,N*2.);vec3 c=surface(vP,N,a,vA,.12,0.,.55,mix(.35,1.,sh));c+=a*uSunC*sh*.22*pow(clamp(dot(normalize(uCam-vP),-uSun)*.5+.6,0.,1.),2.)*clouds(vP);
+a=mix(vec3(dot(a,vec3(.3,.6,.1))),a,.70)*.88;vec3 G=N;N=normalize(vN);float sh=shadowAt(vP,N*2.);vec3 c=surface(vP,N,a,vA,.12,0.,.55,mix(.35,1.,sh));c+=a*uSunC*sh*.22*pow(clamp(dot(normalize(uCam-vP),-uSun)*.5+.6,0.,1.),2.)*clouds(vP);
 #else
 float sh=shadowAt(vP,normalize(vN));vec3 c=surface(vP,N,a,vA,gl,me,L==2||L==5||L==10?.28:.08,sh);
 #endif
@@ -97,7 +97,7 @@ float who=floor(fract(vI.x)*8.+.5);{vec3 V=normalize(uCam-vP);float rim=pow(1.-m
 #endif
 
 #ifdef BONES
-{float l=dot(vC,vec3(.3,.6,.1));c+=max(vec3(0),vC-l*.8)*(uFar-1.)*2.6*(1.-vI.z)*vA;}
+{float l=dot(vC,vec3(.3,.6,.1));c+=max(vec3(0),vC-l*.8)*(uFar-1.)*1.3*(1.-vI.z)*vA;}
 #endif
 c+=vC*em*em*mix(.6,9.,uNight);c+=vec3(1.,.8,.55)*vI.y*.2;
 c=haze(c,vP);
@@ -140,7 +140,7 @@ float l=dot(c,vec3(.3,.6,.1));c=mix(vec3(l),c,sat);c+=vec3(-.012,.004,.022)*cool
 #ifdef LITE
 {float m=clamp(c0.a-1.,0.,1.),h1=max(max(who(vec2(1.4,.4)),who(vec2(-1.4,-.4))),max(who(vec2(-.4,1.4)),who(vec2(.4,-1.4))));c=mix(c,c*vec3(.30,.27,.30),max(0.,h1-m)*.8);}
 #else
-if(edge>0.){float m=clamp(c0.a-1.,0.,1.),h1=max(max(who(vec2(1.2,0)),who(vec2(-1.2,0))),max(who(vec2(0,1.2)),who(vec2(0,-1.2)))),h2=max(max(who(vec2(1.7,1.7)),who(vec2(-1.7,1.7))),max(who(vec2(1.7,-1.7)),who(vec2(-1.7,-1.7))));float out1=max(0.,max(h1,h2*.6)-m),in1=max(0.,m-min(who(vec2(-1.1,1.1)),who(vec2(0,1.4))));c=mix(c,c*vec3(.30,.27,.30),out1*.8);c=mix(c,vec3(1.,.95,.82),in1*.30);}
+if(edge>0.){float m=clamp(c0.a-1.,0.,1.),h1=max(max(who(vec2(1.2,0)),who(vec2(-1.2,0))),max(who(vec2(0,1.2)),who(vec2(0,-1.2)))),h2=max(max(who(vec2(1.7,1.7)),who(vec2(-1.7,1.7))),max(who(vec2(1.7,-1.7)),who(vec2(-1.7,-1.7))));float out1=max(0.,max(h1,h2*.6)-m),in1=max(0.,m-min(who(vec2(-1.1,1.1)),who(vec2(0,1.4))));c=mix(c,c*vec3(.30,.27,.30),out1*.55);c=mix(c,vec3(1.,.95,.82),in1*.10);}
 #endif
 c=mix(c,vec3(.62,.1,.06)*(l+.25),red*smoothstep(.25,.75,length(e)));c+=(h(vU*917.+fract(time))-.5)*.018;o=vec4(c,1);}`, { a: v(null), b: v(null), s: v(null), px: v(new T.Vector2()), glow: v(.06), blur: v(1), expo: v(1), time: v(0), sat: v(1.08), warm: v(1), cool: v(1), red: v(0), gray: v(0), edge: v(1), focus: v(new T.Vector2(.47, .3)) }); this.rich = look(false); this.lean = null; this.look = look; this.last = this.rich;
     this.rts = []; }

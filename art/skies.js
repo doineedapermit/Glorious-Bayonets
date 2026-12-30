@@ -14,6 +14,9 @@ sky('golden', 'day', { name: 'Late afternoon', sun: [.80, .50, .36], sunC: [3.5,
 sky('overcast', 'day', { name: 'Overcast', sun: [-.45, .82, .36], sunC: [1.55, 1.52, 1.46], sky: [.60, .66, .72], gnd: [.25, .23, .2], haze: [.66, .69, .70, .9], expo: .82, cloud: .42, warm: .5, cool: 1.2, sat: .93, wind: [1.5, .3] });
 sky('misty', 'overcast', { name: 'Morning mist', sun: [-.7, .55, .4], sunC: [2.2, 1.9, 1.45], sky: [.52, .57, .62], haze: [.78, .77, .72, 1], expo: .78, cloud: .3, warm: .8, wind: [.5, .1] });
 sky('leaden', 'overcast', { name: 'Heavy sky', sunC: [1.35, 1.24, 1.08], sky: [.50, .52, .54], gnd: [.21, .18, .15], haze: [.50, .47, .43, .95], expo: .86, sat: .88, cool: 1, warm: .7 });
+
+// the days of this game: a low sun behind thin cloud, nothing sweet about them
+sky('field', 'day', { name: 'Cold clear day', sun: [-.80, .43, .36], sunC: [3.5, 2.7, 1.75], sky: [.34, .41, .52], gnd: [.19, .16, .125], haze: [.66, .64, .58, .95], expo: .80, glow: .05, warm: .8, cool: .9, cloud: .5 });
 for (const k in SKIES) SKIES[k] = { ember: 0, moon: 0, ...SKIES[k] };
 ART.SKIES = SKIES;
 })();
