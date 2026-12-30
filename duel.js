@@ -22,7 +22,7 @@ function one(P, o) { if (!o || typeof o !== 'object' || !Array.isArray(o.us) || 
   if (o.k === 'swap') return S.canMan(u) && S.behind(P, u) ? { k: 'swap', us: [u.id] } : null;
   if (!S.canFire(u)) return null; if (o.k === 'hold') return F[u.form].shot ? { k: 'hold', us: ids(q => S.canFire(q) && !!F[q.form].shot) } : null;
   const foe = i => isInt(i, 0, P.units.length - 1) && P.units[i].side === 1 && !P.units[i].dead ? P.units[i] : null;
-  if (o.k === 'fire') { const e = foe(o.t); return e && S.canShootAt(P, u, e.x, e.y) ? { k: 'fire', us: [u.id], t: e.id, x: e.x, y: e.y } : null; }
+  if (o.k === 'fire') { const e = foe(o.t); return e && S.canFire(u) && (S.canShootAt(P, u, e.x, e.y) || S.canAim(P, u, e)) ? { k: 'fire', us: [u.id], t: e.id, x: e.x, y: e.y } : null; }
   if (o.k === 'charge') { if (!Array.isArray(o.ts) || o.ts.length !== U.length) return null; const l = U.map((q, i) => [q, foe(o.ts[i])]).filter(([q, e]) => e && S.canFire(q) && S.canCharge(P, q, e)).slice(0, Math.max(1, nat.wave)); if (!l.length || l[0][0] !== u) return null; const r = { k: 'charge', us: l.map(q => q[0].id), ts: l.map(q => q[1].id) }; if (o.free && l.length === 1 && t.has.elan && !u.used && u.form === 'col') r.free = true; return r; }
   return null; }
 // an army that fits the agreed size, or null
