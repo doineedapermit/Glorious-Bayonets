@@ -14,7 +14,7 @@ It is a plain website with no build step. Put the folder on any web host, such a
 4. The list on the left shows your orders in the order they happen. Cancel or move them up there.
 5. "Suggest" fills in the rest. "Battle" (Space) plays the turn.
 
-A short guide runs in the first battle. The Menu button has the rules, the keys, the graphics level and the guide again.
+The Menu button has the rules, the keys, the graphics level and the guide.
 
 ## Rules in short
 
@@ -25,13 +25,27 @@ A short guide runs in the first battle. The Menu button has the rules, the keys,
 - Turning up to a quarter is free on the march. Turning further takes a tile of movement, except for horse and light troops.
 - A charge uses movement that is left. A regiment that has marched all the way cannot charge that turn.
 - Slow ground (woods, streams, fords, swamp, thick forest) holds a regiment for the rest of the turn and all of the next: no move, charge or new formation. It can turn and shoot. Rugged troops are not held by woods and water.
-- Muskets reach 1 tile, rifles 2, light guns 3 and heavy guns (French 12-pounders, Russian Heavy Battery) 4. A massed battery and a hill each add 1.
+- Muskets reach 1 tile, rifles 2, horse guns 3, field guns 4 and heavy guns (French 12-pounders, Russian Heavy Battery) 5. A massed battery and a hill each add 1.
 - A shot can be aimed ahead at an enemy who is not in range yet. It is fired only if they are in range and view when the order comes up. An enemy who steps in between takes it instead.
 - Fire at will stays on, over the turns, until the regiment shoots, moves, gets another fire order or is hit by guns.
 - Two regiments can share a tile, one in front and one behind it. In the line-up, put one on the other; click the tile again to change who is in front. In battle the pair moves on one order, as fast as the slower one, and *Front and back* swaps them, in a melee too. *Front*, *Both* and *Back* above the order buttons choose who gets the order. Formations can be chosen in the line-up too.
 - Each side has 12 orders a turn. A brigade, neighbours of the same kind and formation, moves together for one order.
 - There is no luck. Hits take cohesion first, then health. Attacks from the side do +1, from behind +2.
 - Hold the flags to score. The first to 30 wins, or the side that destroys 60% of the enemy army. A battle lasts at most 15 turns.
+
+## Classic and Realistic
+
+The title page has a switch. Classic is the rules above. Realistic adds what a general had to reckon with. One tile stands for about 150 metres and one turn for about five minutes.
+
+- **General:** he rides with one regiment. Men within 2 tiles of him regain 1 morale a turn even close to the enemy. Orders to regiments more than 5 tiles away cost 2. If his regiment is destroyed the army has 8 orders a turn instead of 12.
+- **Tiredness:** after 2 turns of melee a regiment is tired: 1 less damage in charges and melee, and horses are 2 tiles slower. Rest brings it back.
+- **Cartridges:** foot carries 4 volleys, guns 6. A turn without shooting and with no enemy within 2 tiles brings 2 back.
+- **Smoke:** a shot from or into a tile where men fired last turn does 1 less at more than 1 tile.
+- **Panic:** when a regiment is destroyed, the ones beside it lose 2 morale.
+- **Weather:** fair, rain (muskets do 1 less, horses and horse guns are slower) or morning fog (nobody shoots farther than 2 tiles until turn 5).
+- **Training:** 4 points to spend on skills before the battle. Three skills belong to each country, five are open to all. The list is `SKILLS` in `sim.js`. You see what the enemy chose after the battle.
+
+**Tutorial** on the title page is a small battle that explains the orders, then each of these rules on the turn it first matters.
 
 ## Files
 
@@ -52,7 +66,7 @@ A short guide runs in the first battle. The Menu button has the rules, the keys,
 
 ## Not in the demo yet
 
-2v2 and 3v3, custom maps, generals, weather, and the other nations.
+2v2 and 3v3, custom maps, bigger maps, historical battles, scouting, and the other nations.
 
 Uses [three.js](https://threejs.org) (MIT) and the fonts Forum, Alegreya and Alegreya Sans (SIL Open Font License).
 

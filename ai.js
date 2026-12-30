@@ -76,5 +76,7 @@ const MIX = {
   ot: [['otJan', 4], ['otNiz', 3], ['otArn', 1.6], ['otDeli', 2], ['otTat', 1.4], ['otMam', .7], ['otSip', 1], ['otIrr', 3], ['otGun', 1], ['otHorse', .5]],
 };
 function army(nat, gold, seed = 0) { const R = rnd(seed * 31 + nat.charCodeAt(0) * 7 + nat.charCodeAt(1)), want = MIX[nat].map(([k, n]) => [k, seed ? n * (.35 + R() * 1.4) : n]), out = [], have = {}; for (;;) { let b = null; for (const [k, n] of want) { const t = S.TYPES[k]; if (t.cost > gold || (have[k] || 0) >= t.max) continue; const q = n - (have[k] || 0) * (want.reduce((a, w) => a + w[1], 0) / 12); const v = (n + .01) / ((have[k] || 0) + 1); if (!b || v > b[1]) b = [k, v]; } if (!b || out.length >= 24) return out; have[b[0]] = (have[b[0]] || 0) + 1; out.push(b[0]); gold -= S.TYPES[b[0]].cost; } }
-const AI = { plan, army, MIX }; if (typeof module !== 'undefined') module.exports = AI; else window.AI = AI;
+// what the computer trains its men in: one thing of its own country first, then whatever fits
+function skills(nat, seed = 0) { const R = rnd(seed * 17 + nat.charCodeAt(0)), l = S.skillsOf(nat), own = l.filter(k => S.SKILLS[k].n), out = [own[R() * own.length | 0]]; for (let i = 0; i < 40; i++) { const left = S.POINTS - S.spentOn(out); if (!left) break; const from = R() < .5 ? own : l, k = from[R() * from.length | 0]; if (!out.includes(k) && S.SKILLS[k].cost <= left) out.push(k); } return out; }
+const AI = { plan, army, skills, MIX }; if (typeof module !== 'undefined') module.exports = AI; else window.AI = AI;
 })();
