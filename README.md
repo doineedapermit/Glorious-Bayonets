@@ -12,7 +12,7 @@ It is a plain website with no build step. Put the folder on any web host, such a
 2. Click a regiment. Green tiles show where it can go, red seals show whom it can hit and for how much. Click a tile to move, click an enemy to attack.
 3. Facing is part of the move: hold on the tile and pull toward the way it should face (on a phone, tap the tile again to turn it). The round buttons by the cards are always in the same place: red for shooting and charging, green for moving, formation, reserve and brigade. Regiments with "Quick March" get two moves a turn, and those with "Fast Loading" get two shots.
 4. The list on the left shows your orders in the order they happen. Cancel or move them up there.
-5. "Suggest" fills in the rest. "Battle" (Space) plays the turn.
+5. "Suggest" fills in the rest. "Battle" (Enter) plays the turn. Space opens the list of orders: drag one to change when it happens.
 
 The Menu button has the rules, the keys, the graphics level and the guide.
 
@@ -40,7 +40,6 @@ The title page has a switch. Classic is the rules above. Realistic adds what a g
 
 - **General:** he rides with one regiment. Men within 2 tiles of him regain 1 morale a turn even close to the enemy. Orders to regiments more than 5 tiles away cost 2. If his regiment is destroyed the army has 8 orders a turn instead of 12.
 - **Tiredness:** after 2 turns of melee a regiment is tired: 1 less damage in charges and melee, and horses are 2 tiles slower. Rest brings it back.
-- **Cartridges:** foot carries 4 volleys, guns 6. A turn without shooting and with no enemy within 2 tiles brings 2 back.
 - **Smoke:** a shot from or into a tile where men fired last turn does 1 less at more than 1 tile.
 - **Panic:** when a regiment is destroyed, the ones beside it lose 2 morale.
 - **Weather:** fair, rain (muskets do 1 less, horses and horse guns are slower) or morning fog (nobody shoots farther than 2 tiles until turn 5).
@@ -80,3 +79,8 @@ Symbols (`icons.js`) are from [game-icons.net](https://game-icons.net) by Lorc, 
 Press **Play a friend**, make a room and send the link. Both players buy an army, line up and give orders in secret. Each device sends a fingerprint of its choice first and the choice itself only when the other one is locked in too, so nobody can peek. Both devices then work out the same turn themselves. Closing or reloading the page does not lose the battle.
 
 `node tools/duel-check.js` plays many battles the way two devices would and checks that they never disagree.
+
+## Badges, facing and sound
+- Every regiment has a badge: its symbol, health as the outer ring and first number, morale as the inner ring and second number. The point shows which way it looks.
+- Turn a regiment with the compass, the gold arrow in front of it, or Q and E. A second click on another tile replaces its move.
+- `sound.js` makes every sound from noise and tones, so there are no sound files.
