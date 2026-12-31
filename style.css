@@ -385,3 +385,11 @@ button.tool.tool{border-radius:3px;background:rgba(24,18,12,.92)!important;box-s
 .nation.bare{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px}.over .then p b{margin:0!important;padding:0!important}.keys[hidden]{display:none!important}.art .tabs svg{width:20px;height:20px}
 .plates.texts{grid-template-columns:repeat(4,1fr);gap:0 20px}.plates.texts a{padding:4px 0}.plates.texts b{font-size:14.5px;white-space:normal}.plates.texts u{font-size:13px}@media(max-width:699px){.plates.texts{grid-template-columns:1fr;max-height:66vh}}
 .nation.bare b,.nation.bare span{align-self:flex-start!important}
+
+.say{margin:.35em 0 .5em;font-style:italic}
+
+.unit h3 u{text-decoration:none}.muster{overflow-x:clip}
+@media(max-width:699px),(max-height:519px){.unit h3 u{display:none}.unit h3{font-size:min(14px,calc((60cqw - 8px)/var(--s,12)*2))!important;text-overflow:clip!important}.wings{max-width:100%}.wings button{padding:0 9px 0 7px;gap:5px}}
+@media(max-width:699px) and (min-height:520px){.wings{gap:4px}.wings button{flex:1 1 auto;min-width:0;justify-content:center;font-size:15px;padding:0 5px}.wings button svg{width:15px;height:15px}.wings button b{font-size:15px}.cards:has(.unit:nth-child(7)) .unit .bars b,.cards:has(.unit:nth-child(7)) .unit .bars u{font-size:11px;line-height:1}}
+
+@media(max-width:699px),(max-height:519px){.muster .cards .unit h3{font-size:min(14px,calc((60cqw - 16px)/var(--s,12)*1.85))!important}.unit .lines{gap:0!important;margin:0!important;flex:1 1 auto;align-content:space-evenly}.unit .line b,.unit .lines b{font-size:12px!important;line-height:12px!important}.unit .txt{justify-content:flex-start!important}}

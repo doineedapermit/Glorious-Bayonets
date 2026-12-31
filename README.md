@@ -25,7 +25,7 @@ The Menu button has the rules, the keys, the graphics level and the guide.
 - A regiment can face any way at the end of its march.
 - A charge uses movement that is left. A regiment that has marched all the way cannot charge that turn.
 - Slow ground (woods, streams, fords, swamp, thick forest) holds a regiment for the rest of the turn and all of the next: no move, charge or new formation. It can turn and shoot. Rugged troops are not held by woods and water.
-- Muskets reach 1 tile, rifles 2, horse guns 3, field guns 4 and heavy guns (French 12-pounders, Russian Heavy Battery) 5. A massed battery and a hill each add 1.
+- Muskets reach 1 tile, rifles 2, horse guns 3, field guns 4 and heavy guns (French 12-pounders, Russian Batareinaya Rota) 5. A massed battery and a hill each add 1.
 - A shot can be aimed ahead at an enemy who is not in range yet. It is fired only if they are in range and view when the order comes up. An enemy who steps in between takes it instead.
 - Fire at will stays on, over the turns, until the regiment shoots, moves, gets another fire order or is hit by guns.
 - Two regiments can share a tile, one in front and one behind it. In the line-up, put one on the other; click the tile again to change who is in front. In battle the pair moves on one order, as fast as the slower one, and *Front and back* swaps them, in a melee too. *Front*, *Both* and *Back* above the order buttons choose who gets the order. Formations can be chosen in the line-up too.
@@ -64,6 +64,10 @@ The title page has a switch. Classic is the rules above. Realistic adds what a g
 Borodino, Salamanca and Ikan (1864) can be played. Rymnik, the Tidone, Austerlitz, Auerstedt and Waterloo are in `battles.js` too and appear by themselves as soon as the regiments they need (Austria, Prussia and others) are in `sim.js`.
 
 `node tools/battles.js 20 steps` (or `general`) plays both sides after their plans and prints the result next to history. `docs/battles.md` has the sources, what was simplified and what could not be verified. Known limits: at Ikan the Kokand troops use Ottoman figures and portraits. Salamanca is only offered step by step, because with lasting orders the wrong side wins.
+
+## Regiments
+
+Each army has its real regiments: the common troops under their own army's name (Fusiliers de Ligne, Mushketery, Yeniçeri Orta), and famous ones that can be bought once or twice. The fourth tab holds the Guard, for Russia the Leib-Guard. `FACTS` in `sim.js` has the strength, a line of history and the source of each. A regiment without its own plate shows the portrait of a sister regiment (`pic`). `pictures/CREDITS.md` says which portraits are exact and which are only near.
 
 ## Two ways to command
 

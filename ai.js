@@ -94,14 +94,21 @@ function plan(g0, side, o = {}) { if (g0.staff) return general(g0, side, o);
   return orders; }
 // ready-made armies, in the way each nation likes to fight
 const MIX = {
-  fr: [['frLine', 6], ['frLeg', 2], ['frGun', .7], ['frSix', 1.1], ['frGren', 1], ['frPol', .8], ['frHow', .5], ['frHorse', .6], ['frCuir', .8], ['frDrag', .7], ['frHus', .5], ['frVolt', 1.4], ['frLancer', .6], ['frGuard', .8]],
-  gb: [['gbLine', 5], ['gbPort', 1.5], ['gbCac', .9], ['gbLight', 1.4], ['gbGun', 1], ['gbBrun', .9], ['gbKgl', .8], ['gbRock', .4], ['gbHorse', .6], ['gbRifle', 1.4], ['gbGreys', .7], ['gbDrag', .8], ['gbHigh', 1], ['gbGuard', .7]],
-  ru: [['ruLine', 6], ['ruJag', 1.6], ['ruGun', 1.2], ['ruSix', 1.3], ['ruGuard', .6], ['ruUhl', .9], ['ruUni', .5], ['ruHorse', .7], ['ruCuir', .7], ['ruDrag', .7], ['ruHus', .6], ['ruMil', 1.6], ['ruCos', 1], ['ruGren', .9]],
-  ot: [['otJan', 4], ['otNiz', 1.2], ['otSek', 2.4], ['otArn', 1.6], ['otDeli', 2], ['otTat', 1.4], ['otMam', .7], ['otSip', 1], ['otIrr', 3], ['otGun', 1], ['otBost', .8], ['otBos', 1], ['otHum', .4], ['otHorse', .5]],
+  fr: [['frLine', 5], ['fr57', .7], ['fr84', .6], ['frLeg', 1.6], ['fr9', .6], ['frVolt', 1.3], ['frGren', .8], ['frPol', .7], ['frLancer', .5], ['fr4L', .4], ['frHus', .4], ['fr5H', .4], ['frDrag', .6], ['frCuir', .7], ['frGuard', .6], ['frYoung', .8], ['frGuide', .4], ['frLep', .4], ['frGun', .6], ['frSix', 1], ['frHorse', .5], ['frHow', .4], ['frGArt', .3]],
+  gb: [['gbLine', 4.4], ['gb57', .7], ['gb88', .7], ['gbLight', .8], ['gbHigh', .7], ['gbRifle', 1.2], ['gbPort', 1.4], ['gbCac', .8], ['gbDrag', .6], ['gb15', .4], ['gb5DG', .5], ['gbGreys', .5], ['gbGuard', .5], ['gbCold', .5], ['gbLife', .4], ['gbKgl', .5], ['gbKD', .5], ['gb2L', .5], ['gbBrun', .8], ['gbGun', 1], ['gbHorse', .4], ['gbMerc', .4], ['gbBull', .4], ['gbRock', .3]],
+  ru: [['ruMil', 1.6], ['ruLine', 5.6], ['ruJag', 1.4], ['ruFan', .6], ['ruKiev', .6], ['ruGren', .6], ['ruCos', .9], ['ruHus', .4], ['ruAkh', .4], ['ruUhl', .7], ['ruDrag', .6], ['ruCuir', .5], ['ruGHus', .4], ['ruGuard', .4], ['ruSem', .5], ['ruIzm', .6], ['ruFin', .6], ['ruGJag', .6], ['ruChev', .4], ['ruKon', .4], ['ruGCos', .4], ['ruGun', 1.1], ['ruSix', 1.2], ['ruHorse', .5], ['ruUni', .5], ['ruGArt', .3]],
+  ot: [['otIrr', 3], ['otNiz', 1.2], ['otSek', 2.4], ['otArn', 1.4], ['otMAA', .7], ['otJan', 4], ['otAcre', .7], ['otBos', 1], ['otDeli', 2], ['otTat', 1.3], ['otSip', 1], ['otBost', .7], ['otMam', .6], ['otGun', 1], ['otHorse', .5], ['otHum', .4]],
 };
 // what is left of the points goes into better training and arms
 function arm(l, gold, R) { for (let i = 0; i < 24 && gold > 7; i++) { const n = R() * l.length | 0, w = S.upsOf(l[n]).filter(w => S.UPS[w].cost <= gold); if (l[n].includes('+') || !w.length) continue; const q = w[R() * w.length | 0]; l[n] += '+' + q; gold -= S.UPS[q].cost; } return l; }
-function army(nat, gold, seed = 0) { const R = rnd(seed * 31 + nat.charCodeAt(0) * 7 + nat.charCodeAt(1)), want = MIX[nat].map(([k, n]) => [k, seed ? n * (.35 + R() * 1.4) : n]), out = [], have = {}; for (;;) { let b = null; for (const [k, n] of want) { const t = S.TYPES[k]; if (t.cost > gold || (have[k] || 0) >= t.max) continue; const q = n - (have[k] || 0) * (want.reduce((a, w) => a + w[1], 0) / 12); const v = (n + .01) / ((have[k] || 0) + 1); if (!b || v > b[1]) b = [k, v]; } if (!b || out.length >= S.MOST) return arm(out, gold, R); have[b[0]] = (have[b[0]] || 0) + 1; out.push(b[0]); gold -= S.TYPES[b[0]].cost; } }
+// first the share of foot, horse and guns, then the regiment inside it: an army never marches without cavalry because there are many kinds of it
+const arm_ = k => { const t = S.TYPES[k]; return t.horse ? 'horse' : t.gun ? 'gun' : 'foot'; };
+function army(nat, gold, seed = 0) {
+  const R = rnd(seed * 31 + nat.charCodeAt(0) * 7 + nat.charCodeAt(1)), want = MIX[nat].map(([k, n]) => [k, seed ? n * (.35 + R() * 1.4) : n]), out = [], have = {}, sum = {}, got = {};
+  for (const [k, n] of want) sum[arm_(k)] = (sum[arm_(k)] || 0) + n;
+  for (;;) { let b = null; for (const [k, n] of want) { const t = S.TYPES[k], a = arm_(k); if (t.cost > gold || (have[k] || 0) >= t.max) continue; const v = sum[a] / ((got[a] || 0) + 1) * 100 + n / ((have[k] || 0) + 1); if (!b || v > b[1]) b = [k, v]; }
+    if (!b || out.length >= S.MOST) return arm(out, gold, R); have[b[0]] = (have[b[0]] || 0) + 1; got[arm_(b[0])] = (got[arm_(b[0])] || 0) + 1; out.push(b[0]); gold -= S.TYPES[b[0]].cost; }
+}
 // what the computer trains its men in: one thing of its own country first, then whatever fits
 function skills(nat, seed = 0) { const R = rnd(seed * 17 + nat.charCodeAt(0)), l = S.skillsOf(nat), own = l.filter(k => S.SKILLS[k].n), out = [own[R() * own.length | 0]]; for (let i = 0; i < 40; i++) { const left = S.POINTS - S.spentOn(out); if (!left) break; const from = R() < .5 ? own : l, k = from[R() * from.length | 0]; if (!out.includes(k) && S.SKILLS[k].cost <= left) out.push(k); } return out; }
 const AI = { plan, army, skills, MIX }; if (typeof module !== 'undefined') module.exports = AI; else window.AI = AI;
