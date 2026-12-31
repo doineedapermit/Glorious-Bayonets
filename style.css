@@ -348,3 +348,10 @@ button.tool.tool{border-radius:3px;background:rgba(24,18,12,.92)!important;box-s
 
 #bStop{height:48px;align-self:center;flex:none;margin-left:auto}#bStop:not([hidden])~#bSkip{margin-left:0}.reg .do.kept{opacity:.62}.field.lead label{white-space:nowrap}.field.lead .seg{flex:none}.field.lead button{white-space:nowrap}@media(max-width:699px){.lead label{display:none}}.field.lead .seg button{min-width:0}
 @media(max-width:699px){.watch #foot{flex-direction:row;justify-content:flex-end}.watch #foot>:not(#bStop,#bSkip){display:none}.watch #bStop:not([hidden]),.watch #bSkip{flex:1 1 0;margin:0}}
+
+/* however many regiments a nation has, they all fit: two rows on a wide screen, two columns on a tall one */
+.cards.cards{grid-template-columns:repeat(var(--wide),minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}.cards .unit{overflow:hidden}
+@media(max-width:699px) and (min-height:520px){.cards.cards{grid-template-columns:1fr 1fr;grid-template-rows:repeat(var(--tall),minmax(0,1fr))}}
+@media(max-width:699px) and (min-height:520px){.muster>header .who{flex:1 1 0;min-width:0;order:0;margin-left:2px}.muster>header .who h1{font-size:clamp(14px,4.4vw,17px)!important;overflow:hidden;text-overflow:ellipsis}#sBack{flex:none}}
+@container (max-height:138px) and (max-width:230px){.cards .unit .ln{height:10px!important}.cards .unit .lines{gap:0!important}.cards .unit .txt .seals{display:none!important}.cards .unit .ln b{font-size:12px!important}}
+@container (max-height:124px) and (max-width:230px){.cards .unit .ln{height:7px!important}.cards .unit .txt{gap:0!important;padding:0!important}.cards .unit .ln svg{height:8px!important}.cards .unit h3{font-size:12px!important}.cards .unit .count button{height:20px!important}}
