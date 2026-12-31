@@ -355,3 +355,10 @@ button.tool.tool{border-radius:3px;background:rgba(24,18,12,.92)!important;box-s
 @media(max-width:699px) and (min-height:520px){.muster>header .who{flex:1 1 0;min-width:0;order:0;margin-left:2px}.muster>header .who h1{font-size:clamp(14px,4.4vw,17px)!important;overflow:hidden;text-overflow:ellipsis}#sBack{flex:none}}
 @container (max-height:138px) and (max-width:230px){.cards .unit .ln{height:10px!important}.cards .unit .lines{gap:0!important}.cards .unit .txt .seals{display:none!important}.cards .unit .ln b{font-size:12px!important}}
 @container (max-height:124px) and (max-width:230px){.cards .unit .ln{height:7px!important}.cards .unit .txt{gap:0!important;padding:0!important}.cards .unit .ln svg{height:8px!important}.cards .unit h3{font-size:12px!important}.cards .unit .count button{height:20px!important}}
+
+/* a hint is one short line; what is reported to the general stands at the bottom, away from the enemy line */
+#guide:has(.hint){width:auto;max-width:300px;padding:8px 12px;display:flex;align-items:center;gap:12px}#guide:has(.hint)[hidden]{display:none}#guide .hint{grid-template-columns:24px 1fr!important;align-items:center!important}#guide .hint svg{width:24px;height:24px}#guide .hint p{font-size:15.5px;line-height:1.2}#guide:has(.hint)>div:last-child{margin:0}#guide:has(.hint) small{display:none}
+#ui.general #note{top:auto!important;bottom:118px}
+@media(max-width:699px) and (min-height:520px){#ui.general #note{bottom:272px}#guide:has(.hint){max-width:none}}
+@media(max-height:519px){#ui.general #note{bottom:66px;left:50%!important}#guide:has(.hint){max-width:230px;padding:6px 9px}#guide .hint p{font-size:14px}}
+#guide:has(.hint) button{white-space:nowrap}

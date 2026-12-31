@@ -189,7 +189,7 @@ const taught = (g, u, k) => g.skills[u.side].includes(k), breakOf = (g, side) =>
 const sideOf = (g, t, x, y) => { const f = flank(t, x, y); return f; };
 const genOf = (g, side) => g.gen[side] >= 0 && !g.units[g.gen[side]].dead ? g.units[g.gen[side]] : null;
 // how many orders there are: fewer once he has fallen
-const capOf = (g, side) => g.staff ? g.turn === 1 ? 40 : (MAP.cap ? 8 : COURIERS) - (genOf(g, side) ? 0 : 2) : !real(g) || genOf(g, side) ? MAP.cap || CAP : (MAP.cap || CAP) - 4;
+const capOf = (g, side) => g.staff ? g.turn === 1 ? 40 : (MAP.cap ? 8 : COURIERS) - (!real(g) || genOf(g, side) ? 0 : 2) : !real(g) || genOf(g, side) ? MAP.cap || CAP : (MAP.cap || CAP) - 4;
 const canLead = (g, u) => { const q = genOf(g, u.side); return !!q && q !== u && !u.dead && u.x >= 0 && dist(q, u) <= RIDE; };
 const rank = k => ({ inf: 0, mil: 0, light: 1, gun: 2, cav: 3, heavy: 3 })[TYPES[k].cls];
 function place(g, side) { // a sensible first line-up: foot in the middle, guns behind the centre, horse on the wings

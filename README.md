@@ -57,6 +57,22 @@ The title page has a switch. Classic is the rules above. Realistic adds what a g
 - **Weather:** fair, rain (muskets do 1 less, round shot does 1 less beyond 1 tile, horses and horse guns are slower) or morning fog (nobody shoots farther than 2 tiles until turn 5).
 - **Training:** 4 points to spend on skills before the battle. Three skills belong to each country, five are open to all. The list is `SKILLS` in `sim.js`. You see what the enemy chose after the battle.
 
+## Two ways to command
+
+The army page has a switch, and so has the room for a battle against a friend.
+
+**General** (the usual way): you command like a general of the time.
+
+- Choose a regiment and click the ground, an enemy, or drag it onto a regiment of yours. That means: go there and hold, attack, or support.
+- An order lasts until you change it. Whoever has none holds his ground, faces the enemy and fires when he comes close.
+- The colonels do the rest in three steps a turn, each looking at the field at that moment: which formation to march in, when to form square, when to fire, when to charge, when the fresh regiment behind steps up.
+- The plan of battle, before the first shot, is free. After that you have 6 riders a turn, 8 on the big map. One rider brings the same order to as many as 6 regiments. Without the general it is 2 fewer, and far from him an order needs 2.
+- **Together** takes in the neighbours, Shift-click adds any regiment.
+- **Let it run** carries on turn after turn until something happens that a general should know.
+- In code: `g.staff`, the lasting order of a regiment is `u.q`, the colonel is `colonel()` in `sim.js`, the computer general is `general()` in `ai.js`.
+
+**Steps**: you give every move, turn and volley yourself, as described above.
+
 **Tutorial** on the title page is a small battle that explains the orders, then each of these rules on the turn it first matters.
 
 ## Files
