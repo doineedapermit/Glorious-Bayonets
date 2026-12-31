@@ -1,0 +1,7 @@
+// Plays the historical battles from their real line-ups, both sides after the plan of the day, and compares the result with history.
+// node tools/battles.js [games=10] [general|steps] [turned]
+const S = require('../sim.js'), AI = require('../ai.js'), H = require('../history.js');
+const n = +process.argv[2] || 10, staff = process.argv[3] === 'general', turn = process.argv[4] === 'turned' ? 1 : 0, pc = x => Math.round(x * 100) + '%', mid = l => l.slice().sort((a, b) => a - b)[l.length >> 1], span = ([a, b]) => `${pc(a)} to ${pc(b)}`;
+for (const id of Object.keys(H.RAW)) { if (!H.LIST[id]) { console.log(id.padEnd(11), 'waits for its regiments'); continue; } const R = [], h = H.LIST[id + (turn ? '~' : '')].history, won = [0, 0, 0];
+  for (let i = 0; i < n; i++) { const g = H.start(id, turn, staff); while (!g.over) { const s = i * 37 + g.turn, l = [0, 1].map(q => H.plan(g, q, { level: 1, seed: s + 9 * q })); S.resolve(g, l, []); H.after(g); if (!g.over) H.ready(g); } won[g.over.win < 0 ? 2 : g.over.win]++; R.push({ t: g.turn - 1, k: H.tally(g), key: g.keyAt || 99 }); }
+  console.log(id.padEnd(11), `right winner ${won[h.winner]} of ${n}, turns ${mid(R.map(r => r.t))} (${h.decidedTurns.join('-')})`, [0, 1].map(s => `| side ${s}: killed and wounded ${pc(mid(R.map(r => r.k[s].killed)))} (${h.killedWounded[s] ? span(h.killedWounded[s]) : '?'})`).join(' '), h.key ? `| ${h.key.place} turn ${mid(R.map(r => r.key))} (${h.key.turns.join('-')})` : ''); }
