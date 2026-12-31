@@ -1,6 +1,6 @@
 # Glorious Bayonets
 
-A turn-based strategy game set in 1805 to 1815. Both sides give secret orders, then everything plays out at the same time. This is the first small demo: three maps, eight nations, you against the computer or against a friend on another device.
+A turn-based strategy game set in 1805 to 1815. Both sides give secret orders, then everything plays out at the same time. This is the first small demo: six maps, eight nations, three ways to win, you against the computer or against a friend on another device.
 
 ## Play
 

@@ -38,14 +38,14 @@ function lineUp(g, l) { const mine = g.units.filter(u => u.side === 0), seen = [
 
 // ---------- the battle itself, on the true board ----------
 // a, b: what the host and the guest sent
-const muster = (a, b, map, sky, staff) => { const g = S.newGame([a.l, b.l], [a.n, b.n], map, sky, [a.d, b.d]); if (staff) g.staff = 1; return g; };
+const muster = (a, b, map, sky, staff, end) => { const g = S.newGame([a.l, b.l], [a.n, b.n], map, sky, [a.d, b.d]); if (staff) g.staff = 1; if (end) g.end = end; return g; };
 function deploy(g, a, b) { S.use(g.map, g.sky); lineUp(g, a); const q = flip(g); lineUp(q, b); return flip(q); }
 function turn(g, a, b) { S.use(g.map, g.sky); const plans = [legal(g, a), legal(flip(g), b).map(flipOrder)], log = [], G = S.clone(g); S.resolve(G, plans, log); return { g: G, plans, log }; }
 const see = (r, side) => side ? { g: flip(r.g), plans: [r.plans[1].map(flipOrder), r.plans[0].map(flipOrder)], log: r.log.map(flipEvent) } : { ...r, g: S.clone(r.g) };
 const fnv = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0).toString(36); };
 const mark = g => fnv(JSON.stringify([g.turn, g.flee, g.chase, g.sky, g.skills, g.gen, [...g.smoke].join(''), g.score, g.own, Object.entries(g.town).sort(), g.units.map(u => [u.k, u.x, u.y, u.f, u.form, u.hp, u.coh, +u.back, u.foe, +u.dead, +!!u.run, +u.spent, u.scar, +u.left, u.dig, u.shook, +!!u.done, u.q, u.leg, +u.used, +u.stood, u.tire, u.am])]));
 // two devices can only play together with the same rules
-const EDITION = fnv(JSON.stringify([S.NATIONS, S.TYPES, S.FORMS, S.MAPS, S.CAP, S.GOAL, S.LAST, S.BREAK, S.YIELD, S.CHASE, S.NERVE, S.TIRED, S.VOICE, S.RIDE, S.FAR, S.SKY, S.SKILLS, S.POINTS, S.UPS, Object.values(S.UPS).map(q => String(q.ok) + String(q.set))]) + [S.order, S.wish, S.way, S.colonel, S.staff, wishes, S.newGame, S.breakOf, S.voiceOf, S.sideOf, S.trained, S.real, S.capOf, S.costOf, S.canLead, S.seat, S.speedOf, S.resolve, S.ahead, S.reach, S.fix, S.lift, S.drop, S.mateOf, S.canCharge, S.clashDamage, S.meleeDamage, S.canShootAt, S.clear, S.shotDamage, S.chargeDamage, S.firm, S.away, S.canMan, S.canFire, S.lateForms, S.rallies, S.nerve, S.shelter, S.screened, S.dug, S.lossOf, S.place, legal, one].map(String).join());
+const EDITION = fnv(JSON.stringify([S.ENDS, String(S.lastTurn), S.NATIONS, S.TYPES, S.FORMS, S.MAPS, S.CAP, S.GOAL, S.LAST, S.BREAK, S.YIELD, S.CHASE, S.NERVE, S.TIRED, S.VOICE, S.RIDE, S.FAR, S.SKY, S.SKILLS, S.POINTS, S.UPS, Object.values(S.UPS).map(q => String(q.ok) + String(q.set))]) + [S.order, S.wish, S.way, S.colonel, S.staff, wishes, S.newGame, S.breakOf, S.voiceOf, S.sideOf, S.trained, S.real, S.capOf, S.costOf, S.canLead, S.seat, S.speedOf, S.resolve, S.ahead, S.reach, S.fix, S.lift, S.drop, S.mateOf, S.canCharge, S.clashDamage, S.meleeDamage, S.canShootAt, S.clear, S.shotDamage, S.chargeDamage, S.firm, S.away, S.canMan, S.canFire, S.lateForms, S.rallies, S.nerve, S.shelter, S.screened, S.dug, S.lossOf, S.place, legal, one].map(String).join());
 const DUEL = { flip, flipOrder, flipEvent, view, legal, army, lineOf, lineUp, muster, deploy, turn, see, mark, EDITION };
 if (typeof module !== 'undefined') module.exports = DUEL; else window.DUEL = DUEL;
 })();
