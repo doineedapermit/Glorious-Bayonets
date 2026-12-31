@@ -42,11 +42,15 @@ const P = {
   win(t) { const g = spot(0, .5); [392, 523, 659, 784, 659, 784].forEach((f, i) => { const s = t + [0, .18, .36, .54, .9, 1.08][i], d = [.16, .16, .16, .32, .16, .9][i]; horn(g, s, f, d, .11); horn(g, s, f / 2, d, .06); }); P.roll(t + .1, 0, .7, .9); },
   lose(t) { const g = spot(0, .6); [392, 349, 311, 262].forEach((f, i) => horn(g, t + i * .36, f, i > 2 ? 1.1 : .33, .09)); for (let i = 0; i < 4; i++) tone(g, t + i * .36, { f: 88, f2: 42, d: .4, v: .4 }); },
 };
-const SOUND = { P, open, get level() { return level; }, set(l) { level = clamp(l | 0, 0, 2); if (out) out.gain.value = VOL[level]; } };
+const SOUND = { P, open, get level() { return level; }, set(l) { level = clamp(l | 0, 0, 2); if (out) out.gain.value = VOL[level]; if (tune) tune.muted = !level; } };
+// an old recording of a nation's march: it plays once, and march() without a nation lets it die away
+let tune = null, sink = 0;
+SOUND.march = (n, vol = .5) => { clearInterval(sink); const old = tune; tune = null; if (old) { let v = old.volume; const t = setInterval(() => { v -= .02; if (v > 0) old.volume = v; else { old.pause(); old.src = ''; clearInterval(t); } }, 60); } if (!n || !level) return; const a = tune = new Audio(`music/${n}.mp3`); a.volume = 0; const p = a.play(); if (p) p.catch(() => {}); sink = setInterval(() => { a.volume = Math.min(vol, a.volume + .02); if (a.volume >= vol) clearInterval(sink); }, 60); };
+Object.defineProperty(SOUND, 'tune', { get: () => tune });
 const LOUD = { volley: 1.9, steps: 3.2, wheels: 5, hooves: 1.7, cheer: 1.9, steel: 1.7, hit: 1.6, undo: 2.4, tap: 1.4, waver: 1.7, rally: 1.9, take: 1.8 };
 for (const k in P) SOUND[k] = (x = 0, v = 1, d = .8, late = 0) => { if (ready()) P[k](ac.currentTime + .01 + late, x, v * (LOUD[k] || 1), d); };
 const wake = () => { try { open(); if (ac && ac.state === 'suspended') ac.resume(); } catch { /* no sound here */ } };
 for (const e of ['pointerdown', 'keydown', 'touchend']) addEventListener(e, wake, { passive: true });
-document.addEventListener('visibilitychange', () => { if (ac && document.hidden) ac.suspend(); });
+document.addEventListener('visibilitychange', () => { if (ac && document.hidden) ac.suspend(); if (tune) document.hidden ? tune.pause() : tune.play().catch(() => {}); });
 window.SOUND = SOUND;
 })();

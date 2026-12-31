@@ -362,3 +362,4 @@ button.tool.tool{border-radius:3px;background:rgba(24,18,12,.92)!important;box-s
 @media(max-width:699px) and (min-height:520px){#ui.general #note{bottom:272px}#guide:has(.hint){max-width:none}}
 @media(max-height:519px){#ui.general #note{bottom:66px;left:50%!important}#guide:has(.hint){max-width:230px;padding:6px 9px}#guide .hint p{font-size:14px}}
 #guide:has(.hint) button{white-space:nowrap}
+.keys a{color:inherit;text-underline-offset:2px}
