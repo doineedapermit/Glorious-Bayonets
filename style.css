@@ -423,3 +423,6 @@ button.tool.tool{border-radius:3px;background:rgba(24,18,12,.92)!important;box-s
 @media(max-height:519px){#cmd.staff .tool{height:46px;min-width:52px}#cmd.staff .tool svg{width:20px;height:20px}#cmd.staff .tool span{font-size:12px}}
 
 @media(max-width:699px) and (min-height:520px){#top.pct{gap:4px;padding-left:4px;padding-right:4px}#top.pct .army strong{font-size:18px}#top.pct .flag{width:22px;height:15px}#top.pct #turn{padding:0 4px;min-width:0;max-width:118px}#top.pct #turn span{font-size:12.5px;white-space:normal;display:block;line-height:1}#top.pct #turn b{font-size:17px}}
+#ui:has(#cmd.staff:not([hidden])) #need{visibility:hidden}#cmd.staff p small{white-space:normal;line-height:1.05}
+@media(max-height:519px){#ui:has(#cmd.staff:not([hidden])) #guide{display:none}#cmd.staff .tool{height:40px}#cmd.staff .tool svg{width:17px;height:17px}#cmd.staff .tools{gap:3px}}
+@media(max-height:519px){#cmd.staff .tool.shape,#cmd.staff:has(.shape) .tool{height:35px}#cmd.staff .shape svg{width:14px;height:14px}}
