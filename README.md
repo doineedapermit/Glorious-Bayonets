@@ -44,6 +44,9 @@ The title page has a switch. Classic is the rules above. Realistic adds what a g
 - **Recovery:** 2 morale a turn with no enemy next to it, 1 for disorganized troops, none on a turn it was hit by cannon.
 - **Cannon:** no direct fire through your own men, except from a hill. Howitzers, mortars, unicorns and rockets fire over everybody. Canister does +2 next to the guns and +1 two tiles away, heavy guns also at three. Round shot also takes 1 morale from the reserve behind its target. Not when it is fired up a hill or into wet ground. Open order does not stop it. Guns do 1 less to other guns.
 - **Steady lines:** a line at full morale that is on fire at will throws horses back from its front, but not in the rain. In the rain lancers can also hurt a square.
+- **Nerve:** when foot charges foot in the open, the bayonets seldom cross. If one side has at least 2 morale more after the last volley, the other gives way: the defenders go back a tile, or the charge stops short and loses 1. Otherwise, and always in villages, redoubts and on bridges, it comes to a melee.
+- **Finished:** a regiment that has lost two thirds of its men and its morale leaves the field for good. Only men who are ridden down or shut in die to the last.
+- **Rallying:** running men find their feet only near the general, beside a regiment that stands, or more than 3 tiles from the enemy.
 - **Each army:** French charges do +1 on men hit by cannon this turn or the last, and skirmishers beside a French column take 1 off musket fire. Russian foot two deep on a tile feels half the panic. Ottoman foot and guns that stay put for two turns have cover 1 in front, and Ottoman horse thrown back goes two tiles and loses nobody.
 - **Squares:** an attack column can still form square after it has moved.
 - **Thin ranks:** at half health or less a regiment shoots 1 weaker.

@@ -3,7 +3,7 @@
 const DIR = [[0, -1], [1, 0], [0, 1], [-1, 0]], ALL8 = [[0, -1], [1, 0], [0, 1], [-1, 0], [1, -1], [1, 1], [-1, 1], [-1, -1]];
 // the eight ways a regiment can face, clockwise from the enemy side: straight or towards a corner
 const FACE = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]], opposite = f => (f + 4) % 8;
-const MOST = 28, CAP = 12, GOAL = 30, LAST = 15, BREAK = .6, YIELD = .5, CHASE = 2; // the classic game ends when an army has lost BREAK. In the realistic one it gives way at YIELD, and is then chased for CHASE turns
+const MOST = 28, CAP = 12, GOAL = 30, LAST = 15, BREAK = .6, YIELD = .5, CHASE = 2, NERVE = 2; // the classic game ends when an army has lost BREAK. In the realistic one it gives way at YIELD, and is then chased for CHASE turns
 
 // What a general has to reckon with. One tile is about 150 metres and one turn about five minutes
 const TIRED = 2, VOICE = 2, RIDE = 6, FAR = 5; // tired from here on; how far his presence steadies men, how far he rides in one order, and from where on an order needs a second rider
@@ -88,34 +88,34 @@ const TYPES = {
   gbGun: U_('gb', '9-Pounder Battery', 'gun', 144, 6, 3, 4, 1, 'canister cumber', 2),
   gbHorse: U_('gb', 'Royal Horse Artillery', 'gun', 138, 4, 3, 3, 2, 'canister quick', 2),
   gbRock: U_('gb', 'Rocket Troop', 'gun', 126, 4, 3, 4, 2, 'lob quick disorg', 1),
-  ruMil: U_('ru', 'Opolchenie Militia', 'mil', 44, 6, 3, 1, 1, 'pikes disorg breaks', 8),
-  ruLine: U_('ru', 'Musketeers', 'inf', 128, 6, 4, 1, 1, 'stubborn'),
-  ruJag: U_('ru', 'Jägers', 'light', 80, 4, 3, 1, 1, 'aim skirm rugged', 6),
-  ruGren: U_('ru', 'Pavlovsky Grenadiers', 'inf', 166, 6, 5, 1, 1, 'stubborn melee', 4),
-  ruGuard: U_('ru', 'Preobrazhensky Guard', 'inf', 176, 6, 5, 1, 1, 'stubborn shock', 2),
-  ruCos: U_('ru', 'Cossacks', 'cav', 74, 4, 3, 0, 4, 'disorg rugged wild', 6),
-  ruHus: U_('ru', 'Hussars', 'cav', 94, 4, 4, 0, 4, 'melee', 4),
-  ruUhl: U_('ru', 'Uhlans', 'cav', 96, 4, 4, 0, 4, 'shock', 4),
-  ruDrag: U_('ru', 'Dragoons', 'heavy', 123, 6, 4, 0, 3, 'rush', 5),
-  ruCuir: U_('ru', 'Cuirassiers', 'heavy', 184, 6, 5, 0, 3, 'shock melee calm', 3),
-  ruGun: U_('ru', 'Heavy Battery', 'gun', 183, 6, 3, 5, 1, 'canister cumber', 5),
-  ruSix: U_('ru', 'Light Battery', 'gun', 148, 6, 3, 4, 1, 'canister cumber', 5),
-  ruHorse: U_('ru', 'Horse Artillery', 'gun', 150, 4, 3, 3, 2, 'canister quick', 3),
-  ruUni: U_('ru', 'Unicorns', 'gun', 150, 6, 3, 4, 1, 'lob cumber', 3),
-  otIrr: U_('ot', 'Irregulars', 'mil', 68, 6, 3, 1, 1, 'rush disorg rugged breaks'),
-  otNiz: U_('ot', 'Nizam-ı Cedid', 'inf', 86, 6, 4, 1, 1, '', 3),
-  otSek: U_('ot', 'Ayan Musketeers', 'inf', 84, 6, 4, 1, 1, 'rugged disorg'),
-  otArn: U_('ot', 'Arnauts', 'light', 68, 4, 3, 1, 1, 'aim skirm rugged disorg', 6),
-  otJan: U_('ot', 'Janissaries', 'inf', 116, 6, 4, 1, 1, 'rush rugged', 6),
-  otBost: U_('ot', 'Pasha’s Household Guard', 'inf', 128, 6, 5, 1, 1, 'shock', 3),
-  otBos: U_('ot', 'Bosnian Frontiersmen', 'light', 78, 4, 3, 1, 1, 'melee skirm rugged', 6),
-  otDeli: U_('ot', 'Deli Horsemen', 'cav', 108, 4, 3, 0, 4, 'rush disorg rugged wild', 6),
-  otTat: U_('ot', 'Tatar Horse', 'cav', 74, 4, 3, 0, 4, 'rugged disorg wild', 6),
-  otMam: U_('ot', 'Mamluks', 'cav', 160, 6, 4, 0, 4, 'shock melee disorg wild', 2),
-  otSip: U_('ot', 'Sipahi', 'cav', 132, 6, 4, 0, 4, 'rush rugged wild', 4),
-  otGun: U_('ot', 'Field Battery', 'gun', 145, 6, 2, 4, 1, 'canister cumber', 3),
-  otHorse: U_('ot', 'Rapid Guns', 'gun', 110, 4, 2, 3, 2, 'canister quick', 2),
-  otHum: U_('ot', 'Humbaracı Mortars', 'gun', 130, 6, 2, 4, 1, 'lob cumber', 2),
+  ruMil: U_('ru', 'Opolchenie Militia', 'mil', 46, 6, 3, 1, 1, 'pikes disorg breaks', 8),
+  ruLine: U_('ru', 'Musketeers', 'inf', 134, 6, 4, 1, 1, 'stubborn'),
+  ruJag: U_('ru', 'Jägers', 'light', 84, 4, 3, 1, 1, 'aim skirm rugged', 6),
+  ruGren: U_('ru', 'Pavlovsky Grenadiers', 'inf', 173, 6, 5, 1, 1, 'stubborn melee', 4),
+  ruGuard: U_('ru', 'Preobrazhensky Guard', 'inf', 184, 6, 5, 1, 1, 'stubborn shock', 2),
+  ruCos: U_('ru', 'Cossacks', 'cav', 77, 4, 3, 0, 4, 'disorg rugged wild', 6),
+  ruHus: U_('ru', 'Hussars', 'cav', 98, 4, 4, 0, 4, 'melee', 4),
+  ruUhl: U_('ru', 'Uhlans', 'cav', 100, 4, 4, 0, 4, 'shock', 4),
+  ruDrag: U_('ru', 'Dragoons', 'heavy', 129, 6, 4, 0, 3, 'rush', 5),
+  ruCuir: U_('ru', 'Cuirassiers', 'heavy', 192, 6, 5, 0, 3, 'shock melee calm', 3),
+  ruGun: U_('ru', 'Heavy Battery', 'gun', 191, 6, 3, 5, 1, 'canister cumber', 5),
+  ruSix: U_('ru', 'Light Battery', 'gun', 155, 6, 3, 4, 1, 'canister cumber', 5),
+  ruHorse: U_('ru', 'Horse Artillery', 'gun', 157, 4, 3, 3, 2, 'canister quick', 3),
+  ruUni: U_('ru', 'Unicorns', 'gun', 157, 6, 3, 4, 1, 'lob cumber', 3),
+  otIrr: U_('ot', 'Irregulars', 'mil', 65, 6, 3, 1, 1, 'rush disorg rugged breaks'),
+  otNiz: U_('ot', 'Nizam-ı Cedid', 'inf', 82, 6, 4, 1, 1, '', 3),
+  otSek: U_('ot', 'Ayan Musketeers', 'inf', 80, 6, 4, 1, 1, 'rugged disorg'),
+  otArn: U_('ot', 'Arnauts', 'light', 65, 4, 3, 1, 1, 'aim skirm rugged disorg', 6),
+  otJan: U_('ot', 'Janissaries', 'inf', 110, 6, 4, 1, 1, 'rush rugged', 6),
+  otBost: U_('ot', 'Pasha’s Household Guard', 'inf', 122, 6, 5, 1, 1, 'shock', 3),
+  otBos: U_('ot', 'Bosnian Frontiersmen', 'light', 74, 4, 3, 1, 1, 'melee skirm rugged', 6),
+  otDeli: U_('ot', 'Deli Horsemen', 'cav', 103, 4, 3, 0, 4, 'rush disorg rugged wild', 6),
+  otTat: U_('ot', 'Tatar Horse', 'cav', 70, 4, 3, 0, 4, 'rugged disorg wild', 6),
+  otMam: U_('ot', 'Mamluks', 'cav', 152, 6, 4, 0, 4, 'shock melee disorg wild', 2),
+  otSip: U_('ot', 'Sipahi', 'cav', 125, 6, 4, 0, 4, 'rush rugged wild', 4),
+  otGun: U_('ot', 'Field Battery', 'gun', 138, 6, 2, 4, 1, 'canister cumber', 3),
+  otHorse: U_('ot', 'Rapid Guns', 'gun', 104, 4, 2, 3, 2, 'canister quick', 2),
+  otHum: U_('ot', 'Humbaracı Mortars', 'gun', 124, 6, 2, 4, 1, 'lob cumber', 2),
 };
 const ready = (k, t) => { t.key = k; t.has = {}; for (const r of t.tr) t.has[r] = 1; t.horse = t.cls === 'cav' || t.cls === 'heavy'; if (['frLancer', 'ruUhl', 'ruCos'].includes(k.split('+')[0]) || t.up === 'lance') t.has.lance = 1; t.gun = t.cls === 'gun'; t.men = t.gun ? t.n === 'ru' ? 12 : t.has.quick || t.n === 'gb' ? 6 : 8 : t.horse ? t.hp < 6 ? 300 : 400 : t.hp < 6 ? 400 : 600; t.foot = !t.horse && !t.gun; return t; };
 for (const k in TYPES) ready(k, TYPES[k]);
@@ -291,6 +291,10 @@ function brigade(g, u, most = NATIONS[typeOf(u).n].brigade, ok = canMan) { const
 function away(g, u, n) { const foes = g.units.filter(t => !t.dead && t.side !== u.side && t.x >= 0), home = y => u.side ? -y : y, val = (x, y) => { let d = 9; for (const t of foes) d = Math.min(d, Math.max(Math.abs(t.x - x), Math.abs(t.y - y))); return Math.min(d, 4) * 2 + home(y) * .9; }, p = [[u.x, u.y]]; let [x, y] = p[0]; for (let i = 0; i < n; i++) { let b = null, v = i || u.foe >= 0 ? val(x, y) - (i ? 0 : 9) : val(x, y); for (const [a, c] of ALL8) { const X = x + a, Y = y + c; if (!mayEnter(g, u, X, Y) || who(g, X, Y, 1 - u.side) || !room(g, u, X, Y) || a && c && pinched(g, u, x, y, X, Y)) continue; const w = val(X, Y) - (who(g, X, Y, u.side) ? .7 : 0) - (a && c ? .2 : 0); if (w > v + 1e-9) { v = w; b = [X, Y]; } } if (!b) break; p.push(b); [x, y] = b; } return p; }
 
 // who is carried away after a success, and who rallies: the well drilled always, others if the general is near or a fresh regiment of horse stands ready behind them, the wild only if the general rides with them
+// men who run find their feet again only behind somebody: far from the enemy, beside a regiment that stands, or near the general
+const shelter = (g, u) => { const q = genOf(g, u.side); return !!q && dist(q, u) <= voiceOf(g, u.side) || !g.units.some(t => !t.dead && t.side !== u.side && t.x >= 0 && dist(t, u) <= 3) || g.units.some(t => t !== u && !t.dead && !t.run && t.side === u.side && t.x >= 0 && t.coh > 0 && dist(t, u) <= 1); };
+// foot that charges foot in the open: before the bayonets cross one of the two has usually had enough. 1 they give way, -1 the charge stops short, 0 it comes to blows
+const nerve = (g, u, t, d) => { if (!real(g) || d <= 0 || !typeOf(u).foot || !typeOf(t).foot || t.run || t.foe >= 0 || u.foe >= 0 || 'VEB'.includes(land(t.x, t.y))) return 0; const c = d < t.coh ? t.coh - d : typeOf(t).has.stubborn && !t.stood && d - t.coh < t.hp ? 2 : 0; return (c === 0 || u.coh - c >= NERVE) && away(g, t, 1).length > 1 ? 1 : c - u.coh >= NERVE ? -1 : 0; };
 const rallies = (g, h) => { const q = genOf(g, h.side), T = typeOf(h).has; if (T.calm) return true; if (T.wild) return !!q && dist(q, h) === 0; return !!q && dist(q, h) <= voiceOf(g, h.side) || g.units.some(t => t !== h && !t.dead && !t.left && !t.run && !t.moved && t.foe < 0 && t.side === h.side && typeOf(t).horse && t.x >= 0 && dist(t, h) > 0 && dist(t, h) <= 3); };
 
 // ---------- one turn ----------
@@ -303,7 +307,10 @@ function resolve(g, plans, log) {
     // fear runs through the regiments beside it, courage through the one that beat it
     if (!real(g)) return; for (const t of g.units) if (!t.dead && t.side === u.side && t.x >= 0 && dist(t, u) <= 1 && t.coh > 0) { t.coh = Math.max(0, t.coh - (deep(g, t) ? 1 : 2)); say({ e: 'panic', u: t.id, coh: t.coh }); } if (won && !won.dead && won.coh < typeOf(won).coh) { won.coh++; say1('rally', won); }
     if (g.gen[u.side] === u.id) { g.gen[u.side] = -1; say({ e: 'fall', u: u.id, side: u.side }); for (const t of g.units) if (!t.dead && t.side === u.side && t.coh > 0) { t.coh--; say({ e: 'panic', u: t.id, coh: t.coh, all: 1 }); } } };
-  const hurt = (u, d) => { if (u.dead || d <= 0) return; u.spent = true; const c = Math.min(u.coh, d); u.coh -= c; u.hp -= d - c; if (u.coh === 0 && u.hp > 0 && typeOf(u).has.stubborn && !u.stood) { u.stood = true; u.coh = 2; say1('stand', u); } say({ e: 'hurt', u: u.id, d, hp: Math.max(0, u.hp), coh: u.coh }); if (u.hp <= 0) kill(u); };
+  const hurt = (u, d) => { if (u.dead || d <= 0) return; u.spent = true; const c = Math.min(u.coh, d), T = typeOf(u); u.coh -= c; u.hp -= d - c;
+    // a regiment that has lost two thirds of its men is finished, but it leaves the field: only one that is ridden down or shut in dies to the last man
+    if (real(g) && !T.gun && u.x >= 0 && u.coh === 0 && u.hp * 3 <= T.hp) { if (u.hp <= 0 && !(u.run && g.units.some(t => !t.dead && !t.run && t.side !== u.side && typeOf(t).horse && t.x >= 0 && dist(t, u) <= 1)) && !(u.foe >= 0 && 'VEB'.includes(land(u.x, u.y))) && away(g, u, 1).length > 1) u.hp = 1; if (u.hp > 0 && !u.done) { u.done = true; say1('done', u); if (g.gen[u.side] === u.id) { const q = g.units.filter(t => !t.dead && !t.done && !t.run && t.side === u.side && t.x >= 0).sort((a, b) => dist(a, u) - dist(b, u) || a.id - b.id)[0]; if (q) { g.gen[u.side] = q.id; say1('lead', q); } } } }
+    if (u.coh === 0 && u.hp > 0 && !u.done && T.has.stubborn && !u.stood) { u.stood = true; u.coh = 2; say1('stand', u); } say({ e: 'hurt', u: u.id, d, hp: Math.max(0, u.hp), coh: u.coh }); if (u.hp <= 0) kill(u); };
   const shoot = (u, t, hold) => { const d = shotDamage(g, u, t, hold), gun = typeOf(u).gun; if (real(g)) u.shot = true; say({ e: 'shot', u: u.id, t: t.id, x: t.x, y: t.y, d, gun, hold }); return () => { if (gun) { t.supp = true; t.shook = g.turn; t.hold = false; const k = t.y * W + t.x; if ('VE'.includes(land(t.x, t.y))) { const h = townHp(g, t.x, t.y); if (h > 0) { g.town[k] = h - 1; say({ e: 'town', x: t.x, y: t.y, hp: h - 1 }); } } } const b = real(g) && gun && !typeOf(u).has.lob && dist(u, t) > 1 && g.sky !== 'rain' && !(land(t.x, t.y) === 'H' && land(u.x, u.y) !== 'H') ? behind(g, t) : null; hurt(t, d); if (b && !b.dead && b.coh > 0) hurt(b, 1); }; }; // round shot goes on into the men behind
   const watch = u => { for (const o of g.units) if (o.hold && !o.dead && o.side !== u.side && !u.dead && canShootAt(g, o, u.x, u.y)) { o.hold = false; shoot(o, u, true)(); } }; // regiments holding fire shoot at what comes into view
   let salt = 0; for (const u of g.units) salt = Math.imul(salt ^ (u.dead ? 0 : u.hp * 8 + u.coh + 1), 0x5bd1e995) + u.id | 0; // which side comes first where it cannot be at once: no pattern, but the same on both devices
@@ -347,6 +354,7 @@ function resolve(g, plans, log) {
     for (const b of blows) { const [u, t, d] = b, two = back2(b); if (b.done || u.dead) continue; const ox = u.x, oy = u.y, f = toward(u, Math.sign(t.x - u.x) + u.x, Math.sign(t.y - u.y) + u.y); u.used = u.spent = true; u.moved = true; u.hot += typeOf(u).horse ? 2 : 1;
       if (dist(u, t) === 2 && at(g, u.x + FACE[f][0], u.y + FACE[f][1])) { say1('stuck', u); continue; }
       if (d === 0) { if (dist(u, t) === 2) { lift(g, u); drop(g, u, u.x + FACE[f][0], u.y + FACE[f][1]); } say({ e: 'charge', u: u.id, t: t.id, p: [[ox, oy], [u.x, u.y]], x: t.x, y: t.y, d }); hurt(u, b[3]); continue; }
+      const n = two ? 0 : nerve(g, u, t, d); if (n) { const X = t.x, Y = t.y, b = behind(g, t), p = n > 0 ? away(g, t, 1) : null, near_ = dist(u, t) === 2 ? [ox + FACE[f][0], oy + FACE[f][1]] : [ox, oy], to = n > 0 && !b ? [X, Y] : near_; u.f = f; say({ e: 'charge', u: u.id, t: t.id, p: [[ox, oy], to], x: X, y: Y, d, nerve: n, f: t.f }); hurt(t, d); if (n < 0) hurt(u, 1); else if (!t.dead) { lift(g, t); drop(g, t, ...p[1]); say({ e: 'retreat', u: t.id, x: t.x, y: t.y, back: t.back, nerve: 1 }); if (b) say1('up', b); } if (u.dead) continue; const go = who(g, ...to, 1 - u.side) || !room(g, u, ...to) ? near_ : to; if (go[0] !== ox || go[1] !== oy) { lift(g, u); drop(g, u, ...go); } continue; }
       if (!room(g, u, t.x, t.y)) { say1('stuck', u); continue; } u.f = f; lift(g, u); drop(g, u, t.x, t.y); say({ e: 'charge', u: u.id, t: t.id, p: [[ox, oy], [u.x, u.y]], x: t.x, y: t.y, d, eng: engaged(g, u), back: u.back, f: t.f }); if (two) { two.done = true; t.used = true; } hurt(t, d); if (two) hurt(u, two[2]); }
   }
   // regiments still holding fire shoot at the nearest enemy in view
@@ -357,10 +365,10 @@ function resolve(g, plans, log) {
   if (real(g)) for (let k = 0; k < W * H; k++) { if (g.att[k] < 0 || g.front[k] < 0) continue; const a = g.units[g.front[k]], b = g.units[g.att[k]], x = k % W, y = k / W | 0; if (a.coh === 0 && b.coh === 0) { const w = a.hp >= b.hp ? a : b; w.coh = 1; say1('rally', w); continue; } if (!a.coh || !b.coh || a.coh === b.coh || 'VEB'.includes(land(x, y))) continue; const lose = a.coh < b.coh ? a : b, l = [lose, behind(g, lose)].filter(Boolean); for (const u of l) { const f = away(g, u, typeOf(u).gun ? 0 : typeOf(u).n === 'ot' && typeOf(u).horse ? 2 : 1); if (f.length < 2) { hurt(u, 1); continue; } lift(g, u); drop(g, u, ...f[f.length - 1]); if (!u.back) u.f = toward(u, x, y); say1('retreat', u); } if (!lose.dead && !(typeOf(lose).n === 'ot' && typeOf(lose).horse)) hurt(lose, 1); { const h = lose === a ? b : a; if (typeOf(h).horse && !h.dead && !lose.dead && !h.back && !rallies(g, h)) { h.tire = 3; h.hot = 0; say({ e: 'chase', u: h.id, p: [[x, y], [x, y]], x, y, f: h.f }); hurt(lose, typeOf(h).has.wild ? 2 : 1); } } }
   // breakable troops melt, everyone else rallies
   const idle = g.units.filter(t => !t.dead && !t.left && !t.run && !t.spent && !t.shot && !typeOf(t).gun && t.x >= 0); // fresh regiments: their neighbours take heart from them
-  say({ e: 'step', i: -3 }); for (const u of g.units) { if (u.dead || u.left) continue; const T = typeOf(u), full = cohOf(u); if (u.coh === 0 && T.has.breaks) { hurt(u, 1); if (u.dead) continue; } const was = u.coh; if (!engaged(g, u) && !near(g, u.x, u.y, u.side)) u.coh = Math.min(full, u.coh + (u.supp ? real(g) ? 0 : 1 : u.run ? (q => q && dist(q, u) <= voiceOf(g, u.side) ? 3 : 1)(genOf(g, u.side)) : real(g) ? T.has.disorg ? 1 : 2 : T.has.disorg ? Math.ceil(T.coh / 2) : T.coh)); { const q = genOf(g, u.side); if (q && u.coh === was && u.coh < full && dist(q, u) <= voiceOf(g, u.side) && !engaged(g, u)) u.coh++; if (real(g) && u.coh === was && u.coh > 0 && u.coh < full && !engaged(g, u) && idle.some(t => t !== u && t.side === u.side && dist(t, u) <= 1)) u.coh++; if (u.coh === was && u.coh < full && taught(g, u, 'sergeants') && !engaged(g, u)) u.coh++; } if (u.coh !== was) say1('rally', u); }
+  say({ e: 'step', i: -3 }); for (const u of g.units) { if (u.dead || u.left) continue; const T = typeOf(u), full = cohOf(u); if (u.done) { u.coh = 0; continue; } if (u.coh === 0 && T.has.breaks) { hurt(u, 1); if (u.dead) continue; } const was = u.coh; if (real(g) && u.run && !shelter(g, u)) continue; if (!engaged(g, u) && !near(g, u.x, u.y, u.side)) u.coh = Math.min(full, u.coh + (u.supp ? real(g) ? 0 : 1 : u.run ? (q => q && dist(q, u) <= voiceOf(g, u.side) ? 3 : 1)(genOf(g, u.side)) : real(g) ? T.has.disorg ? 1 : 2 : T.has.disorg ? Math.ceil(T.coh / 2) : T.coh)); { const q = genOf(g, u.side); if (q && u.coh === was && u.coh < full && dist(q, u) <= voiceOf(g, u.side) && !engaged(g, u)) u.coh++; if (real(g) && u.coh === was && u.coh > 0 && u.coh < full && !engaged(g, u) && idle.some(t => t !== u && t.side === u.side && dist(t, u) <= 1)) u.coh++; if (u.coh === was && u.coh < full && taught(g, u, 'sergeants') && !engaged(g, u)) u.coh++; } if (u.coh !== was) say1('rally', u); }
   // men without heart do not die where they stand: they run, and take no orders until they have found it again
   if (real(g)) { if (g.flee >= 0) for (const u of g.units) if (u.side === g.flee && !u.dead && u.x >= 0) { if (u.y === (u.side ? 0 : H - 1) && u.foe < 0) { lift(g, u); say({ e: 'leave', u: u.id, x: u.x, y: u.y }); u.x = u.y = -1; u.left = u.back = true; u.run = u.hold = false; if (u.coh < 1) u.coh = 1; } else if (u.coh <= 1 || u.hp * 2 <= typeOf(u).hp) u.coh = 0; }
-    const gone = [], after = []; for (const u of g.units) { if (u.dead || u.x < 0) continue; if (u.coh > 0) { u.run = false; continue; } const first = !u.run, chased = u.foe >= 0 || near(g, u.x, u.y, u.side); if (first) u.scar = Math.min(2, (u.scar || 0) + 1); u.run = true; u.hold = false; const by = u.foe >= 0 ? g.units[u.foe] : null; if (chased) hurt(u, 1); if (u.dead) continue; if (first) gone.push(u); const p = away(g, u, typeOf(u).gun ? 0 : 2); if (p.length > 1) { if (by && typeOf(by).horse) after.push([by, u, p]); lift(g, u); drop(g, u, ...p[p.length - 1]); if (!u.back) u.f = u.side ? 0 : 4; } if (first || p.length > 1) say({ e: 'rout', u: u.id, p, f: u.f, x: u.x, y: u.y, back: u.back, eng: engaged(g, u), first }); }
+    const gone = [], after = []; for (const u of g.units) { if (u.dead || u.x < 0) continue; if (u.done && u.run && u.foe < 0 && u.y === (u.side ? 0 : H - 1)) { lift(g, u); say({ e: 'leave', u: u.id, x: u.x, y: u.y, done: 1 }); u.x = u.y = -1; u.left = u.back = true; u.run = false; u.coh = 1; continue; } if (u.coh > 0) { u.run = false; continue; } const first = !u.run, chased = u.foe >= 0 || near(g, u.x, u.y, u.side); if (first) u.scar = u.scar == null && typeOf(u).n === 'ot' && typeOf(u).horse ? 0 : Math.min(2, (u.scar || 0) + 1); u.run = true; u.hold = false; const by = u.foe >= 0 ? g.units[u.foe] : null; if (chased) hurt(u, 1); if (u.dead) continue; if (first) gone.push(u); const p = away(g, u, typeOf(u).gun ? 0 : 2); if (p.length > 1) { if (by && typeOf(by).horse) after.push([by, u, p]); lift(g, u); drop(g, u, ...p[p.length - 1]); if (!u.back) u.f = u.side ? 0 : 4; } if (first || p.length > 1) say({ e: 'rout', u: u.id, p, f: u.f, x: u.x, y: u.y, back: u.back, eng: engaged(g, u), first }); }
     // horses that have broken somebody ride on after him until they are blown, unless the general is near enough to call them back
     for (const [h, u, p] of after) { if (h.dead || h.run || h.foe >= 0 || h.back) continue; const wild = typeOf(h).has.wild; if (rallies(g, h)) continue; const from = [h.x, h.y], [X, Y] = p[1]; if (p.length < 3 || g.front[Y * W + X] >= 0 || !mayEnter(g, h, X, Y)) continue; const b = behind(g, h); lift(g, h); drop(g, h, X, Y); if (b) say1('up', b); h.f = toward(h, ...p[2]); h.tire = 3; h.hot = 0; say({ e: 'chase', u: h.id, p: [from, [X, Y]], x: X, y: Y, f: h.f }); if (!u.dead) hurt(u, wild ? 2 : 1); }
     for (const u of gone) for (const t of g.units) if (!t.dead && !t.run && t.side === u.side && t.x >= 0 && dist(t, u) <= 1 && t.coh > 1 && !deep(g, t)) { t.coh--; say({ e: 'panic', u: t.id, coh: t.coh }); } }
@@ -372,7 +380,7 @@ function resolve(g, plans, log) {
   for (const u of g.units) { u.dig = u.moved || u.foe >= 0 || u.run || ['march', 'limb', 'col'].includes(u.form) ? 0 : (u.dig || 0) + 1; u.mv = u.sh = u.went = 0; u.moved = false; if (u.bog) u.bog--; if (u.foe >= 0 || u.back || !FORMS[u.form].shot) u.hold = false; }
   return g;
 }
-function lossOf(g, s) { let v = 0; for (const u of g.units) if (u.side === s) { const t = typeOf(u); v += t.cost * (1 - Math.max(0, u.hp) / t.hp * (u.run ? .5 : 1)); } return v / (g.worth[s] || 1); }
+function lossOf(g, s) { let v = 0; for (const u of g.units) if (u.side === s) { const t = typeOf(u); v += u.done ? t.cost : t.cost * (1 - Math.max(0, u.hp) / t.hp * (u.run ? .5 : 1)); } return v / (g.worth[s] || 1); }
 // what the board looks like once your own orders are carried out and the enemy stands still: used while planning
 function ahead(g, o) { for (const id of o.us) { const u = g.units[id]; if (u.dead) return; }
   if (o.k === 'move') { const [bx, by] = o.from; const rel = o.path.map(([x, y]) => [x - bx, y - by]), l = o.us.map(id => g.units[id]), [vx, vy] = rel[0]; l.sort((a, b) => (b.x * vx + b.y * vy) - (a.x * vx + a.y * vy)); for (const u of l) { const m = o.pair ? mateOf(g, u) : null; u.mv++; if (m) m.mv++; let to = null, X = u.x, Y = u.y, px = X, py = Y, n = 0; const out = engaged(g, u); for (const [a, b] of rel) { const x = X + a, y = Y + b; if (x !== px && y !== py && pinched(g, u, px, py, x, y)) break; const foe = who(g, x, y, 1 - u.side); if (!mayEnter(g, u, x, y) || foe && !who(g, x, y, u.side) || m && (!mayEnter(g, m, x, y) || who(g, x, y, u.side))) break; n++; px = x; py = y; if (room(g, u, x, y)) to = [x, y, n]; if (foe || stops(u, x, y) || m && stops(m, x, y)) break; } if (to) { if (m) lift(g, m); lift(g, u); drop(g, u, to[0], to[1]); if (m) drop(g, m, to[0], to[1]); u.moved = true; if (!out && stops(u, to[0], to[1])) u.bog = BOG; if (m && stops(m, to[0], to[1])) m.bog = BOG; } const cost = to ? pathCost(u, [X, Y], rel.slice(0, to[2]).map(([a, b]) => [X + a, Y + b])) : 0; u.went += cost; if (m) m.went += cost; u.hold = false; if (!engaged(g, u) && o.f != null) { u.f = swing(u, cost, o.f); const b = !u.back && behind(g, u); if (b) b.f = u.f; } } }
@@ -381,5 +389,5 @@ function ahead(g, o) { for (const id of o.us) { const u = g.units[id]; if (u.dea
   else if (o.k === 'lead') g.gen[g.units[o.us[0]].side] = o.us[0];
   else for (const id of o.us) { g.units[id].sh++; g.units[id].hold = o.k === 'hold'; }
   return g; }
-const RULES = { rallies, YIELD, CHASE, cohOf, UPS, plain, upsOf, TIRED, VOICE, RIDE, FAR, SKY, FOG, SKILLS, POINTS, skillsOf, spentOn, trained, taught, breakOf, voiceOf, sideOf, real, seat, genOf, capOf, canLead, free0, DIR, FACE, opposite, ALL8, CAP, get GOAL() { return goalOf(); }, get LAST() { return lastOf(); }, BREAK, NATIONS, TRAITS, TYPES, FORMS, LAND, MAP, MAPS, use, allows, get W() { return W; }, get H() { return H; }, sized, MOST, newGame, place, typeOf, clone, at, behind, land, townHp, cover, dist, rangeTo, inArc, canShootAt, clear, flank, shotDamage, canCharge, chargeDamage, meleeDamage, speedOf, reach, near, engaged, who, room, clashDamage, fix, lift, drop, trade, mateOf, canAim, swing, pathCost, pinched, tilesLeft, nimble, free, mayEnter, stops, most, canMan, canFire, lateForms, screened, dug, firm, away, costOf, brigade, formsOf, firstForm, resolve, lossOf, ahead, on };
+const RULES = { NERVE, nerve, shelter, rallies, YIELD, CHASE, cohOf, UPS, plain, upsOf, TIRED, VOICE, RIDE, FAR, SKY, FOG, SKILLS, POINTS, skillsOf, spentOn, trained, taught, breakOf, voiceOf, sideOf, real, seat, genOf, capOf, canLead, free0, DIR, FACE, opposite, ALL8, CAP, get GOAL() { return goalOf(); }, get LAST() { return lastOf(); }, BREAK, NATIONS, TRAITS, TYPES, FORMS, LAND, MAP, MAPS, use, allows, get W() { return W; }, get H() { return H; }, sized, MOST, newGame, place, typeOf, clone, at, behind, land, townHp, cover, dist, rangeTo, inArc, canShootAt, clear, flank, shotDamage, canCharge, chargeDamage, meleeDamage, speedOf, reach, near, engaged, who, room, clashDamage, fix, lift, drop, trade, mateOf, canAim, swing, pathCost, pinched, tilesLeft, nimble, free, mayEnter, stops, most, canMan, canFire, lateForms, screened, dug, firm, away, costOf, brigade, formsOf, firstForm, resolve, lossOf, ahead, on };
 if (typeof module !== 'undefined') module.exports = RULES;

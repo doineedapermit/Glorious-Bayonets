@@ -4,7 +4,7 @@ const S = typeof module !== 'undefined' ? require('./sim.js') : RULES, { DIR, FO
 let W, H; S.sized(() => { W = S.W; H = S.H; });
 const MOOD = { fr: { push: 1.15, col: 1 }, gb: { push: .8, col: 0 }, ru: { push: 1, col: 0 }, ot: { push: 1.6, col: 1 } };
 const rnd = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-const worth = u => { const t = S.typeOf(u); return t.cost / 100; };
+const worth = u => { const t = S.typeOf(u); return t.cost / 100 * (u.done ? .12 : 1); };
 // how much a blow of d hurts: cohesion counts for less than lives
 function pain(t, d) { if (d <= 0) return 0; const c = min(t.coh, d), h = min(t.hp, d - c), T = S.typeOf(t); return worth(t) * (c * .55 * (t.coh - c <= 0 ? 1.35 : 1) + h * 1.15 + (h >= t.hp ? 1.6 : 0)) * (T.gun ? 1.25 : 1); }
 // how much longer the way to a flag is than it looks, for troops of this kind: round the river, over the bridge
