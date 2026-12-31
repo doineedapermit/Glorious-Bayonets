@@ -1,0 +1,15 @@
+{
+  "maker": "doineedapermit",
+  "title": "Glorious Bayonets",
+  "summary": "Give your orders in secret, then both armies move at once. Turn-based battles from 1805 to 1815.",
+  "entry": "index.html",
+  "thumbnail": "thumb.jpg",
+  "tags": [
+    "strategy",
+    "multiplayer"
+  ],
+  "size": [
+    1000,
+    700
+  ]
+}
