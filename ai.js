@@ -4,7 +4,7 @@ const S = typeof module !== 'undefined' ? require('./sim.js') : RULES, { DIR, FO
 let W, H; S.sized(() => { W = S.W; H = S.H; });
 const MOOD = { fr: { push: 1.15, col: 1 }, gb: { push: .8, col: 0 }, ru: { push: 1, col: 0 }, ot: { push: 1.6, col: 1 } };
 const rnd = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-const worth = u => { const t = S.typeOf(u); return t.cost / 100; };
+const worth = u => { const t = S.typeOf(u); return t.cost / 100 * (u.done ? .12 : 1); };
 // how much a blow of d hurts: cohesion counts for less than lives
 function pain(t, d) { if (d <= 0) return 0; const c = min(t.coh, d), h = min(t.hp, d - c), T = S.typeOf(t); return worth(t) * (c * .55 * (t.coh - c <= 0 ? 1.35 : 1) + h * 1.15 + (h >= t.hp ? 1.6 : 0)) * (T.gun ? 1.25 : 1); }
 // how much longer the way to a flag is than it looks, for troops of this kind: round the river, over the bridge
@@ -30,6 +30,8 @@ function spot(c, u, x, y, f, form) {
   let pull = 0; for (const q of goals) { const d = max(abs(q.x - x), abs(q.y - y)) + .25 * (abs(q.x - x) + abs(q.y - y)) + min(W + 1, detour(u, q.i, x, y)); const w = q.w * (T.gun ? .45 : T.horse ? .7 : 1) * (1 + (MAP.lane || 0) * max(0, 1 - abs(g0x(c, u) - q.x) / 5)); pull = max(pull, w * (1 - d / (W + 1))); if (d === 0 && !T.gun && !res) v += q.v * (q.own ? .8 : 1.5); } v += pull * wu * 2.6;
   if (T.gun) { v += S.land(x, y) === 'H' ? .9 : 0; if (close <= 2) v -= 1.6; const w = c.mid; v += -.06 * max(0, abs(x - w[0]) + abs(y - w[1]) - 4); if (form === 'limb') v -= close <= 5 ? 1.5 : 0; }
   else { v += cov * .22 + (S.land(x, y) === 'H' && !T.horse ? .3 : 0) - ('SF'.includes(S.land(x, y)) ? .5 : 0); }
+  if (c.home >= 0) v = v * .4 - abs(y - c.home) * .6 * (hurtOf(u) + .5) + (y === c.home ? .8 : 0); // beaten: get away what can be saved, and cover it
+  if (!T.gun && c.lanes.size) v -= (c.lanes.get(y * W + x) || 0) * .5;
   // stay together, and close in
   let mates = 0; for (const [a, b] of DIR) { const t = S.at(g, x + a, y + b); if (t && t.side === u.side && t.id !== u.id) mates++; } v += min(2, mates) * .09 * (T.foot ? 1 : .4); v -= max(0, close - (c.fear < .6 ? 1 : 2)) * .12 * mood.push * wu; if (res) v -= .12;
   // the right shape for the distance
@@ -38,10 +40,11 @@ function spot(c, u, x, y, f, form) {
   if (T.cls === 'heavy' && form === 'ech') v -= .3; const hurt = 1 - u.hp / T.hp; if (hurt > .5 && !T.horse) v -= max(0, 4 - close) * .22 * wu;
   [u.x, u.y, u.f, u.form] = was; return v; }
 function plan(g0, side, o = {}) {
-  const g = S.clone(g0), mine = g.units.filter(u => u.side === side && !u.dead), foes = g.units.filter(u => u.side !== side && !u.dead && !u.back); if (!mine.length || !foes.length) return [];
+  const g = S.clone(g0), mine = g.units.filter(u => u.side === side && !u.dead && u.x >= 0), foes = g.units.filter(u => u.side !== side && !u.dead && !u.back && u.x >= 0); if (!mine.length || !foes.length) return [];
   const nat = S.typeOf(mine[0]).n, mood = { ...(MOOD[nat]) }, R = rnd((o.seed || 1) * 97 + g.turn * 13 + side), level = o.level == null ? 1 : o.level; mood.push *= .92 + R() * .16; if (o.push) mood.push *= o.push; const behind = g.score[1 - side] - g.score[side], poor = g.own.reduce((n, s, i) => n + (s === side ? -1 : 1) * MAP.goals[i].v, 0), fear = max(.12, min(1, 1.05 - g.turn * .045 - max(0, behind) * .05 - max(0, poor) * .08));
   const goals = MAP.goals.map((q, i) => ({ ...q, i, own: g.own[i] === side, w: g.own[i] === side ? q.v * .5 + .1 : q.v * .75 + .6 })), mid = [0, 0]; for (const u of mine) { mid[0] += u.x / mine.length; mid[1] += u.y / mine.length; }
-  const c = { x0: g0.units.map(u => u.x), g, foes, mood, goals, mid, side, fear }, orders = []; let left = S.capOf(g, side) - (level < .5 ? 5 : level < 1 ? 2 : 0); const best = new Map(), noise = level < .5 ? 1.1 : level < 1 ? .4 : .06, dirty = new Set(mine.map(u => u.id));
+  const lanes = new Map(); if (S.real(g)) for (const u of mine) if (S.typeOf(u).gun && u.form !== 'limb' && !S.typeOf(u).has.lob && S.land(u.x, u.y) !== 'H') { let b = null; for (const t of foes) if (S.canShootAt(g, u, t.x, t.y)) { const v = pain(t, S.shotDamage(g, u, t)); if (!b || v > b[0]) b = [v, t]; } if (b) { const n = S.dist(u, b[1]); for (let i = 1; i < n; i++) lanes.set(Math.round(u.y + (b[1].y - u.y) * i / n) * W + Math.round(u.x + (b[1].x - u.x) * i / n), b[0]); } } // where our own guns shoot, nobody walks
+  const c = { lanes, home: g.flee === side ? side ? 0 : H - 1 : -1, x0: g0.units.map(u => u.x), g, foes, mood, goals, mid, side, fear }, orders = []; let left = S.capOf(g, side) - (level < .5 ? 5 : level < 1 ? 2 : 0); const best = new Map(), noise = level < .5 ? 1.1 : level < 1 ? .4 : .06, dirty = new Set(mine.map(u => u.id));
   // the general: near the middle of his men, out of reach of the enemy
   { const q = S.genOf(g, side), bad = u => { let v = 0, n = 0; for (const t of mine) { v += max(0, S.dist(t, u) - 2); n++; } v /= n; for (const e of foes) { const d = S.dist(e, u); if (d <= 1) v += u.back ? 1.2 : 2; else if (d <= 2) v += .6; else if (d <= 3) v += .2; } return v + (u.foe >= 0 ? 2 : 0) + hurtOf(u) * 3 + (S.typeOf(u).horse ? .4 : 0); }; if (q) { let b = q, v = bad(q) - 1; for (const u of mine) if (S.canLead(g, u)) { const w = bad(u); if (w < v) { v = w; b = u; } } if (b !== q) { orders.push({ k: 'lead', us: [b.id] }); left--; g.gen[side] = b.id; } } }
   const attack = u => { let b = null; if (S.canFire(u) && u.foe < 0) { const T = S.typeOf(u); for (const t of foes) { if (t.hp <= 0 || t.back) continue;
@@ -49,7 +52,7 @@ function plan(g0, side, o = {}) {
       if (S.canCharge(g, u, t)) { const d = S.chargeDamage(g, u, t); if (!d) continue; const we = { ...u }, B = S.behind(g, u), mineHit = 1 + (T.has.melee ? 1 : 0) + (B ? 1 : 0) + (T.horse && (t.form === 'open' || S.typeOf(t).gun) ? 1 : 0), tb = S.behind(g, t), his = 1 + (S.typeOf(t).has.melee ? 1 : 0) + (tb ? 1 : 0); let v = pain(t, d + mineHit) * 1.02 - pain(we, his) * .8; if (t.coh + t.hp - d - mineHit > u.coh + u.hp + 1) v -= .8; if (S.typeOf(t).gun) v += .8; v *= .8 + mood.push * .25; const free = T.has.elan && !u.used && u.form === 'col'; if (free) v += .3; v += (1 - fear) * .7; if (v > .2 && (!b || v > b.v)) b = { v, o: { k: 'charge', us: [u.id], ts: [t.id], free } }; } }
       if (!b && !u.hold && FORMS[u.form].shot && !(T.gun && u.mv)) { let n = 0; for (const t of foes) { const d = S.dist(u, t), r = S.rangeTo(u, t.x, t.y); if (d <= r + 2 && t.hp > 0) n++; } if (n) b = { v: .3 + min(3, n) * .1, o: { k: 'hold', us: [u.id] } }; } }
     return b; };
-  const maneuver = u => { if (!S.canMan(u)) return null; const T = S.typeOf(u); if (u.foe >= 0) { if (u.back) return null; const b = S.behind(g, u); if (b && u.coh <= 1 && b.hp + b.coh > u.hp + u.coh + 2) return { v: 1.1 * worth(u), o: { k: 'swap', us: [u.id] } };
+  const maneuver = u => { const T = S.typeOf(u); if (!S.canMan(u)) { let b = null; const now = place(c, u, u.x, u.y, u.f, u.form); for (const form of S.lateForms(g, u)) { const v = place(c, u, u.x, u.y, u.f, form) - now; if (v > .3 && (!b || v > b.v)) b = { v, o: { k: 'form', us: [u.id], form, f: u.f } }; } return b; } if (u.foe >= 0) { if (u.back) return null; const b = S.behind(g, u); if (b && u.coh <= 1 && b.hp + b.coh > u.hp + u.coh + 2) return { v: 1.1 * worth(u), o: { k: 'swap', us: [u.id] } };
       const t = g.units[u.foe], his = S.meleeDamage(g, t), my = S.meleeDamage(g, u), mineLasts = (u.coh + u.hp) / his, hisLasts = (t.coh + t.hp) / my; if (mineLasts >= hisLasts - 1 || u.coh > 1 || u.coh === 0 && u.hp <= 1) return null; let out = null; // losing: step back before the men are gone
       for (const [k, path] of S.reach(g, u)) { const v = place(c, u, k % W, k / W | 0, u.f, u.form); if (!out || v > out.w) out = { w: v, v: (.35 + c.fear * .5) * worth(u), o: { k: 'move', us: [u.id], from: [u.x, u.y], path, f: u.f } }; } return out; }
     const now = place(c, u, u.x, u.y, u.f, u.form); let b = null; const tryIt = (v, o2) => { v += (R() - .5) * noise * .3 - .05; if (!b || v > b.v) b = { v, o: o2 }; };
@@ -71,10 +74,10 @@ function plan(g0, side, o = {}) {
   return orders; }
 // ready-made armies, in the way each nation likes to fight
 const MIX = {
-  fr: [['frLine', 6], ['frLeg', 2], ['frGun', 1.5], ['frGren', 1], ['frPol', .8], ['frHow', .5], ['frHorse', .6], ['frCuir', .8], ['frDrag', .7], ['frHus', .5], ['frVolt', 1.4], ['frLancer', .6], ['frGuard', .8]],
-  gb: [['gbLine', 5], ['gbPort', 2], ['gbLight', 1.4], ['gbGun', 1], ['gbBrun', .9], ['gbKgl', .8], ['gbRock', .4], ['gbHorse', .6], ['gbRifle', 1.4], ['gbGreys', .7], ['gbDrag', .8], ['gbHigh', 1], ['gbGuard', .7]],
-  ru: [['ruLine', 6], ['ruJag', 1.6], ['ruGun', 2.2], ['ruGuard', .6], ['ruUhl', .9], ['ruUni', .5], ['ruHorse', .7], ['ruCuir', .7], ['ruDrag', .7], ['ruHus', .6], ['ruMil', 1.6], ['ruCos', 1], ['ruGren', .9]],
-  ot: [['otJan', 4], ['otNiz', 3], ['otArn', 1.6], ['otDeli', 2], ['otTat', 1.4], ['otMam', .7], ['otSip', 1], ['otIrr', 3], ['otGun', 1], ['otBost', .8], ['otBos', 1], ['otHum', .4], ['otHorse', .5]],
+  fr: [['frLine', 6], ['frLeg', 2], ['frGun', .7], ['frSix', 1.1], ['frGren', 1], ['frPol', .8], ['frHow', .5], ['frHorse', .6], ['frCuir', .8], ['frDrag', .7], ['frHus', .5], ['frVolt', 1.4], ['frLancer', .6], ['frGuard', .8]],
+  gb: [['gbLine', 5], ['gbPort', 1.5], ['gbCac', .9], ['gbLight', 1.4], ['gbGun', 1], ['gbBrun', .9], ['gbKgl', .8], ['gbRock', .4], ['gbHorse', .6], ['gbRifle', 1.4], ['gbGreys', .7], ['gbDrag', .8], ['gbHigh', 1], ['gbGuard', .7]],
+  ru: [['ruLine', 6], ['ruJag', 1.6], ['ruGun', 1.2], ['ruSix', 1.3], ['ruGuard', .6], ['ruUhl', .9], ['ruUni', .5], ['ruHorse', .7], ['ruCuir', .7], ['ruDrag', .7], ['ruHus', .6], ['ruMil', 1.6], ['ruCos', 1], ['ruGren', .9]],
+  ot: [['otJan', 4], ['otNiz', 1.2], ['otSek', 2.4], ['otArn', 1.6], ['otDeli', 2], ['otTat', 1.4], ['otMam', .7], ['otSip', 1], ['otIrr', 3], ['otGun', 1], ['otBost', .8], ['otBos', 1], ['otHum', .4], ['otHorse', .5]],
 };
 // what is left of the points goes into better training and arms
 function arm(l, gold, R) { for (let i = 0; i < 24 && gold > 7; i++) { const n = R() * l.length | 0, w = S.upsOf(l[n]).filter(w => S.UPS[w].cost <= gold); if (l[n].includes('+') || !w.length) continue; const q = w[R() * w.length | 0]; l[n] += '+' + q; gold -= S.UPS[q].cost; } return l; }
