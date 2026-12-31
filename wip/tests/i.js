@@ -1,0 +1,3 @@
+const fs=require('fs');const R='/home/user/paper-towers/';eval(fs.readFileSync(R+'maps.js','utf8')+fs.readFileSync(R+'sim.js','utf8')+`;
+for(const k in TOWERS){const T=TOWERS[k];console.log(k,'|',T.name,'|',T.role,'|',T.cost,'| up',T.lv.map(l=>l.up).join(),'| br',T.br.map(b=>b.name+' '+b.up+' ['+b.ab.map(a=>a.name).join(', ')+']').join(' / '),'| lv1',JSON.stringify(T.lv[0]).slice(0,120))}
+console.log(MAPS.map((m,i)=>[i+1,m.id,m.name,'ch'+m.chapter,'goal'+m.goal,'st'+m.stars,'pads'+m.pads.length,'gold'+m.gold,m.dark?'dark':'',m.gas?'gas':'',JSON.stringify(m.first||m.foes||'')].join(' ')).join('\\n'));console.log(JSON.stringify(MODES),JSON.stringify(DIFFS));console.log(typeof CHAPTERS)`);

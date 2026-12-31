@@ -1,0 +1,3 @@
+const R='/home/user/gb-general/',S=require(R+'sim.js'),AI=require(R+'ai.js'),D=require(R+'duel.js');const c={};
+for(let q=0;q<30;q++){const N=['fr','gb','ru','ot'],a=N[q%4],b=N[(q>>2)%4];let g=S.newGame([AI.army(a,1600,q),AI.army(b,1600,q+3)],[a,b],'velden','fair',[AI.skills(a,q),AI.skills(b,q)]);g.staff=1;while(!g.over){const P=[AI.plan(g,0,{seed:q+g.turn}),AI.plan(D.flip(g),0,{seed:q+7+g.turn})],l=D.legal(g,P[0]);for(const o of P[0])if(!l.some(k=>k.k===o.k&&k.us[0]===o.us[0])){const u=g.units[o.us[0]];const k=[o.k,'turn1:'+(g.turn===1),'n='+P[0].length,'cap'+S.capOf(g,0),'kept'+l.length,'c'+S.costOf(g,o)].join(' ');c[k]=(c[k]||0)+1}g=D.turn(g,...P).g}}
+console.log(Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,12));

@@ -1,0 +1,2 @@
+const S=require('./bal/load.js')();
+for(const m of S.MAPS){let a=[],b=[];m.pads.forEach((p,i)=>{let d=1e9;for(const r of m.paths)for(const q of r.pts)d=Math.min(d,Math.hypot(q.x-p[0],q.y-p[1]));a.push(d);m.pads.forEach((q,j)=>j>i&&b.push(Math.hypot(q[0]-p[0],q[1]-p[1])))});console.log(m.id,'road',Math.round(Math.min(...a)),Math.round(Math.max(...a)),'pad',Math.round(Math.min(...b)),'air',Math.round(m.air.len),'len',m.paths.map(p=>Math.round(p.len)).join())}

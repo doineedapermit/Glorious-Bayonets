@@ -1,0 +1,14 @@
+const S=require('/home/user/glorious-bayonets/sim.js');
+function mk(a,b,na,nb,pos,sky='fair'){const g=S.newGame([a,b],[na,nb],'velden',sky);g.front.fill(-1);g.back.fill(-1);
+ for(const u of g.units){u.x=-1}
+ g.units.forEach((u,i)=>{const p=pos[u.k+u.side];if(!p)throw u.k+u.side;Object.assign(u,{x:p[0],y:p[1],form:p[2],f:p[3]});const k=u.y*S.W+u.x;if(g.front[k]>=0){g.back[k]=u.id;u.back=true}else g.front[k]=u.id});g.gen=[-1,-1];return g}
+const U=(g,k)=>g.units.find(u=>u.k===k);
+const st=g=>g.units.map(u=>`${u.k}:${u.hp}/${u.coh}${u.dead?'X':''}t${u.tire}${u.foe>=0?'M':''}`).join(' ');
+for(const gun of ['frGun','frHorse','frHow']){let g=mk([gun,'frLine'],['ruLine'],'fr','ru',{[gun+0]:[0,9,'mass',0],frLine0:[0,8,'line',0],ruLine1:[0,7,'line',4]});
+ const u=U(g,gun),t=U(g,'ruLine');console.log(gun,'friend adjacent in front, enemy next tile:',S.canShootAt(g,u,t.x,t.y),S.shotDamage(g,u,t)); g.log=[];const L=[];S.resolve(g,[[{k:'fire',us:[u.id],t:t.id,x:t.x,y:t.y}],[]],L);console.log(st(g))}
+{let g=mk(['gbRifle','gbLine'],['ruLine'],'gb','ru',{gbRifle0:[0,9,'open',0],gbLine0:[0,8,'line',0],ruLine1:[0,7,'line',4]});console.log('rifle over friend',S.canShootAt(g,U(g,'gbRifle'),0,7))}
+{let g=mk(['frGun'],['ruLine','ruJag'],'fr','ru',{frGun0:[0,9,'mass',0],ruJag1:[0,8,'open',4],ruLine1:[0,7,'line',4]});console.log('gun vs line behind enemy skirmishers',S.canShootAt(g,U(g,'frGun'),0,7))}
+function charge(att,na,af,def,nb,df,hold){let g=mk([att],[def],na,nb,{[att+0]:[0,8,af,0],[def+1]:[0,7,df,4]});const a=g.units[0],d=g.units[1];d.hold=!!hold;console.log(att,af,'->',def,df,hold?'hold':'');let n=0;S.resolve(g,[[{k:'charge',us:[a.id],ts:[d.id]}],[]]);console.log(' T1',st(g));while(!a.dead&&!d.dead&&a.foe>=0&&n++<20){g.over=null;S.resolve(g,[[],[]]);}console.log(' ends after',n+1,'turns',st(g))}
+charge('frCuir','fr','cline','ruLine','ru','line',1);charge('frHus','fr','cline','ruLine','ru','line',1);charge('frCuir','fr','cline','gbLine','gb','square',1);charge('frLine','fr','col','ruLine','ru','line',1);charge('frLine','fr','col','gbLine','gb','line',1);charge('frHus','fr','cline','ruGun','ru','mass',0);
+function duel(a,na,af,b,nb,bf,d){let g=mk([a],[b],na,nb,{[a+0]:[0,9,af,0],[b+1]:[0,9-d,bf,4]});const p=g.units[0],q=g.units[1];let o='';for(let i=0;i<14&&!p.dead&&!q.dead;i++){g.over=null;S.resolve(g,[[{k:'fire',us:[0],t:1,x:q.x,y:q.y}],S.FORMS[bf].shot&&S.typeOf(q).range>=d?[{k:'fire',us:[1],t:0,x:p.x,y:p.y}]:[]]);o+=` ${p.hp}/${p.coh}-${q.hp}/${q.coh}`}console.log(a,af,b,bf,'d'+d,o)}
+duel('frLine','fr','line','ruLine','ru','line',1);duel('gbLine','gb','line','frLine','fr','col',1);duel('frGun','fr','mass','ruLine','ru','line',5);duel('frGun','fr','mass','ruLine','ru','col',3);duel('frGun','fr','mass','ruLine','ru','line',3);duel('frGun','fr','mass','ruLine','ru','line',1);duel('frGun','fr','mass','ruGun','ru','mass',3);

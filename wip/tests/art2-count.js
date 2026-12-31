@@ -1,0 +1,6 @@
+// triangles per part, without a browser
+const fs=require('fs'),vm=require('vm'),R='/home/user/gb-art/';global.window=global;global.self=global;global.document={createElementNS:()=>({}),createElement:()=>({getContext:()=>null})};
+vm.runInThisContext(fs.readFileSync(R+'lib/three.js','utf8'));for(const f of['kit','shade','men','fx','skies','grow','troops'])vm.runInThisContext(fs.readFileSync(R+'art/'+f+'.js','utf8'));
+const A=ART,lo=+(process.argv[2]||2);const cnt=(fn)=>{const pr=A.Kit.prototype;const o={};let cur='none',last=0,self;pr.part=function(n){o[cur]=(o[cur]||0)+this.i.length/3-last;last=this.i.length/3;cur=n};const k=fn();o[cur]=(o[cur]||0)+k.i.length/3-last;delete pr.part;return[k.i.length/3,JSON.stringify(o).replace(/"/g,'')]};
+const full=process.argv[3];for(const k in A.LOOK){const r=cnt(()=>A.soldier(A.LOOK[k],lo));console.log(k,r[0],full?r[1]:'')}for(const k in A.RIDER){const r=cnt(()=>A.soldier(A.RIDER[k][0],lo)),h=cnt(()=>A.horseKit(A.RIDER[k][1],lo));console.log(k,r[0],h[0],full?h[1]:'')}
+for(const n of ['fr','gb','ru','ot',...Object.keys(A.PIECE)])console.log('gun',n,cnt(()=>A.cannon(n,lo))[0],cnt(()=>A.limber(n,lo))[0]);for(const n in A.GUNNER)console.log('crew',n,cnt(()=>A.soldier(A.GUNNER[n],lo))[0]);

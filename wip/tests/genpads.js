@@ -1,0 +1,5 @@
+const fs=require('fs'),F='/home/user/paper-towers/sim.js';let s=fs.readFileSync(F,'utf8');const S=require('./bal/load.js')();let out='';
+S.MAPS.slice(5).forEach((m,k)=>{const pts=m.paths.flatMap(r=>r.pts),c=[];for(let x=50;x<=910;x+=10)for(let y=60;y<=490;y+=10){let d=1e9;for(const q of pts)d=Math.min(d,Math.hypot(q.x-x,q.y-y));if(d<56||d>85)continue;if(Math.abs(x-m.hq[0])<108&&y>m.hq[1]-140&&y<m.hq[1]+66)continue;let v=0;for(const q of pts)if(Math.hypot(q.x-x,q.y-y)<130)v++;c.push({x,y,v})}
+ const pick=[];while(pick.length<15&&c.length){let b=null,bs=-1;for(const q of c){if(pick.some(p=>Math.hypot(p.x-q.x,p.y-q.y)<98))continue;const near=pick.length?Math.min(...pick.map(p=>Math.hypot(p.x-q.x,p.y-q.y))):200;const v=q.v*(pick.length>8?.4:1)+Math.min(near,260)*.12+(q.y<95?-6:0);if(v>bs){bs=v;b=q}}if(!b)break;pick.push(b)}
+ console.log(m.id,pick.length,m.paths.map(p=>p.len|0).join(),'air',m.air.len|0);out+=`MAPS[${5+k}].pads = ${JSON.stringify(pick.map(p=>[p.x,p.y]))};\n`});
+fs.writeFileSync(F,s.replace('/*PADS*/\n',out));

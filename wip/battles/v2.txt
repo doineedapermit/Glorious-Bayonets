@@ -1,0 +1,16 @@
+rymnik     script 10/0/0   T9 close | kw 10/16 off/close | miss 6/20 off/wrong | key T99 wrong | win close
+rymnik     ai     3/7/0    T9 close | kw 16/24 wrong/close | miss 13/14 wrong/off | key T99 wrong | win wrong
+tidone     script 10/0/0   T18 close | kw 14/35 -/wrong | miss 3/8 -/close | key T7 close | win close
+tidone     ai     8/2/0    T18 close | kw 23/25 -/wrong | miss 16/14 -/off | key T5 off | win close
+austerlitz script 10/0/0   T15 close | kw 29/33 off/off | miss 6/6 off/off | key T5 close | win close
+austerlitz ai     2/8/0    T17 close | kw 21/12 off/off | miss 18/6 wrong/off | key T7 close | win wrong
+auerstedt  script 10/0/0   T24 close | kw 16/19 off/close | miss 6/1 off/close | key T1 close | win close
+auerstedt  ai     6/4/0    T24 close | kw 9/8 wrong/off | miss 14/8 wrong/close | key T1 close | win close
+borodino   script 10/0/0   T12 close | kw 12/31 off/close | miss 7/8 off/off | key T12 close | win close
+borodino   ai     10/0/0   T13 close | kw 13/16 off/off | miss 10/18 off/wrong | key T10 close | win close
+salamanca  script 6/4/0    T15 close | kw 22/21 off/close | miss 11/11 wrong/close | key T11 off | win close
+salamanca  ai     3/7/0    T14 close | kw 18/18 off/close | miss 19/14 wrong/close | key T6 close | win wrong
+waterloo   script 0/10/0   T12 off | kw 31/5 close/wrong | miss 17/0 off/close | key T99 wrong | win close
+waterloo   ai     8/2/0    T9 off | kw 22/17 close/close | miss 10/8 close/close | key T4 off | win wrong
+ikan       script 1/9/0    T18 close | kw 51/11 wrong/wrong | miss 3/6 close/off | key T99 wrong | win close
+ikan       ai     4/5/1    T17 close | kw 39/9 off/wrong | miss 1/12 close/wrong | key T17 close | win off

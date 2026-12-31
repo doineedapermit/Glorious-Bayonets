@@ -1,0 +1,8 @@
+rymnik      s0 A/B/draw 0/20/0 turns 13 kw/miss/broken A 17/19/16 B 10/22/8 why {"break":20}
+tidone      s0 A/B/draw 15/5/0 turns 18 kw/miss/broken A 9/1/0 B 2/1/1 why {"break":7,"time":13}
+austerlitz  s0 A/B/draw 0/20/0 turns 14 kw/miss/broken A 31/40/16 B 11/8/4 why {"break":20}
+auerstedt   s0 A/B/draw 20/0/0 turns 24 kw/miss/broken A 3/3/1 B 5/3/1 why {"time":20}
+borodino    s0 A/B/draw 1/19/0 turns 16 kw/miss/broken A 22/34/17 B 22/11/5 why {"break":20}
+salamanca   s0 A/B/draw 0/20/0 turns 11 kw/miss/broken A 31/28/18 B 10/11/5 why {"break":20}
+waterloo    s0 A/B/draw 0/20/0 turns 13 kw/miss/broken A 25/29/12 B 6/6/2 why {"break":20}
+ikan        s0 A/B/draw 0/15/5 turns 18 kw/miss/broken A 50/19/4 B 8/15/0 why {"exit 3":6,"exit 4":6,"exit 2":5,"exit 6":1,"exit 5":2}

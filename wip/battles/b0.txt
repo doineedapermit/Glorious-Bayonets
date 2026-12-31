@@ -1,0 +1,15 @@
+fr-fr wins 67% | turns 10.8 | broke 100% | bottom side 67%
+fr-gb wins 17% | turns 11.8 | broke 100% | bottom side 67%
+fr-ot wins 25% | turns 8.8 | broke 100% | bottom side 58%
+fr-ru wins 50% | turns 11.4 | broke 100% | bottom side 33%
+gb-gb wins 33% | turns 12.6 | broke 100% | bottom side 33%
+gb-ot wins 83% | turns 9.3 | broke 100% | bottom side 33%
+gb-ru wins 42% | turns 13.0 | broke 67% | bottom side 42%
+ot-ot wins 58% | turns 8.1 | broke 100% | bottom side 42%
+ru-ot wins 50% | turns 10.1 | broke 100% | bottom side 33%
+ru-ru wins 58% | turns 13.7 | broke 67% | bottom side 58%
+France 31%
+Britain 69%
+Ottoman Empire 47%
+Russia 53%
+33.9s

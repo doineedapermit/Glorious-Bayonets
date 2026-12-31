@@ -1,0 +1,15 @@
+const fs=require('fs'),P='/home/user/paper-towers/';const [Coop,S]=new Function(fs.readFileSync(P+'sim.js','utf8')+fs.readFileSync(P+'coop.js','utf8')+';return[Coop,{MAPS,KINDS,MODES,ended,towerAt,autoPlay,PLANS}]')();
+let seed=+process.argv[2]||1;const r=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+// 1. a packed state plays on exactly like the original
+for(let k=0;k<16;k++){const T=Coop.create({map:k%8,mode:['endless','speed','chest','iron'][k%4],diff:'regular'},['AAAA','BBBB']);T.purse.AAAA=T.purse.BBBB=4000;const cmd=X=>{const q=[...'bbbuuaxw'][r()*8|0],p=r()*15|0;return q=='b'?['b',p,S.KINDS[r()*8|0]]:q=='x'?['x',['rain','help','blow'][r()*3|0],r()*900,r()*500]:q=='w'?['w']:[q,p,r()*2|0]};
+for(let i=0;i<4000;i++){if(i%30==0)Coop.apply(T,r()<.5?'AAAA':'BBBB',cmd());Coop.advance(T)}const U=Coop.unpack(JSON.parse(JSON.stringify(Coop.pack(T))));for(let i=0;i<3000;i++){if(i%50==0){const c=cmd();Coop.apply(T,'AAAA',c);Coop.apply(U,'AAAA',c)}Coop.advance(T);Coop.advance(U)}T.g.fx=U.g.fx=[];T.g.ev=U.g.ev=[];T.g.log=U.g.log=[];if(JSON.stringify(Coop.pack(T))!==JSON.stringify(Coop.pack(U))){console.log('FAIL pack',k,Coop.check(T),Coop.check(U));}}
+console.log('pack ok');
+// 2. three devices over a lossy, slow line, with the host dying halfway
+for(let run=0;run<6;run++){let t=0,host='AAAA',dead=new Set(),wire=[],bytes=0,msgs=0,big=0;const loss=run%2?.03:0,ids=['AAAA','BBBB','CCCC'],pick={map:run%8,mode:'endless',diff:'regular'};const box={};
+const mk=id=>new Coop.Team({me:id,race:'R',host:()=>host,gone:x=>dead.has(x),now:()=>t,onDone(){},send:m=>{if(dead.has(id))return;const j=JSON.stringify({...m,id});msgs++;bytes+=j.length;big=Math.max(big,j.length);for(const o of [...ids,'DDDD'])if(o!==id&&r()>loss){const last=box[o]&&box[o].at||0;const at=Math.max(last,t+40+r()*90);if(box[o])box[o].at=at;wire.push([at,o,j])}}});
+for(const i of ids){box[i]=mk(i);box[i].start(pick,ids)}const pump=()=>{const now=wire.filter(w=>w[0]<=t);wire=wire.filter(w=>w[0]>t);for(const w of now)if(!dead.has(w[1])&&box[w[1]])box[w[1]].hear(JSON.parse(w[2]))};
+for(let f=0;f<60*100;f++){t+=16.67;pump();
+ if(f===3000){dead.add('AAAA');host='BBBB'}if(f===3600)box.DDDD=mk('DDDD');
+ for(const i in box)if(!dead.has(i)){box[i].update(.01667);if(r()<.02){const p=r()*15|0;box[i].ask([['b',p,S.KINDS[r()*8|0]],['b',p,'mg'],['u',p,r()*2|0],['w'],['n'],['x','rain',300,200]][r()*6|0])}}}
+ for(let f=0;f<200;f++){t+=16.67;pump();for(const i in box)if(!dead.has(i))box[i].update(.01667)}
+ const L=box.BBBB,ok=['CCCC','DDDD'].every(i=>{const q=box[i];return q.T&&L.T.tick-q.T.tick<90&&q.T.g.wave===L.T.g.wave&&q.T.g.towers.length===L.T.g.towers.length});console.log(ok?'ok  ':'FAIL','net',run,'loss',loss,'wave',L.T.g.wave,'towers',L.T.g.towers.length,'on',L.T.on.join(),'drifts',Object.values(box).map(b=>b.drift||0).join(),'msgs/s',(msgs/100).toFixed(1),'biggest',big,'ticks',['BBBB','CCCC','DDDD'].map(i=>box[i].T?[box[i].T.tick,box[i].T.g.wave,box[i].T.g.towers.length,!!box[i].lost,box[i].limit].join('/'):'none').join(' '))}

@@ -1,0 +1,13 @@
+const S=require('/home/user/glorious-bayonets/sim.js');let bad=0;const ok=(n,c,x)=>{if(!c)bad++;console.log(c?'ok  ':'FAIL',n,c?'':JSON.stringify(x))};
+// units: [type,side,x,y,f,form]
+const mk=l=>{const g=S.newGame([l.filter(u=>!u[1]).map(u=>u[0]),l.filter(u=>u[1]).map(u=>u[0])],['fr','gb'],'velden');for(const u of g.units)S.lift(g,u);const used=new Set();return [g,l.map(([k,s,x,y,f,form])=>{const u=g.units.find(u=>u.k===k&&u.side===s&&!used.has(u.id));used.add(u.id);S.drop(g,u,x,y);u.f=f;u.form=form;return u})]};
+const K=(x,y)=>y*S.W+x,mv=(g,u,x,y,f)=>({k:'move',us:[u.id],from:[u.x,u.y],path:S.reach(g,u).get(K(x,y)),f});
+{const [g,[a]]=mk([['frLine',0,5,8,0,'line'],['gbLine',1,0,0,4,'line']]);ok('a line can step diagonally',S.reach(g,a).has(K(6,7)));const r=S.clone(g);S.resolve(r,[[mv(g,a,6,7,4)],[]]);ok('full march: any way round',r.units[a.id].f===4,r.units[a.id].f)}
+{const [g,[a]]=mk([['frLine',0,5,8,0,'col'],['gbLine',1,0,0,4,'line']]);const r=S.reach(g,a);ok('column: one diagonal, not two',r.has(K(6,7))&&!r.has(K(7,6))&&!r.has(K(7,7)),[...r.keys()]);const q=S.clone(g);S.resolve(q,[[mv(g,a,5,7,4)],[]]);ok('half march leaves time to turn round',q.units[a.id].f===4)}
+{const [g,[a]]=mk([['frLine',0,5,8,0,'col'],['gbLine',1,5,7,4,'line'],['gbLine',1,6,8,4,'line']]);ok('no squeezing between two enemies',!S.reach(g,a).has(K(6,7)))}
+{const [g,[a,e]]=mk([['frLine',0,5,9,0,'line'],['gbLine',1,5,7,4,'line']]);S.ahead(g,mv(g,a,5,8,0));ok('line that marched cannot charge',!S.canCharge(g,a,e));}
+{const [g,[a,e]]=mk([['frLine',0,5,9,0,'col'],['gbLine',1,5,7,4,'line']]);S.ahead(g,mv(g,a,5,8,0));ok('column with a tile left can',S.canCharge(g,a,e));}
+{const [g,[a]]=mk([['frLine',0,5,6,0,'col'],['gbLine',1,0,0,4,'line']]);S.resolve(g,[[mv(g,a,5,5,0)],[]]);ok('stream: held next turn',a.y===5&&S.reach(g,a).size===0,[a.y,a.bog]);S.resolve(g,[[],[]]);ok('and free after it',S.reach(g,a).size>0,a.bog)}
+{const [g,[a,e]]=mk([['frLine',0,5,8,0,'line'],['gbLine',1,5,6,4,'line']]);ok('out of range, can aim ahead',!S.canShootAt(g,a,e.x,e.y)&&S.canAim(g,a,e));const o={k:'fire',us:[a.id],t:e.id,x:e.x,y:e.y},r=S.clone(g),q=S.clone(g);S.resolve(r,[[o],[]]);const L=[];S.resolve(q,[[o],[mv(g,e,5,7,4)]],L);ok('they stay: no shot. They come: shot',L.some(v=>v.e==='shot')&&r.units[e.id].coh===e.coh&&r.units[e.id].hp===e.hp)}
+{const [g,[a,e]]=mk([['frLine',0,5,9,0,'line'],['gbLine',1,5,7,4,'line']]);S.resolve(g,[[{k:'hold',us:[a.id]}],[]]);ok('fire at will stays on',a.hold);const L=[];S.resolve(g,[[],[mv(g,e,5,8,4)]],L);ok('and shoots a turn later, once',L.filter(v=>v.e==='shot').length===1&&!a.hold)}
+console.log(bad?bad+' FAILED':'all rules fine');

@@ -1,0 +1,7 @@
+// co-op on every map, mode and team size with random commands: no crashes, sane numbers
+const fs=require('fs'),P='/home/user/paper-towers/';const [Coop,S]=new Function(fs.readFileSync(P+'sim.js','utf8')+fs.readFileSync(P+'coop.js','utf8')+';return[Coop,{MAPS,KINDS,MODES,DIFFS,ended,autoPlay,PLANS}]')();
+let n=0,bad=0,wins=0;const end=Date.now()+40000;while(Date.now()<end){const k=n++,map=k%8,mode=Object.keys(S.MODES)[(k>>3)%4],diff=Object.keys(S.DIFFS)[k%3],ids=['AAAA','BBBB','CCCC','DDDD'].slice(0,1+k%4);const T=Coop.create({map,mode,diff},ids);
+try{for(let i=0;i<60*240&&!S.ended(T.g);i++){const id=ids[Math.random()*ids.length|0];if(i%20===0){const p=Math.random()*16|0,c=[['b',p,S.KINDS[Math.random()*8|0]],['u',p,Math.random()*2|0],['a',p,Math.random()*2|0],['w'],['x',['rain','help','blow'][Math.random()*3|0],400,300],Math.random()<.1?['s',p]:['w'],Math.random()<.02?['q']:['j']][Math.random()*7|0];Coop.apply(T,id,c)}Coop.advance(T);T.g.fx.length=0;T.g.ev.length=0;
+if(i%600===0){const v=[...Object.values(T.purse),T.g.lives,...T.g.foes.map(f=>f.hp+f.d)];if(v.some(x=>!Number.isFinite(x))||Object.values(T.purse).some(x=>x<0)||T.on.length<1)throw Error('numbers '+v)}}
+if(T.g.won)wins++;Coop.apply(T,ids[0],['j']);if(S.ended(T.g)&&!Coop.apply(T,ids[0],['n']))throw Error('no restart')}catch(e){bad++;if(bad<4)console.log(map,mode,e.stack.slice(0,300))}}
+console.log('co-op games',n,'bad',bad,'wins',wins);

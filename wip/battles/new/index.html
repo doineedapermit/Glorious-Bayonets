@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Glorious Bayonets</title>
+<meta name="claude:search" content="Glorious Bayonets is a playable turn-based strategy game set in 1805 to 1815. The player buys an army for France, Britain, Russia or the Ottoman Empire, gives secret fire and maneuver orders on a tile map, then watches both sides fight at the same time in 3D. Also known as a Napoleonic wargame, similar to Fire and Maneuver.">
+<meta name="description" content="Command an army of 1805 to 1815. Plan in secret, then watch both sides fight at the same time.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#2a1c10">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="table"></canvas><canvas id="over"></canvas>
+<div id="ui">
+  <header id="top" class="paper" hidden>
+    <div class="army me"><i class="flag"></i><div><b></b><span class="bar"><s></s></span></div><strong>0</strong></div>
+    <div id="turn"><b>Turn 1</b><span></span><div id="clock" hidden><s></s><em></em></div></div>
+    <div class="army foe"><strong>0</strong><div><b></b><span class="bar"><s></s></span></div><i class="flag"></i></div>
+  </header>
+  <nav id="corner" hidden><button id="bSound" aria-label="Sound"></button><button id="bMenu">Menu</button></nav>
+  <div id="says" hidden></div>
+  <div id="note" role="status"></div>
+  <section id="sheet" class="paper" hidden></section>
+  <aside id="guide" class="paper" hidden></aside>
+  <footer id="foot" hidden>
+    <button id="need" hidden></button>
+    <div id="cmd" hidden></div>
+    <div id="part" hidden></div>
+    <div id="tray"></div>
+    <div id="acts"><button id="bOrders">Orders</button><button id="bUndo">Undo</button><button id="bAuto">Suggest</button><button id="bFlow" hidden>Let it run</button><button id="bGo" class="main">Battle</button></div>
+    <button id="bStop" hidden>Stop here</button><button id="bSkip" hidden>Skip</button>
+  </footer>
+</div>
+<div id="carry" hidden></div>
+<div id="tip" class="paper" hidden></div>
+<div id="say" hidden></div>
+<main id="setup" hidden></main>
+<div id="modal" class="veil" hidden></div>
+<div id="load"><h1>Glorious Bayonets</h1><em></em><p>Shaping the land</p><span class="bar"><s></s></span></div>
+<script src="sim.js"></script><script src="ai.js"></script><script src="config.js"></script><script src="duel.js"></script><script src="net.js"></script><script src="lib/three.js"></script>
+<script src="art/kit.js"></script><script src="art/shade.js"></script><script src="art/men.js"></script><script src="art/fx.js"></script><script src="art/skies.js"></script><script src="art/grow.js"></script><script src="art/troops.js"></script><script src="art/table.js"></script>
+<script src="icons.js"></script><script src="credits.js"></script><script src="sound.js"></script><script src="desk.js"></script><script src="main.js"></script>
+</body>
+</html>

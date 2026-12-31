@@ -1,0 +1,8 @@
+rymnik     script 10/0/0   T12 close | kw 12/17 off/close | miss 13/19 wrong/wrong | key T99 wrong | win close
+tidone     script 10/0/0   T17 close | kw 24/30 -/wrong | miss 3/13 -/off | key T7 close | win close
+austerlitz script 10/0/0   T15 close | kw 29/31 off/off | miss 6/6 off/off | key T5 close | win close
+auerstedt  script 0/10/0   T23 close | kw 19/23 off/close | miss 31/8 wrong/close | key T1 close | win wrong
+borodino   script 10/0/0   T12 close | kw 12/31 off/close | miss 7/8 off/off | key T12 close | win close
+salamanca  script 10/0/0   T14 close | kw 25/22 off/close | miss 10/12 off/close | key T10 close | win close
+waterloo   script 0/10/0   T15 close | kw 38/10 close/off | miss 15/4 close/close | key T13 close | win close
+ikan       script 2/8/0    T18 close | kw 6/31 close/wrong | miss 0/28 close/wrong | key T0 - | win close

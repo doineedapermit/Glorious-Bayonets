@@ -1,0 +1,14 @@
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs');const D='/home/user/paper-towers/',S='/tmp/claude-0/s/959194309783/scratchpad/';
+(async()=>{const srv=http.createServer((q,r)=>{const f=D+(q.url.split('?')[0].slice(1)||'index.html');try{const b=fs.readFileSync(f);r.setHeader('content-type',f.endsWith('js')?'text/javascript':'text/html;charset=utf-8');r.end(b)}catch{r.statusCode=404;r.end()}}).listen(0);const u='http://localhost:'+srv.address().port;
+const b=await chromium.launch(),errs=[];
+await Promise.all([[1280,720],[1600,900],[390,844],[360,640],[844,390],[1024,768]].map(async([w,h])=>{const p=await b.newPage({viewport:{width:w,height:h}});p.on('pageerror',e=>errs.push(w+' '+e));p.on('console',m=>m.type()=='error'&&errs.push(w+' '+m.text()));
+await p.addInitScript(()=>{window.claude={hot:{snapshot:f=>window._s=f,ready:b=>b(JSON.parse(sessionStorage.hot||'{}'))}}});
+await p.goto(u);await p.waitForTimeout(900);await p.screenshot({path:S+`v${w}-setup.png`});
+const ss=await p.evaluate(()=>{const s=document.querySelector('#setup>div');return s.scrollHeight-s.clientHeight});
+await p.click('#setGo');await p.click('#bWave');await p.waitForTimeout(300);
+await p.evaluate(()=>{const d=_s();d.map=innerWidth==1600?5:innerWidth==1280?6:innerWidth==1024?7:innerWidth==844?5:7;d.wave=11;d.gold=900;d.towers=[[0,'mg',4,0,600,{}],[1,'gun',3,0,400,{}],[2,'dugout',2,0,200,{}],[3,'flak',2,0,300,{}],[5,'sniper',3,0,300,{}],[6,'wire',1,0,100,{}],[8,'command',1,0,100,{}],[9,'flame',1,0,100,{}]];sessionStorage.hot=JSON.stringify(d)});await p.reload();await p.waitForTimeout(500);
+await p.click('#bWave');await p.waitForTimeout(5000);
+const pt=async i=>p.evaluate(i=>{const r=document.querySelector('#stage').getBoundingClientRect(),m=MAPS[_s().map].pads[i];return[r.left+m[0]*r.width/960,r.top+(m[1]-10)*r.height/560]},i);
+await p.mouse.click(...await pt(0));await p.waitForTimeout(250);await p.screenshot({path:S+`v${w}-a.png`});await p.keyboard.press('Escape');await p.mouse.click(...await pt(4));await p.waitForTimeout(250);await p.screenshot({path:S+`v${w}-b.png`});
+console.log(w,h,'setup overflow',ss,await p.evaluate(()=>{const V=[innerWidth,innerHeight],bad=[];document.querySelectorAll('#app button,#app .panel,#plate').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&(r.left<-1||r.top<-1||r.right>V[0]+1||r.bottom>V[1]+1))bad.push(e.id||e.className||e.textContent)});const pads=MAPS[_s().map].pads,s=document.querySelector('#stage').getBoundingClientRect(),cov=[];pads.forEach((q,i)=>{const e=document.elementFromPoint(s.left+q[0]*s.width/960,s.top+(q[1]-5)*s.height/560);if(e&&e.id!='board'&&!e.closest('#ring,#plate'))cov.push(i+':'+(e.id||e.className))});return JSON.stringify({bad,cov,stage:Math.round(s.width)})}));}));
+console.log(errs);await b.close();srv.close()})()

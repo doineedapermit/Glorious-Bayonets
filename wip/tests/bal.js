@@ -1,0 +1,7 @@
+// node bal.js map seedpart seconds : guests plan on a turned board, so both players think alike
+const R=process.env.R||'/home/user/glorious-bayonets/',S=require(R+'sim.js'),AI=require(R+'ai.js'),D=require(R+'duel.js'),[m,part,sec]=process.argv.slice(2),N=Object.keys(S.NATIONS),T0=Date.now();
+const win={},ty={};let host=0,n=0,turns=0,long={},pair={};for(const s of (process.env.TWEAK||'').split(',').filter(Boolean)){const [k,f,v]=s.split(':');if(k==='brig')S.NATIONS[f].brigade=+v;else if(v==='off')delete S.TYPES[k].has[f];else if(v==='on')S.TYPES[k].has[f]=true;else S.TYPES[k][f]=+v}
+for(let q=0;Date.now()-T0<sec*1000;q++)for(const a of N)for(const b of N){if(a===b||Date.now()-T0>sec*1000)continue;const sd=q*17+(+part)*9001,gold=1600;let g=S.newGame([AI.army(a,gold,sd+1),AI.army(b,gold,sd+2)],[a,b],m),since={};
+while(!g.over){const P=[AI.plan(g,0,{seed:sd+g.turn}),AI.plan(D.flip(g),0,{seed:sd+g.turn+7})];const r=D.turn(g,...P);g=r.g;for(const u of g.units){if(!u.dead&&u.foe>=0)since[u.id]=(since[u.id]||0)+1;else if(since[u.id]){const k=Math.min(since[u.id],8);long[k]=(long[k]||0)+1;since[u.id]=0}}}
+n++;turns+=g.turn;const w=g.over.win;host+=w===0?1:w<0?.5:0;const v=w===0?1:w<0?.5:0;(pair[a+b]=pair[a+b]||[0,0])[0]+=v;pair[a+b][1]++;for(const[s,k]of[[0,a],[1,b]]){win[k]=win[k]||[0,0];win[k][1]++;win[k][0]+=w===s?1:w<0?.5:0}}
+console.log(m,part,n,'host',(host/n*100).toFixed(1)+'%','turns',(turns/n).toFixed(1),Object.entries(win).map(([k,v])=>k+' '+(v[0]/v[1]*100|0)+'%').join(' '),'melee lasts',JSON.stringify(long));

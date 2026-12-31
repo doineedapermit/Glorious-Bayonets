@@ -1,0 +1,10 @@
+// node worth.js part seconds out.json : random armies fight; each battle is one row for a regression of winning on what was bought
+const R=process.env.R||'/home/user/glorious-bayonets/',S=require(R+'sim.js'),AI=require(R+'ai.js'),D=require(R+'duel.js'),[,,part,sec,out]=process.argv,N=Object.keys(S.NATIONS),K=Object.keys(S.TYPES),T0=Date.now(),rows=[],ev={};
+for(const s of (process.env.TWEAK||'').split(',').filter(Boolean)){const [k,f,v]=s.split(':');if(S.TYPES[k])S.TYPES[k][f]=+v}
+for(const q of (process.env.ROWS||'').split(';').filter(Boolean)){const [m,y,row]=q.split('=');const M=S.MAPS[m],H=M.rows.length;M.rows[y]=row;M.rows[H-1-y]=[...row].reverse().join('')}
+if(process.env.ROWS){S.use('marien');S.use('velden')}
+let r=part*7919+1;const rnd=()=>{r=(r*1103515245+12345)&0x7fffffff;return r/0x7fffffff};
+let G_=1600;const army=n=>{const ks=K.filter(k=>S.TYPES[k].n===n),w=ks.map(k=>({inf:1.6,mil:.9,light:.8,gun:.7,cav:.6,heavy:.6})[S.TYPES[k].cls]*(.1+rnd()*2)),l=[];let g=G_;for(let i=0;i<300&&l.length<28;i++){let x=rnd()*w.reduce((a,b)=>a+b),j=0;while((x-=w[j])>0)j++;const t=S.TYPES[ks[j]];if(t.cost<=g&&l.filter(q=>q===ks[j]).length<t.max){l.push(ks[j]);g-=t.cost}}return l};
+for(let q=0;Date.now()-T0<sec*1000;q++){const a=N[rnd()*4|0],b=N[rnd()*4|0],m=(process.env.MAPS_||'velden,orlau,marien').split(',')[q%(process.env.MAPS_||'velden,orlau,marien').split(',').length],sky=['fair','fair','rain','fog'][rnd()*4|0],A=(G_=m==='marien'?2400:1600,army(a)),B=army(b);let g=S.newGame([A,B],[a,b],m,sky,[a,b].map(n=>AI.skills(n,rnd()*9999|0)));while(!g.over){const P=[AI.plan(g,0,{seed:q+g.turn}),AI.plan(D.flip(g),0,{seed:q+g.turn+7})];const z=D.turn(g,...P);g=z.g;for(const e of z.log)ev[e.e]=(ev[e.e]||0)+1;for(const u of g.units)if(!u.dead){ev.n=(ev.n||0)+1;if(u.tire>=S.TIRED)ev.tired=(ev.tired||0)+1;if(S.typeOf(u).am&&!u.am)ev.dry=(ev.dry||0)+1}}
+const los=[S.lossOf(g,0),S.lossOf(g,1)];rows.push([a,b,m,sky,g.over.win,los[1]-los[0]+(g.over.win===0?.3:g.over.win===1?-.3:0),A,B,g.turn,g.skills])}
+require('fs').writeFileSync(out,JSON.stringify({rows,ev}));
