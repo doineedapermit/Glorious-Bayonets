@@ -57,6 +57,14 @@ The title page has a switch. Classic is the rules above. Realistic adds what a g
 - **Weather:** fair, rain (muskets do 1 less, round shot does 1 less beyond 1 tile, horses and horse guns are slower) or morning fog (nobody shoots farther than 2 tiles until turn 5).
 - **Training:** 4 points to spend on skills before the battle. Three skills belong to each country, five are open to all. The list is `SKILLS` in `sim.js`. You see what the enemy chose after the battle.
 
+## Real battles
+
+**Real battles** on the title page starts a historical battle: the ground, the regiments with their names and strength, and where they stood. Choose either side. The enemy follows the plan of that day, and Suggest gives you the orders of your own side. At the end your result stands next to what happened.
+
+Borodino, Salamanca and Ikan (1864) can be played. Rymnik, the Tidone, Austerlitz, Auerstedt and Waterloo are in `battles.js` too and appear by themselves as soon as the regiments they need (Austria, Prussia and others) are in `sim.js`.
+
+`node tools/battles.js 20 steps` (or `general`) plays both sides after their plans and prints the result next to history. `docs/battles.md` has the sources, what was simplified and what could not be verified. Known limits: at Ikan the Kokand troops use Ottoman figures and portraits. Salamanca is only offered step by step, because with lasting orders the wrong side wins.
+
 ## Two ways to command
 
 The army page has a switch, and so has the room for a battle against a friend.

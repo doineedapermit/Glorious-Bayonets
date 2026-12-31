@@ -265,6 +265,7 @@
   history: {"winner":0,"killedWounded":[[0.26,0.27],[0.18,0.25]],"prisoners":[[0,0.01],[0.05,0.07]],"decidedTurns":[21,25],"key":{"place":"Hassenhausen","side":0,"turns":[3,8]}}
  },
  "borodino": {
+  you: 0, other: "You hold the great redoubt in the middle of the line. The French have been thrown back twice, and now every gun they have is turned on it. Hold as long as you can. Keep the Guard and the horse behind, and send them in when the enemy is inside.",
   title: "Borodino: the Raevsky redoubt",
   date: "7 September 1812 (26 August O.S.)",
   place: "West of Moscow",
@@ -344,6 +345,7 @@
   history: {"winner":0,"killedWounded":[[0.2,0.26],[0.28,0.36]],"prisoners":[[0,0.01],[0.01,0.02]],"decidedTurns":[12,20],"key":{"place":"Raevsky redoubt","side":0,"turns":[12,18]}}
  },
  "salamanca": {
+  you: 0, other: "Your left has marched far along the ridge to cut the road to Portugal, and your divisions are strung out. You have been wounded and the army is without a head. Close up, hold the ridge with your guns, and strike back in the centre if they fail there.",
   only: "steps",
   title: "Salamanca (Los Arapiles)",
   date: "22 July 1812",
@@ -527,7 +529,9 @@
   history: {"winner":1,"killedWounded":[[0.27,0.36],[0.19,0.21]],"prisoners":[[0.03,0.11],[0.04,0.05]],"decidedTurns":[18,20],"key":{"place":"La Haye Sainte","side":0,"turns":[13,16]}}
  },
  "ikan": {
+  you: 1, other: "A hundred Cossacks lie in a hollow on the road to Turkistan. They have a gun and rifles, and help is coming. You want them taken, not besieged. Fire from cover, rush them when they waver, and keep your horse on the road behind them.",
   army: [10000, 0],
+  names: ["Kokand", "Russia"],
   title: "Ikan: the breakout",
   date: "18 December 1864 (6 December O.S.)",
   place: "South of Turkistan, Kazakhstan",
@@ -577,7 +581,7 @@
   setup: {"still":[],"noGeneral":[],"note":""},
   needs: {},
   script: [[{"who":"G","from":1,"do":"stand","form":"mass","until":18},{"who":"IQD","from":1,"do":"stand","until":2},{"who":"I","from":3,"do":"assault","at":[[6,8],[8,8],[9,8],[5,7],[9,7]],"until":4},{"who":"IQ","from":5,"do":"go","by":[0,0],"until":6},{"who":"I","from":7,"do":"assault","at":[[6,8],[8,8],[9,8],[5,7],[9,7]],"until":7},{"who":"IQ","from":8,"do":"go","by":[0,0],"until":9},{"who":"Q","from":10,"do":"assault","at":[[5,7],[9,7],[6,6],[8,6]],"until":10}],[{"who":"Y","from":1,"do":"stand","until":12},{"who":"Z","from":1,"do":"stand","form":"mass","until":12},{"who":"Y","from":13,"do":"go","at":[[9,1],[8,1],[9,0],[8,0],[7,1],[7,0]],"form":"col","until":18}]],
-  texts: {"briefing":"Two nights in a ditch. The horses are dead and the relief turned back yesterday. Hold the ring until one o'clock, spike the gun, then walk out together to the north. A second relief is on the road. (Kokand) Alimqul and Sultan Sadyk want this sotnia, not a siege: cut the road.","plan":["Turns 1-12 (07:00-13:00): hold the ring; fire at gunners and at those who come close. Four rushes come.","Turn 13: leave the gun and go north, all together.","Two platoons fire while the others walk; change places.","Turns 13-18: about 16:00 the relief appears at the north edge. Reach it.","(Kokand) Shoot from cover, rush only when they waver, and put the horse on the road behind them."],"differed":"They began \"in a tight crowd\", found that they could not shoot, and spread into a loose order in three ranks. It was not a square, as is often said. Sadyk had made the first relief turn back the day before.","end":"Of 114 men, 57 or 58 died and 42 were wounded. Kokand losses are disputed: 200, 400, 500 or up to 2,000. Turkistan was not attacked. Alimqul withdrew his army. In Kazakhstan the battle is also remembered as resistance to conquest."},
+  texts: {"briefing":"Two nights in a ditch. The horses are dead and the relief turned back yesterday. Hold the ring until one o'clock, spike the gun, then walk out together to the north. A second relief is on the road.","plan":["Turns 1-12 (07:00-13:00): hold the ring; fire at gunners and at those who come close. Four rushes come.","Turn 13: leave the gun and go north, all together.","Two platoons fire while the others walk; change places.","Turns 13-18: about 16:00 the relief appears at the north edge. Reach it.","(Kokand) Shoot from cover, rush only when they waver, and put the horse on the road behind them."],"differed":"They began \"in a tight crowd\", found that they could not shoot, and spread into a loose order in three ranks. It was not a square, as is often said. Sadyk had made the first relief turn back the day before.","end":"Of 114 men, 57 or 58 died and 42 were wounded. Kokand losses are disputed: 200, 400, 500 or up to 2,000. Turkistan was not attacked. Alimqul withdrew his army. In Kazakhstan the battle is also remembered as resistance to conquest."},
   quotes: [{"text":"Не нахожу слов, чтобы вполне передать все молодецкие подвиги своих лихих удальцев","en":"I do not find words to describe fully all the gallant deeds of my bold daredevils.","by":"Yesaul Vasily Serov","source":"Report of 8 December 1864 (O.S.) to the commandant of Turkistan, quoted in Khoroshkhin 1895","page":"28","url":"https://drevlit.ru/docs/central_asia/XIX/1860-1880/Ikan/text.php","when":"two days after","translation":"own translation"},{"text":"куда теперь уйдешь от меня? [...] Сдайся и прими нашу веру; никого не обижу","en":"Where will you go from me now? [...] Surrender and take our faith; I will harm no one.","by":"Mulla Alimqul, note to Serov","source":"As printed in Russian in Khoroshkhin 1895","page":"16","url":"https://drevlit.ru/docs/central_asia/XIX/1860-1880/Ikan/text.php","when":"spot, known only through the Russian book","translation":"own translation"}],
   doubtful: ["The rout of \"tens of thousands\": the figure for the Kokand army comes from one side only."],
   history: {"winner":1,"killedWounded":[[0.02,0.2],[0.8,0.88]],"prisoners":[[0,0.02],[0,0.01]],"decidedTurns":[17,18],"key":null}
