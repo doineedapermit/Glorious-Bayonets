@@ -78,6 +78,9 @@ The army page has a switch, and so has the room for a battle against a friend.
 - Choose a regiment and click the ground, an enemy, or drag it onto a regiment of yours. That means: go there and hold, attack, or support.
 - An order lasts until you change it. Whoever has none holds his ground, faces the enemy and fires when he comes close.
 - The colonels do the rest in three steps a turn, each looking at the field at that moment: which formation to march in, when to form square, when to fire, when to charge, when the fresh regiment behind steps up.
+- An order given by a player is carried out to the letter: Shoot never charges, Charge does not stop to shoot, a march goes on. Orders of the computer leave the means to the colonel (`how` in the order). After the three steps everybody who can still fire does.
+- Every order shows the time by which it will be done, worked out by playing it through on an empty field (`due()` in `main.js`). An order that could not be carried out is reported with the reason.
+- Victory: flags, attack or defend one post (`g.def`), or until 75% or 90% are lost (`g.end`).
 - The plan of battle, before the first shot, is free. After that you have 6 riders a turn, 8 on the big map. One rider brings the same order to as many as 6 regiments. Without the general it is 2 fewer, and far from him an order needs 2.
 - **Together** takes in the neighbours, Shift-click adds any regiment.
 - **Let it run** carries on turn after turn until something happens that a general should know.
