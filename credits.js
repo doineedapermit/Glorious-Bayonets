@@ -46,7 +46,7 @@ window.CREDITS = {
   "otNiz": ["Soldier of the European-style infantry (the New Order), charging", "Artist unknown, published by T. McLean", "1818", "New York Public Library", "https://iiif.nypl.org/iiif/2/416291/full/max/0/default.jpg", 0],
   "otArn": ["Albanian soldier", "Artist unknown, published by T. McLean", "1818", "New York Public Library", "https://iiif.nypl.org/iiif/2/416307/full/max/0/default.jpg", 0],
   "otJan": ["Colonel of Janissaries", "Artist unknown, published by T. McLean", "1818", "New York Public Library", "https://iiif.nypl.org/iiif/2/416314/full/max/0/default.jpg", 0],
-  "otBost": ["Bostanci", "Artist unknown, published by T. McLean", "1818", "New York Public Library", "https://iiif.nypl.org/iiif/2/416302/full/max/0/default.jpg", 0],
+  "otBost": ["Bostanci, a palace guard", "Artist unknown, published by T. McLean", "1818", "New York Public Library", "https://iiif.nypl.org/iiif/2/416302/full/max/0/default.jpg", 0],
   "otBos": ["\"Turkish Croat\", Bosnia", "Artist unknown", "undated", "New York Public Library", "https://iiif.nypl.org/iiif/2/418614/full/max/0/default.jpg", 1],
   "otDeli": ["Light horseman, \"Delhi\"", "Artist unknown, published by T. McLean", "1818", "New York Public Library", "https://iiif.nypl.org/iiif/2/416306/full/max/0/default.jpg", 0],
   "otTat": ["Crimean Tatar horseman", "Artist unknown", "about 1800", "New York Public Library", "https://iiif.nypl.org/iiif/2/416274/full/max/0/default.jpg", 0],

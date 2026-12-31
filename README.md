@@ -38,12 +38,13 @@ The Menu button has the rules, the keys, the graphics level and the guide.
 
 The title page has a switch. Classic is the rules above. Realistic adds what a general had to reckon with. One tile stands for about 150 metres and one turn for about five minutes.
 
-- **Rout:** a regiment without morale runs two tiles towards its own side and takes no orders until it rallies: 1 morale a turn, 3 near the general, none with the enemy next to it. Every rout costs it 1 morale for good, at most 2. Cavalry that breaks somebody rides on after him, unless the general is near.
+- **Rout:** a regiment without morale runs two tiles towards its own side and takes no orders until it rallies: 1 morale a turn, 3 near the general, none with the enemy next to it. Every rout costs it 1 morale for good, at most 2. Cavalry that beats somebody rides on after him and is blown for three turns. *In hand* regiments always rally, *Headlong* ones only if the general rides with them, all others if he is near or a fresh regiment of horse stands within 3 tiles.
 - **Retreat:** an army gives way when it has lost half (a running regiment counts as half lost). Then the winner is settled, but two more turns are played: the beaten side saves what reaches its own edge, the winner rides down what he can.
 - **Fresh reserves:** a regiment that has not fought yet gives its neighbours 1 morale a turn, even close to the enemy.
 - **Recovery:** 2 morale a turn with no enemy next to it, 1 for disorganized troops, none on a turn it was hit by cannon.
-- **Cannon:** no direct fire through your own men, except from a hill. Howitzers, mortars, unicorns and rockets fire over everybody. Canister does +2 next to the guns and +1 two tiles away. Round shot also takes 1 morale from the reserve behind its target. Open order does not stop it. Guns do 1 less to other guns.
-- **Steady lines:** a line at full morale that is on fire at will throws horses back from its front.
+- **Cannon:** no direct fire through your own men, except from a hill. Howitzers, mortars, unicorns and rockets fire over everybody. Canister does +2 next to the guns and +1 two tiles away, heavy guns also at three. Round shot also takes 1 morale from the reserve behind its target. Not when it is fired up a hill or into wet ground. Open order does not stop it. Guns do 1 less to other guns.
+- **Steady lines:** a line at full morale that is on fire at will throws horses back from its front, but not in the rain. In the rain lancers can also hurt a square.
+- **Each army:** French charges do +1 on men hit by cannon this turn or the last, and skirmishers beside a French column take 1 off musket fire. Russian foot two deep on a tile feels half the panic. Ottoman foot and guns that stay put for two turns have cover 1 in front, and Ottoman horse thrown back goes two tiles and loses nobody.
 - **Squares:** an attack column can still form square after it has moved.
 - **Thin ranks:** at half health or less a regiment shoots 1 weaker.
 - **General:** he rides with one regiment. Men within 2 tiles of him regain 1 morale a turn even close to the enemy. Orders to regiments more than 5 tiles away cost 2. If his regiment is destroyed the army has 8 orders a turn instead of 12.
