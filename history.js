@@ -10,7 +10,7 @@ const turned = b => { const W = b.map.rows[0].length, H = b.map.rows.length, p =
 const typeKey = q => [q.type, ...(q.upgrades || [])].join('+'), all = b => b.sides.flatMap((s, side) => s.units.map((u, i) => ({ ...u, side, t: 0, ord: i }))).concat(b.late.map((l, i) => ({ ...l.unit, side: l.side, t: l.turn, ord: 99 + i })));
 for (const id in RAW) { const b = RAW[id]; if (!all(b).every(q => S.TYPES[typeKey(q)])) continue; // waits until all its regiments exist
   for (const [k, d] of [[id, b], [id + '~', turned(b)]]) { LIST[k] = d; const m = { name: d.title, text: d.principle, rows: d.map.rows, goals: d.map.goals, goal: d.map.goal, last: d.map.last, cap: d.map.cap, hist: 1, sq: d.rules.squaresAdvance, yields: d.rules.givesWayAt }; for (const f in m) if (m[f] == null) delete m[f]; Object.defineProperty(S.MAPS, 'h_' + k, { value: m }); }
-  for (const q of all(b)) { const T = S.TYPES[typeKey(q)]; S.OWN[id + '/' + q.id] = Object.create(T, { name: { value: q.name.replace(/ \(.*\)$/, '') }, men: { value: q.men } }); } }
+  for (const q of all(b)) { const T = S.TYPES[typeKey(q)]; S.OWN[id + '/' + q.id] = Object.create(T, { name: { value: q.name.replace(/ \(.*\)$/, '') }, men: { value: q.men }, ...(q.plain ? { say: { value: '' } } : {}) }); } }
 const of = g => LIST[g.hist], idle = (g, u) => of(g).setup.still.some(q => q.side === u.side && g.turn >= q.from && g.turn <= (q.until || q.to) && member(q.who, u.tag));
 const member = (w, n) => /\d/.test(w) ? (w.match(/[A-Z][0-9A-D]?/g) || []).some(p => p.length > 1 ? p === n : p === n[0]) : w.includes(n[0]);
 const base = T => T.gun ? 'limb' : T.horse ? 'cline' : 'col';

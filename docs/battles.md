@@ -1,5 +1,7 @@
 # Eight historical battles: accuracy test and design
 
+**Now, with the Austrian and Prussian regiments in place** (5 to 12 games each, both sides played after the plan of the day): the right winner in every game of Rymnik, Austerlitz and (Steps) nearly every game of the Tidone and Auerstedt. Austerlitz is open in Steps only: as a general the French bleed about 42% and never hold the Pratzen, which is wrong. Known faults: Rymnik ends after 6 turns (history: 12 to 18) and the Tidone costs about four times the real killed and wounded. The breaking points were set to the real losses, so the losses are partly an input and not only a result. The tables below are older, from before those regiments existed.
+
 Data: `battles.js` (built by `build.js` from `src/`). Test: `play.js`, `accuracy.js`. Engine: `sim.js` and `ai.js` of commit dfa5c6e, which are the same on branch `waves`, plus the scenario hooks in `hooks.py`.
 
 ## 1. Accuracy: the game against history

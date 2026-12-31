@@ -2,7 +2,7 @@
 (() => {
 const S = typeof module !== 'undefined' ? require('./sim.js') : RULES, { DIR, FORMS, MAP } = S, abs = Math.abs, max = Math.max, min = Math.min;
 let W, H; S.sized(() => { W = S.W; H = S.H; });
-const MOOD = { fr: { push: 1.15, col: 1 }, gb: { push: .8, col: 0 }, ru: { push: 1, col: 0 }, ot: { push: 1.6, col: 1 } };
+const MOOD = { fr: { push: 1.15, col: 1 }, gb: { push: .8, col: 0 }, ru: { push: 1, col: 0 }, ot: { push: 1.6, col: 1 }, at: { push: .9, col: 0 }, pr: { push: 1, col: 0 }, es: { push: .9, col: 0 }, pl: { push: 1.15, col: 1 } };
 const rnd = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const worth = u => { const t = S.typeOf(u); return t.cost / 100 * (u.done ? .12 : 1); };
 // how much a blow of d hurts: cohesion counts for less than lives
@@ -98,6 +98,10 @@ const MIX = {
   gb: [['gbLine', 4.4], ['gb57', .7], ['gb88', .7], ['gbLight', .8], ['gbHigh', .7], ['gbRifle', 1.2], ['gbPort', 1.4], ['gbCac', .8], ['gbDrag', .6], ['gb15', .4], ['gb5DG', .5], ['gbGreys', .5], ['gbGuard', .5], ['gbCold', .5], ['gbLife', .4], ['gbKgl', .5], ['gbKD', .5], ['gb2L', .5], ['gbBrun', .8], ['gbGun', 1], ['gbHorse', .4], ['gbMerc', .4], ['gbBull', .4], ['gbRock', .3]],
   ru: [['ruMil', 1.6], ['ruLine', 5.6], ['ruJag', 1.4], ['ruFan', .6], ['ruKiev', .6], ['ruGren', .6], ['ruCos', .9], ['ruHus', .4], ['ruAkh', .4], ['ruUhl', .7], ['ruDrag', .6], ['ruCuir', .5], ['ruGHus', .4], ['ruGuard', .4], ['ruSem', .5], ['ruIzm', .6], ['ruFin', .6], ['ruGJag', .6], ['ruChev', .4], ['ruKon', .4], ['ruGCos', .4], ['ruGun', 1.1], ['ruSix', 1.2], ['ruHorse', .5], ['ruUni', .5], ['ruGArt', .3]],
   ot: [['otIrr', 3], ['otNiz', 1.2], ['otSek', 2.4], ['otArn', 1.4], ['otMAA', .7], ['otJan', 4], ['otAcre', .7], ['otBos', 1], ['otDeli', 2], ['otTat', 1.3], ['otSip', 1], ['otBost', .7], ['otMam', .6], ['otGun', 1], ['otHorse', .5], ['otHum', .4]],
+  at: [['atLine', 5.5], ['atGren', 1], ['atVol', .7], ['atGrenz', 1.6], ['atJag', .9], ['atLand', 1.6], ['atCuir', .7], ['atDrag', .4], ['atHus', .7], ['atUhl', .5], ['atGun', .7], ['atSix', 1.3], ['atKav', .5]],
+  pr: [['prLine', 4.6], ['prFus', 1.3], ['prLeib', .6], ['prKol', .6], ['prJag', .7], ['prLand', 1.5], ['prFrei', .6], ['prLeibH', .6], ['prLit', .8], ['prUhl', .6], ['prCuir', .8], ['prSix', 1.2], ['prHow', .6], ['prHorse', .7]],
+  es: [['esLine', 4], ['esGuard', .9], ['esWal', .7], ['esGren', 1.3], ['esSwiss', 1.2], ['esLight', .7], ['esMil', .7], ['esGuer', 1], ['esSan', .9], ['esCav', 1.3], ['esHus', .7], ['esGun', 1.3], ['esHorse', .7]],
+  pl: [['plLine', 4.8], ['pl4', .6], ['plGren', .9], ['plVol', 1.2], ['plNat', 1], ['plKos', .8], ['plUhl', 1.2], ['plKrak', .7], ['plChas', .5], ['plCuir', .4], ['plGuard', .5], ['plSix', 1.3], ['plHorse', .7]],
 };
 // what is left of the points goes into better training and arms
 function arm(l, gold, R) { for (let i = 0; i < 24 && gold > 7; i++) { const n = R() * l.length | 0, w = S.upsOf(l[n]).filter(w => S.UPS[w].cost <= gold); if (l[n].includes('+') || !w.length) continue; const q = w[R() * w.length | 0]; l[n] += '+' + q; gold -= S.UPS[q].cost; } return l; }

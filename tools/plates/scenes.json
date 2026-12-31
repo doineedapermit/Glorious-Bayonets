@@ -1,5 +1,7 @@
-{
-"scene-gb": {"f": "sc/wat.jpg", "x": 0.005, "w": 0.99, "top": 0.03, "gam": 0.9, "sat": 1.1},
+{"scene-gb": {"f": "sc/wat.jpg", "x": 0.005, "w": 0.99, "top": 0.03, "gam": 0.9, "sat": 1.1},
 "scene-ru": {"f": "sc/kozak.jpg", "x": 0.0, "w": 1.0, "top": 0.215},
-"scene-ot": {"f": "sc/giaour.jpg", "x": 0.0, "w": 1.0, "top": 0.004, "gam": 0.86, "sat": 1.1}
-}
+"scene-ot": {"f": "sc/giaour.jpg", "x": 0.0, "w": 1.0, "top": 0.004, "gam": 0.86, "sat": 1.1},
+"scene-at": {"f": "b237976.jpg", "x": 0.045, "top": 0.21, "w": 0.92},
+"scene-pr": {"f": "b240716.jpg", "x": 0.06, "top": 0.305, "w": 0.87},
+"scene-es": {"f": "b242145.jpg", "x": 0.02, "top": 0.12, "w": 0.96},
+"scene-pl": {"f": "pb380x.jpg", "x": 0.155, "top": 0.285, "w": 0.63, "gam": 0.88, "sat": 1.02}}

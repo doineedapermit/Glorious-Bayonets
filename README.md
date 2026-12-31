@@ -1,6 +1,6 @@
 # Glorious Bayonets
 
-A turn-based strategy game set in 1805 to 1815. Both sides give secret orders, then everything plays out at the same time. This is the first small demo: three maps, four nations, you against the computer or against a friend on another device.
+A turn-based strategy game set in 1805 to 1815. Both sides give secret orders, then everything plays out at the same time. This is the first small demo: three maps, eight nations, you against the computer or against a friend on another device.
 
 ## Play
 
@@ -61,7 +61,7 @@ The title page has a switch. Classic is the rules above. Realistic adds what a g
 
 **Real battles** on the title page starts a historical battle: the ground, the regiments with their names and strength, and where they stood. Choose either side. The enemy follows the plan of that day, and Suggest gives you the orders of your own side. At the end your result stands next to what happened.
 
-Borodino, Salamanca and Ikan (1864) can be played. Rymnik, the Tidone, Austerlitz, Auerstedt and Waterloo are in `battles.js` too and appear by themselves as soon as the regiments they need (Austria, Prussia and others) are in `sim.js`.
+Rymnik, the Tidone, Austerlitz, Auerstedt, Borodino, Salamanca and Ikan (1864) can be played. Waterloo is in `battles.js` too and appears by itself as soon as the regiments it needs (Netherlands, Nassau, Hanover) are in `sim.js`. Each army gives way near the losses at which it really did (`givesWayAt`).
 
 `node tools/battles.js 20 steps` (or `general`) plays both sides after their plans and prints the result next to history. `docs/battles.md` has the sources, what was simplified and what could not be verified. Known limits: at Ikan the Kokand troops use Ottoman figures and portraits. Salamanca is only offered step by step, because with lasting orders the wrong side wins.
 

@@ -14,6 +14,10 @@ const NATIONS = {
   gb: { name: 'Britain', motto: 'Hold the ridge and out-shoot them', color: '#a62c2b', brigade: 3, wave: 1 },
   ru: { name: 'Russia', motto: 'Outlast them behind a wall of guns', color: '#3c5a3a', brigade: 4, wave: 1 },
   ot: { name: 'Ottoman Empire', motto: 'Rush before they are ready', color: '#b06a1e', brigade: 3, wave: 4 },
+  at: { name: 'Austria', motto: 'Stand in masses and wear them down', color: '#8d8a7e', brigade: 4, wave: 1 },
+  pr: { name: 'Prussia', motto: 'Forward, and again tomorrow', color: '#2b3557', brigade: 3, wave: 1 },
+  es: { name: 'Spain', motto: 'Every house a fortress', color: '#a8791f', brigade: 3, wave: 1 },
+  pl: { name: 'Duchy of Warsaw', motto: 'The lance first', color: '#9c3350', brigade: 3, wave: 1 },
 };
 // Training: what an army has been taught. The commander spends POINTS on it before the battle. n: only this country. Only in the realistic game
 const POINTS = 4, SKILLS = {
@@ -29,6 +33,18 @@ const POINTS = 4, SKILLS = {
   gazi: { n: 'ot', cost: 2, name: 'The great rush', icon: 'charge', tip: 'Every charge in the first 5 turns does +1 damage' },
   nizam: { n: 'ot', cost: 1, name: 'The New Order', icon: 'fire', tip: 'Nizam-ı Cedid does +1 volley damage if it has not moved' },
   swarm: { n: 'ot', cost: 1, name: 'Swarm of riders', icon: 'horse', tip: 'Horses do +1 damage when they charge a side or the rear' },
+  reserve: { n: 'at', cost: 2, name: 'Grenadier reserve', icon: 'charge', tip: 'Grenadiers and cuirassiers do +1 damage on every charge from turn 6 on' },
+  masses: { n: 'at', cost: 1, name: 'Battalion masses', icon: 'man', tip: 'An attack column of foot takes no extra damage from muskets' },
+  line09: { n: 'at', cost: 1, name: 'Archduke’s guns', icon: 'gun', tip: 'Batteries take 1 less from enemy cannon' },
+  bluecher: { n: 'pr', cost: 2, name: 'Marshal Forwards', icon: 'star', tip: 'A regiment that has run comes back with 1 more morale' },
+  butt: { n: 'pr', cost: 1, name: 'Butt ends', icon: 'blade', tip: 'In rain foot does +1 damage in melee' },
+  landw: { n: 'pr', cost: 1, name: 'For King and Fatherland', icon: 'drum', tip: 'Landwehr has 1 more morale' },
+  papers: { n: 'es', cost: 2, name: 'Captured couriers', icon: 'reach', tip: 'The enemy has 1 order less each turn' },
+  knife: { n: 'es', cost: 1, name: 'War to the knife', icon: 'blade', tip: 'Foot does +1 damage in melee in a village, a redoubt or a wood' },
+  bailen: { n: 'es', cost: 1, name: 'The gunners of Bailén', icon: 'gun', tip: 'Batteries have 1 more morale' },
+  somo: { n: 'pl', cost: 2, name: 'Somosierra', icon: 'horse', tip: 'Light cavalry does +2 damage when it charges guns, from any side' },
+  raszyn: { n: 'pl', cost: 1, name: 'The causeway of Raszyn', icon: 'cover', tip: 'Foot beside water or swamp takes 1 less from muskets' },
+  legion: { n: 'pl', cost: 1, name: 'Old legionaries', icon: 'man', tip: 'Line infantry has 1 more morale' },
   march: { cost: 1, name: 'Forced march', icon: 'quick', tip: 'Columns go 1 tile farther in the first 2 turns' },
   couriers: { cost: 1, name: 'Good couriers', icon: 'reach', tip: 'Orders far from the general cost 1, not 2' },
   hardy: { cost: 1, name: 'Hardened men', icon: 'tired', tip: 'Everyone gets tired one turn later' },
@@ -85,72 +101,125 @@ const TYPES = {
   frHorse: U_('fr', 'Artillerie à Cheval', 'gun', 138, 4, 3, 3, 2, 'canister quick', 2),
   frHow: U_('fr', 'Obusiers', 'gun', 146, 4, 3, 4, 1, 'lob cumber', 2),
   frGArt: U_('fr', 'Drouot’s Guard Guns', 'gun', 216, 6, 4, 5, 1, 'canister', 1),
-  gbLine: U_('gb', 'Foot of the Line', 'inf', 99, 6, 4, 1, 1, 'steady'),
-  gb57: U_('gb', '57th, the Die-Hards', 'inf', 132, 6, 5, 1, 1, 'steady stubborn', 1),
-  gb88: U_('gb', '88th Connaught Rangers', 'inf', 132, 7, 4, 1, 1, 'steady rush', 1),
-  gbLight: U_('gb', '52nd Light Infantry', 'inf', 138, 8, 4, 1, 1, 'steady skirm', 1),
-  gbHigh: U_('gb', '42nd, the Black Watch', 'inf', 144, 6, 5, 1, 1, 'steady melee', 1),
-  gbRifle: U_('gb', '95th Rifles', 'light', 147, 5, 3, 1, 1, 'rifle aim skirm rugged', 3),
-  gbPort: U_('gb', 'Infantaria de Linha', 'inf', 80, 6, 3, 1, 1, '', 6),
-  gbCac: U_('gb', 'Caçadores', 'light', 76, 4, 3, 1, 1, 'aim skirm rugged', 6),
-  gbDrag: U_('gb', 'Light Dragoons', 'cav', 107, 4, 4, 0, 4, 'melee', 4),
-  gb15: U_('gb', '15th Hussars', 'cav', 143, 6, 4, 0, 4, 'rush melee', 1),
-  gb5DG: U_('gb', '5th Dragoon Guards', 'heavy', 135, 5, 4, 0, 3, 'rush shock wild', 1),
-  gbGreys: U_('gb', 'Scots Greys', 'heavy', 115, 5, 4, 0, 3, 'shock wild', 1),
-  gbGuard: U_('gb', '1st Foot Guards', 'inf', 204, 8, 5, 1, 1, 'steady load', 2),
-  gbCold: U_('gb', 'Coldstream Guards', 'inf', 214, 8, 5, 1, 1, 'steady stubborn melee', 1),
-  gbLife: U_('gb', 'Life Guards', 'heavy', 161, 6, 5, 0, 3, 'shock melee wild', 1),
-  gbKgl: U_('gb', '1st Hussars, KGL', 'cav', 157, 6, 4, 0, 4, 'melee rugged calm', 1),
-  gbKD: U_('gb', '1st Dragoons, KGL', 'heavy', 132, 5, 5, 0, 3, 'shock rams', 1),
-  gb2L: U_('gb', '2nd Light Battalion, KGL', 'light', 129, 4, 4, 1, 1, 'rifle aim rugged stubborn', 1),
-  gbBrun: U_('gb', 'Black Brunswickers', 'inf', 77, 6, 3, 1, 1, 'skirm', 3),
-  gbGun: U_('gb', '9-Pounder Foot Brigade', 'gun', 140, 6, 3, 4, 1, 'canister cumber', 2),
-  gbHorse: U_('gb', 'Royal Horse Artillery', 'gun', 133, 4, 3, 3, 2, 'canister quick', 2),
-  gbMerc: U_('gb', 'Mercer’s G Troop', 'gun', 174, 4, 5, 3, 2, 'canister quick stubborn', 1),
-  gbBull: U_('gb', 'Bull’s Howitzers', 'gun', 115, 4, 3, 4, 2, 'lob quick', 1),
-  gbRock: U_('gb', 'Whinyates’ Rocket Troop', 'gun', 120, 4, 3, 4, 2, 'lob quick disorg', 1),
-  ruMil: U_('ru', 'Moscow Opolchenie', 'mil', 46, 6, 3, 1, 1, 'pikes disorg breaks', 8),
-  ruLine: U_('ru', 'Mushketery', 'inf', 93, 6, 4, 1, 1, 'stubborn pikes'),
-  ruJag: U_('ru', 'Yegerya', 'light', 85, 4, 3, 1, 1, 'aim skirm rugged', 6),
-  ruFan: U_('ru', 'Fanagoria Grenadiers', 'inf', 141, 6, 5, 1, 1, 'stubborn rush', 1),
-  ruKiev: U_('ru', 'Kiev Grenadiers', 'inf', 142, 6, 5, 1, 1, 'stubborn ranks', 1),
-  ruGren: U_('ru', 'Pavlovsky Grenadiers', 'inf', 180, 6, 5, 1, 1, 'stubborn melee', 1),
-  ruCos: U_('ru', 'Don Cossacks', 'cav', 80, 4, 3, 0, 4, 'disorg rugged wild', 6),
-  ruHus: U_('ru', 'Gusary', 'cav', 99, 4, 4, 0, 4, 'melee', 4),
-  ruAkh: U_('ru', 'Akhtyrka Hussars', 'cav', 118, 5, 4, 0, 4, 'melee rugged', 1),
-  ruUhl: U_('ru', 'Ulany', 'cav', 113, 4, 4, 0, 4, 'shock', 4),
-  ruDrag: U_('ru', 'Draguny', 'heavy', 136, 6, 4, 0, 3, 'rush', 5),
-  ruCuir: U_('ru', 'Kirasiry', 'heavy', 191, 6, 5, 0, 3, 'shock melee calm', 3),
-  ruGHus: U_('ru', 'Leib-Guard Hussars', 'cav', 138, 5, 5, 0, 4, 'melee rush', 2),
-  ruGuard: U_('ru', 'Leib-Guard Preobrazhensky', 'inf', 216, 7, 5, 1, 1, 'stubborn shock', 2),
-  ruSem: U_('ru', 'Leib-Guard Semyonovsky', 'inf', 174, 7, 6, 1, 1, 'stubborn', 2),
-  ruIzm: U_('ru', 'Izmailovsky and Litovsky', 'inf', 166, 7, 5, 1, 1, 'stubborn ranks', 2),
-  ruFin: U_('ru', 'Leib-Guard Finland', 'inf', 140, 6, 5, 1, 1, 'stubborn skirm rugged', 2),
-  ruGJag: U_('ru', 'Leib-Guard Yegerya', 'light', 139, 5, 4, 1, 1, 'aim skirm rugged stubborn', 2),
-  ruChev: U_('ru', 'Chevalier Guards', 'heavy', 183, 6, 5, 0, 3, 'shock stubborn', 2),
-  ruKon: U_('ru', 'Leib-Guard Horse', 'heavy', 194, 6, 5, 0, 3, 'shock rush calm', 2),
-  ruGCos: U_('ru', 'Leib-Guard Cossacks', 'cav', 148, 5, 5, 0, 4, 'shock rugged calm', 1),
-  ruGun: U_('ru', 'Batareinaya Rota', 'gun', 209, 6, 3, 5, 1, 'canister cumber', 5),
-  ruSix: U_('ru', 'Lyogkaya Rota', 'gun', 165, 6, 3, 4, 1, 'canister cumber', 5),
-  ruHorse: U_('ru', 'Konnaya Rota', 'gun', 163, 4, 3, 3, 2, 'canister quick', 3),
-  ruUni: U_('ru', 'Edinorogi', 'gun', 164, 6, 3, 4, 1, 'lob cumber', 3),
-  ruGArt: U_('ru', 'Leib-Guard Horse Guns', 'gun', 168, 4, 5, 3, 2, 'canister quick', 1),
-  otIrr: U_('ot', 'Nefîr-i Âmm', 'mil', 66, 6, 3, 1, 1, 'rush disorg rugged breaks'),
-  otNiz: U_('ot', 'Nizam-ı Cedid', 'inf', 84, 6, 4, 1, 1, '', 3),
-  otSek: U_('ot', 'Sekban of the Ayan', 'inf', 82, 6, 4, 1, 1, 'rugged disorg'),
-  otArn: U_('ot', 'Arnavut Tüfekçi', 'light', 66, 4, 3, 1, 1, 'aim skirm rugged disorg', 6),
-  otMAA: U_('ot', 'Mehmed Ali’s Albanians', 'light', 83, 4, 4, 1, 1, 'aim skirm rugged rush', 2),
-  otJan: U_('ot', 'Yeniçeri Orta', 'inf', 106, 6, 4, 1, 1, 'rush rugged', 6),
-  otAcre: U_('ot', 'Cezzar Pasha’s Garrison', 'inf', 126, 6, 5, 1, 1, 'stubborn melee disorg', 1),
-  otBos: U_('ot', 'Bosnian Kapetan’s Men', 'light', 75, 4, 3, 1, 1, 'melee skirm rugged', 6),
-  otDeli: U_('ot', 'Deliler', 'cav', 106, 4, 3, 0, 4, 'rush disorg rugged wild', 6),
-  otTat: U_('ot', 'Budjak Tatars', 'cav', 75, 4, 3, 0, 4, 'rugged disorg wild', 6),
-  otSip: U_('ot', 'Timarlı Sipahi', 'cav', 136, 6, 4, 0, 4, 'rush rugged wild', 4),
-  otBost: U_('ot', 'Kapı Halkı', 'inf', 125, 6, 5, 1, 1, 'shock', 3),
-  otMam: U_('ot', 'Mamluks of Murad Bey', 'cav', 157, 6, 4, 0, 4, 'shock melee disorg wild', 2),
-  otGun: U_('ot', 'Topçu Battery', 'gun', 128, 6, 2, 4, 1, 'canister cumber', 3),
-  otHorse: U_('ot', 'Sürat Topçuları', 'gun', 107, 4, 2, 3, 2, 'canister quick', 2),
-  otHum: U_('ot', 'Humbaracılar', 'gun', 126, 6, 2, 4, 1, 'lob cumber', 2),
+  gbLine: U_('gb', 'Foot of the Line', 'inf', 90, 6, 4, 1, 1, 'steady'),
+  gb57: U_('gb', '57th, the Die-Hards', 'inf', 120, 6, 5, 1, 1, 'steady stubborn', 1),
+  gb88: U_('gb', '88th Connaught Rangers', 'inf', 120, 7, 4, 1, 1, 'steady rush', 1),
+  gbLight: U_('gb', '52nd Light Infantry', 'inf', 126, 8, 4, 1, 1, 'steady skirm', 1),
+  gbHigh: U_('gb', '42nd, the Black Watch', 'inf', 131, 6, 5, 1, 1, 'steady melee', 1),
+  gbRifle: U_('gb', '95th Rifles', 'light', 134, 5, 3, 1, 1, 'rifle aim skirm rugged', 3),
+  gbPort: U_('gb', 'Infantaria de Linha', 'inf', 73, 6, 3, 1, 1, '', 6),
+  gbCac: U_('gb', 'Caçadores', 'light', 69, 4, 3, 1, 1, 'aim skirm rugged', 6),
+  gbDrag: U_('gb', 'Light Dragoons', 'cav', 97, 4, 4, 0, 4, 'melee', 4),
+  gb15: U_('gb', '15th Hussars', 'cav', 130, 6, 4, 0, 4, 'rush melee', 1),
+  gb5DG: U_('gb', '5th Dragoon Guards', 'heavy', 123, 5, 4, 0, 3, 'rush shock wild', 1),
+  gbGreys: U_('gb', 'Scots Greys', 'heavy', 105, 5, 4, 0, 3, 'shock wild', 1),
+  gbGuard: U_('gb', '1st Foot Guards', 'inf', 186, 8, 5, 1, 1, 'steady load', 2),
+  gbCold: U_('gb', 'Coldstream Guards', 'inf', 195, 8, 5, 1, 1, 'steady stubborn melee', 1),
+  gbLife: U_('gb', 'Life Guards', 'heavy', 147, 6, 5, 0, 3, 'shock melee wild', 1),
+  gbKgl: U_('gb', '1st Hussars, KGL', 'cav', 143, 6, 4, 0, 4, 'melee rugged calm', 1),
+  gbKD: U_('gb', '1st Dragoons, KGL', 'heavy', 120, 5, 5, 0, 3, 'shock rams', 1),
+  gb2L: U_('gb', '2nd Light Battalion, KGL', 'light', 117, 4, 4, 1, 1, 'rifle aim rugged stubborn', 1),
+  gbBrun: U_('gb', 'Black Brunswickers', 'inf', 70, 6, 3, 1, 1, 'skirm', 3),
+  gbGun: U_('gb', '9-Pounder Foot Brigade', 'gun', 127, 6, 3, 4, 1, 'canister cumber', 2),
+  gbHorse: U_('gb', 'Royal Horse Artillery', 'gun', 121, 4, 3, 3, 2, 'canister quick', 2),
+  gbMerc: U_('gb', 'Mercer’s G Troop', 'gun', 158, 4, 5, 3, 2, 'canister quick stubborn', 1),
+  gbBull: U_('gb', 'Bull’s Howitzers', 'gun', 105, 4, 3, 4, 2, 'lob quick', 1),
+  gbRock: U_('gb', 'Whinyates’ Rocket Troop', 'gun', 109, 4, 3, 4, 2, 'lob quick disorg', 1),
+  ruMil: U_('ru', 'Moscow Opolchenie', 'mil', 44, 6, 3, 1, 1, 'pikes disorg breaks', 8),
+  ruLine: U_('ru', 'Mushketery', 'inf', 89, 6, 4, 1, 1, 'stubborn pikes'),
+  ruJag: U_('ru', 'Yegerya', 'light', 82, 4, 3, 1, 1, 'aim skirm rugged', 6),
+  ruFan: U_('ru', 'Fanagoria Grenadiers', 'inf', 135, 6, 5, 1, 1, 'stubborn rush', 1),
+  ruKiev: U_('ru', 'Kiev Grenadiers', 'inf', 136, 6, 5, 1, 1, 'stubborn ranks', 1),
+  ruGren: U_('ru', 'Pavlovsky Grenadiers', 'inf', 173, 6, 5, 1, 1, 'stubborn melee', 1),
+  ruCos: U_('ru', 'Don Cossacks', 'cav', 77, 4, 3, 0, 4, 'disorg rugged wild', 6),
+  ruHus: U_('ru', 'Gusary', 'cav', 95, 4, 4, 0, 4, 'melee', 4),
+  ruAkh: U_('ru', 'Akhtyrka Hussars', 'cav', 113, 5, 4, 0, 4, 'melee rugged', 1),
+  ruUhl: U_('ru', 'Ulany', 'cav', 108, 4, 4, 0, 4, 'shock', 4),
+  ruDrag: U_('ru', 'Draguny', 'heavy', 131, 6, 4, 0, 3, 'rush', 5),
+  ruCuir: U_('ru', 'Kirasiry', 'heavy', 183, 6, 5, 0, 3, 'shock melee calm', 3),
+  ruGHus: U_('ru', 'Leib-Guard Hussars', 'cav', 132, 5, 5, 0, 4, 'melee rush', 2),
+  ruGuard: U_('ru', 'Leib-Guard Preobrazhensky', 'inf', 207, 7, 5, 1, 1, 'stubborn shock', 2),
+  ruSem: U_('ru', 'Leib-Guard Semyonovsky', 'inf', 167, 7, 6, 1, 1, 'stubborn', 2),
+  ruIzm: U_('ru', 'Izmailovsky and Litovsky', 'inf', 159, 7, 5, 1, 1, 'stubborn ranks', 2),
+  ruFin: U_('ru', 'Leib-Guard Finland', 'inf', 134, 6, 5, 1, 1, 'stubborn skirm rugged', 2),
+  ruGJag: U_('ru', 'Leib-Guard Yegerya', 'light', 133, 5, 4, 1, 1, 'aim skirm rugged stubborn', 2),
+  ruChev: U_('ru', 'Chevalier Guards', 'heavy', 176, 6, 5, 0, 3, 'shock stubborn', 2),
+  ruKon: U_('ru', 'Leib-Guard Horse', 'heavy', 186, 6, 5, 0, 3, 'shock rush calm', 2),
+  ruGCos: U_('ru', 'Leib-Guard Cossacks', 'cav', 142, 5, 5, 0, 4, 'shock rugged calm', 1),
+  ruGun: U_('ru', 'Batareinaya Rota', 'gun', 201, 6, 3, 5, 1, 'canister cumber', 5),
+  ruSix: U_('ru', 'Lyogkaya Rota', 'gun', 158, 6, 3, 4, 1, 'canister cumber', 5),
+  ruHorse: U_('ru', 'Konnaya Rota', 'gun', 156, 4, 3, 3, 2, 'canister quick', 3),
+  ruUni: U_('ru', 'Edinorogi', 'gun', 157, 6, 3, 4, 1, 'lob cumber', 3),
+  ruGArt: U_('ru', 'Leib-Guard Horse Guns', 'gun', 161, 4, 5, 3, 2, 'canister quick', 1),
+  otIrr: U_('ot', 'Nefîr-i Âmm', 'mil', 58, 6, 3, 1, 1, 'rush disorg rugged breaks'),
+  otNiz: U_('ot', 'Nizam-ı Cedid', 'inf', 74, 6, 4, 1, 1, '', 3),
+  otSek: U_('ot', 'Sekban of the Ayan', 'inf', 72, 6, 4, 1, 1, 'rugged disorg'),
+  otArn: U_('ot', 'Arnavut Tüfekçi', 'light', 58, 4, 3, 1, 1, 'aim skirm rugged disorg', 6),
+  otMAA: U_('ot', 'Mehmed Ali’s Albanians', 'light', 73, 4, 4, 1, 1, 'aim skirm rugged rush', 2),
+  otJan: U_('ot', 'Yeniçeri Orta', 'inf', 93, 6, 4, 1, 1, 'rush rugged', 6),
+  otAcre: U_('ot', 'Cezzar Pasha’s Garrison', 'inf', 110, 6, 5, 1, 1, 'stubborn melee disorg', 1),
+  otBos: U_('ot', 'Bosnian Kapetan’s Men', 'light', 65, 4, 3, 1, 1, 'melee skirm rugged', 6),
+  otDeli: U_('ot', 'Deliler', 'cav', 93, 4, 3, 0, 4, 'rush disorg rugged wild', 6),
+  otTat: U_('ot', 'Budjak Tatars', 'cav', 65, 4, 3, 0, 4, 'rugged disorg wild', 6),
+  otSip: U_('ot', 'Timarlı Sipahi', 'cav', 119, 6, 4, 0, 4, 'rush rugged wild', 4),
+  otBost: U_('ot', 'Kapı Halkı', 'inf', 109, 6, 5, 1, 1, 'shock', 3),
+  otMam: U_('ot', 'Mamluks of Murad Bey', 'cav', 137, 6, 4, 0, 4, 'shock melee disorg wild', 2),
+  otGun: U_('ot', 'Topçu Battery', 'gun', 112, 6, 2, 4, 1, 'canister cumber', 3),
+  otHorse: U_('ot', 'Sürat Topçuları', 'gun', 94, 4, 2, 3, 2, 'canister quick', 2),
+  otHum: U_('ot', 'Humbaracılar', 'gun', 110, 6, 2, 4, 1, 'lob cumber', 2),
+  atLine: U_('at', 'Linien-Infanterie', 'inf', 81, 6, 4, 1, 1, ''),
+  atGren: U_('at', 'Grenadier-Bataillon', 'inf', 120, 6, 5, 1, 1, 'shock', 4),
+  atVol: U_('at', 'Wiener Freiwillige', 'inf', 86, 6, 4, 1, 1, 'stubborn', 2),
+  atGrenz: U_('at', 'Grenzer', 'inf', 81, 6, 3, 1, 1, 'skirm rugged', 6),
+  atJag: U_('at', 'Feldjäger', 'light', 105, 4, 3, 1, 1, 'rifle skirm rugged', 3),
+  atLand: U_('at', 'Landwehr', 'mil', 43, 6, 3, 1, 1, 'disorg breaks', 8),
+  atCuir: U_('at', 'Kürassiere', 'heavy', 159, 6, 5, 0, 3, 'shock calm', 4),
+  atDrag: U_('at', 'Latour Dragoner', 'cav', 136, 6, 4, 0, 4, 'rush calm', 1),
+  atHus: U_('at', 'Husaren', 'cav', 103, 4, 4, 0, 4, 'melee rugged', 4),
+  atUhl: U_('at', 'Ulanen', 'cav', 93, 4, 4, 0, 4, 'shock', 3),
+  atGun: U_('at', 'Zwölfpfünder-Batterie', 'gun', 188, 4, 3, 5, 1, 'canister cumber', 2),
+  atSix: U_('at', 'Sechspfünder-Batterie', 'gun', 142, 6, 3, 4, 1, 'canister cumber', 5),
+  atKav: U_('at', 'Kavallerie-Batterie', 'gun', 132, 4, 3, 3, 2, 'canister quick', 2),
+  prLine: U_('pr', 'Musketiere', 'inf', 79, 6, 4, 1, 1, ''),
+  prFus: U_('pr', 'Füsiliere', 'inf', 97, 6, 4, 1, 1, 'skirm rugged', 4),
+  prLeib: U_('pr', 'Leib-Infanterie-Regiment', 'inf', 128, 6, 5, 1, 1, 'steady rush', 1),
+  prKol: U_('pr', 'Colberg Regiment', 'inf', 125, 6, 5, 1, 1, 'stubborn', 1),
+  prJag: U_('pr', 'Schlesische Schützen', 'light', 112, 4, 3, 1, 1, 'rifle skirm rugged', 2),
+  prLand: U_('pr', 'Landwehr', 'mil', 54, 6, 3, 1, 1, 'rush disorg breaks', 8),
+  prFrei: U_('pr', 'Lützower Jäger', 'light', 87, 4, 4, 1, 1, 'skirm rugged', 2),
+  prLeibH: U_('pr', 'Leib-Husaren', 'cav', 130, 4, 5, 0, 4, 'melee rugged', 2),
+  prLit: U_('pr', 'Litauische Dragoner', 'heavy', 141, 6, 5, 0, 3, 'rush rams', 1),
+  prUhl: U_('pr', 'Landwehr-Kavallerie', 'cav', 71, 4, 3, 0, 4, 'shock disorg wild', 4),
+  prCuir: U_('pr', 'Kürassiere', 'heavy', 169, 6, 5, 0, 3, 'shock calm', 2),
+  prSix: U_('pr', 'Sechspfünder-Fußbatterie', 'gun', 135, 6, 3, 4, 1, 'canister cumber', 5),
+  prHow: U_('pr', 'Zwölfpfünder-Batterie', 'gun', 180, 6, 3, 5, 1, 'canister cumber', 2),
+  prHorse: U_('pr', 'Reitende Batterie', 'gun', 145, 4, 3, 3, 2, 'canister quick', 3),
+  esLine: U_('es', 'Infantería de Línea', 'inf', 75, 6, 3, 1, 1, ''),
+  esGuard: U_('es', 'Reales Guardias Españolas', 'inf', 113, 6, 5, 1, 1, 'stubborn', 2),
+  esWal: U_('es', 'Guardias Valonas', 'inf', 114, 6, 5, 1, 1, 'steady', 1),
+  esGren: U_('es', 'Granaderos Provinciales', 'inf', 101, 6, 4, 1, 1, 'shock', 2),
+  esSwiss: U_('es', 'Suizos de Reding', 'inf', 103, 6, 4, 1, 1, 'steady', 2),
+  esLight: U_('es', 'Voluntarios de Cataluña', 'light', 74, 4, 3, 1, 1, 'aim skirm rugged', 5),
+  esMil: U_('es', 'Paisanos de Zaragoza', 'mil', 42, 6, 4, 1, 1, 'disorg pikes', 8),
+  esGuer: U_('es', 'Guerrilleros', 'light', 63, 4, 3, 1, 1, 'skirm rugged quick disorg', 6),
+  esSan: U_('es', 'Lanceros de Don Julián', 'cav', 92, 4, 4, 0, 4, 'shock rugged disorg', 2),
+  esCav: U_('es', 'Caballería de Línea', 'heavy', 101, 6, 3, 0, 3, 'shock', 4),
+  esHus: U_('es', 'Húsares', 'cav', 82, 4, 3, 0, 4, 'melee', 4),
+  esGun: U_('es', 'Artillería a Pie', 'gun', 144, 6, 4, 4, 1, 'canister cumber', 4),
+  esHorse: U_('es', 'Artillería a Caballo', 'gun', 130, 4, 3, 3, 2, 'canister quick', 1),
+  plLine: U_('pl', 'Piechota Liniowa', 'inf', 100, 6, 4, 1, 1, 'elan'),
+  pl4: U_('pl', '4. Pułk Piechoty', 'inf', 127, 6, 5, 1, 1, 'elan stubborn', 1),
+  plGren: U_('pl', 'Grenadierzy', 'inf', 120, 6, 4, 1, 1, 'elan shock', 3),
+  plVol: U_('pl', 'Woltyżerowie', 'light', 91, 4, 3, 1, 1, 'aim skirm rugged quick', 4),
+  plNat: U_('pl', 'Gwardia Narodowa', 'mil', 60, 6, 3, 1, 1, 'stubborn disorg breaks', 5),
+  plKos: U_('pl', 'Kosynierzy (1794)', 'mil', 58, 6, 4, 1, 1, 'rush pikes disorg', 4),
+  plUhl: U_('pl', 'Ułani', 'cav', 118, 4, 4, 0, 4, 'shock', 5),
+  plKrak: U_('pl', 'Krakusi', 'cav', 80, 4, 3, 0, 4, 'rush rugged quick', 3),
+  plChas: U_('pl', 'Strzelcy Konni', 'cav', 96, 4, 4, 0, 4, 'rugged', 3),
+  plCuir: U_('pl', '14. Pułk Kirasjerów', 'heavy', 157, 5, 5, 0, 3, 'shock melee calm', 1),
+  plGuard: U_('pl', 'Szwoleżerowie Gwardii', 'cav', 158, 5, 5, 0, 4, 'shock melee calm', 1),
+  plSix: U_('pl', 'Artyleria Piesza', 'gun', 151, 6, 3, 4, 1, 'canister cumber', 5),
+  plHorse: U_('pl', 'Artyleria Konna', 'gun', 161, 4, 4, 3, 2, 'canister quick', 2),
 };
 // About each regiment: men (or guns) in the field, one line of history, its source, whether it stands on the Guard tab, and whose portrait it borrows until it has one of its own
 const FACTS = {
@@ -243,8 +312,61 @@ const FACTS = {
   otGun: { men: 8, say: 'The Sultan’s field artillery.' },
   otHorse: { men: 6, say: 'The “rapid artillery” begun with Baron de Tott’s help in the 1770s.', src: 'https://en.wikipedia.org/wiki/François_Baron_de_Tott' },
   otHum: { men: 8, say: 'The bombardiers’ corps with its mortars.', src: 'https://en.wikipedia.org/wiki/Humbaracı' },
+  atLine: { men: 600, say: 'White coats from every corner of the Emperor’s lands. Their dense masses beat off the cuirassiers at Aspern and Wagram.', src: 'https://en.wikipedia.org/wiki/Battle_of_Wagram' },
+  atGren: { men: 600, say: 'Grenadier companies joined in battalions and held back for the crisis. At Wagram they stood in squares against Nansouty’s heavy horse.', src: 'https://en.wikipedia.org/wiki/Battle_of_Wagram' },
+  atVol: { men: 600, say: 'Three battalions of Vienna Volunteers were sent into Ebelsberg on 3 May 1809 to stop Masséna in the streets.', src: 'https://en.wikipedia.org/wiki/Battle_of_Ebelsberg' },
+  atGrenz: { men: 600, say: 'Soldier-farmers of the Turkish border: skirmishers first, soldiers of the line second.', src: 'https://en.wikipedia.org/wiki/Grenz_infantry' },
+  atJag: { men: 400, say: 'Rifle battalions raised in 1808, many of the men hunters and foresters.' },
+  atLand: { men: 600, say: 'The home guard of 1808-09: willing, hardly trained, in coats of home cloth.', src: 'https://en.wikipedia.org/wiki/Landwehr' },
+  atCuir: { men: 400, say: 'Their cuirass has no back plate. Marbot saw what that cost them in the turning fight at Eckmühl.', src: 'https://archive.org/details/memoirsofbarondem01marb' },
+  atDrag: { men: 400, say: 'No moustaches: a privilege in memory of the beardless recruits who charged at Kolin in 1757. Vincent’s regiment from 1806.', src: 'https://de.wikipedia.org/wiki/K.u.k._Dragonerregiment_„Fürst_zu_Windisch-Graetz“_Nr._14' },
+  atHus: { men: 300, say: 'Hungary’s light horse, the pattern for every hussar in Europe.' },
+  atUhl: { men: 300, say: 'Lancers recruited in Galicia.' },
+  atGun: { men: 6, say: 'The position battery, kept for the reserve.' },
+  atSix: { men: 8, say: 'Eight light guns on yellow carriages.' },
+  atKav: { men: 6, say: 'The gunners ride astride a padded seat on the gun itself, called the sausage.' },
+  prLine: { men: 700, say: 'The new army after Jena: no flogging, short service, and a third rank trained to skirmish.', src: 'https://archive.org/details/napoleonslastcam00petr' },
+  prFus: { men: 700, say: 'Every regiment’s third battalion, in black leather, for the outposts.' },
+  prLeib: { men: 700, say: 'Made in 1808 from the defenders of Kolberg. Its light battalion was Schill’s own.', src: 'https://de.wikipedia.org/wiki/Leib-Grenadier-Regiment_„König_Friedrich_Wilhelm_III.“_(1._Brandenburgisches)_Nr._8' },
+  prKol: { men: 700, say: 'Named for the fortress its first men defended in 1807. It fought at Grossbeeren, Dennewitz, Leipzig and Ligny.', src: 'https://de.wikipedia.org/wiki/Colbergsches_Grenadier-Regiment_„Graf_Gneisenau“_(2._Pommersches)_Nr._9' },
+  prJag: { men: 400, say: 'Riflemen in green from Silesia. In 1814 they joined the Guard.' },
+  prLand: { men: 650, say: '“With God for King and Fatherland.” In the rain at Katzbach they turned their muskets round and used the butts.', src: 'https://archive.org/details/napoleonslastcam00petr' },
+  prFrei: { men: 400, say: 'Students, poets and foreigners who dyed their own coats black. About 3,600 joined.', src: 'https://en.wikipedia.org/wiki/Lützow_Free_Corps' },
+  prLeibH: { men: 350, say: 'Black hussars with a skull on the cap. At Heilsberg in 1807 they took the eagle of the 55th Line.', src: 'https://de.wikipedia.org/wiki/1._Leib-Husaren-Regiment_Nr._1' },
+  prLit: { men: 400, say: 'At Möckern, on the evening of 16 October 1813, they rode over a square of French Guard marines.', src: 'https://de.wikipedia.org/wiki/Dragoner-Regiment_„Prinz_Albrecht_von_Preußen“_(Litthauisches)_Nr._1' },
+  prUhl: { men: 300, say: 'Farm lads with a lance and a horse from the plough.', src: 'https://archive.org/details/napoleonslastcam00petr' },
+  prCuir: { men: 400, say: 'Big men in white coats. They fought the wars of 1813 without cuirasses.' },
+  prSix: { men: 8, say: 'Six guns and two howitzers, one battery to a brigade.' },
+  prHow: { men: 8, say: 'The few heavy batteries that were left after 1807.' },
+  prHorse: { men: 8, say: 'Eight pieces with every gunner in the saddle.' },
+  esLine: { men: 600, say: 'White coats, thin companies and too few trained officers. Beaten in the open again and again, they came back again and again.', src: 'https://archive.org/details/historyofpenins01oman' },
+  esGuard: { men: 600, say: 'At Albuera two battalions of the Royal Guards stood on the hill with Zayas and took the first blow of a whole corps.', src: 'https://es.wikipedia.org/wiki/Batalla_de_La_Albuera' },
+  esWal: { men: 600, say: 'Walloon Guards. The Low Countries once sent their recruits. By 1808 most came from elsewhere, Irish and Germans among them.', src: 'https://en.wikipedia.org/wiki/Walloon_Guards' },
+  esGren: { men: 600, say: 'Grenadiers of the provincial militia, under tall fur caps with an embroidered bag.' },
+  esSwiss: { men: 600, say: 'Swiss in blue. At Bailén they faced other Swiss who had been pressed into Dupont’s army.', src: 'https://archive.org/details/historyofpenins01oman' },
+  esLight: { men: 400, say: 'Light infantry from the mountains.' },
+  esMil: { men: 600, say: 'Asked to surrender in 1808, Palafox answered “war to the knife”. The French had to take the city house by house.', src: 'https://archive.org/details/historyofpenins01oman' },
+  esGuer: { men: 300, say: 'They took couriers and convoys, and scattered when hunted, “to unite again at some distant rendezvous”.', src: 'https://archive.org/details/historyofpenin03oman' },
+  esSan: { men: 300, say: 'Julián Sánchez began in 1809 with twelve men and cattle goads for lances. By 1812 they rode with Wellington.', src: 'https://es.wikipedia.org/wiki/Julián_Sánchez_García' },
+  esCav: { men: 350, say: 'Fifteen thousand troopers in 1808 and nine thousand horses.', src: 'https://archive.org/details/historyofpenins01oman' },
+  esHus: { men: 300, say: 'Hussars and mounted chasseurs, in green, sky blue or yellow.' },
+  esGun: { men: 6, say: 'The best arm of the old army, and it held the road at Bailén all morning.', src: 'https://archive.org/details/historyofpenins01oman' },
+  esHorse: { men: 6, say: 'A handful of light troops, always short of horses.' },
+  plLine: { men: 600, say: 'Seventeen regiments in dark blue under Prince Poniatowski.', src: 'https://en.wikipedia.org/wiki/Army_of_the_Duchy_of_Warsaw' },
+  pl4: { men: 600, say: 'At Fuengirola in 1810 some 150 of them held an old castle, and Lord Blayney, who had come to take it, was taken prisoner himself.', src: 'https://en.wikipedia.org/wiki/Battle_of_Fuengirola' },
+  plGren: { men: 600, say: 'The grenadier companies, with fur caps, put together for a blow.' },
+  plVol: { men: 400, say: 'The light company of every battalion.' },
+  plNat: { men: 600, say: 'National Guards, called out in 1809 and 1811.', src: 'https://en.wikipedia.org/wiki/Army_of_the_Duchy_of_Warsaw' },
+  plKos: { men: 500, say: 'Kościuszko’s peasants with straightened scythes. At Racławice, 4 April 1794, they ran in and took the guns.', src: 'https://en.wikipedia.org/wiki/Battle_of_Racławice' },
+  plUhl: { men: 350, say: 'Ten of the Duchy’s sixteen horse regiments carried the lance.', src: 'https://en.wikipedia.org/wiki/Army_of_the_Duchy_of_Warsaw' },
+  plKrak: { men: 300, say: 'Raised by a decree of December 1812 from the villages, on small farm horses, in red caps.', src: 'https://pl.wikipedia.org/wiki/Krakusi' },
+  plChas: { men: 350, say: 'Mounted chasseurs in green.', src: 'https://en.wikipedia.org/wiki/Army_of_the_Duchy_of_Warsaw' },
+  plCuir: { men: 300, say: 'The Duchy’s one regiment of cuirassiers. 180 men charged at Borodino; 114 officers and men were killed or wounded.', src: 'https://en.wikipedia.org/wiki/14th_Cuirassier_Regiment_(Duchy_of_Warsaw)' },
+  plGuard: { men: 400, say: 'The Poles of Napoleon’s Guard. One squadron rode up the pass of Somosierra into sixteen guns, 30 November 1808.', src: 'https://en.wikipedia.org/wiki/Battle_of_Somosierra' },
+  plSix: { men: 6, say: 'Twenty-five companies in dark green.' },
+  plHorse: { men: 6, say: 'Four companies, and among the proudest gunners of the age.' },
 };
-const ready = (k, t) => { t.key = k; t.has = {}; for (const r of t.tr) t.has[r] = 1; t.horse = t.cls === 'cav' || t.cls === 'heavy'; if (['frLancer', 'fr4L', 'ruUhl', 'ruCos', 'ruGCos'].includes(k.split('+')[0]) || t.up === 'lance') t.has.lance = 1; t.gun = t.cls === 'gun'; t.men = t.gun ? t.n === 'ru' ? 12 : t.has.quick || t.n === 'gb' ? 6 : 8 : t.horse ? t.hp < 6 ? 300 : 400 : t.hp < 6 ? 400 : 600; t.foot = !t.horse && !t.gun; const q = FACTS[k.split('+')[0]]; if (q) { t.men = q.men; t.say = q.say; t.src = q.src; t.guard = !!q.guard; t.pic = q.pic; } return t; };
+const ready = (k, t) => { t.key = k; t.has = {}; for (const r of t.tr) t.has[r] = 1; t.horse = t.cls === 'cav' || t.cls === 'heavy'; if (['frLancer', 'fr4L', 'ruUhl', 'ruCos', 'ruGCos', 'atUhl', 'prUhl', 'esSan', 'plUhl', 'plKrak', 'plGuard'].includes(k.split('+')[0]) || t.up === 'lance') t.has.lance = 1; t.gun = t.cls === 'gun'; t.men = t.gun ? t.n === 'ru' ? 12 : t.has.quick || t.n === 'gb' ? 6 : 8 : t.horse ? t.hp < 6 ? 300 : 400 : t.hp < 6 ? 400 : 600; t.foot = !t.horse && !t.gun; const q = FACTS[k.split('+')[0]]; if (q) { t.men = q.men; t.say = q.say; t.src = q.src; t.guard = !!q.guard; t.pic = q.pic; } return t; };
 for (const k in TYPES) ready(k, TYPES[k]);
 // The armoury: a regiment can be bought with one of these for a few points more. An upgraded regiment is a type of its own, written
 // 'frLine+vet', that does not show up when the types are listed
@@ -305,18 +427,18 @@ const allows = (t, c) => c === 'D' || c === 'K' ? false : c === 'V' ? !!t.foot :
 
 function newGame(armies, nations, map = MAP.id, sky = 'fair', skills = []) { use(map, sky); // armies: [[type, ...], [type, ...]]; side 0 stands at the bottom
   const g = { map: MAP.id, sky: MAP.sky, skills: nations.map((n, i) => sky === 'plain' ? [] : trained(n, skills[i])), smoke: new Uint8Array(W * H), gen: [-1, -1], turn: 1, units: [], front: new Int16Array(W * H).fill(-1), back: new Int16Array(W * H).fill(-1), att: new Int16Array(W * H).fill(-1), att2: new Int16Array(W * H).fill(-1), town: {}, flee: -1, chase: 0, own: MAP.goals.map(q => q.own), score: [0, 0], nations, worth: [0, 0], over: null };
-  armies.forEach((list, side) => { const sort = list.slice().sort((a, b) => rank(a) - rank(b)); sort.forEach((k, i) => { const t = TYPES[k]; g.worth[side] += t.cost; const u = { id: g.units.length, side, k, x: -1, y: -1, f: side ? 4 : 0, form: firstForm(t), hp: t.hp, coh: t.coh, back: false, foe: -1, mv: 0, sh: 0, moved: false, hold: false, supp: false, went: 0, bog: 0, tire: 0, used: false, stood: false, run: false, spent: false, scar: 0, left: false, dead: false }; if (taught(g, u, 'march') && t.foot) u.fresh = 2; if (taught(g, u, 'hardy')) { u.hardy = 1; u.tire = -1; } g.units.push(u); }); place(g, side); g.gen[side] = seat(g, side); });
+  armies.forEach((list, side) => { const sort = list.slice().sort((a, b) => rank(a) - rank(b)); sort.forEach((k, i) => { const t = TYPES[k]; g.worth[side] += t.cost; const u = { id: g.units.length, side, k, x: -1, y: -1, f: side ? 4 : 0, form: firstForm(t), hp: t.hp, coh: t.coh, back: false, foe: -1, mv: 0, sh: 0, moved: false, hold: false, supp: false, went: 0, bog: 0, tire: 0, used: false, stood: false, run: false, spent: false, scar: 0, left: false, dead: false }; if (taught(g, u, 'march') && t.foot) u.fresh = 2; if (taught(g, u, 'landw') && ['prLand', 'prUhl'].includes(plain(k)) || taught(g, u, 'bailen') && t.gun || taught(g, u, 'legion') && t.cls === 'inf') { u.more = 1; u.coh++; } if (taught(g, u, 'hardy')) { u.hardy = 1; u.tire = -1; } g.units.push(u); }); place(g, side); g.gen[side] = seat(g, side); });
   return g;
 }
 // where the general starts: with the foot nearest to the middle
 function seat(g, side) { let b = -1, v = 1e9; if (g.sky === 'plain') return b; for (const u of g.units) if (u.side === side && !u.dead && u.x >= 0) { const q = Math.abs(u.x - middle()) + (typeOf(u).foot ? 0 : 20) - (side ? -u.y : u.y) * .1; if (q < v) { v = q; b = u.id; } } return b; }
 const real = g => g.sky !== 'plain';
-const taught = (g, u, k) => g.skills[u.side].includes(k), breakOf = (g, side) => MAP.yields ? MAP.yields[side] + 1e-6 : (MAP.hist ? .4 : real(g) ? YIELD : BREAK) + (g.skills[side].includes('kutuzov') ? .07 : 0), cohOf = u => Math.max(1, typeOf(u).coh - (u.scar || 0)), voiceOf = (g, side) => g.skills[side].includes('empereur') ? VOICE + 1 : VOICE;
+const taught = (g, u, k) => g.skills[u.side].includes(k), breakOf = (g, side) => MAP.yields ? MAP.yields[side] + 1e-6 : (MAP.hist ? .4 : real(g) ? YIELD : BREAK) + (g.skills[side].includes('kutuzov') ? .07 : 0), cohOf = u => Math.max(1, typeOf(u).coh + (u.more || 0) - (u.scar || 0)), voiceOf = (g, side) => g.skills[side].includes('empereur') ? VOICE + 1 : VOICE;
 // the side of the target that is hit, as it counts for damage
 const sideOf = (g, t, x, y) => { const f = flank(t, x, y); return f; };
 const genOf = (g, side) => g.gen[side] >= 0 && !g.units[g.gen[side]].dead ? g.units[g.gen[side]] : null;
 // how many orders there are: fewer once he has fallen
-const capOf = (g, side) => g.staff ? g.turn === 1 ? 40 : (MAP.cap ? 8 : COURIERS) - (!real(g) || genOf(g, side) ? 0 : 2) : !real(g) || genOf(g, side) ? MAP.cap || CAP : (MAP.cap || CAP) - 4;
+const capOf = (g, side) => (real(g) && g.turn > 1 && g.skills[1 - side].includes('papers') ? -1 : 0) + (g.staff ? g.turn === 1 ? 40 : (MAP.cap ? 8 : COURIERS) - (!real(g) || genOf(g, side) ? 0 : 2) : !real(g) || genOf(g, side) ? MAP.cap || CAP : (MAP.cap || CAP) - 4);
 const canLead = (g, u) => { const q = genOf(g, u.side); return !!q && q !== u && !u.dead && u.x >= 0 && dist(q, u) <= RIDE; };
 const rank = k => ({ inf: 0, mil: 0, light: 1, gun: 2, cav: 3, heavy: 3 })[TYPES[k].cls];
 function place(g, side) { // a sensible first line-up: foot in the middle, guns behind the centre, horse on the wings
@@ -330,6 +452,10 @@ const clone = g => ({ ...g, units: g.units.map(u => ({ ...u })), front: g.front.
 const at = (g, x, y) => on(x, y) && g.front[y * W + x] >= 0 ? g.units[g.front[y * W + x]] : null, behind = (g, u) => { const k = u.y * W + u.x, b = g.att[k] === u.id || g.att2[k] === u.id ? g.att2[k] : g.back[k]; return b >= 0 ? g.units[b] : null; };
 // A melee is fought on one tile: front and back hold one side, att and att2 the other, up to two regiments each
 // Russian foot two deep on a tile does not mind so much what happens beside it
+const massed = (g, t) => real(g) && typeOf(t).n === 'at' && typeOf(t).foot && t.form === 'col' && !t.run;
+const lanced = (g, u, t) => real(g) && typeOf(u).n === 'pl' && !!typeOf(u).has.lance && typeOf(t).horse && !typeOf(t).has.lance;
+const walls = (g, u) => real(g) && typeOf(u).n === 'es' && typeOf(u).foot && 'VE'.includes(land(u.x, u.y));
+const wet = (x, y) => ALL8.some(([a, b]) => on(x + a, y + b) && 'SFMD'.includes(land(x + a, y + b)));
 const deep = (g, u) => { const k = u.y * W + u.x; return typeOf(u).n === 'ru' && typeOf(u).foot && (u.back || g.front[k] === u.id && g.back[k] >= 0 || g.att[k] === u.id && g.att2[k] >= 0); };
 // French columns advance behind a cloud of skirmishers, which spoils the aim of muskets
 const screened = (g, t) => real(g) && t.form === 'col' && typeOf(t).n === 'fr' && g.units.some(q => q !== t && !q.dead && !q.run && q.side === t.side && q.form === 'open' && q.x >= 0 && dist(q, t) <= 1);
@@ -344,7 +470,7 @@ const dist = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 
 // ---------- shooting ----------
 const rangeTo = (u, x, y) => { const t = typeOf(u), F = FORMS[u.form]; return t.range + (t.has.rifle ? 1 : 0) + (F.far || 0) + (t.range && land(u.x, u.y) === 'H' && land(x, y) !== 'H' ? 1 : 0); };
-function inArc(u, x, y) { const [fx, fy] = FACE[u.f], dx = x - u.x, dy = y - u.y, a = dx * fx + dy * fy, b = Math.abs(dx * fy - dy * fx), k = FORMS[u.form].arc; return k === 'all' ? true : k === 'wide' ? a > 0 && b <= a : k === 'half' ? a >= 0 && (a > 0 || b > 0) : k === 'thin' ? a > 0 && b === 0 : k === 'slim' ? a > 0 && b * 2 <= a : false; }
+function inArc(u, x, y) { const [fx, fy] = FACE[u.f], dx = x - u.x, dy = y - u.y, a = dx * fx + dy * fy, b = Math.abs(dx * fy - dy * fx), k = u.form === 'col' && typeOf(u).n === 'pr' && typeOf(u).foot && MAP.sky !== 'plain' ? 'wide' : FORMS[u.form].arc; return k === 'all' ? true : k === 'wide' ? a > 0 && b <= a : k === 'half' ? a >= 0 && (a > 0 || b > 0) : k === 'thin' ? a > 0 && b === 0 : k === 'slim' ? a > 0 && b * 2 <= a : false; }
 function clear(g, u, x, y) { const n = Math.max(Math.abs(x - u.x), Math.abs(y - u.y)), high = land(u.x, u.y) === 'H'; if (n < 2 || typeOf(u).has.lob) return true; // round shot flies flat: from a hill it passes over men who stand lower, on level ground nobody fires through his own
   const gun = typeOf(u).gun, wall = (X, Y) => { const c = land(X, Y), k = g.front[Y * W + X], q = k >= 0 ? g.units[k] : null, man = !!q && !(gun && real(g) && q.side !== u.side && q.form === 'open'); if (high) return man && (c === 'H' || !gun); return 'WCVHTK'.includes(c) || man; }; // a few skirmishers do not stop a cannon ball
   // a line that runs exactly between two tiles is only blocked if both are, so both ends of it see the same
@@ -352,7 +478,7 @@ function clear(g, u, x, y) { const n = Math.max(Math.abs(x - u.x), Math.abs(y - 
 const canShootAt = (g, u, x, y) => { if (u.back || u.foe >= 0 || u.dead) return false; const d = Math.max(Math.abs(x - u.x), Math.abs(y - u.y)); if (d > 2 && g.sky === 'fog' && g.turn <= FOG) return false; return d > (typeOf(u).has.lob && !real(g) ? 1 : 0) && d <= rangeTo(u, x, y) && inArc(u, x, y) && clear(g, u, x, y); };
 // which side of the target is hit: 0 front, 1 side, 2 rear
 function flank(t, x, y) { if (t.form === 'square') return 0; const [fx, fy] = FACE[t.f], a = (x - t.x) * fx + (y - t.y) * fy, b = Math.abs((x - t.x) * fy - (y - t.y) * fx); return a > 0 && a >= b ? 0 : a < 0 && -a > b ? 2 : 1; }
-function shotDamage(g, u, t, hold) { const T = typeOf(u), F = FORMS[u.form], G = FORMS[t.form]; let d = (hold && hold !== 2 ? Math.min(1, F.shot) : F.shot) + (T.has.aim ? 1 : 0) + ((T.has.steady || taught(g, u, 'nizam') && plain(u.k) === 'otNiz') && !u.moved ? 1 : 0) + (T.has.canister ? dist(u, t) === 1 ? 2 : real(g) && dist(u, t) <= (T.range > 4 ? 3 : 2) ? 1 : 0 : 0) + sideOf(g, t, u.x, u.y) + (t.form === 'open' && t.coh < typeOf(t).coh ? 0 : G.take); if (!T.gun && screened(g, t)) d--; if (T.has.pikes) d--; if (T.gun && u.form === 'mass' && taught(g, u, 'batterie') && g.units.some(q => q !== u && !q.dead && q.side === u.side && q.form === 'mass' && dist(q, u) <= 1)) d++; if (T.gun && !t.moved && typeOf(t).foot && taught(g, t, 'crest')) d--; if (u.form === 'open' && t.form === 'line' && taught(g, t, 'thin')) d--; const c = Math.max(cover(g, t.x, t.y), dug(g, t) && !flank(t, u.x, u.y) ? 1 : 0), far = dist(u, t); d -= c; if (far > 3) d--; if (far > 1 && (!T.gun && g.smoke[u.y * W + u.x] || g.smoke[t.y * W + t.x])) d--; if (g.sky === 'rain' && (!T.gun || !T.has.lob && far > 1)) d--; if (real(g) && T.gun && far > 1 && typeOf(t).gun && t.form !== 'limb') d--; if (real(g) && u.hp * 2 <= T.hp) d--; return Math.max(c > 1 ? 0 : 1, d); }
+function shotDamage(g, u, t, hold) { const T = typeOf(u), F = FORMS[u.form], G = FORMS[t.form]; let d = (hold && hold !== 2 ? Math.min(1, F.shot) : F.shot) + (T.has.aim ? 1 : 0) + ((T.has.steady || taught(g, u, 'nizam') && plain(u.k) === 'otNiz') && !u.moved ? 1 : 0) + (T.has.canister ? dist(u, t) === 1 ? 2 : real(g) && dist(u, t) <= (T.range > 4 ? 3 : 2) ? 1 : 0 : 0) + sideOf(g, t, u.x, u.y) + (t.form === 'open' && t.coh < typeOf(t).coh ? 0 : G.take); if (!T.gun && screened(g, t)) d--; if (!T.gun && t.form === 'col' && typeOf(t).foot && taught(g, t, 'masses')) d--; if (T.gun && typeOf(t).gun && taught(g, t, 'line09')) d--; if (!T.gun && typeOf(t).foot && taught(g, t, 'raszyn') && wet(t.x, t.y)) d--; if (T.has.pikes) d--; if (T.gun && u.form === 'mass' && taught(g, u, 'batterie') && g.units.some(q => q !== u && !q.dead && q.side === u.side && q.form === 'mass' && dist(q, u) <= 1)) d++; if (T.gun && !t.moved && typeOf(t).foot && taught(g, t, 'crest')) d--; if (u.form === 'open' && t.form === 'line' && taught(g, t, 'thin')) d--; const c = Math.max(cover(g, t.x, t.y), dug(g, t) && !flank(t, u.x, u.y) ? 1 : 0), far = dist(u, t); d -= c; if (far > 3) d--; if (far > 1 && (!T.gun && g.smoke[u.y * W + u.x] || g.smoke[t.y * W + t.x])) d--; if (g.sky === 'rain' && (!T.gun || !T.has.lob && far > 1)) d--; if (real(g) && T.gun && far > 1 && typeOf(t).gun && t.form !== 'limb') d--; if (real(g) && u.hp * 2 <= T.hp) d--; return Math.max(c > 1 ? 0 : 1, d); }
 // an enemy who steps in front of the target takes the shot
 function inWay(g, u, t) { if (typeOf(u).has.lob) return null; const n = Math.max(Math.abs(t.x - u.x), Math.abs(t.y - u.y)); for (let i = 1; i < n; i++) { const a = u.x + (t.x - u.x) * i / n, b = u.y + (t.y - u.y) * i / n, l = [-1e-6, 1e-6].map(e => at(g, Math.round(a + e), Math.round(b + e))).filter(e => e && e.side !== u.side && canShootAt(g, u, e.x, e.y)); if (l.length) return l.sort((p, q) => p.coh + p.hp - q.coh - q.hp || p.id - q.id)[0]; } return null; }
 // aiming ahead: an enemy who is not in range or in view yet, but could be by the time the order is carried out
@@ -364,10 +490,10 @@ const tilesLeft = u => speedOf(u) * most(typeOf(u)) - (u.went || 0);
 function canCharge(g, u, t) { if (u.back || u.foe >= 0 || u.dead || t.dead || t.back || typeOf(u).gun || u.form === 'march' || u.form === 'square' && !(MAP.sq && MAP.sq[u.side] && !typeOf(t).horse) || u.bog || !room(g, u, t.x, t.y)) return false; const T = typeOf(u), [fx, fy] = FACE[u.f], dx = t.x - u.x, dy = t.y - u.y, a = dx * fx + dy * fy, b = Math.abs(dx * fy - dy * fx); if (!allows(T, land(t.x, t.y))) return false; if (a <= 0 || b > a) return false; const far = dist(u, t), corner = dx !== 0 && dy !== 0; if (u.moved && far > tilesLeft(u) || far === 1 && corner && pinched(g, u, u.x, u.y, t.x, t.y)) return false; if (far === 1) return !corner || !!chargeTiles(u); if (T.horse && far === 2 && (dx === 0 || dy === 0)) { const X = u.x + dx / 2, Y = u.y + dy / 2; return at(g, X, Y) === null && !'WSVDFKMTE'.includes(land(X, Y)); } return false; }
 // an unshaken line that has kept its fire throws back horses that come from the front
 const firm = (g, u, t) => real(g) && typeOf(u).horse && t.form === 'line' && !!t.hold && g.sky !== 'rain' && !t.run && t.coh === cohOf(t) && t.hp * 2 > typeOf(t).hp && !flank(t, u.x, u.y);
-function chargeDamage(g, u, t) { const T = typeOf(u), V = typeOf(t); if (T.horse && t.form === 'square') return T.has.rams || g.sky === 'rain' && T.has.lance ? 1 : 0; if (firm(g, u, t)) return 0; const d = 1 + (real(g) && T.n === 'fr' && g.turn - (t.shook || -9) < 2 ? 1 : 0) + FORMS[u.form].push + (T.has.shock ? 2 : 0) + (T.has.rush && !u.used ? 2 : 0) - (u.tire >= TIRED ? 1 : 0) + (T.horse && V.has.ranks ? -1 : sideOf(g, t, u.x, u.y)) + FORMS[t.form].hit - (V.has.melee ? 1 : 0) - Math.max(cover(g, t.x, t.y), dug(g, t) && !flank(t, u.x, u.y) ? 1 : 0) - (land(t.x, t.y) === 'H' && land(u.x, u.y) !== 'H' ? 1 : 0) + (taught(g, u, 'suvorov') && T.foot && u.coh > 0 || taught(g, u, 'gazi') && g.turn <= RUSH ? 1 : 0) + (T.horse && taught(g, u, 'swarm') && sideOf(g, t, u.x, u.y) ? 1 : 0); return Math.max(1, d); }
+function chargeDamage(g, u, t) { const T = typeOf(u), V = typeOf(t); if (T.horse && t.form === 'square') return T.has.rams || g.sky === 'rain' && T.has.lance ? 1 : 0; if (firm(g, u, t)) return 0; const d = 1 + (real(g) && T.n === 'fr' && g.turn - (t.shook || -9) < 2 ? 1 : 0) + FORMS[u.form].push + (T.has.shock ? 2 : 0) + (T.has.rush && !u.used ? 2 : 0) - (u.tire >= TIRED ? 1 : 0) + (T.horse && (V.has.ranks || massed(g, t)) ? -1 : sideOf(g, t, u.x, u.y)) + (lanced(g, u, t) ? 1 : 0) + (taught(g, u, 'reserve') && g.turn > 5 && (T.key.startsWith('atGren') && T.key[6] !== 'z' || T.key.startsWith('atCuir')) ? 1 : 0) + (taught(g, u, 'somo') && T.cls === 'cav' && V.gun ? 2 : 0) + FORMS[t.form].hit - (V.has.melee ? 1 : 0) - Math.max(cover(g, t.x, t.y), dug(g, t) && !flank(t, u.x, u.y) ? 1 : 0) - (land(t.x, t.y) === 'H' && land(u.x, u.y) !== 'H' ? 1 : 0) + (taught(g, u, 'suvorov') && T.foot && u.coh > 0 || taught(g, u, 'gazi') && g.turn <= RUSH ? 1 : 0) + (T.horse && taught(g, u, 'swarm') && sideOf(g, t, u.x, u.y) ? 1 : 0); return Math.max(1, d); }
 // two regiments that run into each other: a charge from the front for both
 const clashDamage = (u, t) => Math.max(1, 1 - (u.tire >= TIRED ? 1 : 0) + FORMS[u.form].push + (typeOf(u).has.shock ? 2 : 0) + FORMS[t.form].hit - (typeOf(t).has.melee ? 1 : 0));
-const meleeDamage = (g, u) => { const t = g.units[u.foe], b = behind(g, u); return Math.max(1, 1 + (typeOf(u).has.melee ? 1 : 0) + (b ? 1 : 0) + (typeOf(u).horse && (t.form === 'open' || typeOf(t).gun) ? 1 : 0) - (u.tire >= TIRED ? 1 : 0)); };
+const meleeDamage = (g, u) => { const t = g.units[u.foe], b = behind(g, u); return Math.max(1, 1 + (typeOf(u).foot && (taught(g, u, 'butt') && g.sky === 'rain' || taught(g, u, 'knife') && 'VETW'.includes(land(u.x, u.y))) ? 1 : 0) + (typeOf(u).has.melee ? 1 : 0) + (b ? 1 : 0) + (typeOf(u).horse && (t.form === 'open' || typeOf(t).gun) ? 1 : 0) - (u.tire >= TIRED ? 1 : 0)); };
 
 // ---------- moving ----------
 // A diagonal step is longer. Light order pays 1 for the first and 2 for the next, everyone else pays 2, but one single step is always possible
@@ -436,7 +562,7 @@ function way(g, u, X, Y, ok) { const best = new Float32Array(W * H).fill(1e9), f
   const l = []; for (let k = end; k !== k0 && k >= 0; k = from[k]) l.push([k % W, k / W | 0]); return l.reverse(); }
 const looks = (u, x, y) => { const dx = x - u.x, dy = y - u.y; return dx || dy ? (Math.round(Math.atan2(dx, -dy) / (Math.PI / 4)) + 8) % 8 : u.f; };
 // would he charge? Not into certain ruin, but some armies are quicker with the bayonet than others
-const HEART = { fr: 1.25, gb: 1, ru: 2.2, ot: 1.25 };
+const HEART = { fr: 1.25, gb: 1, ru: 2.2, ot: 2.2, at: .6, pr: .8 };
 function dares(g, u, t) { if (!canCharge(g, u, t)) return 0; const d = chargeDamage(g, u, t); if (d <= 0) return 0; const T = typeOf(u), V = typeOf(t), n = nerve(g, u, t, d); if (n < 0) return 0; if (n > 0 || t.run || d >= t.coh + t.hp) return 3 + d; const b = behind(g, u), my = u.coh + u.hp + (b ? 3 : 0) + (T.has.melee ? 2 : 0), his = t.coh + t.hp - d + (behind(g, t) ? 3 : 0) + (V.has.melee ? 2 : 0) + cover(g, t.x, t.y) * 2; return V.gun || my * (HEART[T.n] || 1) + (u.used ? 0 : 1) + flank(t, u.x, u.y) * 1.5 >= his ? 1 + d + (V.gun ? 2 : 0) : 0; }
 function colonel(g, u, c) {
   const T = typeOf(u), q = wish(g, u), one = o => ({ ...o, us: [u.id] }), foes = g.units.filter(t => !t.dead && t.side !== u.side && t.x >= 0 && !t.back); if (u.q && !q) u.q = null;
@@ -538,7 +664,7 @@ function resolve(g, plans, log) {
   if (real(g)) for (let k = 0; k < W * H; k++) { if (g.att[k] < 0 || g.front[k] < 0) continue; const a = g.units[g.front[k]], b = g.units[g.att[k]], x = k % W, y = k / W | 0; if (a.coh === 0 && b.coh === 0) { const w = a.hp >= b.hp ? a : b; w.coh = 1; say1('rally', w); continue; } if (!a.coh || !b.coh || a.coh === b.coh || 'VEB'.includes(land(x, y))) continue; const lose = a.coh < b.coh ? a : b, l = [lose, behind(g, lose)].filter(Boolean); for (const u of l) { const f = away(g, u, typeOf(u).gun ? 0 : typeOf(u).n === 'ot' && typeOf(u).horse ? 2 : 1); if (f.length < 2) { hurt(u, 1); continue; } lift(g, u); drop(g, u, ...f[f.length - 1]); if (!u.back) u.f = toward(u, x, y); say1('retreat', u); } if (!lose.dead && !(typeOf(lose).n === 'ot' && typeOf(lose).horse)) hurt(lose, 1); { const h = lose === a ? b : a; if (typeOf(h).horse && !h.dead && !lose.dead && !h.back && !rallies(g, h)) { h.tire = 3; h.hot = 0; say({ e: 'chase', u: h.id, p: [[x, y], [x, y]], x, y, f: h.f }); hurt(lose, typeOf(h).has.wild ? 2 : 1); } } }
   // breakable troops melt, everyone else rallies
   const idle = g.units.filter(t => !t.dead && !t.left && !t.run && !t.spent && !t.shot && !typeOf(t).gun && t.x >= 0); // fresh regiments: their neighbours take heart from them
-  say({ e: 'step', i: -3 }); for (const u of g.units) { if (u.dead || u.left) continue; const T = typeOf(u), full = cohOf(u); if (u.done) { u.coh = 0; continue; } if (u.coh === 0 && T.has.breaks) { hurt(u, 1); if (u.dead) continue; } const was = u.coh; if (real(g) && u.run && !shelter(g, u)) continue; if (!engaged(g, u) && !near(g, u.x, u.y, u.side)) u.coh = Math.min(full, u.coh + (u.supp ? real(g) ? 0 : 1 : u.run ? (q => q && dist(q, u) <= voiceOf(g, u.side) ? 3 : 1)(genOf(g, u.side)) : real(g) ? T.has.disorg ? 1 : 2 : T.has.disorg ? Math.ceil(T.coh / 2) : T.coh)); { const q = genOf(g, u.side); if (q && u.coh === was && u.coh < full && dist(q, u) <= voiceOf(g, u.side) && !engaged(g, u)) u.coh++; if (real(g) && u.coh === was && u.coh > 0 && u.coh < full && !engaged(g, u) && idle.some(t => t !== u && t.side === u.side && dist(t, u) <= 1)) u.coh++; if (u.coh === was && u.coh < full && taught(g, u, 'sergeants') && !engaged(g, u)) u.coh++; } if (u.coh !== was) say1('rally', u); }
+  say({ e: 'step', i: -3 }); for (const u of g.units) { if (u.dead || u.left) continue; const T = typeOf(u), full = cohOf(u); if (u.done) { u.coh = 0; continue; } if (u.coh === 0 && T.has.breaks) { hurt(u, 1); if (u.dead) continue; } const was = u.coh; if (real(g) && u.run && !shelter(g, u)) continue; if (!engaged(g, u) && !near(g, u.x, u.y, u.side)) u.coh = Math.min(full, u.coh + (u.supp ? real(g) ? 0 : 1 : u.run ? (q => q && dist(q, u) <= voiceOf(g, u.side) ? 3 : 1)(genOf(g, u.side)) : real(g) ? T.has.disorg ? 1 : 2 : T.has.disorg ? Math.ceil(T.coh / 2) : T.coh)); { const q = genOf(g, u.side); if (q && u.coh === was && u.coh < full && dist(q, u) <= voiceOf(g, u.side) && !engaged(g, u)) u.coh++; if (real(g) && u.coh === was && u.coh > 0 && u.coh < full && !engaged(g, u) && idle.some(t => t !== u && t.side === u.side && dist(t, u) <= 1)) u.coh++; if (u.coh === was && u.coh < full && (taught(g, u, 'sergeants') || walls(g, u)) && !engaged(g, u)) u.coh++; if (u.run && was === 0 && u.coh > 0 && u.coh < full && taught(g, u, 'bluecher')) u.coh++; } if (u.coh !== was) say1('rally', u); }
   // men without heart do not die where they stand: they run, and take no orders until they have found it again
   if (real(g)) { if (g.flee >= 0) for (const u of g.units) if (u.side === g.flee && !u.dead && u.x >= 0) { if (u.y === (u.side ? 0 : H - 1) && u.foe < 0) { lift(g, u); say({ e: 'leave', u: u.id, x: u.x, y: u.y }); u.x = u.y = -1; u.left = u.back = true; u.run = u.hold = false; if (u.coh < 1) u.coh = 1; } else if (u.coh <= 1 || u.hp * 2 <= typeOf(u).hp) u.coh = 0; }
     const gone = [], after = []; for (const u of g.units) { if (u.dead || u.x < 0) continue; if (u.done && u.run && u.foe < 0 && u.y === (u.side ? 0 : H - 1)) { lift(g, u); say({ e: 'leave', u: u.id, x: u.x, y: u.y, done: 1 }); u.x = u.y = -1; u.left = u.back = true; u.run = false; u.coh = 1; continue; } if (u.coh > 0) { u.run = false; continue; } const first = !u.run, chased = u.foe >= 0 || near(g, u.x, u.y, u.side); if (first) u.scar = u.scar == null && typeOf(u).n === 'ot' && typeOf(u).horse ? 0 : Math.min(2, (u.scar || 0) + 1); u.run = true; u.hold = false; const by = u.foe >= 0 ? g.units[u.foe] : null; if (chased && (!MAP.hist || u.foe >= 0 && typeOf(g.units[u.foe]).horse || g.units.some(t => !t.dead && !t.run && t.side !== u.side && t.x >= 0 && typeOf(t).horse && dist(t, u) <= 1))) hurt(u, 1); if (u.dead) continue; if (first) gone.push(u); const p = away(g, u, typeOf(u).gun ? 0 : 2); if (p.length > 1) { if (by && typeOf(by).horse) after.push([by, u, p]); lift(g, u); drop(g, u, ...p[p.length - 1]); if (!u.back) u.f = u.side ? 0 : 4; } if (first || p.length > 1) say({ e: 'rout', u: u.id, p, f: u.f, x: u.x, y: u.y, back: u.back, eng: engaged(g, u), first }); }

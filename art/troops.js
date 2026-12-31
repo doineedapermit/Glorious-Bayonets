@@ -61,12 +61,18 @@ Object.assign(GUNS, {
   linstock(k) { k.mat('wood').rod([-9, 0, 0], [7, 0, 0], .2, '#7b5835', 5); k.mat('iron').rod([7, 0, 0], [8.4, .4, 0], .16, '#4a4648', 4); },
 });
 const C3 = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, hex(v)]));
-const F = { fr: C3({ b: '#2b4796', w: '#efe8d8', r: '#bb2f2c' }), gb: C3({ b: '#26376f', w: '#efe8d8', r: '#b52c2c' }), ru: C3({ w: '#f2ecdf', b: '#2c4c9c', r: '#bd2f2b' }), ot: C3({ r: '#b22a28', w: '#f0e8d6', g: '#2f6b45' }) };
+const F = { fr: C3({ b: '#2b4796', w: '#efe8d8', r: '#bb2f2c' }), gb: C3({ b: '#26376f', w: '#efe8d8', r: '#b52c2c' }), ru: C3({ w: '#f2ecdf', b: '#2c4c9c', r: '#bd2f2b' }), ot: C3({ r: '#b22a28', w: '#f0e8d6', g: '#2f6b45' }), at: C3({ y: '#e2b43c', k: '#231f20', r: '#b52c2c', w: '#efe8d8' }), pr: C3({ w: '#efe8d8', k: '#231f20', g: '#d3a94e' }), es: C3({ r: '#b52c2c', y: '#e3b23a', w: '#efe8d8' }), pl: C3({ w: '#efe8d8', r: '#b8283c' }) };
+// a heraldic eagle, wings spread, with one head or two
+const warbird = (x, y, two) => { x = abs(x); const wing = x > .04 && x < .36 && y > -.06 - x * .62 && y < .17 - x * .2 - (x * 14 % 1) * .09, tail = y > .1 && y < .34 && x < .03 + (y - .1) * .5, body = x * x * 3.2 + y * y < .045, hx = x - (two ? .075 : 0), head = hx * hx + (y + .26) ** 2 < .0042; return wing || tail || body || head; };
 const FLAGS = {
   fr: (u, v) => u < .34 ? F.fr.b : u < .67 ? F.fr.w : F.fr.r,
   gb: (u, v) => { const x = abs(u - .5) * 1.33, y = abs(v - .5), d = abs(x - y * 1.33); return x < .085 || y < .1 ? F.gb.r : x < .15 || y < .17 ? F.gb.w : d < .07 ? F.gb.r : d < .16 ? F.gb.w : F.gb.b; },
   ru: (u, v) => v < .334 ? F.ru.w : v < .667 ? F.ru.b : F.ru.r,
   ot: (u, v) => { const a = u - .42, b = v - .5, m = a * a + b * b, n = (a - .09) ** 2 + b * b; return m < .06 && n > .04 ? F.ot.w : (u - .66) ** 2 + b * b < .006 ? F.ot.w : F.ot.r; },
+  at: (u, v) => { const e = min(u * 1.33, (1 - u) * 1.33, v, 1 - v); return e < .1 ? (Math.floor(u * 16) + Math.floor(v * 12)) % 2 ? F.at.k : e < .05 ? F.at.r : F.at.w : warbird((u - .5) * 1.5, (v - .5) * 1.15, 1) ? F.at.k : F.at.y; },
+  pr: (u, v) => { const x = abs(u - .5) * 1.33, y = abs(v - .5), r = x * x + y * y; return r < .062 ? warbird((u - .5) * 2.7, (v - .5) * 2) ? F.pr.k : F.pr.w : r < .076 ? F.pr.g : abs(x - y * 1.33) < .1 ? F.pr.k : F.pr.w; },
+  es: (u, v) => { const x = (u - .5) * 1.33, y = v - .5, d = min(abs(x - y), abs(x + y)), n = abs(((abs(x) + 2) % .1) - .05); return max(abs(x), abs(y)) < .44 && d < .035 + (n < .018 ? .032 : 0) ? F.es.r : F.es.w; },
+  pl: (u, v) => warbird((u - .5) * 1.3, v - .5) ? F.pl.w : F.pl.r,
 };
 // ---------- uniforms ----------
 const WHITE = '#ece6d8', BLACK = '#201d20', GOLD = '#d3a94e';
@@ -154,6 +160,58 @@ Object.assign(RIDER, {
   ruKon: [{ ...RIDER.ruCuir[0], collar: '#b8322d', cuff: '#b8322d', epau: '#d9ac3f', lace: '#d9ac3f' }, ['#1f1816', '#0f0c0c', '#34508a', '#d9ac3f', { roll: '#8b857a' }]],
   ruGCos: [{ ...RIDER.ruCos[0], coat: '#b8322d', pants: '#30497c', collar: '#b8322d', sash: '#e6e0d2', hatO: { bag: '#b8322d', plume: '#efe9da' }, epau: '#e6bf55', beard: 0 }, ['#6f4227', '#1f1614', '#30497c', '#e6bf55', {}]],
 });
+// hats the new countries need: the cocked hat worn across, and the plain round hat
+Object.assign(HATS, {
+  bicorne(k, c, o = {}) { const col = c || '#201d20'; k.mat('cloth').lathe([[1.68, -.25], [1.72, .6], [1.5, 1.7], [0, 2.1]], 12, col, { sharp: .3 }); for (const s of [1, -1]) k.sheet((u, v) => { const w = abs(u - .5) * 2, t = Math.sqrt(max(0, 1 - w * w)); return [s * (.12 + 1.8 * t * (1 - v * .35)), lerp(.15 + w * .35, .55 + w * .1 + 2.9 * Math.pow(t, .8), v), (u - .5) * 7.2]; }, k.lo > 1 ? 6 : 14, k.lo > 1 ? 1 : 3, s > 0 ? col : dark(col, .1)); if (k.lo < 2) k.on(1.75, 2.2, 0, q => q.ball(.42, 6, o.cock || '#c8372f')); if (o.plume) k.mat('fur').rod([1.2, 2.6, 0], [1, 5.6, 0], .42, o.plume, 6); },
+  round(k, c, o = {}) { const col = c || '#201d20'; k.mat('cloth').lathe([[1.68, .1], [3, .2], [3.05, .38], [1.78, .5], [1.66, 2], [1.4, 2.45], [0, 2.6]], 14, col, { sharp: .3 }); if (k.lo < 2) k.lathe([[1.8, .5], [1.79, .95]], 14, o.band || dark(col, .3)); if (o.plume) k.mat('fur').rod([.4, 2, 1.7], [.2, 4.6, 1.9], .4, o.plume, 6); } });
+GUNS.scythe = k => { k.mat('wood').rod([-13, 0, 0], [13, 0, 0], .24, '#a98a5c', 5); k.mat('steel').rod([12.4, 0, 0], [17, .3, 0], .3, '#b9c0c5', 4); k.rod([17, .3, 0], [20, 1.1, 0], .2, '#b9c0c5', 4); };
+Object.assign(LOOK, {
+  atLine: { ...base, coat: '#e6e2d8', pants: '#e2dbcb', gaiter: '#1f1c20', collar: '#5b7fb0', cuff: '#5b7fb0', turn: '#5b7fb0', hat: 'shako', hatO: { flare: 1.9, h: 3.4, pom: 1, plume: '#d9ac3f', metal: '#d9ac3f' }, tails: 11, roll: '#a09886', packC: '#6d4f36', tash: '#3a2718' },
+  atGren: { ...base, coat: '#e6e2d8', pants: '#5b86bd', gaiter: '#1f1c20', collar: '#b8322d', cuff: '#b8322d', turn: '#b8322d', hat: 'bear', hatO: { plate: 1, h: 5.2, plume: '#d9ac3f' }, tails: 10, tash: '#2a1c14', sabre: '#2a2426', packC: '#6d4f36' },
+  atVol: { ...base, coat: '#8b9096', pants: '#e2dbcb', gaiter: '#1f1c20', collar: '#b8322d', cuff: '#b8322d', turn: '#b8322d', hat: 'round', hatO: { plume: '#4f8a46' }, tails: 11, hair: '#5a4028' },
+  atGrenz: { ...base, coat: '#5b4030', pants: '#5b86bd', gaiter: '#1f1c20', collar: '#d9ac3f', cuff: '#d9ac3f', turn: '#d9ac3f', belts: '#1c1a1c', hat: 'shako', hatO: { flare: 1.9, h: 3.2, pom: 1, plume: '#d9ac3f' }, tails: 9, tash: '#241a16', packC: '#6d4f36' },
+  atJag: { ...base, coat: '#7f8b92', pants: '#7f8b92', gaiter: '#1f1c20', collar: '#3f7350', cuff: '#3f7350', turn: '#3f7350', belts: '#1c1a1c', hat: 'round', hatO: { plume: '#4f8a46' }, tails: 10, rifle: 1, epau: '#3f7350', hair: '#5a4028' },
+  atLand: { ...base, coat: '#8a8f94', pants: '#8a8f94', gaiter: '#3a3430', collar: '#b8322d', cuff: '#b8322d', belts: 0, bandolier: '#3a2a20', hat: 'round', hatC: '#2a2522', skirt: 7, open: .3, tails: 0, pack: 0 },
+  prLine: { ...base, coat: '#27335c', pants: '#8a8f94', gaiter: '#1f1c20', collar: '#a84a3a', cuff: '#a84a3a', turn: '#b8322d', hat: 'shako', hatO: { flare: 2.1, h: 3.3, pom: 1, plume: '#efe9da', side: 1 }, tails: 9.5, roll: '#8b8f92', packC: '#7a5a3c' },
+  prFus: { ...base, coat: '#27335c', pants: '#8a8f94', gaiter: '#1f1c20', collar: '#a84a3a', cuff: '#a84a3a', turn: '#b8322d', belts: '#1c1a1c', hat: 'shako', hatO: { flare: 2.1, h: 3.3, pom: 1, plume: '#201d20' }, tails: 9.5, roll: '#8b8f92', packC: '#7a5a3c', tash: '#5a3a24' },
+  prLeib: { ...base, coat: '#27335c', pants: '#e2dbcb', gaiter: '#1f1c20', collar: '#a84a3a', cuff: '#a84a3a', turn: '#b8322d', hat: 'shako', hatO: { flare: 2.1, h: 3.3, plume: '#201d20', tall: 3.6, metal: '#d9ac3f' }, tails: 9.5, roll: '#8b8f92', tash: '#3a2718', packC: '#7a5a3c' },
+  prKol: { ...base, coat: '#27335c', pants: '#8a8f94', gaiter: '#1f1c20', collar: '#efe9da', cuff: '#efe9da', turn: '#b8322d', hat: 'shako', hatO: { flare: 2.1, h: 3.3, pom: 1, plume: '#efe9da', tip: '#201d20' }, tails: 9.5, roll: '#8b8f92', packC: '#7a5a3c' },
+  prJag: { ...base, coat: '#2f4a38', pants: '#8a8f94', gaiter: '#1f1c20', collar: '#201d20', cuff: '#201d20', piped: '#b8322d', turn: '#b8322d', belts: '#1c1a1c', hat: 'shako', hatO: { flare: 2.1, h: 3.3, pom: 1, plume: '#201d20' }, tails: 9.5, rifle: 1, epau: '#b8322d' },
+  prLand: { ...base, coat: '#2f3d66', pants: '#d8d2c2', gaiter: '#3a3430', collar: '#c99a3a', cuff: '#2f3d66', piped: '#c99a3a', belts: 0, bandolier: '#1c1a1c', hat: 'soft', hatC: '#2f3d66', skirt: 8.5, open: .3, tails: 0, pack: 0, hair: '#8a6a44' },
+  prFrei: { ...base, coat: '#232024', pants: '#232024', gaiter: '#1c1819', collar: '#232024', cuff: '#232024', piped: '#b8322d', button: '#d9ac3f', belts: '#1c1a1c', hat: 'shako', hatO: { flare: 2.05, h: 3.3, pom: 1, plume: '#201d20' }, skirt: 8.5, open: .3, tails: 0, hair: '#8a6a44' },
+  esLine: { ...base, coat: '#e4dfd3', pants: '#e2dbcb', gaiter: '#1f1c20', lapel: '#7a3a5a', collar: '#7a3a5a', cuff: '#7a3a5a', turn: '#e4dfd3', hat: 'bicorne', tails: 13, tash: '#241a16', skin: '#c8926c' },
+  esGuard: { ...base, coat: '#27335c', pants: '#e4dfd3', gaiter: '#1f1c20', lapel: '#b8322d', collar: '#b8322d', cuff: '#b8322d', lace: '#e8e4da', turn: '#b8322d', hat: 'bear', hatO: { h: 5, bag: '#b8322d' }, tails: 13, tash: '#241a16', skin: '#c8926c', sabre: '#2a2426' },
+  esWal: { ...base, coat: '#27335c', pants: '#e4dfd3', gaiter: '#1f1c20', collar: '#b8322d', cuff: '#b8322d', lace: '#e8e4da', turn: '#b8322d', hat: 'bicorne', tails: 13, hair: '#8a6a44' },
+  esGren: { ...base, coat: '#e4dfd3', pants: '#e2dbcb', gaiter: '#1f1c20', lapel: '#b8322d', collar: '#b8322d', cuff: '#b8322d', turn: '#b8322d', hat: 'bear', hatO: { h: 5, cord: '#b8322d' }, tails: 13, tash: '#241a16', skin: '#c8926c', sabre: '#2a2426' },
+  esSwiss: { ...base, coat: '#4a6fa5', pants: '#e4dfd3', gaiter: '#1f1c20', lapel: '#b8322d', collar: '#b8322d', cuff: '#b8322d', turn: '#e4dfd3', hat: 'bicorne', tails: 13, hair: '#8a6a44' },
+  esLight: { ...base, coat: '#3a5a3c', pants: '#e4dfd3', gaiter: '#1f1c20', collar: '#b8322d', cuff: '#b8322d', piped: '#d9ac3f', turn: '#b8322d', hat: 'tarleton', hatO: { band: '#b8322d', plume: '#4f8a46' }, tails: 9, tash: '#241a16', skin: '#c8926c' },
+  esMil: { ...base, coat: '#4a4038', sleeve: '#e2d8c2', pants: '#3d3a3f', gaiter: '#e2dbcb', collar: '#4a4038', sash: '#8a2f33', belts: 0, bandolier: '#6a452a', hat: 'turban', hatC: '#a8322c', hatO: { cap: '#8a2f33', tall: 1.7 }, tails: 0, pack: 0, beard: '#241a16', skin: '#c08c66', knife: 0 },
+  esGuer: { ...base, coat: '#6a4630', pants: '#39424f', gaiter: '#b59a72', collar: '#6a4630', sash: '#a8322c', belts: 0, bandolier: '#6a452a', hat: 'round', hatC: '#2a2320', hatO: { band: '#a8322c' }, tails: 0, pack: 0, tash: '#241a16', skin: '#c08c66', knife: 0, one: 1 },
+  plLine: { ...LOOK.frPol, lapel: '#efe9da', collar: '#b8283c', cuff: '#b8283c', turn: '#efe9da', hatC: '#201d20', hatO: { pipe: '#efe9da', plume: '#201d20', cord: '#efe9da', tall: 3, fat: .5 }, pants: '#e2dbcb', epau: 0 },
+  pl4: { ...LOOK.frPol, lapel: '#e6bd42', collar: '#b8283c', cuff: '#b8283c', hatC: '#201d20', hatO: { pipe: '#efe9da', plume: '#c8372f', cord: '#efe9da', tall: 3.6, fat: .5 }, pants: '#2a3f86' },
+  plGren: { ...LOOK.frPol, lapel: '#efe9da', collar: '#b8283c', cuff: '#b8283c', epau: '#b8283c', hat: 'bear', hatC: '#2a2220', hatO: { h: 4.8, plume: '#c8372f', cord: '#c8372f' }, pants: '#e2dbcb', sabre: '#2a2426' },
+  plVol: { ...LOOK.frPol, lapel: '#efe9da', collar: '#d9ac3f', cuff: '#b8283c', epau: '#4a7a42', hatC: '#201d20', hatO: { pipe: '#efe9da', plume: '#4f8a46', tip: '#e2bd45', cord: '#4a7a42', tall: 3.4, fat: .5 }, pants: '#e2dbcb' },
+  plNat: { ...LOOK.frPol, lapel: '#2a3f86', collar: '#b8283c', cuff: '#2a3f86', hatC: '#201d20', hatO: { pipe: '#efe9da', cord: '#efe9da' }, pack: 0, tash: 0 },
+  plKos: { ...LOOK.ruMil, coat: '#dcd6c8', pants: '#e2dbcb', collar: '#b8283c', sash: '#b8283c', gun: 'scythe', hat: 'police', hatC: '#a8322c', hatO: { edge: '#efe9da' }, gaiter: '#4a3a2e', beard: 0, tash: '#7a5a3a' },
+});
+Object.assign(RIDER, {
+  atCuir: [{ ...RIDER.ruCuir[0], coat: '#e6e2d8', collar: '#b8322d', cuff: '#b8322d', hat: 'helm', hatC: '#211d20', hatO: { crest: '#231f20', comb: 1 }, plate: '#4a4a50' }, ['#3a251b', '#181211', '#b8322d', '#d9ac3f', { roll: '#e6e2d8' }]],
+  atDrag: [{ ...RIDER.ruDrag[0], coat: '#2f4a38', pants: '#e2dbcb', collar: '#b8322d', cuff: '#b8322d', hat: 'helm', hatC: '#211d20', hatO: { crest: '#d9ac3f', comb: 1 }, tash: 0 }, ['#6f4227', '#1f1614', '#b8322d', '#d9ac3f', { roll: '#e6e2d8' }]],
+  atHus: [{ ...RIDER.ruHus[0], coat: '#2b3f7c', pants: '#2b3f7c', braid: '#e6bf55', pelisse: '#2b3f7c', hat: 'shako', hatO: { flare: 1.95, h: 3.5, plume: '#d9ac3f', tip: '#201d20', cord: '#e6bf55' } }, ['#8a5530', '#2a1a14', '#b8322d', '#e6bf55', { fur: '#e6dfcf' }]],
+  atUhl: [{ ...RIDER.ruUhl[0], coat: '#2f4a38', pants: '#2f4a38', collar: '#b8322d', cuff: '#b8322d', lapel: '#b8322d', hatC: '#d9ac3f', pennon: ['#231f20', '#d9ac3f'] }, ['#6f4227', '#1f1614', '#2f4a38', '#b8322d', {}]],
+  prLeibH: [{ ...RIDER.ruHus[0], coat: '#232024', pants: '#8a8f94', braid: '#efe9da', collar: '#b8322d', cuff: '#b8322d', pelisse: '#232024', fur: '#efe9da', hat: 'shako', hatO: { flare: 2.1, h: 3.4, skull: 1, plume: '#efe9da', cord: '#efe9da' } }, ['#1f1816', '#0f0c0c', '#232024', '#b8322d', { fur: '#232024' }]],
+  prLit: [{ ...RIDER.ruDrag[0], coat: '#7fa6cf', pants: '#8a8f94', collar: '#b8322d', cuff: '#b8322d', hat: 'shako', hatO: { flare: 2.1, h: 3.4, plume: '#efe9da', cord: '#efe9da' } }, ['#6f4227', '#1f1614', '#7fa6cf', '#b8322d', { roll: '#8b8f92' }]],
+  prUhl: [{ ...RIDER.ruUhl[0], coat: '#2f3d66', pants: '#8a8f94', collar: '#c99a3a', cuff: '#2f3d66', lapel: 0, hat: 'soft', hatC: '#2f3d66', pennon: ['#231f20', '#efe9da'], epau: 0 }, ['#94602f', '#2a1c16', '#2f3d66', '#c99a3a', {}]],
+  prCuir: [{ ...RIDER.ruCuir[0], coat: '#e6e2d8', collar: '#4a6fa5', cuff: '#4a6fa5', plate: 0, hat: 'helm', hatC: '#211d20', hatO: { crest: '#201d20', comb: 1 } }, ['#3a251b', '#181211', '#4a6fa5', '#efe9da', { roll: '#8b8f92' }]],
+  esSan: [{ ...horseman, coat: '#4f7a4a', pants: '#8a8f94', collar: '#b8322d', cuff: '#b8322d', sash: '#a8322c', hat: 'shako', hatO: { flare: 1.9, h: 3.2, plume: '#c8372f' }, gun: 'lance', pennon: ['#b8322d', '#e3b23a'], tash: '#241a16', beard: '#241a16', skin: '#c08c66' }, ['#94602f', '#2a1c16', '#4a3a2e', '#d9ac3f', { fur: '#e6dfcf' }]],
+  esCav: [{ ...horseman, coat: '#27335c', pants: '#e4dfd3', lapel: '#b8322d', collar: '#b8322d', cuff: '#b8322d', hat: 'bicorne', hatO: { plume: '#c8372f' }, gun: 'sabre', straight: 1, tash: '#241a16', skin: '#c8926c' }, ['#43291d', '#181211', '#27335c', '#efe9da', { roll: '#27335c' }]],
+  esHus: [{ ...RIDER.ruHus[0], coat: '#4f8a56', pants: '#8fb6d8', braid: '#efe9da', pelisse: '#8fb6d8', collar: '#b8322d', cuff: '#b8322d', skin: '#c8926c' }, ['#6f4227', '#1f1614', '#8fb6d8', '#efe9da', { fur: '#e6dfcf' }]],
+  plUhl: [{ ...RIDER.ruUhl[0], coat: '#27335c', pants: '#27335c', collar: '#b8283c', cuff: '#b8283c', lapel: '#b8283c', hatC: '#201d20', pennon: ['#efe9da', '#b8283c'] }, ['#8a5530', '#2a1a14', '#27335c', '#b8283c', {}]],
+  plKrak: [{ ...RIDER.ruCos[0], coat: '#27335c', pants: '#27335c', collar: '#b8283c', cuff: '#b8283c', sash: '#efe9da', hat: 'police', hatC: '#b8283c', hatO: { edge: '#efe9da' }, beard: 0, pennon: ['#efe9da', '#b8283c'] }, ['#94602f', '#2a1c16', '#27335c', '#b8283c', { pony: 1 }]],
+  plChas: [{ ...RIDER.frHus[0], coat: '#2f4a38', pants: '#2f4a38', pelisse: 0, fur: 0, braid: 0, collar: '#b8283c', cuff: '#b8283c', hatO: { ...RIDER.frHus[0].hatO, plume: '#4f8a46', tip: '#c8372f' } }, ['#6f4227', '#1f1614', '#2f4a38', '#b8283c', {}]],
+  plCuir: [{ ...RIDER.frCuir[0], collar: '#b8283c', cuff: '#b8283c' }, ['#43291d', '#181211', '#27335c', '#efe9da', { roll: '#27335c' }]],
+  plGuard: [{ ...RIDER.ruUhl[0], coat: '#27335c', pants: '#27335c', collar: '#a8283c', cuff: '#a8283c', lapel: '#a8283c', braid: '#efe9da', epau: '#efe9da', hatC: '#a8283c', pennon: ['#a8283c', '#efe9da'] }, ['#a9a7a4', '#d9d5cd', '#27335c', '#a8283c', { dapple: 1, point: '#6d6a65' }]],
+});
 for (const k in LOOK) LOOK[k].seed = k.length + k.charCodeAt(3);
 // horse gunners, dressed like the light cavalry they rode with
 Object.assign(GUNNER, {
@@ -173,9 +231,19 @@ Object.assign(GUNNER, {
   gbBull: { ...GUNNER.gbHorse, hatO: { band: '#a8322c', plume: '#efe9da' } },
   ruGArt: { ...GUNNER.ruHorse, coat: '#2f5d44', lace: '#e6bf55', collar: '#1f1b1c' },
 });
+Object.assign(GUNNER, {
+  at: crew({ coat: '#6a4630', pants: '#e2dbcb', gaiter: '#1f1c20', collar: '#b8322d', cuff: '#b8322d', turn: '#b8322d', hat: 'bicorne', hatO: { plume: '#d9ac3f', cock: '#d9ac3f' }, tash: '#3a2718' }),
+  atKav: crew({ team: 1, coat: '#6a4630', pants: '#e2dbcb', gaiter: '#1f1c20', collar: '#b8322d', cuff: '#b8322d', turn: '#b8322d', hat: 'bicorne', hatO: { plume: '#d9ac3f', cock: '#d9ac3f' } }),
+  pr: crew({ coat: '#27335c', pants: '#8a8f94', gaiter: '#1f1c20', collar: '#201d20', cuff: '#201d20', piped: '#b8322d', turn: '#b8322d', hat: 'shako', hatO: { flare: 2.1, h: 3.3, pom: 1 } }),
+  prHorse: crew({ team: 1, coat: '#27335c', pants: '#8a8f94', gaiter: '#1f1c20', collar: '#201d20', cuff: '#201d20', piped: '#b8322d', turn: '#b8322d', hat: 'shako', hatO: { flare: 2.1, h: 3.3, plume: '#efe9da' } }),
+  es: crew({ coat: '#27335c', pants: '#27335c', gaiter: '#1f1c20', collar: '#b8322d', cuff: '#b8322d', turn: '#b8322d', hat: 'bicorne', tash: '#241a16', skin: '#c8926c' }),
+  esHorse: crew({ team: 1, coat: '#27335c', pants: '#27335c', gaiter: '#1f1c20', collar: '#b8322d', cuff: '#b8322d', hat: 'tarleton', hatO: { band: '#b8322d', plume: '#c8372f' }, skin: '#c8926c' }),
+  pl: crew({ coat: '#2f4a38', pants: '#2f4a38', gaiter: '#1f1c20', collar: '#201d20', cuff: '#201d20', piped: '#b8283c', turn: '#b8283c', hat: 'shako', hatO: { flare: 2.05, h: 3.3, plume: '#c8372f', cord: '#c8372f' } }),
+  plHorse: crew({ team: 1, coat: '#2f4a38', pants: '#2f4a38', gaiter: '#1f1c20', collar: '#201d20', cuff: '#201d20', turn: '#b8283c', hat: 'bear', hatO: { h: 4, plume: '#c8372f' } }),
+});
 // ---------- cannon ----------
 const gunWheel = (k, z, r, c) => { const n = k.lo > 1 ? 9 : ART.fine ? 40 : 18, ring = (R, w, col, t) => Array.from({ length: n + 1 }, (_, i) => { const a = i / n * PI * 2; return [[cos(a) * R, r + sin(a) * R, z], [cos(a), sin(a), 0]]; }); if (k.lo > 1) { k.mat('wood').tube(ring(r - .4).map(p => p[0]), .62, c, 3, false); } else { k.mat('wood'); for (const s of [-1, 1]) k.on(0, 0, 0, q => q.sheet((u, v) => { const a = u * PI * 2, R = r - .25 - v * 1.25; return [cos(a) * R, r + sin(a) * R, z + s * .5]; }, n, 1, c)); k.strap(ring(r - .2), 1.05, '#4a4543', .16); k.sheet((u, v) => { const a = u * PI * 2; return [cos(a) * (r - 1.5), r + sin(a) * (r - 1.5), z + (v - .5)]; }, n, 1, dark(c, .2)); } const m = k.lo > 2 ? 4 : k.lo > 1 ? 5 : 12; for (let i = 0; i < m; i++) { const a = i / m * PI * 2 + .2; k.mat('wood').rod([cos(a) * (r - .9), r + sin(a) * (r - .9), z], k.lo > 1 ? [-cos(a) * r * .3, r - sin(a) * r * .3, z] : [cos(a), r + sin(a), z + (z > 0 ? .4 : -.4)], .32, c, k.lo > 1 ? 3 : 5); } k.mat('iron').on(0, r, z, PI / 2, 0, PI / 2, q => { if (k.lo > 1) return q.box(1.8, 1.8, 1.8, '#3a3634', 0); q.on(0, -1.3, 0, w => w.lathe([[0, 0], [.7, 0], [1.25, .5], [1.3, 1.9], [.8, 2.5], [0, 2.6]], 12, dark(c, .1), { sharp: .5 })); }); };
-const WOODS = { fr: '#66724a', gb: '#7a858c', ru: '#4f6e4c', ot: '#8a5236' };
+const WOODS = { fr: '#66724a', gb: '#7a858c', ru: '#4f6e4c', ot: '#8a5236', at: '#b08a3c', pr: '#6f8aa0', es: '#6d7f8c', pl: '#66724a' };
 const HOLE = '#231b16', BRONZE = '#b98a3a';
 // a bronze barrel that turns about its trunnions, muzzle raised by e. pr: [radius, distance from the trunnions]
 const tubeOf = (k, x, y, e, pr, far, bore, end) => k.mat('brass').on(x, y, 0, 0, -PI / 2 + e, q => { q.lathe(pr, 18, BRONZE, { sharp: .55 }); if (far) q.mat('iron').lathe([[bore, end + .06], [0, end + .1]], 8, HOLE); else { q.lathe([[pr[pr.length - 1][0], end], [bore, end + .02]], 18, lite(BRONZE, .12)); q.mat('iron').lathe([[bore, end], [bore * .97, end - 5], [0, end - 5]], 18, HOLE); } });
