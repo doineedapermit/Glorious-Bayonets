@@ -1,6 +1,6 @@
 # Glorious Bayonets: the plan
 
-Based on 16 blind reports, 15 reports by workers who knew the game, 36 generals and 18 battles (9 battle checks and 3 reconstructions still running on the day of writing). Sources are in `docs/research/`. Game values below are estimates fitted to those sources. They must pass the tests in section 6 before anyone calls them right.
+Based on 16 blind reports, 16 reports by workers who knew the game, 36 generals and 18 battles (9 battle checks and 3 reconstructions still running on the day of writing). Sources are in `docs/research/`. Game values below are estimates fitted to those sources. They must pass the tests in section 6 before anyone calls them right.
 
 ## 1. The finding
 
@@ -13,6 +13,8 @@ The present game counts **tiles, turns and health points**. A general counted **
 - Nobody runs out of ammunition, so a line never needs relief and reserves have little use.
 - Both sides see everything, so no trap can work. Austerlitz was a trap.
 - The computer has one temper per nation, and no reserve after the first turn.
+- Most right winners in the historical battles come from the breaking points that were set near the real result. With equal breaking points Austerlitz, Auerstedt, the Tidone and Salamanca are wrong in 10 of 10 (report 16). Austerlitz is also one single game repeated: 20 seeds, one result.
+- In General mode an army of nothing but guns wins 72%, and an army that gets no orders wins 41%. Standing troops and guns fire twice a turn by mistake.
 
 **Decision: a new battle engine in metres, minutes and men.** Patching tiles would mean fixing every rule once for each map scale. The old game stays playable until the new one is better.
 
@@ -62,7 +64,7 @@ Because the rules are shared, you compare only the feel. Three levels of sight w
 | 2 | Losses drive morale; units waver, run, rally once behind support | fights that last 20-30 minutes, not two turns |
 | 3 | Sight, last-known positions, smoke, dust, wrong estimates | traps, surprise, a reason to scout |
 | 4 | Riders with real travel times; conditional orders | planning ahead matters |
-| 5 | Army will: broken units, fresh reserves, threatened retreat road | replaces the built-in breaking points that were set near the real result |
+| 5 | Army will: broken units, fresh reserves, threatened retreat road | replaces the built-in breaking points. **Unproven:** a first version tried in the old game (threshold 0.35) gave wrong winners in four battles, so it must be fitted in the new engine and is not taken as given |
 | 6 | Ammunition and relief of the first line | the reserve becomes the centre of the game |
 | 7 | Computer generals with a main effort, a reserve and a trigger, one profile per man | Suvorov and Kutuzov no longer fight alike |
 | 8 | Cavalry: wind, supports, counter-charge, prisoners; steady squares hold | Ney's mistake costs what it cost him |
@@ -74,14 +76,14 @@ Because the rules are shared, you compare only the feel. Three levels of sight w
 
 **Left out on purpose:** ordering single volleys, feeding men by hand, surgeons as a task, chance events without a cause. They were not the general's work, or they are not fun.
 
-**Kept:** the uniforms and portraits, the regiments and their stories, two-player rooms, and the rule that the same orders give the same result. Battles vary by a seed, so one test run is not ten copies.
+**Kept:** the uniforms and portraits, the regiments and their stories, two-player rooms, and the rule that the same orders give the same result. Battles vary by a seed, and every test prints how many different games it really saw.
 
 ## 6. How we know it is right
 
 Values are fitted on Austerlitz, Salamanca and Borodino only, then tried unchanged on the other battles.
 
 1. **Results.** With both sides following the historical plan, 20 or more seeds each: the real winner in at least 80%. Lower where historians call it close, such as Marengo and Eylau. Losses, length and the key moment lie within each battle's recorded range.
-2. **Foolish ideas lose.** Cavalry alone against squares, all guns, no reserve, marching across the enemy's front, long cannonades, frontal charges on steady lines: each loses at least 75% against a sound plan of equal strength.
+2. **Foolish ideas lose.** Cavalry alone against squares, all guns, no reserve, marching across the enemy's front, long cannonades, frontal charges on steady lines: each loses at least 75% against a sound plan of equal strength. So does giving no orders at all.
 3. **The generals decide like themselves.** 327 recorded decisions. The computer general gets only what the man knew. Part is kept aside and never used for tuning.
 4. **No number without a source** or the word "estimate" beside it, also in the game.
 
