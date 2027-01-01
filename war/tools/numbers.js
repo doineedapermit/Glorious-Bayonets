@@ -49,6 +49,14 @@ const fight = (WAR, seed, more = {}) => {
     if (u.routs > was.get(u.id)) { if (!was.get(u.id)) { first.push(hurt(u) / u.start); broke = broke ?? battle.now; } was.set(u.id, u.routs); } } return false; });
   return { battle, first, minutes: broke === null || shot === null ? NaN : (broke - shot) / MIN };
 };
+// a brigade of nine battalions, standing crowded, is sent 2 km forward with no enemy in sight: minutes until it reports, and how it looks then
+const brigade = report => (WAR, seed) => {
+  const data = bench.field({ units: [...Array.from({ length: 9 }, (_, i) => ({ side: 'A', in: 'brig', arm: 'foot', x: -1000 - Math.floor(i / 3) * 60, y: (i % 3 - 1) * 70, form: 'column' })), { side: 'B', arm: 'foot', x: 6000, y: 2500 }], hours: 3, ground: { size: 12800 },
+    plans: { A: [{ to: 'A-brig', task: { do: 'attack', x: 1000, y: 0 } }] } }), battle = WAR.open(data, { seed, quiet: true }), c = battle.commanders.get('A-brig'), mine = battle.units.slice(0, 9);
+  const there = () => mine.filter(u => Math.abs(u.x - 1000) < 350 && Math.abs(u.y) < 1000).length >= 8; WAR.run(battle, battle.start + 2 * 3600, there);
+  let close = 0; for (const u of mine) if (mine.some(v => v !== u && Math.hypot(u.x - v.x, u.y - v.y) < 30)) close++;
+  return !there() ? NaN : report === 'time' ? (battle.now - battle.start) / MIN : report === 'order' ? bench.mean(mine.map(u => u.disorder)) : close;
+};
 const ordered = km => (WAR, seed) => {                                            // minutes from the order to its arrival
   const data = bench.field({ units: [{ side: 'A', in: 'div', arm: 'foot', x: 0, y: 0 }, { side: 'B', arm: 'foot', x: 9000, y: 0 }], chiefs: { A: { x: -km * 1000, y: 0 }, B: { x: 9000, y: 500 } }, control: 'none', ground: { size: 12800 } });
   const battle = WAR.open(data, { seed, quiet: true }), o = WAR.command(battle, 0, { to: 'A-div', task: { do: 'hold', x: 0, y: 0 } });
@@ -79,6 +87,9 @@ const S = {                                                                     
   footWood:  ['foot in a wood against the open', 'x', 0.4, 0.58, 0.7, 'PLAN 4: half to two thirds on broken ground', ratio(walk('foot', 'march', 'column', {}, wood), walk('foot', 'march', 'column')), 'move ground'],
   trot:      ['horse at the trot', 'm/min', 180, 220, 245, 'PLAN 4; blind/11 2: 240', walk('horse', 'trot', 'line'), 'move'],
   horseWalk: ['horse at the walk', 'm/min', 85, 100, 110, 'PLAN 4', walk('horse', 'march', 'line'), 'move'],
+  brigade:   ['free: a brigade of 9 battalions goes 2 km, no enemy in sight', 'min', 30, 38, 50, 'PLAN 4: 65 m a minute is 31; blind/09 4, blind/13 2: forming and the tail; upper end estimate', brigade('time'), 'move colonel', 4],
+  brigadeIn: ['free: its disorder on arrival', 'share', 0, 0.2, 0.4, 'blind/03 4: small columns cross ground in order; number estimate', brigade('order'), 'move colonel', 4],
+  brigadeOn: ['free: battalions of it that stand in one another then', 'of 9', 0, 0, 1, 'every battalion has its interval, blind/03 2', brigade('pile'), 'move colonel', 4],
   square:    ['400 horse break a steady, loaded square', 'share', 0, 0.03, 0.1, 'blind/11 6: one corner in up to 40 charges', ride({ form: 'square' }), 'horse morale', 60],
   squareCost: ['riders lost in that charge', 'men', 10, 50, 130, 'blind/11 6, El: Krasnoi 500 in 40 charges up to Garcia Hernandez 110 of 650', ride({ form: 'square' }, { report: 'riders' }), 'horse fire'],
   flank:     ['400 horse take a battalion in line in the flank: it breaks', 'share', 0.8, 0.95, 1, 'blind/11 6: in line, flank open: usually destroyed in minutes (Colborne)', ride({}, { from: [0, 400] }), 'horse morale', 30],

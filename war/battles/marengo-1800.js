@@ -72,7 +72,8 @@ const SPEC = () => ({
       ['monnier', 'division', 'bonaparte', 'General Monnier', 'F-M*'],
       ['guard', 'brigade', 'bonaparte', 'the Consular Guard', 'F-G1 F-G3'],
       ['bessieres', 'brigade', 'bonaparte', 'Bessières, horse of the Guard', 'F-G2'],
-      ['desaix', 'corps', 'bonaparte', 'General Desaix', 'F-R1 F-C12'],
+      ['desaix', 'corps', 'bonaparte', 'General Desaix', ''],
+      ['marmont', 'brigade', 'desaix', 'General Marmont, the reserve guns', 'F-R1 F-C12'],
       ['boudet', 'division', 'desaix', 'General Boudet', 'F-B*'],
       ['ismert', 'brigade', 'victor', 'Ismert, 11th Hussars', 'F-C13']],
     units: {
@@ -99,6 +100,7 @@ const SPEC = () => ({
       { to: 'kellermann', when: lost('marengo'), task: { do: 'withdraw', x: 3100, y: -900 }, why: 'by platoons at the walk' },
       { to: 'champeaux', when: lost('marengo'), task: { do: 'withdraw', x: 3200, y: -700 }, why: 'the same' },
       { to: 'boudet', when: at('16:52'), task: { do: 'hold', x: 4100, y: -800, facing: 170 }, why: 'about 17:00 before San Giuliano' },
+      { to: 'marmont', when: at('16:55'), task: { do: 'hold', x: 3900, y: -900, facing: 170 }, why: 'the guns massed before San Giuliano' },
       { to: 'boudet', when: at('17:45'), task: { do: 'attack', x: 1200, y: -1000, effort: 0.9 }, then: [{ do: 'attack', place: 'marengo' }], why: 'about 18:00: "there is time to win another"' },
       { to: 'kellermann', when: at('17:45'), task: { do: 'support', who: 'boudet' }, why: 'on his left rear, into the flank of the grenadiers' },
       ...['gardanne', 'chambarlhac', 'watrin', 'monnier', 'guard'].map(to => ({ to, when: at('18:00'), task: { do: 'attack', x: -300, y: -500 }, then: [{ do: 'attack', place: 'marengo' }], why: 'all turn and go forward' }))] } } }],

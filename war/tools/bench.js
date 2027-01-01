@@ -15,7 +15,7 @@ const list = v => typeof v === 'string' ? v.split(',').filter(Boolean) : null;
 // what code is being tested: changes when anybody saves a file of the engine
 const fingerprint = WAR => {
   const h = crypto.createHash('sha1');
-  for (const file of WAR.files) { const full = path.join(HOME, file); if (fs.existsSync(full)) h.update(file).update(fs.readFileSync(full)); }
+  for (const file of WAR.files.concat((WAR.battles || []).map(b => b.file))) { const full = path.join(HOME, file); if (fs.existsSync(full)) h.update(file).update(fs.readFileSync(full)); }
   return h.digest('hex').slice(0, 10);
 };
 // options: { only: [...], values: {...} }. Stops if a file of the engine does not load: a stand-in would quietly take its place.

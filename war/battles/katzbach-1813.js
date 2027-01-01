@@ -38,6 +38,7 @@ const SPEC = () => ({
     plans: { historical: { name: 'As Blücher did it', text: 'Hide behind the swell until enough are up, then Yorck in front and Sacken into the open flank; Langeron holds on the other bank.', orders: [
       { to: 'sacken', task: { do: 'hold', place: 'taubenberg', facing: 135 }, why: 'twelve-pounders on the hill' }, { to: 'eichholz-jaeger', task: { do: 'hold', place: 'eichholz', facing: 135 } },
       { to: 'lanskoy', task: { do: 'hold', x: 2150, y: 2750, facing: 180 }, why: 'hidden right of Eichholz' }, { to: 'karpov', task: { do: 'hold', x: 2500, y: 3200, facing: 180 } }, { to: 'yurkovsky', task: { do: 'hold', x: 1500, y: 2000, facing: 150 } },
+      { to: 'yorck', task: { do: 'hold', x: 650, y: 1100, facing: 145 }, why: 'the batteries that joined Sacken\'s' },
       { to: 'huenerbein', when: { kind: 'at', t: '15:00' }, task: { do: 'attack', place: 'plateau', effort: 0.8 }, why: 'first and alone, with the bayonet' },
       { to: 'horn', when: { kind: 'at', t: '15:00' }, task: { do: 'attack', x: -200, y: 1900, effort: 0.8 } },
       { to: 'mecklenburg', task: { do: 'support', who: 'huenerbein' } }, { to: 'steinmetz', task: { do: 'hold', place: 'bellwitzhof', facing: 160 }, why: 'reserve' },
@@ -62,7 +63,7 @@ const SPEC = () => ({
       ['meunier', 'brigade', 'macdonald', 'General Meunier, first on the plateau', 'F9 F14'],
       ['gerard', 'corps', 'macdonald', 'General Gérard', 'F13 F15'],
       ['charpentier', 'brigade', 'gerard', 'General Simmer', 'F10'], ['ledru', 'division', 'gerard', 'The 35th Division', 'F11 F12'],
-      ['lauriston', 'corps', 'macdonald', 'General Lauriston', 'F18 F19 F20'],
+      ['lauriston', 'corps', 'macdonald', 'General Lauriston', ''], ['lauriston-guns', 'brigade', 'lauriston', 'Guns and horse of V Corps', 'F18 F19 F20'],
       ['maison', 'division', 'lauriston', 'General Maison', 'F16'], ['rochambeau', 'division', 'lauriston', 'General Rochambeau', 'F17'],
       ['sebastiani', 'corps', 'macdonald', 'General Sebastiani', 'F24'],
       ['roussel', 'division', 'sebastiani', 'General Roussel d\'Hurbal', 'F21'], ['exelmans', 'division', 'sebastiani', 'General Exelmans', 'F22'], ['saint-germain', 'division', 'sebastiani', 'General Saint-Germain', 'F23']],
@@ -80,7 +81,7 @@ const SPEC = () => ({
       { to: 'brayer', task: { do: 'go', x: -2300, y: 2300, facing: 320 }, why: 'behind the others to Nieder-Krayn and up the rim; he came late' }, { to: 'beurmann', task: { do: 'support', who: 'exelmans' } }, { to: 'delmas', task: { do: 'go', place: 'dohnau', facing: 320 }, why: 'round by the left' },
       { to: 'albert', task: { do: 'attack', x: 300, y: 4300, effort: 0.5 }, why: 'over the ford at dusk, to turn the heights' }, { to: 'ricard', task: { do: 'support', who: 'albert' } },
       { to: 'maison', when: { kind: 'at', t: '14:10' }, task: { do: 'attack', place: 'hermannsdorf', effort: 0.5 }, why: 'feels for Langeron\'s left' }, { to: 'rochambeau', task: { do: 'support', who: 'maison' } },
-      { to: 'lauriston', when: { kind: 'at', t: '15:30' }, task: { do: 'hold', x: -2300, y: -2950, facing: 330 }, why: 'forty guns against the heights' },
+      { to: 'gerard', task: { do: 'hold', x: -3800, y: -1700, facing: 320 } }, { to: 'lauriston-guns', task: { do: 'hold', x: -3300, y: -3500, facing: 320 } }, { to: 'lauriston-guns', when: { kind: 'at', t: '15:30' }, task: { do: 'hold', x: -2300, y: -2950, facing: 330 }, why: 'forty guns against the heights' },
       { to: 'ledru', when: { kind: 'at', t: '15:30' }, task: { do: 'attack', place: 'hennersdorf', effort: 0.8 }, then: [{ task: { do: 'attack', place: 'steinberg', effort: 0.7 } }] }, { to: 'charpentier', task: { do: 'support', who: 'ledru' } },
       { to: 'maison', when: { kind: 'at', t: '15:45' }, task: { do: 'attack', place: 'weinberg', effort: 0.8 } },
       { to: 'ledru', when: { kind: 'at', t: '18:15' }, task: { do: 'hold', place: 'hennersdorf', facing: 320 }, why: 'Macdonald hears that the horse is off the plateau and stops' }, { to: 'maison', when: { kind: 'at', t: '18:15' }, task: { do: 'hold', x: -1900, y: -3500, facing: 320 } },
@@ -98,7 +99,7 @@ const SPEC = () => ({
       { what: 'the Weinberg is retaken', kind: 'takes', place: 'weinberg', side: 'A', between: ['17:45', '19:30'], source: 'json timeline: 18:00' },
       { what: 'the guns on the Taubenberg stay', kind: 'keeps', place: 'taubenberg', side: 'A', till: '22:00', source: 'md' }] },
 });
-WAR.scene('katzbach', SPEC);
+WAR.scene('katzbach-1813', SPEC);
 
 // ===== generated from the research file and open elevation tiles: do not edit by hand =====
 const RECORD = { file: 'docs/research/battles/katzbach-1813.json', origin: [5500, 7500], sides: [

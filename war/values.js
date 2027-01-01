@@ -116,6 +116,8 @@ WAR.values = {
     loose: 0.3,                // open order suffers that much less; estimate
     pastGuns: 0.25,            // share of that where only the pieces of a battery stand in the way; estimate
     through: 0.0015,           // friends passing through each other, both; about 0.1 a passage; estimate after blind/09 4
+    mostThrough: 0.6,          // disorder beyond which filing through friends makes it no worse; estimate
+    dressMarch: 0.3,           // share of form.dress regained on the march out of fire, down to what the ground allows; estimate
     change: 0.0015,            // changing form under fire; estimate after blind/03 5
     dress: 0.3,                // share of form.dress while under fire or rallying; estimate
   },
@@ -595,6 +597,7 @@ WAR.values = {
     fireAt: { raw: 180, young: 140, trained: 100, veteran: 75, elite: 65 },   // m at which he lets them fire; blind/09 4 ("far off is the type of bad infantry", best under 75)
     deployAt: 300,             // m, column into line before this; blind/09 4
     formAt: 150,               // m before his place he forms line; estimate
+    formedFrom: 750,           // m from the nearest enemy he sees, from which a battalion of an attacking line goes in line; farther off it marches in column; blind/09 4, blind/03 3 (columns up to the edge of canister), figure estimate
     roadAt: 1500,              // m, on longer ways he goes in march column if no enemy is near; estimate
     behind: 150,               // m he keeps behind a friend who is fighting; estimate
     screenFrom: 600,           // m, skirmishers go out; estimate after blind/09 4

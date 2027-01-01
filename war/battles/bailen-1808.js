@@ -84,7 +84,7 @@ const SPEC = () => ({
       { what: 'Bailén stays Spanish', kind: 'keeps', place: 'bailen', side: 'A', till: '13:00', source: 'md' },
       { what: 'Chabert\'s brigade, killed and wounded', kind: 'loses', who: 'chabert', share: [0.2, 0.5], source: 'json: the 4th Legion lost about 500 men and 42 officers' }] },
 });
-WAR.scene('bailen', SPEC);
+WAR.scene('bailen-1808', SPEC);
 
 // ===== generated from the research file and open elevation tiles: do not edit by hand =====
 const RECORD = { file: 'docs/research/battles/bailen-1808.json', origin: [4250, 2750], sides: [

@@ -161,7 +161,7 @@ const foot = (battle, u, d, m) => {
   // no enemy at hand: go to the place, or stand in it
   if (way > 25) {
     const friend = way > 60 ? masked(battle, u, d.x, d.y, 90) : null;
-    const near = S.d < C.deployAt + 150 && line1, form = massed && way < C.formAt && !d.formed ? 'mass' : way < C.formAt && line1 || near || d.formed ? 'line' : way > C.roadAt && S.d > 1200 ? 'march' : 'column';
+    const near = S.d < C.deployAt + 150 && line1, form = massed && way < C.formAt && !(d.formed && S.d < C.formedFrom) ? 'mass' : way < C.formAt && line1 || near || d.formed && S.d < C.formedFrom ? 'line' : way > C.roadAt && S.d > 1200 ? 'march' : 'column';
     if (friend && friend.speed < 0.3 && way > 120 && friend.side === u.side && S.d < 600) { want(u, u.x, u.y, d.facing, 'column', 'march', 'hold'); return; }
     want(u, d.x, d.y, way > 60 ? to(u, d) : d.facing, form, attack && S.d < 200 ? 'quick' : 'march', 'go'); return;
   }
@@ -264,7 +264,7 @@ WAR.module('colonel', { step(battle) {
     const m = mind(u), d = u.duty || (m.post ||= { do: 'hold', x: u.x, y: u.y, facing: u.facing, line: 1 });
     hands[u.arm](battle, u, d, m);
     // once in line near the enemy he stays in line: a change of form takes minutes in which nobody can fire
-    if (u.arm === 'foot' && u.form === 'line' && u.want.form === 'column' && u.want.act !== 'charge' && (S.d < V.colonel.keepLine || d.formed) && d.do !== 'withdraw' && (d.line === 1 || !d.line) && !SAFE[battle.ground.cover(u.x, u.y)]) u.want.form = 'line';
+    if (u.arm === 'foot' && u.form === 'line' && u.want.form === 'column' && u.want.act !== 'charge' && S.d < V.colonel.keepLine && d.do !== 'withdraw' && (d.line === 1 || !d.line) && !SAFE[battle.ground.cover(u.x, u.y)]) u.want.form = 'line';
   }
 } });
 
@@ -556,10 +556,16 @@ const attack = (battle, c, m, t, mine, first, men, p) => {
     return;
   }
   // at the goal, but formed enemies still stand close by: on against the nearest of them, each from where he is
+  const onto = new Map();                                                                   // several against the same man: side by side, not all on his spot
   for (const id of m.front) {
     const u = battle.byId.get(id); if (!ok(u) || !u.duty || u.duty.do !== 'attack' || M.len(u.x - u.duty.x, u.y - u.duty.y) > 80 || spentUnit(u) || u.arm !== "foot") continue;
     let e = null, q = D.press; for (const o of u.sees) { const w = M.dist(u, o); if (w < q && WAR.isSteady(o) && M.len(o.x - m.x, o.y - m.y) < D.press * 1.4) { q = w; e = o; } }
-    if (e) u.duty = { ...u.duty, x: e.x, y: e.y, facing: to(u, e), at: now };
+    if (e) { if (onto.has(e)) onto.get(e).push(u); else onto.set(e, [u]); }
+  }
+  for (const [e, list] of onto) {
+    if (list.length === 1) { const u = list[0]; u.duty = { ...u.duty, x: e.x, y: e.y, facing: to(u, e), at: now }; continue; }
+    let x = 0, y = 0; for (const u of list) { x += u.x / list.length; y += u.y / list.length; }
+    row(list, e.x, e.y, M.atan2(e.y - y, e.x - x), 0, { do: 'attack', line: 1, role: 'front', at: now });
   }
   // the fight stands and he is the stronger: now the second line goes in beside the first, round the enemy's ends, and one battalion stays back
   if (!first && m.phase !== 'guns' && near < 250) m.hot = m.hot || now; else if (near > 400) m.hot = 0;

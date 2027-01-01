@@ -71,7 +71,7 @@ const SPEC = () => ({
       { what: 'the squares by Bechtil stand', kind: 'keeps', place: 'desaix-post', side: 'A', till: '18:30', source: 'json checks' },
       { what: 'Desaix, killed and wounded', kind: 'loses', who: 'desaix', share: [0, 0.03], source: 'estimate from the army\'s 120-300' }] },
 });
-WAR.scene('pyramids', SPEC);
+WAR.scene('pyramids-1798', SPEC);
 
 // ===== generated from the research file and open elevation tiles: do not edit by hand =====
 const RECORD = { file: 'docs/research/battles/pyramids-1798.json', origin: [3200, 3000], sides: [

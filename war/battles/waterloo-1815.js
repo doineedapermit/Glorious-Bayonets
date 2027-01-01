@@ -35,7 +35,7 @@ const SPEC = () => ({
       ['bluecher', 'wing', 'wellington', 'Prince Blücher', '', { profile: 'bluecher', at: [2900, 1000] }],
       ['buelow', 'corps', 'bluecher', 'General Bülow', 'P-b-*'], ['losthin', 'division', 'buelow', 'General Losthin', 'P-15'], ['hiller', 'division', 'buelow', 'Colonel Hiller', 'P-16'], ['hake', 'division', 'buelow', 'General Hake', 'P-13'], ['ryssel', 'division', 'buelow', 'General Ryssel', 'P-14'], ['prince-william', 'division', 'buelow', 'Prince William, horse', 'P-IVcav'],
       ['pirch', 'corps', 'bluecher', 'General Pirch', 'P-IIbat P-IIcav'], ['tippelskirch', 'division', 'pirch', 'General Tippelskirch', 'P-5'], ['krafft', 'division', 'pirch', 'General Krafft', 'P-6'],
-      ['zieten', 'corps', 'bluecher', 'General Zieten', 'P-1 P-Icav P-Ibat']],
+      ['zieten', 'corps', 'bluecher', 'General Zieten', 'P-1 P-Ibat'], ['roeder', 'brigade', 'zieten', 'General Röder, horse', 'P-Icav']],
     units: {
       absent: [['pioneers, no part in the fight', 'P-IVpio']],
       set: {
@@ -75,8 +75,8 @@ const SPEC = () => ({
       { to: 'clinton', when: { kind: 'at', t: '20:10' }, task: { do: 'attack', place: 'belle-alliance', effort: 0.9 }, why: 'the general advance' }, { to: 'cooke', when: { kind: 'at', t: '20:10' }, task: { do: 'attack', x: -1400, y: 0, effort: 0.7 } }, { to: 'alten', when: { kind: 'at', t: '20:10' }, task: { do: 'attack', x: -900, y: 100, effort: 0.6 } }, { to: 'picton', when: { kind: 'at', t: '20:10' }, task: { do: 'attack', place: 'grand-battery', effort: 0.6 } },
       { to: 'vivian', when: { kind: 'at', t: '20:10' }, task: { do: 'attack', x: -900, y: -200, effort: 0.9 } }, { to: 'vandeleur', when: { kind: 'at', t: '20:10' }, task: { do: 'attack', x: -1200, y: -200, effort: 0.9 } },
       { to: 'losthin', task: { do: 'attack', x: 1450, y: 150, effort: 0.7 }, why: 'against Lobau' }, { to: 'hiller', task: { do: 'attack', place: 'plancenoit', effort: 0.8 }, why: 'the village in the French back' }, { to: 'prince-william', task: { do: 'support', who: 'losthin' } }, { to: 'buelow', task: { do: 'hold', x: 1350, y: -250, facing: 200 }, why: 'the guns on the slope before Plancenoit' },
-      { to: 'hake', task: { do: 'support', who: 'losthin' } }, { to: 'ryssel', task: { do: 'attack', place: 'plancenoit', effort: 0.8 } }, { to: 'tippelskirch', task: { do: 'attack', place: 'plancenoit', effort: 0.8 } }, { to: 'krafft', task: { do: 'support', who: 'tippelskirch' } }, { to: 'pirch', task: { do: 'support', who: 'tippelskirch' } },
-      { to: 'zieten', task: { do: 'attack', x: 700, y: 700, effort: 0.7 }, why: 'in by Papelotte and Smohain' }] } },
+      { to: 'hake', task: { do: 'support', who: 'losthin' } }, { to: 'ryssel', task: { do: 'attack', place: 'plancenoit', effort: 0.8 } }, { to: 'tippelskirch', task: { do: 'attack', place: 'plancenoit', effort: 0.8 } }, { to: 'krafft', task: { do: 'support', who: 'tippelskirch' } }, { to: 'pirch', task: { do: 'hold', x: 1900, y: 250, facing: 200 }, why: 'his guns and horse behind Bülow' },
+      { to: 'zieten', task: { do: 'attack', x: 700, y: 700, effort: 0.7 }, why: 'in by Papelotte and Smohain' }, { to: 'roeder', task: { do: 'support', who: 'zieten' } }] } },
   }, {
     id: 'B', name: 'The Army of the North', nation: 'fr', facing: 90,
     base: { x: 50, y: -5600 },                                                         // Genappe and Charleroi
@@ -91,7 +91,7 @@ const SPEC = () => ({
       ['quiot', 'division', 'derlon', 'General Quiot', 'F-charlet F-bourgeois'], ['donzelot', 'division', 'derlon', 'General Donzelot', 'F-schmitz F-aulard'], ['marcognet', 'division', 'derlon', 'General Marcognet', 'F-nogues F-grenier'], ['durutte', 'division', 'derlon', 'General Durutte', 'F-pegot F-brue F-b-du'], ['jacquinot', 'division', 'derlon', 'General Jacquinot', 'F-bruno F-gobrecht F-b-jac'],
       ['desales', 'division', 'ney', 'General Desales, the great battery', 'F-b-q F-b-do F-b-ma F-b-12I F-b-12II F-b-12VI F-b-g12'],
       ['milhaud', 'division', 'ney', 'General Milhaud', 'F-dubois F-travers F-farine F-vial F-b-mi'], ['kellermann', 'division', 'napoleon', 'General Kellermann', 'F-picquet F-guiton F-blanchard F-donop F-b-ke'],
-      ['lobau', 'corps', 'napoleon', 'Count Lobau', 'F-belair F-thevenet F-bony F-tromelin F-b-si F-b-jn F-b-VIx'], ['domon', 'division', 'lobau', 'Generals Domon and Subervie', 'F-dommanget F-vinot F-colbert F-merlin F-b-dom F-b-sub'],
+      ['lobau', 'corps', 'napoleon', 'Count Lobau', 'F-belair F-thevenet F-bony F-tromelin F-b-si F-b-jn F-b-VIx'], ['domon', 'division', 'napoleon', 'Generals Domon and Subervie', 'F-dommanget F-vinot F-colbert F-merlin F-b-dom F-b-sub'],
       ['guard', 'corps', 'napoleon', 'General Drouot, the Guard', 'F-b-gf.1 F-b-gf.2 F-b-gh'],
       ['friant', 'division', 'guard', 'General Friant, Middle Guard', 'F-gr3 F-gr4 F-ch3 F-ch4'], ['cambronne', 'division', 'guard', 'Old Guard', 'F-gr1 F-ch1 F-gr2.2 F-ch2.2'], ['pelet', 'brigade', 'guard', 'General Pelet', 'F-gr2.1 F-ch2.1'], ['duhesme', 'division', 'guard', 'General Duhesme, Young Guard', 'F-yg1 F-yg2 F-b-gf.3 F-b-gf.4 F-b-gf.5'],
       ['lefebvre', 'brigade', 'guard', 'General Lefebvre-Desnouettes', 'F-gcc F-glanc'], ['guyot', 'brigade', 'guard', 'General Guyot', 'F-gcg F-gdrag']],
@@ -116,7 +116,7 @@ const SPEC = () => ({
       { to: 'bachelu', when: { kind: 'at', t: '17:45' }, task: { do: 'attack', x: -1600, y: 700, effort: 0.7 }, why: 'foot behind the horse, too late' }, { to: 'foy', when: { kind: 'at', t: '17:45' }, task: { do: 'attack', x: -1750, y: 600, effort: 0.7 } },
       { to: 'donzelot', when: { kind: 'at', t: '17:45' }, task: { do: 'attack', place: 'haye-sainte', effort: 1 }, why: 'the farm must fall' },
       { to: 'duhesme', when: { kind: 'lost', place: 'plancenoit', till: '18:00', else: 'act' }, task: { do: 'attack', place: 'plancenoit', effort: 0.9 }, why: 'the Young Guard retakes the village' }, { to: 'pelet', when: { kind: 'at', t: '18:45' }, task: { do: 'attack', place: 'plancenoit', effort: 1 }, why: 'two battalions clear it with the bayonet' },
-      { to: 'cambronne', task: { do: 'hold', place: 'rossomme-hill', facing: 90 }, why: 'the last reserve' },
+      { to: 'guard', task: { do: 'hold', x: -700, y: -950, facing: 90 } }, { to: 'cambronne', task: { do: 'hold', place: 'rossomme-hill', facing: 90 }, why: 'the last reserve' },
       { to: 'friant', when: { kind: 'at', t: '19:30' }, task: { do: 'attack', place: 'right-crest', effort: 1 }, why: 'the Middle Guard, led by Ney' }, { to: 'donzelot', when: { kind: 'at', t: '19:30' }, task: { do: 'attack', place: 'crossroads', effort: 0.9 } }] } },
   }],
   history: {
@@ -130,7 +130,7 @@ const SPEC = () => ({
       { what: 'the Prussians enter Plancenoit', kind: 'takes', place: 'plancenoit', side: 'A', between: ['17:45', '18:45'], source: 'json timeline: 18:00' },
       { what: 'the crest is held against the Guard', kind: 'keeps', place: 'right-crest', side: 'A', till: '21:15', source: 'md' }] },
 });
-WAR.scene('waterloo', SPEC);
+WAR.scene('waterloo-1815', SPEC);
 
 // ===== generated from the research file and open elevation tiles: do not edit by hand =====
 const RECORD = { file: 'docs/research/battles/waterloo-1815.json', origin: [4800, 2900], sides: [

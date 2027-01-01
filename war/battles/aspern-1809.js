@@ -1,4 +1,97 @@
+// Aspern-Essling, the second day, 22 May 1809, from 03:30, in the fog. By hand: chain of command, grades, weather, plans, history. Generated below: the record and the ground.
+// Evidence: docs/research/battles/aspern-1809.md (Hoen, Angeli, Koch, Pelet, Petre, Saski) and .json; blind/16. Places good to 200-400 m.
+// Only the second day is played: the first is another battle with half the French, and thirty hours are too long for one game. What fell on the first day is taken off (estimate: a third of the loss of both days).
+// The bridge over the main stream broke about 08:00-09:00: nobody and no cartridges came after that. Here nobody comes at all, and the French guns start with fewer rounds.
+// Heights: open elevation tiles. The centre of our map is 4700, 7000 of the record.
 (() => {
+const SPEC = () => ({
+  name: 'Aspern-Essling', year: 1809, day: 142, start: '03:30', end: '20:00', sun: ['04:14', '19:38'],
+  weather: [{ t: '03:30', cloud: 0.2, fog: 0.9, fogtop: 190, haze: 0.2, wet: 0.1, wind: [0.5, 0] }, { t: '06:00', cloud: 0.1, fog: 0.5, fogtop: 180, haze: 0.15, wet: 0.05, wind: [1, 0] }, { t: '08:00', cloud: 0.1, fog: 0, fogtop: 170, haze: 0.15, wet: 0, wind: [1.5, 0.5] }, { t: '20:00', cloud: 0.6, haze: 0.25, wet: 0, wind: [2, 0] }],   // json: thick fog at dawn with drifting banks, then clear and hot; numbers and wind estimates
+  about: 'Napoleon is over the river with two thirds of his army and one bad bridge behind it. Charles stands round him in a half circle. In the night both have been told to go on at first light.',
+  ground: GROUND, detail: 1000,
+  villages: { Aspern: 'aspern', Essling: 'essling', 'Gross-Enzersdorf': 'enzersdorf', Breitenlee: 'breitenlee', Hirschstetten: 'hirschstetten' },
+  places: [['church', 'the church of Aspern', -2087, -328, 150], ['granary', 'the granary of Essling', 934, -528, 150], ['ditch', 'the ditch between the villages', -220, -520, 350], ['centre', 'the Austrian centre', -150, 650, 400], ['bridgehead', 'the bridgehead', -750, -2500, 350], ['bridge', 'the bridge to the Lobau', -870, -3088, 120], ['gemeinde-au', 'the Gemeinde-Au', -1890, -1200, 250]],
+  record: RECORD,
+  sides: [{
+    id: 'A', name: 'The Austrian army', nation: 'at', facing: 270,
+    base: { x: -1000, y: 6000 },                                                       // Gerasdorf and the Bisamberg
+    roads: [[[-1018, 3375], [-1000, 6000]]],
+    aim: { text: 'They have the river at their back. Take the two villages and the way to their bridge is open.', places: ['church', 'aspern', 'essling', 'bridgehead'], keep: ['centre', 'breitenlee'] },
+    commanders: [
+      ['charles', 'army', null, 'Archduke Charles', '', { profile: 'charles', at: [-300, 1000] }],
+      ['hiller', 'corps', 'charles', 'General Hiller', 'A021 A022 A023'],
+      ['nordmann', 'division', 'hiller', 'General Nordmann', 'A001 A002 A003 A004 A005'], ['bianchi', 'brigade', 'hiller', 'General Bianchi', 'A006 A007 A008'], ['adler', 'brigade', 'hiller', 'General Adler', 'A009 A010 A011 A012'], ['hoffmeister', 'brigade', 'hiller', 'General Hoffmeister', 'A013 A014 A015 A016 A017'], ['wallmoden', 'brigade', 'hiller', 'General Wallmoden, horse', 'A018 A019 A020 A104'],
+      ['bellegarde', 'corps', 'charles', 'General Bellegarde', 'A039 A040'],
+      ['wacquant', 'brigade', 'bellegarde', 'General Wacquant, in the churchyard', 'A027 A028 A029'], ['henneberg', 'brigade', 'bellegarde', 'General Henneberg', 'A024 A025 A026'], ['clary', 'brigade', 'bellegarde', 'The brigade of Clary', 'A030 A031 A032'], ['lutz', 'brigade', 'bellegarde', 'The brigade of Lutz', 'A033 A034 A035'], ['winzingerode', 'brigade', 'bellegarde', 'General Winzingerode', 'A036 A037 A038 A041 A042'],
+      ['hohenzollern', 'corps', 'charles', 'Prince Hohenzollern', 'A060 A061 A062 A063'],
+      ['paar', 'brigade', 'hohenzollern', 'The brigade of Paar', 'A043 A044 A045 A057 A058'], ['buresch', 'brigade', 'hohenzollern', 'General Buresch', 'A046 A047 A048 A059'], ['mayer', 'brigade', 'hohenzollern', 'General Mayer', 'A049 A050 A051 A052'], ['wied', 'brigade', 'hohenzollern', 'General Wied-Runkel', 'A053 A054 A055 A056'],
+      ['rosenberg', 'corps', 'charles', 'Prince Rosenberg', ''],
+      ['dedovich', 'division', 'rosenberg', 'General Dedovich', 'A064 A065 A066 A067 A068 A069 A070 A072'], ['homburg', 'division', 'rosenberg', 'General Hohenlohe, the Hessen-Homburg brigade', 'A073 A074 A075 A086 A085'], ['riese', 'division', 'rosenberg', 'General Riese', 'A076 A077 A078 A079 A080 A081'], ['klenau', 'division', 'rosenberg', 'General Klenau', 'A082 A083 A084 A087 A088 A089 A090'],
+      ['liechtenstein', 'corps', 'charles', 'Prince Johann Liechtenstein', 'A100 A103'],
+      ['homburg-horse', 'division', 'liechtenstein', 'The Prince of Hessen-Homburg, cuirassiers', 'A091 A092 A093 A094 A095 A096 A097 A098 A099'], ['kienmayer', 'division', 'liechtenstein', 'General Kienmayer', 'A071 A101 A102 A105 A106'],
+      ['lindenau', 'division', 'charles', 'General Lindenau, grenadiers', 'A115 A116 A117 A118 A119 A120 A121 A122 A124'], ['daspre', 'division', 'charles', 'General d\'Aspre, grenadiers', 'A107 A108 A109 A110 A111 A112 A113 A114 A123']],
+    units: {
+      absent: [], lost: [[8000, '*']],                                                 // json: 23,340 in two days; a third on the first, estimate
+      // in the night the centre lay back towards Breitenlee (md: all stay where they are; distance estimate); the grenadiers stand by Breitenlee until called
+      shift: [[0, 550, 'A043 A044 A045 A046 A047 A048 A049 A05* A060 A061 A062 A063 A071 A091 A092 A093 A094 A095 A096 A097 A098 A099 A101 A102 A103 A105 A106'], [-300, 800, 'A107 A108 A109 A110 A111 A112 A113 A114 A115 A116 A117 A118 A119 A120 A121 A122 A123 A124'], [300, 500, 'A100']],
+      grade: [['trained', '*', 'solid, drilled, beaten in April'], ['elite', 'A107 A108 A109 A110 A111 A112 A113 A114 A115 A116 A117 A118 A119 A120 A121 A122', 'grenadiers'], ['young', 'A003 A004 A011 A015 A016 A080 A081 A082', 'volunteers and Landwehr'], ['veteran', 'A09* A018 A019 A041 A063 A071 A083 A088 A105 A106', 'the old regiments of horse']],
+      fatigue: [[0.3, '*', 'fought till 22:00 and slept in the ranks'], [0.15, 'A107 A108 A109 A11* A120 A121 A122 A123 A124', 'not yet engaged']] },
+    plans: { historical: { name: 'As Charles did it', text: 'Rosenberg at Essling before dawn, Hiller and Bellegarde at Aspern, the centre stands; then the grenadiers, until the cartridges run out.', orders: [
+      { to: 'rosenberg', task: { do: 'attack', place: 'essling', effort: 0.8 }, why: 'from first light' }, { to: 'dedovich', when: { kind: 'at', t: '04:00' }, task: { do: 'attack', x: 1050, y: -400, effort: 0.8 } }, { to: 'homburg', when: { kind: 'at', t: '04:00' }, task: { do: 'attack', place: 'essling', effort: 0.9 }, why: 'the regiment Archduke Charles holds the east end for three hours' }, { to: 'riese', task: { do: 'support', who: 'homburg' } }, { to: 'klenau', task: { do: 'screen', x: 2300, y: -1500, facing: 200 } },
+      { to: 'wacquant', task: { do: 'hold', place: 'church', facing: 340 }, why: 'keep what was won' }, { to: 'hiller', task: { do: 'hold', x: -2550, y: -150, facing: 335 } }, { to: 'nordmann', task: { do: 'hold', x: -2800, y: -650, facing: 0 } }, { to: 'bellegarde', task: { do: 'hold', x: -1750, y: 250, facing: 290 } }, { to: 'winzingerode', task: { do: 'hold', x: -1350, y: 0, facing: 280 } },
+      { to: 'hohenzollern', task: { do: 'hold', x: -150, y: 650, facing: 270 }, why: 'battalion masses in the middle' }, { to: 'liechtenstein', task: { do: 'support', who: 'hohenzollern' } },
+      { to: 'daspre', task: { do: 'hold', x: -100, y: 2050, facing: 270 } }, { to: 'lindenau', task: { do: 'hold', x: 100, y: 2600, facing: 270 } },
+      { to: 'daspre', when: { kind: 'at', t: '08:00' }, task: { do: 'attack', x: 100, y: 450, effort: 0.8 }, why: 'Charles brings up the grenadiers against Lannes' }, { to: 'lindenau', when: { kind: 'at', t: '08:15' }, task: { do: 'support', who: 'daspre' } },
+      { to: 'bianchi', when: { kind: 'at', t: '10:00' }, task: { do: 'attack', place: 'church', effort: 0.9 }, why: 'Hiller takes Aspern back' }, { to: 'hoffmeister', when: { kind: 'at', t: '10:00' }, task: { do: 'attack', place: 'aspern', effort: 0.9 } }, { to: 'adler', when: { kind: 'at', t: '10:15' }, task: { do: 'support', who: 'hoffmeister' } },
+      { to: 'bellegarde', when: { kind: 'at', t: '11:00' }, task: { do: 'attack', x: -1150, y: -350, effort: 0.6 }, why: 'presses the centre from Aspern' }, { to: 'hohenzollern', when: { kind: 'at', t: '11:00' }, task: { do: 'attack', place: 'ditch', effort: 0.5 } },
+      { to: 'daspre', when: { kind: 'at', t: '12:00' }, task: { do: 'attack', place: 'essling', effort: 0.9 }, why: 'five times at the village' }, { to: 'rosenberg', when: { kind: 'at', t: '12:00' }, task: { do: 'attack', place: 'granary', effort: 0.7 } },
+      // from 13:00 no more assaults for want of cartridges; the guns go on till dusk
+      { to: 'daspre', when: { kind: 'at', t: '13:30' }, task: { do: 'hold', x: 700, y: 150, facing: 290 } }, { to: 'rosenberg', when: { kind: 'at', t: '13:30' }, task: { do: 'hold', x: 1700, y: -300, facing: 210 } }, { to: 'hohenzollern', when: { kind: 'at', t: '13:30' }, task: { do: 'hold', x: -200, y: 200, facing: 270 } }, { to: 'bellegarde', when: { kind: 'at', t: '13:30' }, task: { do: 'hold', x: -1400, y: 0, facing: 290 } }] } },
+  }, {
+    id: 'B', name: 'The French army', nation: 'fr', facing: 75,
+    base: { x: -800, y: -4200 },                                                       // over the bridge to the Lobau
+    roads: [[[-750, -2400], [-850, -2900], [-800, -3700]]],
+    aim: { text: 'Break their thin centre before they have used their numbers. Everything hangs on the bridge: if it goes, hold the two villages until night.', places: ['centre', 'church'], keep: ['aspern', 'essling', 'granary', 'bridgehead'] },
+    commanders: [
+      ['napoleon', 'army', null, 'The Emperor Napoleon', '', { profile: 'napoleon-late', at: [-300, -1250] }],
+      ['massena', 'corps', 'napoleon', 'Marshal Masséna', 'F022 F023', { profile: 'massena' }],
+      ['molitor', 'division', 'massena', 'General Molitor', 'F001 F002 F003'], ['legrand', 'division', 'massena', 'General Legrand', 'F014 F015 F016'], ['saint-cyr', 'division', 'massena', 'General Carra Saint-Cyr', 'F017 F018 F019'], ['nagel', 'brigade', 'massena', 'General Nagel, Hessians', 'F020 F021'], ['marulaz', 'brigade', 'massena', 'General Marulaz', 'F008 F009 F010'],
+      ['lannes', 'corps', 'napoleon', 'Marshal Lannes', 'F044 F045', { profile: 'lannes' }],
+      ['saint-hilaire', 'division', 'lannes', 'General Saint-Hilaire', 'F029 F030 F031 F032 F033'], ['tharreau', 'division', 'lannes', 'General Tharreau', 'F034 F035 F036 F037 F038'], ['claparede', 'division', 'lannes', 'General Claparède', 'F039 F040 F041 F042 F043'], ['boudet', 'division', 'lannes', 'General Boudet, in Essling', 'F004 F005'],
+      ['bessieres', 'corps', 'napoleon', 'Marshal Bessières, the horse', 'F028'],
+      ['lasalle', 'division', 'bessieres', 'General Lasalle', 'F006 F007'], ['espagne', 'division', 'bessieres', 'Espagne\'s cuirassiers', 'F011 F012 F013'], ['germain', 'brigade', 'bessieres', 'General Saint-Germain', 'F024 F025'], ['sulpice', 'division', 'bessieres', 'General Saint-Sulpice', 'F026 F027'],
+      ['guard', 'corps', 'napoleon', 'The Imperial Guard', 'F054'],
+      ['curial', 'division', 'guard', 'General Curial, Young Guard', 'F046 F047 F048 F049'], ['dorsenne', 'division', 'guard', 'General Dorsenne, Old Guard', 'F050 F051'], ['guard-horse', 'brigade', 'guard', 'Horse of the Guard', 'F052 F053']],
+    units: {
+      absent: [['Demont: guarded the bridge wood, strength not known', 'F055'], ['one squadron, strength not known', 'F056'], ['presence disputed, strength not known', 'F057']], lost: [[7000, 'F001 F002 F004 F006 F007 F008 F009 F010 F011 F012 F014 F017 F024']],      // json: 19,000-25,000 in two days; a third on the first, on those who were over then; estimate
+      shift: [[650, -850, 'F001'], [150, -950, 'F002'], [0, -500, 'F003'], [0, -250, 'F029 F03* F04* -F046 -F047 -F048 -F049'], [0, -300, 'F006 F011 F012 F013'], [0, -250, 'F008 F009 F010']],       // Molitor was relieved and lay behind; the rest at their dawn places behind the ditch, estimates
+      set: { ...Object.fromEntries(['F003', 'F005', 'F013', 'F015', 'F016', 'F018', 'F019', 'F021', 'F022', 'F023', 'F028', 'F032', 'F033', 'F037', 'F038', 'F042', 'F043', 'F044', 'F045'].map(id => [id, { rounds: 100 }])) },      // json: short of shot by 08:30-10:00; what came over the bridge in the night, estimate
+      nation: [['bd', 'F009 F010 F020 F021']],                                     // Hesse-Darmstadt is not in the army lists: Baden's word and drill (French) stand in
+      grade: [['trained', '*', 'regular'], ['veteran', 'F001 F002 F004 F014 F017 F029 F030 F031 F006 F007 F008 F011 F012 F024 F025 F026 F027', 'the men of 1805-07'], ['young', 'F034 F035 F036 F039 F040 F041', 'fourth battalions: conscripts'], ['elite', 'F048 F049 F050 F051 F052 F053 F054', 'json: Guard'], ['veteran', 'F046 F047', 'Young Guard of picked conscripts']],
+      fatigue: [[0.2, '*', 'crossed in the night'], [0.35, 'F001 F002 F004 F006 F007 F008 F011 F012 F014 F017', 'fought all the day before']] },
+    plans: { historical: { name: 'As Napoleon did it', text: 'Masséna takes Aspern back at dawn, Lannes breaks the centre with fresh divisions. When the bridge goes, back to the ditch and hold.', orders: [
+      { to: 'saint-cyr', task: { do: 'attack', place: 'church', effort: 0.9 }, why: 'take the whole of Aspern in the fog' }, { to: 'legrand', task: { do: 'attack', place: 'aspern', effort: 0.9 } }, { to: 'nagel', task: { do: 'support', who: 'legrand' } }, { to: 'molitor', task: { do: 'hold', place: 'gemeinde-au', facing: 150 }, why: 'reserve, and the wood by the river' }, { to: 'marulaz', task: { do: 'hold', x: -900, y: -500, facing: 90 } },
+      { to: 'lannes', task: { do: 'hold', x: -390, y: -470, facing: 85 }, why: 'the twelve-pounders in the middle' },
+      { to: 'boudet', task: { do: 'hold', place: 'essling', facing: 45 }, why: 'the granary is the last stone' },
+      { to: 'saint-hilaire', when: { kind: 'at', t: '07:00' }, task: { do: 'attack', x: 150, y: 900, effort: 0.9 }, why: 'in echelon, the right leading' }, { to: 'tharreau', when: { kind: 'at', t: '07:10' }, task: { do: 'attack', x: -350, y: 800, effort: 0.8 } }, { to: 'claparede', when: { kind: 'at', t: '07:20' }, task: { do: 'attack', x: -800, y: 600, effort: 0.8 } }, { to: 'bessieres', when: { kind: 'at', t: '07:15' }, task: { do: 'support', who: 'lannes' } },
+      { to: 'sulpice', when: { kind: 'at', t: '08:00' }, task: { do: 'attack', x: 0, y: 900, effort: 0.8 }, why: 'the cuirassiers through the gaps' },
+      { to: 'saint-hilaire', when: { kind: 'at', t: '09:00' }, task: { do: 'hold', x: 250, y: -500, facing: 80 }, why: 'the bridge is gone: back to the ditch' }, { to: 'tharreau', when: { kind: 'at', t: '09:00' }, task: { do: 'hold', x: -300, y: -480, facing: 85 } }, { to: 'claparede', when: { kind: 'at', t: '09:00' }, task: { do: 'hold', x: -850, y: -450, facing: 90 } }, { to: 'sulpice', when: { kind: 'at', t: '09:00' }, task: { do: 'hold', x: 200, y: -950, facing: 80 } }, { to: 'bessieres', when: { kind: 'at', t: '09:00' }, task: { do: 'hold', x: -50, y: -900, facing: 80 } },
+      { to: 'guard', task: { do: 'hold', x: -350, y: -2000, facing: 75 }, why: 'last reserve' }, { to: 'curial', when: { kind: 'lost', place: 'essling' }, task: { do: 'attack', place: 'essling', effort: 1 }, why: 'Mouton and Rapp throw them out again' },
+      { to: 'molitor', when: { kind: 'lost', place: 'aspern' }, task: { do: 'hold', place: 'gemeinde-au', facing: 110 } }, { to: 'massena', when: { kind: 'lost', place: 'aspern' }, task: { do: 'hold', x: -1250, y: -900, facing: 130 }, why: 'the brickworks: the last line before the bridge' }] } },
+  }],
+  history: {
+    // at dusk the French still held their bridgehead; they left it in the night. The world called it an Austrian victory
+    winner: 'A', source: 'aspern-1809.md', text: 'Lannes bent the centre until the bridge broke. Then the French held the ditch and Essling all day without cartridges and went back over the last arm in the night.',
+    ends: ['19:30', '20:00'], turning: 'the bridge breaks, 08:00-09:00, and Lannes is called back',
+    losses: { A: { killedWounded: [10000, 16000], prisoners: null, guns: [0, 10], source: 'json: 20,600 in two days; the second day\'s share estimate' }, B: { killedWounded: [10000, 20000], prisoners: [0, 2300], guns: [0, 10], source: 'json: 19,000-25,000 in two days, 15,000-31,000 at the widest; share estimate' } },
+    moments: [
+      { what: 'Masséna takes the church of Aspern', kind: 'takes', place: 'church', side: 'B', between: ['03:45', '07:15'], source: 'json timeline' },
+      { what: 'Hiller takes it back', kind: 'takes', place: 'church', side: 'A', between: ['09:45', '11:30'], source: 'json timeline' },
+      { what: 'the granary of Essling never falls', kind: 'keeps', place: 'granary', side: 'B', till: '20:00', source: 'json checks' },
+      { what: 'the bridge stays French', kind: 'keeps', place: 'bridgehead', side: 'B', till: '20:00', source: 'md' }] },
+});
+WAR.scene('aspern-1809', SPEC);
+
 // ===== generated from the research file and open elevation tiles: do not edit by hand =====
 const RECORD = { file: 'docs/research/battles/aspern-1809.json', origin: [4700, 7000], sides: [
   { name: "Austria", men: 103191, guns: 288, losses: {"killedWounded":[20600,20600],"prisoners":[837,2740],"guns":[6,6]}, units: `

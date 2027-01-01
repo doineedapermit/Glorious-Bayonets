@@ -166,29 +166,31 @@ const go = (battle, u, columns) => {
   }
 
   // those who stand in one another give way to the side; friends filing through disorder those they pass
-  if (!moved && !run && !long(u) && WAR.due(battle, 0, 30)) {                 // all in the same step, so that none has the first turn
+  if (!run && !long(u) && WAR.due(battle, 0, 30)) {                           // all in the same step, so that none has the first turn
     m.px = m.py = 0; m.mixed = 0;
     for (const e of scan(battle, u.x, u.y, 260, u.side)) if (e !== u && e.state !== 'routing' && e.form !== 'crowd' && overlap(u, e, -2)) {
-      if (e.speed > 0.05) { m.mixed++; continue; }
+      const beside = e.fx * u.fx + e.fy * u.fy > 0.5 && !long(e);                // on the same way, or both at the halt: they draw apart
+      if (moved ? !beside : e.speed > 0.05 && !beside) { if (!moved) m.mixed++; continue; }
       if (fixed && u.form !== 'battery' || u.form === 'square') continue;
       let s = (u.x - e.x) * u.fy - (u.y - e.y) * u.fx; if (abs(s) < 0.5) s = u.index - e.index; s = s > 0 ? 1 : -1;
       m.px += u.fy * s; m.py -= u.fx * s;
     }
     const l = M.len(m.px, m.py); if (l > 0) { const q = P.shuffle * P.foot.march / 60 / l * (u.form === 'battery' ? 0.3 : 1); m.px *= q; m.py *= q; }
   }
-  if (moved || long(u)) m.px = m.py = 0;
+  if (long(u)) m.px = m.py = 0;
   else if ((m.px || m.py) && land.pace(x + m.px * dt, y + m.py * dt, u.arm, u.form, 1, 0) > 0) { x += m.px * dt; y += m.py * dt; }
 
   // order
   if (run) u.disorder = 1;
   else {
-    let more = (through || m.mixed ? O.through * (through && m.soft && !m.mixed ? O.pastGuns : 1) : 0) * dt;
+    let more = (through || m.mixed ? O.through * (through && m.soft && !m.mixed ? O.pastGuns : 1) * max(0, 1 - u.disorder / O.mostThrough) : 0) * dt;
     if (moved) {
       let r = land.rough(u.x, u.y, u.arm, u.form);
       if (u.arm === 'horse') r += (pace === 'trot' ? O.horseTrot : pace === 'gallop' ? O.horseGallop : pace === 'charge' ? O.horseCharge : O.horseWalk) - O.horseWalk;
       else if (pace === 'quick') r *= O.quick; else if (pace === 'charge') r *= O.charge;
       const most = r > O.line * 1.01 ? 1 : long(u) ? O.mostRoad : u.form === 'line' ? O.mostLine : O.mostColumn;   // on easy ground officers keep it within bounds
       more += r * dt * max(0, 1 - u.disorder / most);
+      if (u.disorder > most && !through && !u.was && now - u.hitAt > 120 && now - u.meleeAt > 120) more -= V.form.dress * O.dressMarch * drill * drill * dt;      // out of fire the sergeants dress the ranks on the march
     } else if (!more && !u.was && now - u.meleeAt > 30) more -= V.form.dress * drill * drill * dt * (hot || stay ? O.dress : 1);
     u.disorder = M.clamp(u.disorder + (more > 0 ? more / drill : more));
   }
@@ -224,6 +226,7 @@ const crowd = (battle, u, m, dx, dy, step, columns, w, goal, way) => {
     const same = e.fx * dx + e.fy * dy;
     if (overlap(u, e, gap)) {                                    // already in one another: the one behind lets the other go first
       const first = ahead > 0.01 || ahead > -0.01 && e.index < u.index;
+      if (!road && !long(e) && left > 5 && e.speed > 0.05 && same > 0.5) { if (first) best = min(best, step * 0.5); return; }      // side by side on the same way: they draw apart, see go()
       if (left > 5 && same > 0.5 && first && road && long(e)) { if (e.speed > 0.05) best = 0; else queue = true; }
       else if (left > 5 && e.speed > 0.05 && same > 0.5 && first) best = min(best, step * 0.5);
       else if (way < 400 && w.act === 'go' && e.want.act !== 'charge' && M.len(e.want.x - goal.x, e.want.y - goal.y) < 15 && (left < way || left === way && e.index < u.index)) best = 0;     // two sent to one place: the nearer has it
