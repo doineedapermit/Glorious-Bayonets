@@ -8,7 +8,7 @@ const F = FIELD, T = THREE, { clamp, lerp, ease } = F, { PI, exp, sqrt, max, min
 const plain = F.shared; F.shared = () => ({ ...plain(), uRain: { value: new T.Vector4(0, 0, 0, 0) }, uCloudGo: { value: new T.Vector4(0, 0, .5, 6) } });      // drift of the clouds x, z; threshold of the cover; sharpness
 F.glsl.sky = `uniform vec4 uCloudGo, uRain;
 // bright light held back as the eye and the painters hold it back: a soft ceiling, whiter as it nears
-vec3 knee(vec3 c){ float m = max(c.r, max(c.g, c.b)) * uExposure, k = mix(.72, .62, uLook); if (m <= k) return c; float q = k + (m - k) / (1. + (m - k) * .95); return mix(c, vec3(dot(c, vec3(.3, .6, .1))), .4 * (1. - q / m)) * q / m; }
+vec3 knee(vec3 c){ float m = max(c.r, max(c.g, c.b)) * uExposure, k = mix(.72, .62, uLook); if (m <= k) return c; float q = k + (m - k) / (1. + (m - k) * mix(1.15, 1.6, uLook)); return mix(c, vec3(dot(c, vec3(.3, .6, .1))), .4 * (1. - q / m)) * q / m; }
 // the haze seen along a direction, away from and towards the sun
 vec3 airGlow(vec3 v){ float s = max(dot(v, uSunDir), 0.); return knee(mix(uAirColor, uAirSun, .3 * s * s + .7 * pow(s, 9.))); }
 // clear sky in a direction, quick version for reflections on metal and wet things (the dome and the water have a finer one)
@@ -23,7 +23,7 @@ float cloudShade(vec3 p){ float e = max(uSunDir.y, .08), f = cloudField(p.xz + u
 F.glsl.air = `// mist between the eye and a point, as an optical depth: dense below uMist.y, thinning above it over uMist.z metres, its top in slow waves
 float mistDepth(vec3 p){ vec3 v = p - uEye; float d = length(v), k = max(uMist.z, 1.), w = (texture(uNoise, p.xz / 1900. - uCloudGo.xy * 3e-5).r - .5) * 2.2 * k * (1. - exp(-d / 300.)), a = uEye.y - uMist.y, b = p.y - uMist.y - w;
   float ma = exp(-max(a, 0.) / k), mb = exp(-max(b, 0.) / k), t = abs(a - b) < 1. ? ma : (max(-min(a, b), 0.) - max(-max(a, b), 0.) + k * abs(ma - mb)) / abs(a - b); return min(t, 1.) * uMist.x * d; }
-vec3 mistColour(vec3 v){ float s = max(dot(v, uSunDir), 0.), deep = exp(-uMist.x * max(uMist.y - uEye.y, 0.) * .5); return knee(uSkyColor * mix(.5, .66, deep) + uSunColor * mix(.35, 1., deep) * smoothstep(-.02, .2, uSunDir.y) * (.11 + .1 * s * s + .32 * pow(s, 12.))); }
+vec3 mistColour(vec3 v){ float s = max(dot(v, uSunDir), 0.), deep = exp(-uMist.x * max(uMist.y - uEye.y, 0.) * .5); return knee(uSkyColor * mix(.55, .84, deep) + uSunColor * mix(.35, 1., deep) * smoothstep(-.02, .2, uSunDir.y) * (.13 + .1 * s * s + .32 * pow(s, 12.))); }
 // mist as it looks from here: a far bank seen from above it has the haze of the day before it
 vec3 mistSeen(vec3 v, float d){ float up = clamp((uEye.y - uMist.y) / uMist.z, 0., 1.); vec3 e = exp(-uAir * mix(min(d, 1. / uMist.x), d, up)); return mistColour(v) * e + airGlow(v) * (1. - e); }
 // the air between the eye and a point: haze by distance, and the mist

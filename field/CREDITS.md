@@ -30,6 +30,7 @@ Each builder appends his own lines below.
   - polyhaven.com: grass_ground (pasture), withered_grass (dry grass, and the base of stubble), brown_mud_dry (ploughland, earth under stubble), brown_mud_02 (mud), park_dirt (dust), forest_leaves_03 (woodland floor), snow_02 (snow)
   - ambientcg.com: Grass004 (turf)
   - the cut straw of the stubble is drawn in code.
+- Salamanca: the flat rocky tops of the two Arapiles, which the 30 m survey blurs, are raised by hand by 9 and 7 m; single oaks and clumps are placed freely after the photographs.
 - Looked at for the look only, nothing copied: photographs of the field of Los Arapiles from the Arapil Grande (Wikimedia Commons, "Battle of Salamanca battlefield panorama photos", panoramio), Lejeune's "Bataille de la Moskova".
 
 ## Vegetation
