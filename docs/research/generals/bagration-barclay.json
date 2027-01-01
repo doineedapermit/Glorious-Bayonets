@@ -1,0 +1,430 @@
+{
+ "generals": [
+  {
+   "name": "Pyotr Bagration",
+   "traits": {
+    "aggression": 8,
+    "patience": 4,
+    "reserveShare": "15-30%",
+    "risk": 7,
+    "delegation": 8,
+    "pursuit": 7,
+    "artilleryMassing": 4
+   },
+   "rules": [
+    {
+     "when": "Told to buy time for an army",
+     "does": "Stands and fights on successive positions, accepting heavy loss",
+     "because": "The army's road matters more than his corps",
+     "grade": "A",
+     "source": "https://archive.org/details/1805-.-bmk-brz"
+    },
+    {
+     "when": "The position he is given is poor",
+     "does": "Moves promptly to a better one nearby",
+     "because": "A stream, a clear field of fire and a road behind are worth more than a town",
+     "grade": "A",
+     "source": "https://archive.org/details/1805-.-bmk-brz"
+    },
+    {
+     "when": "A hard retreat is coming",
+     "does": "Sends a fresh detachment back to receive his column",
+     "because": "Tired troops need a new rearguard to pass through",
+     "grade": "A",
+     "source": "https://archive.org/details/1805-.-bmk-brz"
+    },
+    {
+     "when": "Infantry is surrounded",
+     "does": "Breaks out with the bayonet",
+     "because": "A firefight would fix it in place",
+     "grade": "A",
+     "source": "https://archive.org/details/1805-.-bmk-brz"
+    },
+    {
+     "when": "An enemy attack has just been repulsed and his task is only delay",
+     "does": "Uses that minute to withdraw in order under horse artillery",
+     "because": "The enemy is least able to follow. One case; Bennigsen also says he ordered this withdrawal. At Friedland he went forward instead and was caught by massed guns",
+     "grade": "A",
+     "source": "https://imo.sgu.ru/system/files_force/short-text-pdf/2026/03/istoriya_2007_2-28-33.pdf?download=1"
+    },
+    {
+     "when": "Ordered to retake a town in the dark",
+     "does": "Attacks in silent columns, shouting only in the street, then the bayonet",
+     "because": "Surprise replaces numbers",
+     "grade": "A",
+     "source": "https://imo.sgu.ru/system/files_force/short-text-pdf/2026/03/istoriya_2007_2-28-33.pdf?download=1"
+    },
+    {
+     "when": "Strong enemy forces may be around him and the friendly army is far",
+     "does": "Marches round instead of breaking through",
+     "because": "Alone he could lose army and trains. He was also ordered to avoid decisive battle, and he overrated Davout's force",
+     "grade": "A",
+     "source": "https://ru.wikisource.org/wiki/Страница:Записки_Алексея_Петровича_Ермолова_(1863).djvu/403"
+    },
+    {
+     "when": "A mass forms against his wing",
+     "does": "Takes nearby troops, asks neighbours for help and commits reserves early",
+     "because": "Help needed 1.5 to 2 hours to arrive at Borodino",
+     "grade": "A",
+     "source": "https://archive.org/details/istorijaotechestvennojvojny1812godapodo72"
+    },
+    {
+     "when": "The enemy takes a work",
+     "does": "Counter-attacks at once with infantry and cavalry",
+     "because": "Before the enemy supports settle in",
+     "grade": "A",
+     "source": "https://archive.org/details/istorijaotechestvennojvojny1812godapodo72"
+    },
+    {
+     "when": "The enemy thinks only light troops face him",
+     "does": "Shows horse, hides infantry and guns, then turns the flank",
+     "because": "To keep the enemy in place until his road is threatened",
+     "grade": "A",
+     "source": "https://archive.org/details/petrovanvojnarossiisturtsiej18061812g47"
+    },
+    {
+     "when": "Planning marches near the enemy",
+     "does": "Demands strengths, commanders, regiments and directions; patrols all roads to about 15 versts",
+     "because": "He fears being cut off",
+     "grade": "A",
+     "source": "https://elib.bsu.by/bitstream/123456789/165618/1/103-114.pdf"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Schöngrabern (Hollabrunn)",
+     "time": "15-16 November 1805",
+     "situationAsHeKnewIt": "About 7,000-8,000 men must hold the road so that Kutuzov can reach Znaim. Hollabrunn is poor ground. Murat has the nearest French troops and offers a truce.",
+     "whatWasTrueButUnknown": "When Napoleon would order the truce broken, and that Murat would attack late on the 16th with little warning.",
+     "options": [
+      "Hold at Hollabrunn",
+      "Move behind the stream beyond Schöngrabern and use the truce for time",
+      "March on at once with the army"
+     ],
+     "chose": "Took position behind the stream, passed the truce offer to Kutuzov, pulled the jägers out of the village to his right, held two battalions in reserve and sent two battalions (at least partly the same ones) back to Guntersdorf in good time.",
+     "result": "Kutuzov gained about 20 hours and two marches. Attacked near 5 pm without the agreed four hours' notice and turned on both flanks; units broke out. The army escaped. Losses over 2,000 by the Russian account; Rüstow says half the force and its guns; the French bulletin claims 4,000 and 12 guns.",
+     "grade": "A",
+     "source": "https://archive.org/details/1805-.-bmk-brz"
+    },
+    {
+     "battle": "Rassevat, Danube",
+     "time": "4 September 1809 OS (16 September NS)",
+     "situationAsHeKnewIt": "About 12,000 Turks are in and behind entrenchments by the Danube. They seem to think only light troops face them. Their line of retreat runs to Silistria.",
+     "whatWasTrueButUnknown": "How quickly they would leave their works once their road was threatened.",
+     "options": [
+      "Storm the works in front",
+      "Bombard and turn the landward flank",
+      "Mask the place"
+     ],
+     "chose": "Showed only cavalry on the heights, hid the rest, advanced in squares with heavy gunfire and sent Denisov to cut the road.",
+     "result": "The Turks fled in disorder. All the cavalry pursued for about 20 versts. The camp and town were taken.",
+     "grade": "A",
+     "source": "https://archive.org/details/petrovanvojnarossiisturtsiej18061812g47"
+    },
+    {
+     "battle": "Eylau, rearguard action",
+     "time": "7 February 1807, afternoon",
+     "situationAsHeKnewIt": "The army and heavy guns need time to pass Eylau. The French come in several columns. He holds a wood exit between two frozen lakes and has just been lent cavalry.",
+     "whatWasTrueButUnknown": "The full strength behind the leading French columns.",
+     "options": [
+      "Hold here until dark",
+      "Counter-attack and pursue",
+      "Use the next repulse to withdraw through Barclay in the town"
+     ],
+     "chose": "Repulsed the attacks with fire, bayonet and cavalry, then withdrew under horse artillery when the flanks were threatened over the ice.",
+     "result": "He passed through Eylau in order and the army was in position. At least one French eagle was taken. Bennigsen says he ordered the withdrawal.",
+     "grade": "A",
+     "source": "https://imo.sgu.ru/system/files_force/short-text-pdf/2026/03/istoriya_2007_2-28-33.pdf?download=1"
+    },
+    {
+     "battle": "Eylau, the town",
+     "time": "7 February 1807, evening",
+     "situationAsHeKnewIt": "The town is lost at dusk and Bennigsen orders it retaken with the 4th Division. The troops are tired and it is dark.",
+     "whatWasTrueButUnknown": "That the French would return soon, and that assembly after the assault would leave the gates unguarded.",
+     "options": [
+      "Bombard first",
+      "Silent column attack at once",
+      "Advise leaving the town"
+     ],
+     "chose": "Dismounted and led the front column of three in silence, then used the bayonet in the streets.",
+     "result": "The town was retaken. He handed over to Somov and left; the French re-entered that night. Bennigsen claimed he had ordered evacuation, which is disputed. Bennigsen's memoir does not name Bagration in the assault; Davydov and Ermolov do.",
+     "grade": "A",
+     "source": "https://imo.sgu.ru/system/files_force/short-text-pdf/2026/03/istoriya_2007_2-28-33.pdf?download=1"
+    },
+    {
+     "battle": "Friedland, left wing",
+     "time": "14 June 1807, about 5-7 pm",
+     "situationAsHeKnewIt": "He expects the main attack on his wing and has asked for help. Bennigsen now orders a retreat over the Alle. Ground between river and ravine narrows behind him. Ney is coming out of the wood.",
+     "whatWasTrueButUnknown": "That Senarmont would gather 30 to 36 guns and bring them to very close range (100 m by the Russian account, 60 paces by the French).",
+     "options": [
+      "Disobey and hold forward",
+      "Obey and withdraw",
+      "Counter-attack Ney while he is disordered, then withdraw"
+     ],
+     "chose": "Began the withdrawal, swung his left back, and went forward when Russian guns and cavalry shook Ney.",
+     "result": "Senarmont silenced the scattered Russian batteries and then cut up the deep columns. The cavalry failed to reach the guns. The wing was driven back and he could not rally it.",
+     "grade": "A",
+     "source": "https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
+    },
+    {
+     "battle": "March of the Second Army, 1812",
+     "time": "early July 1812",
+     "situationAsHeKnewIt": "He has about 45,000 regulars and is ordered to join the First Army by Nikolaev and Vileika. Part of his force is over the Niemen when reports place Davout at Volozhin and Vishnev. He thinks Davout very strong. The Tsar has told him to avoid decisive battle with a stronger enemy. His trains are long.",
+     "whatWasTrueButUnknown": "Davout had only about 30,000 men in hand, and Jerome was slow. Ermolov later thought Minsk could have been reached first; that is hindsight.",
+     "options": [
+      "Force the road by Nikolaev and Vileika",
+      "Race Davout to Minsk",
+      "Turn south by Nesvizh and Bobruisk"
+     ],
+     "chose": "Recrossed the Niemen, started for Minsk, then, hearing of strong French forces there, turned south by Nesvizh and Slutsk to Bobruisk.",
+     "result": "Davout took Minsk. An attempt to break through at Saltanovka on 23 July failed. The armies joined at Smolensk after a long march. The Second Army survived.",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/57185"
+    },
+    {
+     "battle": "Borodino, left wing",
+     "time": "7 September 1812, about 7-11 am",
+     "situationAsHeKnewIt": "Shevardino is lost. A large mass under Ney is forming before the flèches. His wing is thin and the First Army's right is not engaged. Help needs over an hour.",
+     "whatWasTrueButUnknown": "That Napoleon would not commit the Guard.",
+     "options": [
+      "Hold the flèches with the troops there",
+      "Fall back behind Semenovskoe",
+      "Gather every nearby reserve and call neighbours"
+     ],
+     "chose": "Took eight battalions from Raevsky, moved up grenadiers, cuirassiers and reserve batteries, called Konovnitsyn and asked Barclay for help, then counter-attacked.",
+     "result": "The works changed hands several times. He was mortally wounded, command was confused and the wing was forced back behind Semenovskoe, but it did not break.",
+     "grade": "A",
+     "source": "https://archive.org/details/istorijaotechestvennojvojny1812godapodo72"
+    }
+   ]
+  },
+  {
+   "name": "Mikhail Barclay de Tolly",
+   "traits": {
+    "aggression": 4,
+    "patience": 9,
+    "reserveShare": "20-30%",
+    "risk": 3,
+    "delegation": 4,
+    "pursuit": 3,
+    "artilleryMassing": 6
+   },
+   "rules": [
+    {
+     "when": "The reason for a battle disappears",
+     "does": "Cancels it even when the army is ready",
+     "because": "A victory that does not serve the campaign only costs men",
+     "grade": "A",
+     "source": "https://ru.wikisource.org/wiki/Индекс:Изображение_военных_действий_1812_года_(Барклай-де-Толли_1912).djvu"
+    },
+    {
+     "when": "He must slip away close to the enemy",
+     "does": "Shows preparations for battle, leaves a strong rearguard and marches in several columns",
+     "because": "The enemy waits before a force that seems ready to stand",
+     "grade": "A",
+     "source": "https://ru.wikisource.org/wiki/Индекс:Изображение_военных_действий_1812_года_(Барклай-де-Толли_1912).djvu"
+    },
+    {
+     "when": "News places the enemy on his flank during an advance",
+     "does": "Stops and shifts towards the threat",
+     "because": "He expects Napoleon to turn an open flank. At Rudnya the report misled him: the French were in scattered cantonments",
+     "grade": "A",
+     "source": "https://ru.wikisource.org/wiki/Индекс:Изображение_военных_действий_1812_года_(Барклай-де-Толли_1912).djvu"
+    },
+    {
+     "when": "Holding a town begins to eat the reserve",
+     "does": "Leaves by night",
+     "because": "The stand has done its work, and holding on would spend the picked reserve kept for a general battle",
+     "grade": "A",
+     "source": "https://ru.wikisource.org/wiki/Индекс:Изображение_военных_действий_1812_года_(Барклай-де-Толли_1912).djvu"
+    },
+    {
+     "when": "Columns go astray in front of the enemy",
+     "does": "Makes a line from the first regiments at hand and stays there",
+     "because": "A few hours save the rest",
+     "grade": "A",
+     "source": "https://archive.org/details/istorijaotechestvennojvojny1812godapodo66"
+    },
+    {
+     "when": "An outpost is lost by surprise",
+     "does": "Orders an immediate local bayonet attack, then breaks or holds the bridge",
+     "because": "To stop the enemy using it without being drawn on",
+     "grade": "A",
+     "source": "https://ru.wikisource.org/wiki/Индекс:Изображение_военных_действий_1812_года_(Барклай-де-Толли_1912).djvu"
+    },
+    {
+     "when": "One wing is idle and another is failing",
+     "does": "Moves whole corps across",
+     "because": "Unused troops are worth nothing",
+     "grade": "A",
+     "source": "https://archive.org/details/istorijaotechestvennojvojny1812godapodo72"
+    },
+    {
+     "when": "The last of the Guard is taken or asked for too early",
+     "does": "Protests to the commander-in-chief and keeps the rest; but he will send some Guard regiments to a failing wing",
+     "because": "He wants the last reserve for a blow late in the day",
+     "grade": "A",
+     "source": "https://archive.org/details/memoiresdugenera01leve"
+    },
+    {
+     "when": "A key work falls late with tired troops",
+     "does": "Seals the line; tries recapture with nearby battalions only if it is cheap, and stops when they are threatened",
+     "because": "He will not risk a day that is not yet lost",
+     "grade": "A",
+     "source": "https://archive.org/details/istorijaotechestvennojvojny1812godapodo72"
+    },
+    {
+     "when": "Asked to go down to ground he cannot leave",
+     "does": "Objects",
+     "because": "On soaked ground the guns could not be brought back",
+     "grade": "A",
+     "source": "https://archive.org/details/Istorijavojny1813godazanezavisimostGerm68"
+    },
+    {
+     "when": "Choosing a position",
+     "does": "Rejects it if corps are divided, higher ground is in cannon shot, the front is too long or there is an obstacle close behind",
+     "because": "Reserves must shelter, move and retreat",
+     "grade": "A",
+     "source": "https://ru.wikisource.org/wiki/Индекс:Изображение_военных_действий_1812_года_(Барклай-де-Толли_1912).djvu"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Hof",
+     "time": "6 February 1807, about 3 pm",
+     "situationAsHeKnewIt": "With a few thousand men he must cover the army's retreat. Strong French cavalry is near. He has a marshy stream, a bridge and wooded heights.",
+     "whatWasTrueButUnknown": "That one regiment would pursue over the bridge without orders, and that cuirassiers would follow.",
+     "options": [
+      "Withdraw at once on the army",
+      "Fight behind the stream until dark",
+      "Hold only the bridge with an outpost"
+     ],
+     "chose": "Fought behind the stream with jägers on both flanks and hussars near the bridge.",
+     "result": "The first charge failed; then his cavalry was ruined and infantry overrun. Help came from the army and he held till nightfall. Losses over 2,000 men and 5 guns. The army gained time.",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonscampaig00petruoft"
+    },
+    {
+     "battle": "Vitebsk",
+     "time": "night of 26-27 July 1812",
+     "situationAsHeKnewIt": "He has prepared to fight to let Bagration join. He believes Napoleon is not fully assembled. At night he learns that Bagration failed at Mogilev and is marching further round, so Davout may reach Smolensk first.",
+     "whatWasTrueButUnknown": "Napoleon was himself delaying his attack to gather more troops (my recollection, grade C for this field).",
+     "options": [
+      "Fight as planned",
+      "Retire by Surazh, away from Bagration",
+      "Leave for Smolensk, hiding the move"
+     ],
+     "chose": "Showed readiness for battle until about midday behind Pahlen's rearguard, then marched off in three columns.",
+     "result": "The French lost contact. The two armies joined at Smolensk.",
+     "grade": "A",
+     "source": "https://ru.wikisource.org/wiki/Индекс:Изображение_военных_действий_1812_года_(Барклай-де-Толли_1912).djvu"
+    },
+    {
+     "battle": "Advance on Rudnya",
+     "time": "8-9 August 1812",
+     "situationAsHeKnewIt": "A council wants to attack the scattered French. He agreed on condition of staying within three marches of Smolensk. A report places the viceroy's corps and cavalry at Porechye, on his right.",
+     "whatWasTrueButUnknown": "The French were in scattered cantonments and the troops at Porechye were not turning him. Napoleon would soon cross to the left bank of the Dnieper.",
+     "options": [
+      "Continue to Rudnya",
+      "Stop and shift right towards Porechye",
+      "Return to Smolensk"
+     ],
+     "chose": "Stopped and shifted right.",
+     "result": "The flank was safer, but the chance passed, the troops were tired by marching and trust fell.",
+     "grade": "A",
+     "source": "https://ru.wikisource.org/wiki/Индекс:Изображение_военных_действий_1812_года_(Барклай-де-Толли_1912).djvu"
+    },
+    {
+     "battle": "Smolensk",
+     "time": "night of 17-18 August 1812",
+     "situationAsHeKnewIt": "The city held all day at a cost he put above 4,000. He counts 75,000 against 150,000. Bagration has marched for the Moscow road, which was the purpose of the stand. Enemy guns on the heights flank the Dnieper bridge. He fears a crossing below the town against his right.",
+     "whatWasTrueButUnknown": "Napoleon's next move. The crossing that mattered came above the town, at Prudichevo, on 19 August.",
+     "options": [
+      "Relieve the garrison and fight a third day",
+      "Cross the river and attack",
+      "Leave the city by night"
+     ],
+     "chose": "Left by night.",
+     "result": "The city was lost and burning and he was hated for it. The army was kept.",
+     "grade": "A",
+     "source": "https://ru.wikisource.org/wiki/Индекс:Изображение_военных_действий_1812_года_(Барклай-де-Толли_1912).djvu"
+    },
+    {
+     "battle": "Gedeonovo and Lubino (Valutina)",
+     "time": "19 August 1812, from about 5 am",
+     "situationAsHeKnewIt": "Parts of two corps have lost their way in the night and are 1.5 versts from Smolensk, near Ney. The covering force he expected is not there. Some regiments need 3-4 hours to get clear.",
+     "whatWasTrueButUnknown": "Ney did not know what was before him and waited. Junot would cross the river but not attack.",
+     "options": [
+      "Hurry the lost columns on without cover",
+      "Make a stand with the first regiments met",
+      "Recall the whole army to fight"
+     ],
+     "chose": "Placed Eugen of Württemberg with a few regiments and four guns, sent Ermolov to speed the columns, and later came to Lubino to direct the defence.",
+     "result": "The columns regained the Moscow road. Bogdanovich gives 8,768 French and about 5,000 Russian losses. The French kept the field.",
+     "grade": "A",
+     "source": "https://archive.org/details/istorijaotechestvennojvojny1812godapodo66"
+    },
+    {
+     "battle": "Borodino, moving the right",
+     "time": "7 September 1812, morning to midday",
+     "situationAsHeKnewIt": "Bagration asks again for help. The right wing beyond Gorki is not attacked. Any move takes over an hour under fire.",
+     "whatWasTrueButUnknown": "That no serious attack would come on the right.",
+     "options": [
+      "Keep the right intact",
+      "Send the Guard first",
+      "Move the 2nd and then the 4th corps across and keep a last reserve"
+     ],
+     "chose": "Sent the 2nd Corps and then three Guard infantry regiments, rode to see the left himself, then brought the 4th Corps to the centre. Löwenstern says Kutuzov's staff took Guard units behind his back; Barclay's own account says he sent the three regiments.",
+     "result": "The centre and left stayed joined after the flèches and Semenovskoe were lost.",
+     "grade": "A",
+     "source": "https://archive.org/details/istorijaotechestvennojvojny1812godapodo72"
+    },
+    {
+     "battle": "Borodino, Raevsky battery",
+     "time": "7 September 1812, about 2-4 pm",
+     "situationAsHeKnewIt": "He expects a great attack on the centre. The 1st Cuirassier Division has been moved without his knowledge; only two Guard cavalry regiments come. Other cavalry is tired and the infantry is in squares.",
+     "whatWasTrueButUnknown": "That the French Guard would stay out.",
+     "options": [
+      "Charge at once with the two regiments",
+      "Let squares and guns receive the enemy, then charge",
+      "Retake the battery with infantry at any cost"
+     ],
+     "chose": "Received the French horse with squares and guns, held the two Guard regiments behind a rise, charged when the French were among the infantry, then fed in other regiments. He brought up battalions of the 24th Division to retake the battery but gave up when cavalry threatened their flank; in the evening he forbade recapture.",
+     "result": "The battery was lost, the line behind it held, and the cavalry fight faded out.",
+     "grade": "A",
+     "source": "https://archive.org/details/istorijaotechestvennojvojny1812godapodo72"
+    },
+    {
+     "battle": "Dresden",
+     "time": "27 August 1813",
+     "situationAsHeKnewIt": "Rain has soaked the plain. Alexander wants him to come down from the heights and attack towards the Elbe. His guns are on the high ground.",
+     "whatWasTrueButUnknown": "How far the French wing facing him was exposed: Bogdanovich thinks a chance against Mortier was missed.",
+     "options": [
+      "Attack down the slope with all arms",
+      "Attack with infantry and leave the guns",
+      "Object and stay"
+     ],
+     "chose": "Objected that guns taken down could not be brought back if it failed, and stayed.",
+     "result": "No attack was made there and the allies retreated. The guns were not risked; the chance is debated.",
+     "grade": "A",
+     "source": "https://archive.org/details/Istorijavojny1813godazanezavisimostGerm68"
+    },
+    {
+     "battle": "Leipzig, Probstheida",
+     "time": "18 October 1813, about 2 pm",
+     "situationAsHeKnewIt": "The centre stands before a village with stone walls. It was halted at about 10 because neighbours were not level. The guns have fired for hours. The plan had been to turn the village by the wings.",
+     "whatWasTrueButUnknown": "How strongly Napoleon was feeding the village.",
+     "options": [
+      "Continue the cannonade",
+      "Turn the village when neighbours are level",
+      "Assault with brigades one after another"
+     ],
+     "chose": "Two Prussian brigades under his command were ordered to assault at once instead of waiting for the flanks; Eugen of Württemberg attacked to give them time to recover. The source does not say who gave the order.",
+     "result": "Repulsed with heavy loss. The village held until the French left at night.",
+     "grade": "A",
+     "source": "https://archive.org/details/Istorijavojny1813godazanezavisimostGerm68"
+    }
+   ]
+  }
+ ]
+}

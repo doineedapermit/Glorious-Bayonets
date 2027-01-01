@@ -1,0 +1,1638 @@
+{
+ "battle": "Kagul (Cahul, Kartal Ovasi)",
+ "date": "1770-08-01 (21 July O.S.)",
+ "start": "about 04:00-05:00 (march from 01:00)",
+ "end": "09:30 (foot then followed about 4 versts; no end time for the pursuit found)",
+ "weather": "No source found describes the day's weather. Dry enough for steady firing; powder smoke so thick that the enemy could not be made out. The season swung between heat and violent storms.",
+ "sunrise": "04:42 local mean time (computed)",
+ "sunset": "19:29 local mean time (computed)",
+ "light": {
+  "civilDawn": "04:07",
+  "moonset": "00:05, moon 73 per cent lit: the approach march was in full darkness",
+  "grade": "computed with PyEphem for 45.69 N 28.42 E; 1770 watch times may differ by tens of minutes"
+ },
+ "positionsAt": "about 05:00 on 21 July O.S., just south of Trajan's Wall",
+ "field": {
+  "widthM": 6470,
+  "depthM": 12490,
+  "northUp": false,
+  "note": "Plan frame: axes follow Petrov's Plan No. 6 (1866), turned so its left edge is up. yM increases towards about 25 degrees west of true north, so 'N' and 'S' facings are plan directions. Scale agrees with the ground within 3 per cent. Error is 230-270 m at three control points, all in the south; it grows to 400-700 m at Trajan's Wall and 1.0-1.3 km at the Russian camp. Features and units are consistent with each other on the plan; do not overlay on modern terrain north of the work. Heights from SRTM.",
+  "source": [
+   "https://archive.org/details/petrovanvojnarossiisturtsiejipolskimi28",
+   "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N45/N45E028.hgt.gz"
+  ],
+  "features": [
+   {
+    "name": "Cahul river and wet valley floor",
+    "type": "stream",
+    "xM": 30,
+    "yM": 2870,
+    "wM": 430,
+    "hM": 9610,
+    "heightM": 21,
+    "note": "West edge of the field. The July flood was the highest in memory on the Danube; width of the river that day unknown. xM,yM is the south-west corner of the bounding box."
+   },
+   {
+    "name": "Cahul river, lower bend",
+    "type": "stream",
+    "xM": 460,
+    "yM": 2870,
+    "wM": 1490,
+    "hM": 2770,
+    "heightM": 18,
+    "note": "River turns across the plan's south-west. xM,yM is the south-west corner of the bounding box."
+   },
+   {
+    "name": "Greceni (1770 site)",
+    "type": "village",
+    "xM": 500,
+    "yM": 11660,
+    "wM": 330,
+    "hM": 730,
+    "heightM": null,
+    "note": "Russian camp beside it. Sits on the Cahul, unlike modern Greceni 12 km east. xM,yM is the south-west corner of the bounding box. True site uncertain by about 1 km."
+   },
+   {
+    "name": "Trajan's Wall",
+    "type": "works",
+    "xM": 300,
+    "yM": 8210,
+    "wM": 6180,
+    "hM": 970,
+    "heightM": null,
+    "note": "Runs from (300,9180) to (6440,8220). Bank and ditch, unmanned. The 1953 editors say up to 8 m high; not checked for this spot. xM,yM is the south-west corner of the bounding box."
+   },
+   {
+    "name": "Vulcanesti",
+    "type": "village",
+    "xM": 200,
+    "yM": 5320,
+    "wM": 630,
+    "hM": 1450,
+    "heightM": null,
+    "note": "At the mouth of the first hollow, on the Cahul. xM,yM is the south-west corner of the bounding box."
+   },
+   {
+    "name": "Bauer's ridge (first ridge)",
+    "type": "hill",
+    "xM": 630,
+    "yM": 6510,
+    "wM": 660,
+    "hM": 4160,
+    "heightM": 85,
+    "note": "Ends at Vulcanesti. Height is SRTM near the wall, about 50-85 m; 20-60 m above the Cahul. xM,yM is the south-west corner of the bounding box."
+   },
+   {
+    "name": "First hollow (Plemyannikov's route)",
+    "type": "ravine",
+    "xM": 460,
+    "yM": 5650,
+    "wM": 1160,
+    "hM": 3040,
+    "heightM": 45,
+    "note": "Dry in summer except after rain. Floor about 42-60 m. xM,yM is the south-west corner of the bounding box."
+   },
+   {
+    "name": "Olits's ridge (second ridge)",
+    "type": "hill",
+    "xM": 1750,
+    "yM": 5520,
+    "wM": 1320,
+    "hM": 5150,
+    "heightM": 95,
+    "note": "Main axis of the battle. Crest about 85-99 m, 40-55 m above the hollows; ends at the Ottoman entrenchment. xM,yM is the south-west corner of the bounding box."
+   },
+   {
+    "name": "Hollow of the janissaries",
+    "type": "ravine",
+    "xM": 1750,
+    "yM": 5650,
+    "wM": 920,
+    "hM": 730,
+    "heightM": null,
+    "note": "Short fold before the centre-left of the work, deep enough in the reports to hide some 10,000 men. Depth not recorded. SRTM (30 m cells) shows only a 3-7 m dip here, and short gullies on the west edge falling 15-25 m; a model must set the depth by assumption. xM,yM is the south-west corner of the bounding box."
+   },
+   {
+    "name": "Second hollow (between Olits and Bruce)",
+    "type": "ravine",
+    "xM": 1820,
+    "yM": 2910,
+    "wM": 2250,
+    "hM": 5520,
+    "heightM": 50,
+    "note": "Forks near (3460,6050). Ottoman horse used it to get behind Olits. Floor about 48-60 m. xM,yM is the south-west corner of the bounding box."
+   },
+   {
+    "name": "Bruce's ridge",
+    "type": "hill",
+    "xM": 3730,
+    "yM": 6040,
+    "wM": 990,
+    "hM": 4620,
+    "heightM": 95,
+    "note": "Crest about 80-95 m. xM,yM is the south-west corner of the bounding box."
+   },
+   {
+    "name": "Repnin's ridge",
+    "type": "hill",
+    "xM": 4790,
+    "yM": 1420,
+    "wM": 1260,
+    "hM": 8590,
+    "heightM": 115,
+    "note": "Highest ridge, 100-120 m; led round the Ottoman right rear. xM,yM is the south-west corner of the bounding box."
+   },
+   {
+    "name": "Height right of the Ottoman camp",
+    "type": "hill",
+    "xM": 3600,
+    "yM": 4460,
+    "wM": 860,
+    "hM": 1320,
+    "heightM": 98,
+    "note": "Commanded the camp and was not properly held. xM,yM is the south-west corner of the bounding box."
+   },
+   {
+    "name": "Ottoman main entrenchment",
+    "type": "works",
+    "xM": 1350,
+    "yM": 5120,
+    "wM": 1850,
+    "hM": 890,
+    "heightM": null,
+    "note": "Arc about 2 km long, three or more lines in the centre (Petrov), ditches deep, dug in one evening and night. xM,yM is the south-west corner of the bounding box."
+   },
+   {
+    "name": "Ottoman camp",
+    "type": "other",
+    "xM": 1620,
+    "yM": 3400,
+    "wM": 2640,
+    "hM": 1980,
+    "heightM": null,
+    "note": "Tents and baggage for the whole army on the slope behind the work. xM,yM is the south-west corner of the bounding box. The box is about 5 sq km; the 1953 editors measured the camp itself at little over 2 sq km."
+   }
+  ],
+  "upBearingDeg": -25
+ },
+ "sides": [
+  {
+   "name": "Russian 1st Army",
+   "commander": "Count P. A. Rumyantsev",
+   "men": 23391,
+   "guns": 255,
+   "losses": {
+    "killedWounded": [
+     903,
+     961
+    ],
+    "prisoners": [
+     0,
+     11
+    ],
+    "guns": [
+     0,
+     0
+    ]
+   },
+   "units": [
+    {
+     "id": "R-O1",
+     "name": "1st Grenadier Regiment (Brig. Ozerov)",
+     "corps": "Olits 1st Division (centre square)",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 2,
+     "men": 750,
+     "guns": 4,
+     "quality": "elite",
+     "xM": 2260,
+     "yM": 8540,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "Right front of the square. Left the square and broke the janissaries with the bayonet about 09:00. Renamed Life Grenadiers."
+    },
+    {
+     "id": "R-O2",
+     "name": "Novgorod Infantry Regiment",
+     "corps": "Olits 1st Division (centre square)",
+     "kind": "line",
+     "battalionsOrSquadrons": 2,
+     "men": 750,
+     "guns": 4,
+     "quality": "veteran",
+     "xM": 2460,
+     "yM": 8540,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "Right-centre front, from the May order of battle."
+    },
+    {
+     "id": "R-O3",
+     "name": "Yaroslavl Infantry Regiment",
+     "corps": "Olits 1st Division (centre square)",
+     "kind": "line",
+     "battalionsOrSquadrons": 2,
+     "men": 750,
+     "guns": 4,
+     "quality": "veteran",
+     "xM": 2660,
+     "yM": 8540,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "Left-centre front."
+    },
+    {
+     "id": "R-O4",
+     "name": "2nd Grenadier Regiment",
+     "corps": "Olits 1st Division (centre square)",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 2,
+     "men": 750,
+     "guns": 4,
+     "quality": "elite",
+     "xM": 2860,
+     "yM": 8540,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "Left front. The May order of battle has the 3rd Grenadiers in this place; Bogdanovich's battle schedule says 2nd. Unresolved."
+    },
+    {
+     "id": "R-O5",
+     "name": "Vyborg Infantry Regiment",
+     "corps": "Olits 1st Division (centre square)",
+     "kind": "line",
+     "battalionsOrSquadrons": 2,
+     "men": 750,
+     "guns": 4,
+     "quality": "veteran",
+     "xM": 2260,
+     "yM": 8660,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "Right rear."
+    },
+    {
+     "id": "R-O6",
+     "name": "Kura Infantry Regiment",
+     "corps": "Olits 1st Division (centre square)",
+     "kind": "line",
+     "battalionsOrSquadrons": 2,
+     "men": 750,
+     "guns": 4,
+     "quality": "veteran",
+     "xM": 2460,
+     "yM": 8660,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "Right-centre rear."
+    },
+    {
+     "id": "R-O7",
+     "name": "Smolensk Infantry Regiment",
+     "corps": "Olits 1st Division (centre square)",
+     "kind": "line",
+     "battalionsOrSquadrons": 2,
+     "men": 750,
+     "guns": 4,
+     "quality": "veteran",
+     "xM": 2660,
+     "yM": 8660,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "Left-centre rear."
+    },
+    {
+     "id": "R-O8",
+     "name": "2nd Moscow Infantry Regiment",
+     "corps": "Olits 1st Division (centre square)",
+     "kind": "line",
+     "battalionsOrSquadrons": 2,
+     "men": 750,
+     "guns": 4,
+     "quality": "veteran",
+     "xM": 2860,
+     "yM": 8660,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "Left rear."
+    },
+    {
+     "id": "R-OA",
+     "name": "Olits's field artillery, including Melissino's main battery",
+     "corps": "Olits 1st Division (centre square)",
+     "kind": "footGun",
+     "battalionsOrSquadrons": 0,
+     "men": null,
+     "guns": 45,
+     "quality": "elite",
+     "xM": 2560,
+     "yM": 8460,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "45 field pieces in the division. How many stood in the main battery before the front is not recorded. Crews are counted in the infantry total."
+    },
+    {
+     "id": "R-OC",
+     "name": "Cossacks with Olits",
+     "corps": "Olits 1st Division (centre square)",
+     "kind": "irregularCav",
+     "battalionsOrSquadrons": null,
+     "men": 216,
+     "guns": 0,
+     "quality": "irregular",
+     "xM": 3010,
+     "yM": 8750,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men A (schedule); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "Number in the battle schedule; squadrons (sotni) not given."
+    },
+    {
+     "id": "R-P1",
+     "name": "Astrakhan Infantry Regiment (Gudovich's brigade)",
+     "corps": "Plemyannikov 2nd Division (right-centre square)",
+     "kind": "line",
+     "battalionsOrSquadrons": 2,
+     "men": 600,
+     "guns": 4,
+     "quality": "veteran",
+     "xM": 1280,
+     "yM": 8770,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "Front and right angle: first struck; only its first platoon fired. Gudovich himself was away with the pickets guarding the convoy."
+    },
+    {
+     "id": "R-P2",
+     "name": "1st Moscow Infantry Regiment",
+     "corps": "Plemyannikov 2nd Division (right-centre square)",
+     "kind": "line",
+     "battalionsOrSquadrons": 2,
+     "men": 600,
+     "guns": 4,
+     "quality": "veteran",
+     "xM": 1260,
+     "yM": 8840,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "Right face; with Astrakhan lost the two colours, later recovered."
+    },
+    {
+     "id": "R-P3",
+     "name": "4th Grenadier Regiment",
+     "corps": "Plemyannikov 2nd Division (right-centre square)",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 2,
+     "men": 600,
+     "guns": 4,
+     "quality": "elite",
+     "xM": 1440,
+     "yM": 8770,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "Driven in from behind by janissaries inside the square."
+    },
+    {
+     "id": "R-P4",
+     "name": "Murom Infantry Regiment",
+     "corps": "Plemyannikov 2nd Division (right-centre square)",
+     "kind": "line",
+     "battalionsOrSquadrons": 2,
+     "men": 600,
+     "guns": 4,
+     "quality": "veteran",
+     "xM": 1480,
+     "yM": 8860,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "As above."
+    },
+    {
+     "id": "R-P5",
+     "name": "Butyrsk Infantry Regiment",
+     "corps": "Plemyannikov 2nd Division (right-centre square)",
+     "kind": "line",
+     "battalionsOrSquadrons": 2,
+     "men": 600,
+     "guns": 4,
+     "quality": "veteran",
+     "xM": 1380,
+     "yM": 8880,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "As above."
+    },
+    {
+     "id": "R-PA",
+     "name": "Plemyannikov's field artillery",
+     "corps": "Plemyannikov 2nd Division (right-centre square)",
+     "kind": "footGun",
+     "battalionsOrSquadrons": 0,
+     "men": null,
+     "guns": 26,
+     "quality": "veteran",
+     "xM": 1380,
+     "yM": 8700,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "Crews counted in the infantry total."
+    },
+    {
+     "id": "R-B1",
+     "name": "Begichev's Grenadier Battalion",
+     "corps": "Bruce 3rd Division (left-centre square)",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 1,
+     "men": 300,
+     "guns": 2,
+     "quality": "elite",
+     "xM": 4370,
+     "yM": 7980,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "Kheraskov took one grenadier battalion and 4 guns out to help the cavalry; which battalion is not stated."
+    },
+    {
+     "id": "R-B2",
+     "name": "Lieven's Grenadier Battalion",
+     "corps": "Bruce 3rd Division (left-centre square)",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 1,
+     "men": 300,
+     "guns": 2,
+     "quality": "elite",
+     "xM": 4610,
+     "yM": 7980,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "See Begichev."
+    },
+    {
+     "id": "R-B3",
+     "name": "St Petersburg Infantry Regiment",
+     "corps": "Bruce 3rd Division (left-centre square)",
+     "kind": "line",
+     "battalionsOrSquadrons": 2,
+     "men": 600,
+     "guns": 4,
+     "quality": "veteran",
+     "xM": 4440,
+     "yM": 7980,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "Rimsky-Korsakov's brigade."
+    },
+    {
+     "id": "R-B4",
+     "name": "Apsheron Infantry Regiment",
+     "corps": "Bruce 3rd Division (left-centre square)",
+     "kind": "line",
+     "battalionsOrSquadrons": 2,
+     "men": 600,
+     "guns": 4,
+     "quality": "veteran",
+     "xM": 4540,
+     "yM": 7980,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "Rimsky-Korsakov's brigade."
+    },
+    {
+     "id": "R-B5",
+     "name": "Kabarda Infantry Regiment",
+     "corps": "Bruce 3rd Division (left-centre square)",
+     "kind": "line",
+     "battalionsOrSquadrons": 2,
+     "men": 600,
+     "guns": 4,
+     "quality": "veteran",
+     "xM": 4440,
+     "yM": 8080,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "Igelström's brigade."
+    },
+    {
+     "id": "R-B6",
+     "name": "Koporye Infantry Regiment",
+     "corps": "Bruce 3rd Division (left-centre square)",
+     "kind": "line",
+     "battalionsOrSquadrons": 2,
+     "men": 600,
+     "guns": 4,
+     "quality": "veteran",
+     "xM": 4540,
+     "yM": 8080,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "Igelström's brigade."
+    },
+    {
+     "id": "R-BA",
+     "name": "Bruce's field artillery",
+     "corps": "Bruce 3rd Division (left-centre square)",
+     "kind": "footGun",
+     "battalionsOrSquadrons": 0,
+     "men": null,
+     "guns": 26,
+     "quality": "veteran",
+     "xM": 4490,
+     "yM": 7910,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "Crews counted in the infantry total."
+    },
+    {
+     "id": "R-A0",
+     "name": "Jaeger battalion",
+     "corps": "Bauer's corps (right flank square)",
+     "kind": "light",
+     "battalionsOrSquadrons": 1,
+     "men": 300,
+     "guns": 2,
+     "quality": "elite",
+     "xM": 850,
+     "yM": 8750,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "One jaeger battalion in the schedule."
+    },
+    {
+     "id": "R-A1",
+     "name": "Menshikov's Grenadier Battalion",
+     "corps": "Bauer's corps (right flank square)",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 1,
+     "men": 300,
+     "guns": 2,
+     "quality": "elite",
+     "xM": 880,
+     "yM": 8820,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": ""
+    },
+    {
+     "id": "R-A2",
+     "name": "Vorontsov's Grenadier Battalion",
+     "corps": "Bauer's corps (right flank square)",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 1,
+     "men": 300,
+     "guns": 2,
+     "quality": "elite",
+     "xM": 940,
+     "yM": 8820,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "Detached into the hollow and along the ditch about 09:00. Petrov calls it a jaeger battalion; the schedule and the May order of battle call it grenadiers."
+    },
+    {
+     "id": "R-A3",
+     "name": "Neibush's Grenadier Battalion",
+     "corps": "Bauer's corps (right flank square)",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 1,
+     "men": 300,
+     "guns": 2,
+     "quality": "elite",
+     "xM": 1000,
+     "yM": 8820,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": ""
+    },
+    {
+     "id": "R-A4",
+     "name": "Peutling's Grenadier Battalion",
+     "corps": "Bauer's corps (right flank square)",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 1,
+     "men": 300,
+     "guns": 2,
+     "quality": "elite",
+     "xM": 1060,
+     "yM": 8820,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "Printed 'Tutleng' in Bogdanovich; the May order of battle has Peutling."
+    },
+    {
+     "id": "R-A5",
+     "name": "Peterson's Grenadier Battalion",
+     "corps": "Bauer's corps (right flank square)",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 1,
+     "men": 300,
+     "guns": 2,
+     "quality": "elite",
+     "xM": 880,
+     "yM": 8920,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": ""
+    },
+    {
+     "id": "R-A6",
+     "name": "Arshenevsky's Grenadier Battalion",
+     "corps": "Bauer's corps (right flank square)",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 1,
+     "men": 300,
+     "guns": 2,
+     "quality": "elite",
+     "xM": 940,
+     "yM": 8920,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": ""
+    },
+    {
+     "id": "R-A7",
+     "name": "Fersen's Grenadier Battalion",
+     "corps": "Bauer's corps (right flank square)",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 1,
+     "men": 300,
+     "guns": 2,
+     "quality": "elite",
+     "xM": 1000,
+     "yM": 8920,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": ""
+    },
+    {
+     "id": "R-AA",
+     "name": "Bauer's field artillery",
+     "corps": "Bauer's corps (right flank square)",
+     "kind": "footGun",
+     "battalionsOrSquadrons": 0,
+     "men": null,
+     "guns": 26,
+     "quality": "veteran",
+     "xM": 970,
+     "yM": 8750,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "Crews counted in the infantry total."
+    },
+    {
+     "id": "R-AC",
+     "name": "Cossacks with Bauer",
+     "corps": "Bauer's corps (right flank square)",
+     "kind": "irregularCav",
+     "battalionsOrSquadrons": null,
+     "men": 1164,
+     "guns": 0,
+     "quality": "irregular",
+     "xM": 770,
+     "yM": 9070,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men A (schedule); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "Number in the battle schedule."
+    },
+    {
+     "id": "R-R1",
+     "name": "Tolstoy's Grenadier Battalion",
+     "corps": "Repnin's corps (left flank square)",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 1,
+     "men": 286,
+     "guns": 2,
+     "quality": "elite",
+     "xM": 5400,
+     "yM": 7810,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "Sent out with 2 guns to support the cavalry."
+    },
+    {
+     "id": "R-R2",
+     "name": "Oettingen's Grenadier Battalion",
+     "corps": "Repnin's corps (left flank square)",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 1,
+     "men": 287,
+     "guns": 2,
+     "quality": "elite",
+     "xM": 5480,
+     "yM": 7810,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": ""
+    },
+    {
+     "id": "R-R3",
+     "name": "Kolyupanov's Grenadier Battalion",
+     "corps": "Repnin's corps (left flank square)",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 1,
+     "men": 287,
+     "guns": 2,
+     "quality": "elite",
+     "xM": 5560,
+     "yM": 7810,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": ""
+    },
+    {
+     "id": "R-R4",
+     "name": "Kiev Infantry Regiment",
+     "corps": "Repnin's corps (left flank square)",
+     "kind": "line",
+     "battalionsOrSquadrons": 2,
+     "men": 580,
+     "guns": 4,
+     "quality": "veteran",
+     "xM": 5400,
+     "yM": 7910,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": ""
+    },
+    {
+     "id": "R-R5",
+     "name": "Shirvan Infantry Regiment",
+     "corps": "Repnin's corps (left flank square)",
+     "kind": "line",
+     "battalionsOrSquadrons": 2,
+     "men": 580,
+     "guns": 4,
+     "quality": "veteran",
+     "xM": 5480,
+     "yM": 7910,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": ""
+    },
+    {
+     "id": "R-R6",
+     "name": "Archangelgorod Infantry Regiment",
+     "corps": "Repnin's corps (left flank square)",
+     "kind": "line",
+     "battalionsOrSquadrons": 2,
+     "men": 580,
+     "guns": 4,
+     "quality": "veteran",
+     "xM": 5560,
+     "yM": 7910,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": ""
+    },
+    {
+     "id": "R-RA",
+     "name": "Repnin's field artillery",
+     "corps": "Repnin's corps (left flank square)",
+     "kind": "footGun",
+     "battalionsOrSquadrons": 0,
+     "men": null,
+     "guns": 26,
+     "quality": "veteran",
+     "xM": 5480,
+     "yM": 7740,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "Crews counted in the infantry total."
+    },
+    {
+     "id": "R-RC",
+     "name": "Cossacks and arnauts with Repnin (incl. Ilovaisky's Don regiment)",
+     "corps": "Repnin's corps (left flank square)",
+     "kind": "irregularCav",
+     "battalionsOrSquadrons": null,
+     "men": 1516,
+     "guns": 0,
+     "quality": "irregular",
+     "xM": 5730,
+     "yM": 8010,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men A (schedule); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "Number in the battle schedule. Ilovaisky's presence here is likely, from the Izmail report, not stated."
+    },
+    {
+     "id": "R-C1",
+     "name": "Novotroitsk Cuirassier Regiment",
+     "corps": "Saltykov's cavalry",
+     "kind": "heavyCav",
+     "battalionsOrSquadrons": 5,
+     "men": 372,
+     "guns": 0,
+     "quality": "veteran",
+     "xM": 1930,
+     "yM": 8600,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "Moved from Olits's left to his right at dawn (Petrov)."
+    },
+    {
+     "id": "R-C2",
+     "name": "Astrakhan Carabinier Regiment",
+     "corps": "Saltykov's cavalry",
+     "kind": "heavyCav",
+     "battalionsOrSquadrons": 5,
+     "men": 372,
+     "guns": 0,
+     "quality": "veteran",
+     "xM": 1990,
+     "yM": 8600,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "As above."
+    },
+    {
+     "id": "R-C3",
+     "name": "Ryazan Carabinier Regiment",
+     "corps": "Saltykov's cavalry",
+     "kind": "heavyCav",
+     "battalionsOrSquadrons": 5,
+     "men": 372,
+     "guns": 0,
+     "quality": "veteran",
+     "xM": 2050,
+     "yM": 8600,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "As above."
+    },
+    {
+     "id": "R-C4",
+     "name": "Heir's (Naslednik) Cuirassier Regiment",
+     "corps": "Saltykov's cavalry",
+     "kind": "heavyCav",
+     "battalionsOrSquadrons": 5,
+     "men": 372,
+     "guns": 0,
+     "quality": "veteran",
+     "xM": 4925,
+     "yM": 7945,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "Between Repnin and Bruce."
+    },
+    {
+     "id": "R-C5",
+     "name": "Nizhny Novgorod Carabinier Regiment",
+     "corps": "Saltykov's cavalry",
+     "kind": "heavyCav",
+     "battalionsOrSquadrons": 5,
+     "men": 372,
+     "guns": 0,
+     "quality": "veteran",
+     "xM": 5045,
+     "yM": 7945,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "Between Repnin and Bruce."
+    },
+    {
+     "id": "R-C6",
+     "name": "Dolgorukov's six carabinier squadrons (composite)",
+     "corps": "Dolgorukov's cavalry",
+     "kind": "heavyCav",
+     "battalionsOrSquadrons": 6,
+     "men": 446,
+     "guns": 0,
+     "quality": "veteran",
+     "xM": 1820,
+     "yM": 8710,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "Between Olits and Plemyannikov. V. V. Dolgorukov led the charge in person. Two wounded officers of the Moscow Carabiniers in the return suggest that regiment supplied some of them (C). Bogdanovich's schedule lists it under Bauer; this place is from the battle orders."
+    },
+    {
+     "id": "R-C7",
+     "name": "Akhtyrka Hussar Regiment",
+     "corps": "Dolgorukov's cavalry",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": 8,
+     "men": 595,
+     "guns": 0,
+     "quality": "veteran",
+     "xM": 1940,
+     "yM": 8790,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "Squadron count inferred: 47 less 25 heavy less 6 carabinier, halved. Listed as detached on 17 July, yet named in the orders for the battle. Bogdanovich's schedule lists it under Bauer; this place is from the battle orders."
+    },
+    {
+     "id": "R-C8",
+     "name": "Serbian Hussar Regiment",
+     "corps": "Bauer/Plemyannikov interval",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": 8,
+     "men": 594,
+     "guns": 0,
+     "quality": "veteran",
+     "xM": 1175,
+     "yM": 8880,
+     "facing": "S",
+     "arrives": "on field at 05:00",
+     "grade": "unit A; men C (apportioned estimate); position map estimate",
+     "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72",
+     "note": "Squadron count inferred as for the Akhtyrka Hussars. Bogdanovich's schedule lists it under Bauer; this place is from the battle orders."
+    }
+   ],
+   "note": "Sum of 17,000 foot (with gunners), 3,495 regular horse and 2,896 Cossacks. Rumyantsev himself wrote 'no more than seventeen thousand' under arms in all; Bogdanovich and the Military Encyclopedia read this as infantry. The battle schedule without deductions gives 30,006. 11 missing are shown under prisoners. Regiment shares: 6,000 foot Olits, 3,000 Plemyannikov, 3,000 Bruce, 2,400 Bauer, 2,600 Repnin (C). Bogdanovich (pp. 24-25) says battalions at Kagul had 350-500 men and squadrons 60-80; the battalion figure is higher than the 290-375 used here. Plausible range for the army 17,000-27,000."
+  },
+  {
+   "name": "Ottoman main army",
+   "commander": "Grand Vizier Ivazzade Halil Pasha",
+   "men": 70000,
+   "guns": 140,
+   "losses": {
+    "killedWounded": [
+     3000,
+     20000
+    ],
+    "prisoners": [
+     null,
+     2000
+    ],
+    "guns": [
+     130,
+     140
+    ]
+   },
+   "units": [
+    {
+     "id": "T-L1",
+     "name": "Left wing cavalry",
+     "corps": "Karslizade Hasan Pasha, governor of Adana",
+     "kind": "irregularCav",
+     "battalionsOrSquadrons": null,
+     "men": 10000,
+     "guns": 0,
+     "quality": "mixed, brave, undrilled",
+     "xM": 960,
+     "yM": 6700,
+     "facing": "N",
+     "arrives": "on field at 05:00",
+     "grade": "wing and commander A; 15,000 per wing A (Efe, from Ottoman archive); cavalry/foot split C (2:1 ratio applied); position map estimate",
+     "source": "https://dergipark.org.tr/en/download/article-file/3956050",
+     "note": "Attacked Bauer on three faces."
+    },
+    {
+     "id": "T-C1",
+     "name": "Centre/van cavalry",
+     "corps": "Abdi Pasha, governor of Rumelia",
+     "kind": "irregularCav",
+     "battalionsOrSquadrons": null,
+     "men": 10000,
+     "guns": 0,
+     "quality": "mixed, brave, undrilled",
+     "xM": 2940,
+     "yM": 7560,
+     "facing": "N",
+     "arrives": "on field at 05:00",
+     "grade": "wing and commander A; 15,000 per wing A (Efe, from Ottoman archive); cavalry/foot split C (2:1 ratio applied); position map estimate",
+     "source": "https://dergipark.org.tr/en/download/article-file/3956050",
+     "note": "Poured down the hollow between Olits and Bruce and behind the wall."
+    },
+    {
+     "id": "T-R1",
+     "name": "Right wing cavalry",
+     "corps": "Abaza Pasha",
+     "kind": "irregularCav",
+     "battalionsOrSquadrons": null,
+     "men": 10000,
+     "guns": 0,
+     "quality": "mixed, brave, undrilled",
+     "xM": 5120,
+     "yM": 6510,
+     "facing": "N",
+     "arrives": "on field at 05:00",
+     "grade": "wing and commander A; 15,000 per wing A (Efe, from Ottoman archive); cavalry/foot split C (2:1 ratio applied); position map estimate",
+     "source": "https://dergipark.org.tr/en/download/article-file/3956050",
+     "note": "Surrounded Bruce and Repnin. First to give way in the Ottoman accounts."
+    },
+    {
+     "id": "T-L2",
+     "name": "Left wing foot in the entrenchment",
+     "corps": "Karslizade Hasan Pasha",
+     "kind": "militia",
+     "battalionsOrSquadrons": null,
+     "men": 5000,
+     "guns": 0,
+     "quality": "levies with some janissaries",
+     "xM": 1680,
+     "yM": 5650,
+     "facing": "N",
+     "arrives": "on field at 05:00",
+     "grade": "wing and commander A; 15,000 per wing A (Efe, from Ottoman archive); cavalry/foot split C (2:1 ratio applied); position map estimate",
+     "source": "https://dergipark.org.tr/en/download/article-file/3956050",
+     "note": "Held the left end above the Cahul until Bauer stormed it."
+    },
+    {
+     "id": "T-C2",
+     "name": "Centre foot in the entrenchment",
+     "corps": "Abdi Pasha",
+     "kind": "militia",
+     "battalionsOrSquadrons": null,
+     "men": 5000,
+     "guns": 0,
+     "quality": "levies with some janissaries",
+     "xM": 2680,
+     "yM": 5420,
+     "facing": "N",
+     "arrives": "on field at 05:00",
+     "grade": "wing and commander A; 15,000 per wing A (Efe, from Ottoman archive); cavalry/foot split C (2:1 ratio applied); position map estimate",
+     "source": "https://dergipark.org.tr/en/download/article-file/3956050",
+     "note": "Three lines of work in the centre."
+    },
+    {
+     "id": "T-R2",
+     "name": "Right wing foot: Albanians, Laz, Canikli Ali Bey's men",
+     "corps": "Abaza Pasha",
+     "kind": "militia",
+     "battalionsOrSquadrons": null,
+     "men": 5000,
+     "guns": 0,
+     "quality": "irregular foot",
+     "xM": 3100,
+     "yM": 5780,
+     "facing": "N",
+     "arrives": "on field at 05:00",
+     "grade": "wing and commander A; 15,000 per wing A (Efe, from Ottoman archive); cavalry/foot split C (2:1 ratio applied); position map estimate",
+     "source": "https://archive.org/details/Emddn-ZdeFdndFklnlSlleymanEfendiTRihiMRit-TevrihIIB",
+     "note": "Left the trench once the right wing horse had gone (Shemdanizade)."
+    },
+    {
+     "id": "T-J",
+     "name": "Janissary corps, the sortie force",
+     "corps": "Aga Kapikiran Mehmed Pasha",
+     "kind": "guard",
+     "battalionsOrSquadrons": null,
+     "men": 10000,
+     "guns": 0,
+     "quality": "elite in the first rush, sabre in hand",
+     "xM": 2340,
+     "yM": 5480,
+     "facing": "N",
+     "arrives": "on field at 05:00",
+     "grade": "A for the unit and the Russian estimate; position map estimate",
+     "source": "https://imwerden.de/pdf/rumyantsev_dokumenty_tom2_1953__ocr.pdf",
+     "note": "Went unseen into the hollow before the left-centre and struck Plemyannikov about 08:45-09:10. Numbers are the Russian estimate: 'up to ten thousand or more'."
+    },
+    {
+     "id": "T-H",
+     "name": "Grand Vizier's household, retinues, gunners, armourers and others",
+     "corps": "Ivazzade Halil Pasha",
+     "kind": "militia",
+     "battalionsOrSquadrons": null,
+     "men": null,
+     "guns": 0,
+     "quality": "mixed",
+     "xM": 2680,
+     "yM": 4130,
+     "facing": "N",
+     "arrives": "on field at 05:00",
+     "grade": "A for presence; men unknown; position map estimate",
+     "source": "https://archive.org/details/32882019064834-precishistoriqu",
+     "note": "Number unknown. The 15,000 by which the units fall short of the side total covers this group and the rearguard."
+    },
+    {
+     "id": "T-D",
+     "name": "Rearguard, Albanians",
+     "corps": "Mustafa Pasha",
+     "kind": "militia",
+     "battalionsOrSquadrons": null,
+     "men": null,
+     "guns": 0,
+     "quality": "irregular foot and horse",
+     "xM": 2940,
+     "yM": 3270,
+     "facing": "N",
+     "arrives": "on field at 05:00",
+     "grade": "A for presence; men unknown; position map estimate",
+     "source": "https://dergipark.org.tr/en/download/article-file/3956050",
+     "note": "Cut ears and noses of fugitives; no source has it fighting the Russians. Efe's '15,000 each' follows a list that includes Mustafa, so 15,000 is possible; not certain."
+    },
+    {
+     "id": "T-G1",
+     "name": "Left battery stormed by Bauer",
+     "corps": "Topchi corps",
+     "kind": "heavyGun",
+     "battalionsOrSquadrons": 0,
+     "men": null,
+     "guns": 25,
+     "quality": "short-lived fire",
+     "xM": 1620,
+     "yM": 5770,
+     "facing": "N",
+     "arrives": "on field at 05:00",
+     "grade": "guns A (Petrov from Bauer's report); position map estimate",
+     "source": "https://archive.org/details/petrovanvojnarossiisturtsiejipolskimi28",
+     "note": "25-gun battery on the left flank of the work."
+    },
+    {
+     "id": "T-G2",
+     "name": "Other guns on the sector overrun by Bauer",
+     "corps": "Topchi corps",
+     "kind": "footGun",
+     "battalionsOrSquadrons": 0,
+     "men": null,
+     "guns": 68,
+     "quality": "short-lived fire",
+     "xM": 2050,
+     "yM": 5480,
+     "facing": "N",
+     "arrives": "on field at 05:00",
+     "grade": "guns A by subtraction; position map estimate",
+     "source": "https://archive.org/details/petrovanvojnarossiisturtsiejipolskimi28",
+     "note": "93 taken by Bauer in all, less the 25."
+    },
+    {
+     "id": "T-G3",
+     "name": "Guns of the centre and right",
+     "corps": "Topchi corps",
+     "kind": "footGun",
+     "battalionsOrSquadrons": 0,
+     "men": null,
+     "guns": 47,
+     "quality": "short-lived fire",
+     "xM": 2910,
+     "yM": 5550,
+     "facing": "N",
+     "arrives": "on field at 05:00",
+     "grade": "guns A by subtraction; position map estimate",
+     "source": "https://imwerden.de/pdf/rumyantsev_dokumenty_tom2_1953__ocr.pdf",
+     "note": "140 less 93. Mostly shahi light pieces; an Ottoman report lists 5 balyemez, 120 shahi and 7-8 mortars lost."
+    }
+   ],
+   "note": "Working figure: editors of the 1953 documents estimate 70,000-80,000 from the camp area; Vasif's 30,000 crossing plus Efe's 40,000 already at Kartal also make 70,000. Shemdanizade: three or four times the Russians (about 70,000-90,000). 30,000-40,000 reached Izmail afterwards. Claims: Resmi 40,000-50,000 scattered, Efe over 100,000, prisoners 150,000. Units sum to 55,000; the other 15,000 are the household, gunners and rearguard of unknown size. Drownings are not in the loss range (Efe: 30,000 with them). Prisoner figure is the campaign total to 31 July."
+  }
+ ],
+ "absent": [
+  {
+   "name": "Crimean khan Kaplan Giray's Tatars",
+   "men": [
+    40000,
+    100000
+   ],
+   "where": "beyond the Salcia and behind the Russian left rear",
+   "effect": "tied down about 6,000 Russians, never reached the field",
+   "grade": "A for presence, numbers are claims",
+   "source": "https://imwerden.de/pdf/rumyantsev_dokumenty_tom2_1953__ocr.pdf"
+  },
+  {
+   "name": "Russian convoy guard: Volkonsky, Glebov, Podgorichani, Potemkin, Gudovich",
+   "men": [
+    6000,
+    10000
+   ],
+   "where": "towards the Salcia, covering the supply convoy from Falciu",
+   "grade": "A",
+   "source": "https://archive.org/details/petrovanvojnarossiisturtsiejipolskimi28",
+   "note": "Petrov up to 6,000; Efe 10,000."
+  },
+  {
+   "name": "Diyarbekir troops, mostly Kurds",
+   "men": null,
+   "where": "left Kartal that morning; met the fugitives two leagues from the field and robbed them",
+   "grade": "A",
+   "source": "https://archive.org/details/32882019064834-precishistoriqu"
+  }
+ ],
+ "formationPaths": {
+  "note": "Map estimates, metres, in order of movement",
+  "Olits": [
+   [
+    1450,
+    11060
+   ],
+   [
+    3770,
+    11430
+   ],
+   [
+    2560,
+    8600
+   ],
+   [
+    3140,
+    6700
+   ],
+   [
+    2580,
+    4940
+   ]
+  ],
+  "Plemyannikov": [
+   [
+    1450,
+    11060
+   ],
+   [
+    1380,
+    8820
+   ],
+   [
+    1640,
+    7330
+   ],
+   [
+    2250,
+    6080
+   ],
+   [
+    2250,
+    5150
+   ]
+  ],
+  "Bauer": [
+   [
+    1090,
+    10340
+   ],
+   [
+    970,
+    8870
+   ],
+   [
+    790,
+    6280
+   ],
+   [
+    1620,
+    5770
+   ]
+  ],
+  "Bruce": [
+   [
+    1450,
+    11060
+   ],
+   [
+    4560,
+    10400
+   ],
+   [
+    4590,
+    7100
+   ],
+   [
+    3730,
+    6000
+   ]
+  ],
+  "Repnin": [
+   [
+    2150,
+    11890
+   ],
+   [
+    5710,
+    9610
+   ],
+   [
+    5520,
+    6670
+   ],
+   [
+    4860,
+    5190
+   ],
+   [
+    4000,
+    2110
+   ]
+  ]
+ },
+ "timeline": [
+  {
+   "time": "20 July, 10:00",
+   "event": "Ottoman army leaves its lines near the lake and marches north; flooded roads turn a five-hour march into ten.",
+   "decidedBy": "Halil Pasha",
+   "knowing": "Khan's letter and prisoners: Russians few and starving.",
+   "grade": "A (hour: Petrov; flooded roads: Shemdanizade)",
+   "source": "https://archive.org/details/petrovanvojnarossiisturtsiejipolskimi28"
+  },
+  {
+   "time": "20 July, evening",
+   "event": "Rumyantsev watches through a spyglass from a height and vows to attack that night if they pitch one tent. They pitch camp.",
+   "decidedBy": "Rumyantsev",
+   "knowing": "Sees the camp; prisoners say vizier and khan attack tomorrow; bread to 21 July.",
+   "grade": "A",
+   "source": "https://imwerden.de/pdf/rumyantsev_dokumenty_tom2_1953__ocr.pdf"
+  },
+  {
+   "time": "20-21 July, night",
+   "event": "Ottomans dig three or more lines; pickets posted on three sides.",
+   "decidedBy": "Halil Pasha",
+   "knowing": "Believes the Russians will not move; plans his own attack for Thursday.",
+   "grade": "A",
+   "source": "https://archive.org/details/Emddn-ZdeFdndFklnlSlleymanEfendiTRihiMRit-TevrihIIB"
+  },
+  {
+   "time": "21 July, 01:00",
+   "event": "Russians leave camp in silence, each division in two columns with guns between; baggage in a wagenburg.",
+   "decidedBy": "Rumyantsev",
+   "knowing": "Knows Turkish armies break when surprised.",
+   "grade": "A",
+   "source": "https://imwerden.de/pdf/rumyantsev_dokumenty_tom2_1953__ocr.pdf"
+  },
+  {
+   "time": "about 02:00-03:30",
+   "event": "False alarm in the Ottoman camp: firing, loose animals, some flight; runners calm it.",
+   "decidedBy": "Halil Pasha's messengers",
+   "knowing": "Told there is nothing there.",
+   "grade": "A; clock time C",
+   "source": "https://archive.org/details/Emddn-ZdeFdndFklnlSlleymanEfendiTRihiMRit-TevrihIIB"
+  },
+  {
+   "time": "about 04:00",
+   "event": "Five squares form and cross Trajan's Wall at first light. Saltykov's horse moves to Olits's right.",
+   "decidedBy": "Rumyantsev",
+   "knowing": "Wall found unoccupied.",
+   "grade": "A",
+   "source": "https://archive.org/details/petrovanvojnarossiisturtsiejipolskimi28"
+  },
+  {
+   "time": "04:00-05:00",
+   "event": "Ottoman horse comes out in masses along the whole front.",
+   "decidedBy": "Halil Pasha and the wing pashas",
+   "knowing": "Learns of the attack only as it arrives.",
+   "grade": "A",
+   "source": "https://imwerden.de/pdf/rumyantsev_dokumenty_tom2_1953__ocr.pdf"
+  },
+  {
+   "time": "about 05:00",
+   "event": "Melissino's battery stops the centre attack; horse turns on Bruce and Repnin and surrounds them, and runs down the hollow to the ditch behind Olits.",
+   "decidedBy": "Ottoman horse, on its own",
+   "knowing": "Finds the gap.",
+   "grade": "A",
+   "source": "https://archive.org/details/petrovanvojnarossiisturtsiejipolskimi28"
+  },
+  {
+   "time": "05:00-07:00",
+   "event": "Kheraskov (1 grenadier battalion, 4 guns) and Tolstoy (1 battalion, 2 guns) come out to help the cavalry in the interval.",
+   "decidedBy": "Bruce and Repnin",
+   "knowing": "See their cavalry pressed.",
+   "grade": "A",
+   "source": "https://archive.org/details/PohodyRumjantsevaPotemkinaiSuvorovavTur72"
+  },
+  {
+   "time": "about 06:00-07:30",
+   "event": "Reserve and volunteers with guns go back to rake the wall ditch; Olits's square steps left to close the hollow.",
+   "decidedBy": "Rumyantsev",
+   "knowing": "Through gaps in smoke sees the hollow full of horse.",
+   "grade": "A; clock time C",
+   "source": "https://imwerden.de/pdf/rumyantsev_dokumenty_tom2_1953__ocr.pdf"
+  },
+  {
+   "time": "between 07:00 and 08:00",
+   "event": "Horse bolts back under case shot; the rest of the horse follows. Army doubles its pace.",
+   "decidedBy": "Ottoman horse",
+   "knowing": "Fears being cut off.",
+   "grade": "A",
+   "source": "https://imwerden.de/pdf/rumyantsev_dokumenty_tom2_1953__ocr.pdf"
+  },
+  {
+   "time": "08:00-09:00",
+   "event": "Ottoman batteries open on Olits and Plemyannikov; Russian fire gains the upper hand.",
+   "decidedBy": "both artilleries",
+   "knowing": "",
+   "grade": "A",
+   "source": "https://imwerden.de/pdf/rumyantsev_dokumenty_tom2_1953__ocr.pdf"
+  },
+  {
+   "time": "08:00-09:00",
+   "event": "Bauer repels a second attack, storms the 25-gun battery and spreads along the work: 93 guns.",
+   "decidedBy": "Bauer",
+   "knowing": "His front is clear because the enemy has massed on his right and rear.",
+   "grade": "A",
+   "source": "https://archive.org/details/petrovanvojnarossiisturtsiejipolskimi28"
+  },
+  {
+   "time": "about 08:45-09:10",
+   "event": "About 10,000 janissaries leap from the hollow on Plemyannikov's right angle; the square is torn apart and driven on Olits.",
+   "decidedBy": "Janissary command, name unrecorded",
+   "knowing": "Square a few steps from the work and alone.",
+   "grade": "A; clock time C",
+   "source": "https://imwerden.de/pdf/rumyantsev_dokumenty_tom2_1953__ocr.pdf"
+  },
+  {
+   "time": "within minutes of the janissary attack, about 08:50-09:15",
+   "event": "Rumyantsev rides in and cries 'Stop, lads!'; Melissino fires; an ammunition cart explodes; 1st Grenadiers charge; Saltykov and Dolgorukov strike both flanks; Vorontsov rakes the ditch.",
+   "decidedBy": "Rumyantsev",
+   "knowing": "Sees it happen from Olits's front.",
+   "grade": "A; clock time C",
+   "source": "https://imwerden.de/pdf/rumyantsev_dokumenty_tom2_1953__ocr.pdf"
+  },
+  {
+   "time": "about 09:00-09:20",
+   "event": "Plemyannikov's square re-forms on the spot and goes in with Olits; Bruce enters on the other flank; Repnin appears behind the camp.",
+   "decidedBy": "all",
+   "knowing": "",
+   "grade": "A",
+   "source": "https://archive.org/details/petrovanvojnarossiisturtsiejipolskimi28"
+  },
+  {
+   "time": "09:00-09:30",
+   "event": "Ottoman army runs; vizier with drawn sabre cannot hold it.",
+   "decidedBy": "none",
+   "knowing": "Right gone, work lost, Repnin behind.",
+   "grade": "A",
+   "source": "https://archive.org/details/32882019064834-precishistoriqu"
+  },
+  {
+   "time": "09:30",
+   "event": "Fighting ends. Infantry pursues about 4 versts, then cavalry.",
+   "decidedBy": "Rumyantsev",
+   "knowing": "Men afoot since 01:00; little cavalry.",
+   "grade": "A",
+   "source": "https://imwerden.de/pdf/rumyantsev_dokumenty_tom2_1953__ocr.pdf"
+  },
+  {
+   "time": "16:00",
+   "event": "Bauer marches after the enemy, fed from the captured camp.",
+   "decidedBy": "Rumyantsev",
+   "knowing": "",
+   "grade": "A",
+   "source": "https://archive.org/details/petrovanvojnarossiisturtsiejipolskimi28"
+  },
+  {
+   "time": "23 July",
+   "event": "Bauer reaches the Danube opposite Isaccea: more than 1,000 surrender, 26 guns taken.",
+   "decidedBy": "Bauer",
+   "knowing": "Boats still crossing.",
+   "grade": "A",
+   "source": "https://imwerden.de/pdf/rumyantsev_dokumenty_tom2_1953__ocr.pdf"
+  }
+ ],
+ "checks": [
+  {
+   "what": "First serious contact",
+   "expected": "04:00-05:00",
+   "tolerance": "30 min"
+  },
+  {
+   "what": "Ottoman cavalry attack beaten",
+   "expected": "between 07:00 and 08:00",
+   "tolerance": "30 min"
+  },
+  {
+   "what": "End of organised Ottoman resistance",
+   "expected": "09:30",
+   "tolerance": "30 min"
+  },
+  {
+   "what": "Russian killed",
+   "expected": "353",
+   "tolerance": "250-500"
+  },
+  {
+   "what": "Russian wounded",
+   "expected": "550",
+   "tolerance": "400-800"
+  },
+  {
+   "what": "Share of Russian dead who are musketeers",
+   "expected": "81 per cent (286 of 353); concentrated in Plemyannikov's square by inference",
+   "tolerance": "70-90 per cent"
+  },
+  {
+   "what": "Ottoman dead on field and in camp",
+   "expected": "about 3,000",
+   "tolerance": "2,000-5,000"
+  },
+  {
+   "what": "Ottoman guns taken on the field",
+   "expected": "140",
+   "tolerance": "130-140"
+  },
+  {
+   "what": "Guns in Bauer's sector",
+   "expected": "93",
+   "tolerance": "80-100"
+  },
+  {
+   "what": "Ottoman horse against a formed square with guns",
+   "expected": "does not break in",
+   "tolerance": "fails in at least 95 per cent of runs"
+  },
+  {
+   "what": "10,000 janissaries from cover against a 3,000-man square at close range",
+   "expected": "square breaks",
+   "tolerance": "breaks in most runs; army survives if reserve, guns and cavalry are at hand"
+  },
+  {
+   "what": "One army-wide hollow square instead of five",
+   "expected": "breach spreads to the whole army",
+   "tolerance": "Russian defeat becomes likely"
+  },
+  {
+   "what": "Russians wait at Greceni until 22 July",
+   "expected": "attack from two sides with food gone",
+   "tolerance": "much worse for the Russians"
+  },
+  {
+   "what": "Infantry pursuit distance",
+   "expected": "about 4 versts (4.3 km)",
+   "tolerance": "3-6 km"
+  },
+  {
+   "what": "Camp to entrenchment march",
+   "expected": "about 6-7.5 km",
+   "tolerance": "plan scale, 10 per cent"
+  }
+ ]
+}

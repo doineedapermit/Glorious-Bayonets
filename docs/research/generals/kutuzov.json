@@ -1,0 +1,394 @@
+{
+ "generals": [
+  {
+   "name": "Mikhail Illarionovich Kutuzov",
+   "traits": {
+    "aggression": 3,
+    "patience": 10,
+    "reserveShare": "20-35%",
+    "risk": 2,
+    "delegation": 8,
+    "pursuit": 4,
+    "artilleryMassing": 4
+   },
+   "rules": [
+    {
+     "when": "The enemy's position and strength are not established",
+     "does": "refuses to attack or even advance, overrules a council if need be, pushes out cavalry and waits",
+     "because": "an attack on a supposed position hands the initiative to the enemy; an army once lost is not replaced",
+     "grade": "B",
+     "source": "https://ru.wikisource.org/wiki/%D0%A0%D0%91%D0%A1/%D0%92%D0%A2/%D0%93%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%89%D0%B5%D0%B2-%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2-%D0%A1%D0%BC%D0%BE%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9,_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%98%D0%BB%D0%BB%D0%B0%D1%80%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+     "when": "A stronger enemy is coming and reinforcements are behind him",
+     "does": "retreats towards them, baggage, sick and guns first, behind a picked rearguard",
+     "because": "each march changes the ratio of forces in his favour",
+     "grade": "B",
+     "source": "https://ru.wikisource.org/wiki/%D0%A0%D0%91%D0%A1/%D0%92%D0%A2/%D0%93%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%89%D0%B5%D0%B2-%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2-%D0%A1%D0%BC%D0%BE%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9,_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%98%D0%BB%D0%BB%D0%B0%D1%80%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+     "when": "One enemy division is isolated in a defile within reach of his mass",
+     "does": "turns and tries to take it front, flank and rear, keeping about a fifth in hand",
+     "because": "local superiority is certain and the danger to his flank is removed",
+     "grade": "B",
+     "source": "https://ru.wikisource.org/wiki/%D0%A0%D0%91%D0%A1/%D0%92%D0%A2/%D0%93%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%89%D0%B5%D0%B2-%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2-%D0%A1%D0%BC%D0%BE%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9,_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%98%D0%BB%D0%BB%D0%B0%D1%80%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+     "when": "The army will be cut off unless time is bought",
+     "does": "sacrifices a named corps and bargains for delay at the same time",
+     "because": "the army outranks any corps",
+     "grade": "B",
+     "source": "https://ru.wikisource.org/wiki/%D0%A0%D0%91%D0%A1/%D0%92%D0%A2/%D0%93%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%89%D0%B5%D0%B2-%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2-%D0%A1%D0%BC%D0%BE%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9,_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%98%D0%BB%D0%BB%D0%B0%D1%80%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+     "when": "An enemy sits in a strong camp or fortress",
+     "does": "does not storm it; looks weak to tempt him into the open",
+     "because": "the camp is worth nothing in itself; the enemy army is",
+     "grade": "B",
+     "source": "https://ru.wikisource.org/wiki/%D0%A0%D0%91%D0%A1/%D0%92%D0%A2/%D0%93%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%89%D0%B5%D0%B2-%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2-%D0%A1%D0%BC%D0%BE%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9,_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%98%D0%BB%D0%BB%D0%B0%D1%80%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+     "when": "He has beaten an enemy who still has an intact fortified camp behind him",
+     "does": "stops foot at the edge of the field, sends cavalry a few miles and no more",
+     "because": "a pursuit ends before walls he cannot hold or take",
+     "grade": "B",
+     "source": "https://ru.wikisource.org/wiki/%D0%A0%D0%91%D0%A1/%D0%92%D0%A2/%D0%93%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%89%D0%B5%D0%B2-%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2-%D0%A1%D0%BC%D0%BE%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9,_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%98%D0%BB%D0%BB%D0%B0%D1%80%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+     "when": "A place ties up more men than it protects",
+     "does": "abandons and demolishes it, preferably just after a victory",
+     "because": "then it looks like choice and not defeat",
+     "grade": "B",
+     "source": "https://ru.wikisource.org/wiki/%D0%A0%D0%91%D0%A1/%D0%92%D0%A2/%D0%93%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%89%D0%B5%D0%B2-%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2-%D0%A1%D0%BC%D0%BE%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9,_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%98%D0%BB%D0%BB%D0%B0%D1%80%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+     "when": "The enemy has split his army across a river or exposed its supply",
+     "does": "holds the front with redoubts and sends a small secret corps against the rear camp",
+     "because": "hunger wins without a frontal assault",
+     "grade": "B",
+     "source": "https://ru.wikisource.org/wiki/%D0%A0%D0%91%D0%A1/%D0%92%D0%A2/%D0%93%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%89%D0%B5%D0%B2-%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2-%D0%A1%D0%BC%D0%BE%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9,_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%98%D0%BB%D0%BB%D0%B0%D1%80%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+     "when": "He must fight a stronger attacker",
+     "does": "posts a fortified convex line in two lines, cavalry behind, a large reserve, and leaves army commanders to fight their sectors",
+     "because": "he cannot be everywhere and the last reserve decides who is beaten",
+     "grade": "A",
+     "source": "https://ru.wikisource.org/wiki/%D0%92%D0%AD/%D0%92%D0%A2/%D0%91%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%BE"
+    },
+    {
+     "when": "A wing is being beaten in",
+     "does": "feeds it from the reserve and from the unthreatened wing, earlier than Barclay wished, after refusing to strengthen it beforehand",
+     "because": "losing the wing would cost the line of retreat",
+     "grade": "A",
+     "source": "https://ru.wikisource.org/wiki/%D0%94%D0%BE%D0%BD%D0%B5%D1%81%D0%B5%D0%BD%D0%B8%D0%B5_%D0%9C._%D0%98._%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2%D0%B0_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D1%83_I_%D0%BE_%D1%81%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B8_%D0%BF%D1%80%D0%B8_%D0%91%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B5_(%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2) ; https://archive.org/details/memoiresdugenera01leve ; https://ru.wikisource.org/wiki/%D0%97%D0%B0%D0%BF%D0%B8%D1%81%D0%BA%D0%B8_%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D0%BB%D0%B0_%D0%95%D1%80%D0%BC%D0%BE%D0%BB%D0%BE%D0%B2%D0%B0,_%D0%BD%D0%B0%D1%87%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%D0%B0_%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D0%BE%D0%B3%D0%BE_%D1%88%D1%82%D0%B0%D0%B1%D0%B0_1-%D0%B9_%D0%97%D0%B0%D0%BF%D0%B0%D0%B4%D0%BD%D0%BE%D0%B9_%D0%B0%D1%80%D0%BC%D0%B8%D0%B8,_%D0%B2_%D0%9E%D1%82%D0%B5%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%83%D1%8E_%D0%B2%D0%BE%D0%B9%D0%BD%D1%83_1812_%D0%B3%D0%BE%D0%B4%D0%B0_(%D0%95%D1%80%D0%BC%D0%BE%D0%BB%D0%BE%D0%B2)"
+    },
+    {
+     "when": "Evening reports show losses that forbid another day",
+     "does": "announces attack tomorrow to hold morale, inspects through a trusted officer, then retreats by night",
+     "because": "spirit must outlast the day, but the army must outlast the battle",
+     "grade": "A",
+     "source": "https://ru.wikisource.org/wiki/%D0%97%D0%B0%D0%BF%D0%B8%D1%81%D0%BA%D0%B8_%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D0%BB%D0%B0_%D0%95%D1%80%D0%BC%D0%BE%D0%BB%D0%BE%D0%B2%D0%B0,_%D0%BD%D0%B0%D1%87%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%D0%B0_%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D0%BE%D0%B3%D0%BE_%D1%88%D1%82%D0%B0%D0%B1%D0%B0_1-%D0%B9_%D0%97%D0%B0%D0%BF%D0%B0%D0%B4%D0%BD%D0%BE%D0%B9_%D0%B0%D1%80%D0%BC%D0%B8%D0%B8,_%D0%B2_%D0%9E%D1%82%D0%B5%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%83%D1%8E_%D0%B2%D0%BE%D0%B9%D0%BD%D1%83_1812_%D0%B3%D0%BE%D0%B4%D0%B0_(%D0%95%D1%80%D0%BC%D0%BE%D0%BB%D0%BE%D0%B2) ; https://ru.wikisource.org/wiki/%D0%A0%D0%91%D0%A1/%D0%92%D0%A2/%D0%93%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%89%D0%B5%D0%B2-%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2-%D0%A1%D0%BC%D0%BE%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9,_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%98%D0%BB%D0%BB%D0%B0%D1%80%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+     "when": "A famous city can be saved only by risking the whole army",
+     "does": "gives up the city and moves onto the enemy's flank and supply",
+     "because": "while the army exists the war is not lost; Barclay argued this first, by Yermolov's account",
+     "grade": "A",
+     "source": "https://ru.wikisource.org/wiki/%D0%98%D0%B7_%D0%B6%D1%83%D1%80%D0%BD%D0%B0%D0%BB%D0%B0_%D0%B2%D0%BE%D0%B5%D0%BD%D0%BD%D1%8B%D1%85_%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D0%B9_%D0%BE_%D0%B2%D0%BE%D0%B5%D0%BD%D0%BD%D0%BE%D0%BC_%D1%81%D0%BE%D0%B2%D0%B5%D1%82%D0%B5_%D0%B2_%D0%A4%D0%B8%D0%BB%D1%8F%D1%85_1_%D1%81%D0%B5%D0%BD%D1%82%D1%8F%D0%B1%D1%80%D1%8F_1812_%D0%B3._(%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2) ; https://ru.wikisource.org/wiki/%D0%A0%D0%B0%D0%BF%D0%BE%D1%80%D1%82_%D0%9C._%D0%98._%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2%D0%B0_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D1%83_I_%D0%BE_%D0%BF%D1%80%D0%B8%D1%87%D0%B8%D0%BD%D0%B0%D1%85_%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F_%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D1%8B_1812_%D0%B3._%D1%81%D0%B5%D0%BD%D1%82%D1%8F%D0%B1%D1%80%D1%8F_4_(%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2) ; https://ru.wikisource.org/wiki/%D0%97%D0%B0%D0%BF%D0%B8%D1%81%D0%BA%D0%B8_%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D0%BB%D0%B0_%D0%95%D1%80%D0%BC%D0%BE%D0%BB%D0%BE%D0%B2%D0%B0,_%D0%BD%D0%B0%D1%87%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%D0%B0_%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D0%BE%D0%B3%D0%BE_%D1%88%D1%82%D0%B0%D0%B1%D0%B0_1-%D0%B9_%D0%97%D0%B0%D0%BF%D0%B0%D0%B4%D0%BD%D0%BE%D0%B9_%D0%B0%D1%80%D0%BC%D0%B8%D0%B8,_%D0%B2_%D0%9E%D1%82%D0%B5%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%83%D1%8E_%D0%B2%D0%BE%D0%B9%D0%BD%D1%83_1812_%D0%B3%D0%BE%D0%B4%D0%B0_(%D0%95%D1%80%D0%BC%D0%BE%D0%BB%D0%BE%D0%B2)"
+    },
+    {
+     "when": "He deploys for a decisive battle and the enemy does not press him",
+     "does": "falls back to cover the road to his own base",
+     "because": "he would rather give a bridge of gold than take a desperate blow; the hour and trigger of the one case (Maloyaroslavets) are disputed",
+     "grade": "A",
+     "source": "https://archive.org/details/narrativeevents00wilsgoog ; https://archive.org/details/memoiresdugenera01leve ; https://ru.wikisource.org/wiki/%D0%97%D0%B0%D0%BF%D0%B8%D1%81%D0%BA%D0%B8_%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D0%BB%D0%B0_%D0%95%D1%80%D0%BC%D0%BE%D0%BB%D0%BE%D0%B2%D0%B0,_%D0%BD%D0%B0%D1%87%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%D0%B0_%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D0%BE%D0%B3%D0%BE_%D1%88%D1%82%D0%B0%D0%B1%D0%B0_1-%D0%B9_%D0%97%D0%B0%D0%BF%D0%B0%D0%B4%D0%BD%D0%BE%D0%B9_%D0%B0%D1%80%D0%BC%D0%B8%D0%B8,_%D0%B2_%D0%9E%D1%82%D0%B5%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%83%D1%8E_%D0%B2%D0%BE%D0%B9%D0%BD%D1%83_1812_%D0%B3%D0%BE%D0%B4%D0%B0_(%D0%95%D1%80%D0%BC%D0%BE%D0%BB%D0%BE%D0%B2)"
+    },
+    {
+     "when": "The enemy is retreating through devastated country",
+     "does": "marches parallel on the side with food, lets Cossacks and the advance guard bite, keeps the main body out",
+     "because": "cold and hunger kill at no cost; his own army is melting too",
+     "grade": "A",
+     "source": "https://ClausewitzStudies.org/readings/1812/Clausewitz-CampaignOf1812inRussia-EllesmereTranslation.pdf ; https://ru.wikisource.org/wiki/%D0%97%D0%B0%D0%BF%D0%B8%D1%81%D0%BA%D0%B8_%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D0%BB%D0%B0_%D0%95%D1%80%D0%BC%D0%BE%D0%BB%D0%BE%D0%B2%D0%B0,_%D0%BD%D0%B0%D1%87%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%D0%B0_%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D0%BE%D0%B3%D0%BE_%D1%88%D1%82%D0%B0%D0%B1%D0%B0_1-%D0%B9_%D0%97%D0%B0%D0%BF%D0%B0%D0%B4%D0%BD%D0%BE%D0%B9_%D0%B0%D1%80%D0%BC%D0%B8%D0%B8,_%D0%B2_%D0%9E%D1%82%D0%B5%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%83%D1%8E_%D0%B2%D0%BE%D0%B9%D0%BD%D1%83_1812_%D0%B3%D0%BE%D0%B4%D0%B0_(%D0%95%D1%80%D0%BC%D0%BE%D0%BB%D0%BE%D0%B2) ; https://ru.wikisource.org/wiki/%D0%A0%D0%91%D0%A1/%D0%92%D0%A2/%D0%93%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%89%D0%B5%D0%B2-%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2-%D0%A1%D0%BC%D0%BE%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9,_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%98%D0%BB%D0%BB%D0%B0%D1%80%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+     "when": "A limited attack is started and its coordination fails",
+     "does": "stops the centre and accepts a partial success",
+     "because": "he distrusts his army's ability to manoeuvre in combined columns",
+     "grade": "A",
+     "source": "https://archive.org/details/memoiresdugenera01leve ; https://archive.org/details/narrativeevents00wilsgoog"
+    },
+    {
+     "when": "An attack aimed at a rearguard turns out to face Napoleon himself and the Guard",
+     "does": "suspends the attack",
+     "because": "he credits him with desperate resources; one battle only (Krasny). He did accept battle with Napoleon at Borodino and ordered one at Maloyaroslavets",
+     "grade": "A",
+     "source": "https://ClausewitzStudies.org/readings/1812/Clausewitz-CampaignOf1812inRussia-EllesmereTranslation.pdf ; https://ru.wikisource.org/wiki/%D0%97%D0%B0%D0%BF%D0%B8%D1%81%D0%BA%D0%B8_%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D0%BB%D0%B0_%D0%95%D1%80%D0%BC%D0%BE%D0%BB%D0%BE%D0%B2%D0%B0,_%D0%BD%D0%B0%D1%87%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%D0%B0_%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D0%BE%D0%B3%D0%BE_%D1%88%D1%82%D0%B0%D0%B1%D0%B0_1-%D0%B9_%D0%97%D0%B0%D0%BF%D0%B0%D0%B4%D0%BD%D0%BE%D0%B9_%D0%B0%D1%80%D0%BC%D0%B8%D0%B8,_%D0%B2_%D0%9E%D1%82%D0%B5%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%83%D1%8E_%D0%B2%D0%BE%D0%B9%D0%BD%D1%83_1812_%D0%B3%D0%BE%D0%B4%D0%B0_(%D0%95%D1%80%D0%BC%D0%BE%D0%BB%D0%BE%D0%B2)"
+    },
+    {
+     "when": "A monarch or court insists on a plan he rejects",
+     "does": "objects, then delays and dissembles, but does not openly refuse",
+     "because": "he is a courtier and fears disgrace; this is his worst failing",
+     "grade": "B",
+     "source": "https://ru.wikisource.org/wiki/%D0%A0%D0%91%D0%A1/%D0%92%D0%A2/%D0%93%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%89%D0%B5%D0%B2-%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2-%D0%A1%D0%BC%D0%BE%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9,_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%98%D0%BB%D0%BB%D0%B0%D1%80%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Braunau, council of war",
+     "time": "18 Oct 1805 (NS)",
+     "situationAsHeKnewIt": "Mack is somewhere about Ulm; letters are contradictory; Marmont is rumoured close; his own army is strung out after forced marches.",
+     "whatWasTrueButUnknown": "Mack's army was about to capitulate (terms 17 Oct, surrender 20 Oct; these two dates from recollection).",
+     "options": [
+      "advance and fight Marmont",
+      "advance on Munich to reopen Ulm",
+      "wait and scout across the Inn"
+     ],
+     "chose": "Wait and scout, against the unanimous council and later against the Austrians.",
+     "result": "Mack arrived in person on 24 Oct; the army was intact and able to retreat.",
+     "grade": "B",
+     "source": "https://ru.wikisource.org/wiki/%D0%A0%D0%91%D0%A1/%D0%92%D0%A2/%D0%93%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%89%D0%B5%D0%B2-%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2-%D0%A1%D0%BC%D0%BE%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9,_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%98%D0%BB%D0%BB%D0%B0%D1%80%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+     "battle": "Amstetten",
+     "time": "5 Nov 1805 (NS)",
+     "situationAsHeKnewIt": "Murat has caught and is pushing Bagration's rearguard; Miloradovich is near, hidden by woods.",
+     "whatWasTrueButUnknown": "The French did not know fresh infantry was there.",
+     "options": [
+      "keep retreating and lose the rearguard",
+      "halt the army",
+      "counter-strike with Miloradovich and go on"
+     ],
+     "chose": "Brought up Miloradovich, struck, thanked the troops, continued the retreat.",
+     "result": "French check; time gained.",
+     "grade": "B",
+     "source": "https://ru.wikisource.org/wiki/%D0%A0%D0%91%D0%A1/%D0%92%D0%A2/%D0%93%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%89%D0%B5%D0%B2-%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2-%D0%A1%D0%BC%D0%BE%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9,_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%98%D0%BB%D0%BB%D0%B0%D1%80%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+     "battle": "Duerrenstein",
+     "time": "11 Nov 1805 (NS)",
+     "situationAsHeKnewIt": "Prisoners and spies say Mortier is on the north bank with Gazan's division, Dupont a march behind; the Krems bridge is burnt; a local staff officer knows the hills.",
+     "whatWasTrueButUnknown": "The turning column would be about ten hours late; Dupont would march to the guns.",
+     "options": [
+      "rest at Krems",
+      "march on into Moravia",
+      "trap Gazan between front and mountain columns"
+     ],
+     "chose": "Trap: 6 battalions in front, 16 behind the enemy, 5 on his flank, 12 watching the road, 10 in reserve.",
+     "result": "Gazan mauled, not annihilated; Mortier recrossed the Danube.",
+     "grade": "B",
+     "source": "https://ru.wikisource.org/wiki/%D0%A0%D0%91%D0%A1/%D0%92%D0%A2/%D0%93%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%89%D0%B5%D0%B2-%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2-%D0%A1%D0%BC%D0%BE%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9,_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%98%D0%BB%D0%BB%D0%B0%D1%80%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+     "battle": "Hollabrunn and Schoengrabern",
+     "time": "15-16 Nov 1805 (NS)",
+     "situationAsHeKnewIt": "Vienna's bridge is lost; Murat is as near the crossroads at Etzelsdorf as he is and on a better road; his men are worn out; Murat offers a truce.",
+     "whatWasTrueButUnknown": "Murat would not attack with cavalry alone and was himself playing for time until infantry came up; Napoleon would repudiate the truce.",
+     "options": [
+      "fight with the whole army",
+      "outmarch without cover",
+      "sacrifice Bagration and spin out truce talks"
+     ],
+     "chose": "Left 6,000-7,000 men under Bagration and sent an envoy to sign a truce he did not mean to keep, delaying his answer over twenty hours.",
+     "result": "Army escaped; Bagration lost about half his corps and broke out.",
+     "grade": "B",
+     "source": "https://ru.wikisource.org/wiki/%D0%A0%D0%91%D0%A1/%D0%92%D0%A2/%D0%93%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%89%D0%B5%D0%B2-%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2-%D0%A1%D0%BC%D0%BE%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9,_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%98%D0%BB%D0%BB%D0%B0%D1%80%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+     "battle": "Austerlitz, council and the Pratzen",
+     "time": "2 Dec 1805 (NS), 01:00 to 11:00",
+     "situationAsHeKnewIt": "The Tsar has adopted Weyrother's plan; the French position is not really known; the Pratzen heights cover the rear of three columns.",
+     "whatWasTrueButUnknown": "Napoleon was massed opposite the centre, ready to storm the heights.",
+     "options": [
+      "refuse the command",
+      "obey at once",
+      "obey but delay leaving the heights"
+     ],
+     "chose": "Dozed through the reading and did not fight the plan openly; held the fourth column back until the Tsar ordered it off; when surprised, tried to retake the height and sent for cavalry.",
+     "result": "Centre broken by about 11:00; he was wounded; Russian loss about 21,000.",
+     "grade": "B",
+     "source": "https://ru.wikisource.org/wiki/%D0%A0%D0%91%D0%A1/%D0%92%D0%A2/%D0%93%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%89%D0%B5%D0%B2-%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2-%D0%A1%D0%BC%D0%BE%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9,_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%98%D0%BB%D0%BB%D0%B0%D1%80%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%D0%B8%D1%87 ; https://www.gutenberg.org/ebooks/66641 ; https://www.vestnik.mgimo.ru/jour/article/download/1787/1372"
+    },
+    {
+     "battle": "Ruse (Rushchuk)",
+     "time": "4 July 1811 (22 June OS)",
+     "situationAsHeKnewIt": "Spies give him the vizier's plan; about 15,000 men with him against about 60,000 (the biographer's figure; what he believed that day is not stated) with 78 guns; open plain on his left, gardens and the Danube behind.",
+     "whatWasTrueButUnknown": "He could not know where the main cavalry blow would fall.",
+     "options": [
+      "hold the fortress",
+      "meet the vizier outside it",
+      "withdraw over the Danube"
+     ],
+     "chose": "Met him outside: five squares in front, four behind in the gaps, cavalry third, six battalions left in Ruse; fed rear squares to each threatened flank.",
+     "result": "Attack broken; about 500 Russian and by prisoners' account at least 4,000 Turkish casualties.",
+     "grade": "B",
+     "source": "https://ru.wikisource.org/wiki/%D0%A0%D0%91%D0%A1/%D0%92%D0%A2/%D0%93%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%89%D0%B5%D0%B2-%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2-%D0%A1%D0%BC%D0%BE%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9,_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%98%D0%BB%D0%BB%D0%B0%D1%80%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+     "battle": "After Ruse: pursue or abandon?",
+     "time": "4-9 July 1811 (22-27 June OS)",
+     "situationAsHeKnewIt": "Generals want pursuit; the vizier is in a fortified camp; Shumla lies beyond; holding Ruse would need 18 battalions and leave 11 for Wallachia.",
+     "whatWasTrueButUnknown": "The vizier would in fact take the bait, but only two months later.",
+     "options": [
+      "pursue to Shumla",
+      "garrison Ruse",
+      "blow it up and recross"
+     ],
+     "chose": "Took out people and stores, damaged the citadel, recrossed on 27 June.",
+     "result": "The vizier crossed after him at the end of August and put himself in the trap; the Tsar was puzzled meanwhile.",
+     "grade": "B",
+     "source": "https://ru.wikisource.org/wiki/%D0%A0%D0%91%D0%A1/%D0%92%D0%A2/%D0%93%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%89%D0%B5%D0%B2-%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2-%D0%A1%D0%BC%D0%BE%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9,_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%98%D0%BB%D0%BB%D0%B0%D1%80%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+     "battle": "Slobozia: response to the crossing",
+     "time": "9-13 Sept 1811 (28 Aug-1 Sept OS)",
+     "situationAsHeKnewIt": "A feint has been thrown back, but the real crossing is dug in under heavy batteries on the far bank; Bulatov's 12 battalions have failed.",
+     "whatWasTrueButUnknown": "How many more would cross, and whether St Petersburg would approve moving two divisions.",
+     "options": [
+      "storm again under the guns",
+      "fall back on Bucharest",
+      "contain and call up the 9th and 15th Divisions without leave"
+     ],
+     "chose": "Pulled Bulatov back, ringed the camp with redoubts and ordered the divisions up on his own responsibility.",
+     "result": "Turkish cavalry starved of fodder; the front stabilised.",
+     "grade": "B",
+     "source": "https://ru.wikisource.org/wiki/%D0%A0%D0%91%D0%A1/%D0%92%D0%A2/%D0%93%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%89%D0%B5%D0%B2-%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2-%D0%A1%D0%BC%D0%BE%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9,_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%98%D0%BB%D0%BB%D0%B0%D1%80%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+     "battle": "Slobozia: Markov's crossing",
+     "time": "11-14 Oct 1811 (29 Sept-2 Oct OS)",
+     "situationAsHeKnewIt": "The vizier is passive; Turkish patrols do not reach 18 versts upstream; the camp on the south bank holds the stores; Turkish autumn desertion has begun.",
+     "whatWasTrueButUnknown": "The vizier would escape by boat the following night.",
+     "options": [
+      "assault the north-bank camp",
+      "starve it from the front only",
+      "send a secret corps across against the rear camp"
+     ],
+     "chose": "Sent Markov with 5,000 foot, 2,500 horse and 38 guns; told almost nobody, even hinting only vaguely to the war minister.",
+     "result": "Rear camp taken for about 50 men; some 35,000 Turks shut in and starved into handing over arms.",
+     "grade": "B",
+     "source": "https://ru.wikisource.org/wiki/%D0%A0%D0%91%D0%A1/%D0%92%D0%A2/%D0%93%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%89%D0%B5%D0%B2-%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2-%D0%A1%D0%BC%D0%BE%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9,_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%98%D0%BB%D0%BB%D0%B0%D1%80%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+     "battle": "Borodino, the order of battle",
+     "time": "5-6 Sept 1812 (24-25 Aug OS)",
+     "situationAsHeKnewIt": "Napoleon is near, in greater strength; the right is strong, the left weak; enemy movements are seen opposite his left; the old Smolensk road could turn him. After Shevardino the threat to centre and left is plain, and Bennigsen says so.",
+     "whatWasTrueButUnknown": "How much of the French army would be thrown at the left and centre, and that nothing serious would come against the right.",
+     "options": [
+      "shift the two right-hand corps left, as Bennigsen urged",
+      "leave the line and plug the old road",
+      "retreat again"
+     ],
+     "chose": "Kept II and IV Corps on the right, sent III Corps and militia to the old road, refused the left.",
+     "result": "Held, but the left was fed piecemeal and under fire.",
+     "grade": "A",
+     "source": "https://ru.wikisource.org/wiki/%D0%92%D0%AD/%D0%92%D0%A2/%D0%91%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%BE ; https://ru.wikisource.org/wiki/%D0%94%D0%BE%D0%BD%D0%B5%D1%81%D0%B5%D0%BD%D0%B8%D0%B5_%D0%9C._%D0%98._%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2%D0%B0_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D1%83_I_%D0%BE_%D1%81%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B8_%D0%BF%D1%80%D0%B8_%D0%91%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B5_(%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2) ; https://ru.wikisource.org/wiki/%D0%97%D0%B0%D0%BF%D0%B8%D1%81%D0%BA%D0%B8_%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D0%BB%D0%B0_%D0%95%D1%80%D0%BC%D0%BE%D0%BB%D0%BE%D0%B2%D0%B0,_%D0%BD%D0%B0%D1%87%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%D0%B0_%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D0%BE%D0%B3%D0%BE_%D1%88%D1%82%D0%B0%D0%B1%D0%B0_1-%D0%B9_%D0%97%D0%B0%D0%BF%D0%B0%D0%B4%D0%BD%D0%BE%D0%B9_%D0%B0%D1%80%D0%BC%D0%B8%D0%B8,_%D0%B2_%D0%9E%D1%82%D0%B5%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%83%D1%8E_%D0%B2%D0%BE%D0%B9%D0%BD%D1%83_1812_%D0%B3%D0%BE%D0%B4%D0%B0_(%D0%95%D1%80%D0%BC%D0%BE%D0%BB%D0%BE%D0%B2)"
+    },
+    {
+     "battle": "Borodino, the day",
+     "time": "7 Sept 1812 (26 Aug OS)",
+     "situationAsHeKnewIt": "From Gorki he sees little; reports say attacks on the left are repulsed; Toll brings an idea for a cavalry raid; then Bagration is down and the left is short of men.",
+     "whatWasTrueButUnknown": "Murat was not captured as rumoured; Napoleon would not use his Guard.",
+     "options": [
+      "husband the Guard until evening as Barclay wished",
+      "commit part now",
+      "counter-attack in force"
+     ],
+     "chose": "Sent Uvarov and Platov round the French left; released Guard regiments before noon; moved II then IV Corps across; put Dokhturov over the left.",
+     "result": "The line bent and held; French attack on the centre paused about two hours. A considerable part of the gun reserve was never used.",
+     "grade": "A",
+     "source": "https://ClausewitzStudies.org/readings/1812/Clausewitz-CampaignOf1812inRussia-EllesmereTranslation.pdf ; https://archive.org/details/memoiresdugenera01leve ; https://ru.wikisource.org/wiki/%D0%94%D0%BE%D0%BD%D0%B5%D1%81%D0%B5%D0%BD%D0%B8%D0%B5_%D0%9C._%D0%98._%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2%D0%B0_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D1%83_I_%D0%BE_%D1%81%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B8_%D0%BF%D1%80%D0%B8_%D0%91%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B5_(%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2) ; https://ru.wikisource.org/wiki/%D0%92%D0%AD/%D0%92%D0%A2/%D0%91%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%BE"
+    },
+    {
+     "battle": "Borodino, the night",
+     "time": "7-8 Sept 1812 (26-27 Aug OS)",
+     "situationAsHeKnewIt": "First reports allow another fight; then he learns that II Corps has been driven back and the left is open; units are shattered.",
+     "whatWasTrueButUnknown": "French losses were also crippling; Napoleon still had his Guard.",
+     "options": [
+      "renew battle",
+      "stand and await attack",
+      "retire on Mozhaisk"
+     ],
+     "chose": "Announced a renewal, checked, cancelled it, sent guns and wounded off, retreated before morning.",
+     "result": "Army saved in order; Moscow uncovered.",
+     "grade": "A",
+     "source": "https://ru.wikisource.org/wiki/%D0%97%D0%B0%D0%BF%D0%B8%D1%81%D0%BA%D0%B8_%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D0%BB%D0%B0_%D0%95%D1%80%D0%BC%D0%BE%D0%BB%D0%BE%D0%B2%D0%B0,_%D0%BD%D0%B0%D1%87%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%D0%B0_%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D0%BE%D0%B3%D0%BE_%D1%88%D1%82%D0%B0%D0%B1%D0%B0_1-%D0%B9_%D0%97%D0%B0%D0%BF%D0%B0%D0%B4%D0%BD%D0%BE%D0%B9_%D0%B0%D1%80%D0%BC%D0%B8%D0%B8,_%D0%B2_%D0%9E%D1%82%D0%B5%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%83%D1%8E_%D0%B2%D0%BE%D0%B9%D0%BD%D1%83_1812_%D0%B3%D0%BE%D0%B4%D0%B0_(%D0%95%D1%80%D0%BC%D0%BE%D0%BB%D0%BE%D0%B2) ; https://ru.wikisource.org/wiki/%D0%A0%D0%91%D0%A1/%D0%92%D0%A2/%D0%93%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%89%D0%B5%D0%B2-%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2-%D0%A1%D0%BC%D0%BE%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9,_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%98%D0%BB%D0%BB%D0%B0%D1%80%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%D0%B8%D1%87 ; https://archive.org/details/memoiresdugenera01leve"
+    },
+    {
+     "battle": "Fili",
+     "time": "13 Sept 1812 (1 Sept OS)",
+     "situationAsHeKnewIt": "Bennigsen's position has ravines within and the river and city behind; no reinforcements have come; two columns are turning him.",
+     "whatWasTrueButUnknown": "Napoleon would stay five weeks. The burning was not wholly unforeseeable: Rostopchin predicted it to Yermolov that day.",
+     "options": [
+      "fight on the position",
+      "attack the French on the march",
+      "give up Moscow"
+     ],
+     "chose": "Gave up Moscow, later turning from the Ryazan to the Kaluga road behind a deceiving rearguard.",
+     "result": "The army recovered at Tarutino astride the rich south and near the French supply line.",
+     "grade": "A",
+     "source": "https://ru.wikisource.org/wiki/%D0%98%D0%B7_%D0%B6%D1%83%D1%80%D0%BD%D0%B0%D0%BB%D0%B0_%D0%B2%D0%BE%D0%B5%D0%BD%D0%BD%D1%8B%D1%85_%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D0%B9_%D0%BE_%D0%B2%D0%BE%D0%B5%D0%BD%D0%BD%D0%BE%D0%BC_%D1%81%D0%BE%D0%B2%D0%B5%D1%82%D0%B5_%D0%B2_%D0%A4%D0%B8%D0%BB%D1%8F%D1%85_1_%D1%81%D0%B5%D0%BD%D1%82%D1%8F%D0%B1%D1%80%D1%8F_1812_%D0%B3._(%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2) ; https://ru.wikisource.org/wiki/%D0%A0%D0%B0%D0%BF%D0%BE%D1%80%D1%82_%D0%9C._%D0%98._%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2%D0%B0_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D1%83_I_%D0%BE_%D0%BF%D1%80%D0%B8%D1%87%D0%B8%D0%BD%D0%B0%D1%85_%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F_%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D1%8B_1812_%D0%B3._%D1%81%D0%B5%D0%BD%D1%82%D1%8F%D0%B1%D1%80%D1%8F_4_(%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2) ; https://ru.wikisource.org/wiki/%D0%98%D0%B7_%D0%B6%D1%83%D1%80%D0%BD%D0%B0%D0%BB%D0%B0_%D0%B2%D0%BE%D0%B5%D0%BD%D0%BD%D1%8B%D1%85_%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D0%B9_%D1%81_4_%D0%BF%D0%BE_8_%D1%81%D0%B5%D0%BD%D1%82%D1%8F%D0%B1%D1%80%D1%8F_1812_%D0%B3._(%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2) ; https://ru.wikisource.org/wiki/%D0%97%D0%B0%D0%BF%D0%B8%D1%81%D0%BA%D0%B8_%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D0%BB%D0%B0_%D0%95%D1%80%D0%BC%D0%BE%D0%BB%D0%BE%D0%B2%D0%B0,_%D0%BD%D0%B0%D1%87%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%D0%B0_%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D0%BE%D0%B3%D0%BE_%D1%88%D1%82%D0%B0%D0%B1%D0%B0_1-%D0%B9_%D0%97%D0%B0%D0%BF%D0%B0%D0%B4%D0%BD%D0%BE%D0%B9_%D0%B0%D1%80%D0%BC%D0%B8%D0%B8,_%D0%B2_%D0%9E%D1%82%D0%B5%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%83%D1%8E_%D0%B2%D0%BE%D0%B9%D0%BD%D1%83_1812_%D0%B3%D0%BE%D0%B4%D0%B0_(%D0%95%D1%80%D0%BC%D0%BE%D0%BB%D0%BE%D0%B2)"
+    },
+    {
+     "battle": "Tarutino",
+     "time": "18 Oct 1812 (6 Oct OS)",
+     "situationAsHeKnewIt": "Murat is exposed and his left wood unwatched; Bennigsen leads the turning columns; only Osterman's column can be seen; couriers cannot find Bennigsen.",
+     "whatWasTrueButUnknown": "Orlov-Denisov had already routed the French left.",
+     "options": [
+      "advance with everything",
+      "let the wing win and keep the centre ready",
+      "cancel"
+     ],
+     "chose": "Held the centre, refused Miloradovich and Yermolov, pursued with cavalry only.",
+     "result": "38 guns taken (28 by Loewenstern); Murat escaped through Spas-Kuplya.",
+     "grade": "A",
+     "source": "https://archive.org/details/memoiresdugenera01leve ; https://archive.org/details/narrativeevents00wilsgoog ; https://ru.wikisource.org/wiki/%D0%9F%D0%B8%D1%81%D1%8C%D0%BC%D0%BE_%D0%95._%D0%98._%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BE_%D0%BF%D0%BE%D0%B1%D0%B5%D0%B4%D0%B5_%D0%BD%D0%B0%D0%B4_%D1%84%D1%80%D0%B0%D0%BD%D1%86%D1%83%D0%B7%D1%81%D0%BA%D0%B8%D0%BC_%D0%BA%D0%BE%D1%80%D0%BF%D1%83%D1%81%D0%BE%D0%BC_%D0%9C%D1%8E%D1%80%D0%B0%D1%82%D0%B0_%D0%BF%D1%80%D0%B8_%D0%A2%D0%B0%D1%80%D1%83%D1%82%D0%B8%D0%BD%D0%B5_(%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2)"
+    },
+    {
+     "battle": "Maloyaroslavets",
+     "time": "24-26 Oct 1812 (12-14 Oct OS)",
+     "situationAsHeKnewIt": "The town has changed hands all day; Napoleon's army is on the far bank; officers disagree whether he will attack or retire; a column is reported towards Medyn.",
+     "whatWasTrueButUnknown": "Napoleon was still undecided on the night of the 24th; he began his retreat only on the 26th.",
+     "options": [
+      "attack",
+      "stand on the heights",
+      "fall back to cover Kaluga and Medyn"
+     ],
+     "chose": "Ordered a battle at 23:00 on the 24th, then fell back. Time disputed: 02:00 decision and dawn march on the 25th (Wilson), or after news from Medyn on the 25th, with the army a march back by early on the 26th (Yermolov, RBS, Loewenstern).",
+     "result": "Both armies retired from each other; the south was closed to Napoleon, contact was lost for days.",
+     "grade": "A",
+     "source": "https://archive.org/details/narrativeevents00wilsgoog ; https://archive.org/details/memoiresdugenera01leve ; https://ru.wikisource.org/wiki/%D0%97%D0%B0%D0%BF%D0%B8%D1%81%D0%BA%D0%B8_%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D0%BB%D0%B0_%D0%95%D1%80%D0%BC%D0%BE%D0%BB%D0%BE%D0%B2%D0%B0,_%D0%BD%D0%B0%D1%87%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%D0%B0_%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D0%BE%D0%B3%D0%BE_%D1%88%D1%82%D0%B0%D0%B1%D0%B0_1-%D0%B9_%D0%97%D0%B0%D0%BF%D0%B0%D0%B4%D0%BD%D0%BE%D0%B9_%D0%B0%D1%80%D0%BC%D0%B8%D0%B8,_%D0%B2_%D0%9E%D1%82%D0%B5%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%83%D1%8E_%D0%B2%D0%BE%D0%B9%D0%BD%D1%83_1812_%D0%B3%D0%BE%D0%B4%D0%B0_(%D0%95%D1%80%D0%BC%D0%BE%D0%BB%D0%BE%D0%B2) ; https://ru.wikisource.org/wiki/%D0%A0%D0%B0%D0%BF%D0%BE%D1%80%D1%82_%D0%9C._%D0%98._%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2%D0%B0_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D1%83_I_%D0%BE%D0%B1_%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B8_%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D1%8B_%D1%84%D1%80%D0%B0%D0%BD%D1%86%D1%83%D0%B7%D1%81%D0%BA%D0%B8%D0%BC%D0%B8_%D0%B2%D0%BE%D0%B9%D1%81%D0%BA%D0%B0%D0%BC%D0%B8_%D0%B8_%D1%81%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B8_%D0%BF%D1%80%D0%B8_%D0%9C%D0%B0%D0%BB%D0%BE%D1%8F%D1%80%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D1%86%D0%B5_(%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2) ; https://www.gutenberg.org/ebooks/18113 ; https://ru.wikisource.org/wiki/%D0%A0%D0%91%D0%A1/%D0%92%D0%A2/%D0%93%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%89%D0%B5%D0%B2-%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2-%D0%A1%D0%BC%D0%BE%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9,_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%98%D0%BB%D0%BB%D0%B0%D1%80%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+     "battle": "Krasny",
+     "time": "17 Nov 1812 (5 Nov OS)",
+     "situationAsHeKnewIt": "He believes Napoleon has passed and only rear corps remain; the attack is launched; then the Emperor himself is identified opposite.",
+     "whatWasTrueButUnknown": "The Guard attack was a show of force by about 14,000 men (Clausewitz) or some 11,000 (Segur).",
+     "options": [
+      "carry on round the rear",
+      "halt",
+      "withdraw"
+     ],
+     "chose": "Halted Tormasov about three hours, then released him.",
+     "result": "Davout got by with heavy loss; thousands of prisoners and many guns, but no annihilation.",
+     "grade": "A",
+     "source": "https://ClausewitzStudies.org/readings/1812/Clausewitz-CampaignOf1812inRussia-EllesmereTranslation.pdf ; https://ru.wikisource.org/wiki/%D0%A0%D0%91%D0%A1/%D0%92%D0%A2/%D0%93%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%89%D0%B5%D0%B2-%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2-%D0%A1%D0%BC%D0%BE%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9,_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%98%D0%BB%D0%BB%D0%B0%D1%80%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%D0%B8%D1%87 ; https://archive.org/details/narrativeevents00wilsgoog ; https://www.gutenberg.org/ebooks/18113"
+    },
+    {
+     "battle": "Berezina, orders from afar",
+     "time": "22-25 Nov 1812 (10-13 Nov OS)",
+     "situationAsHeKnewIt": "Napoleon left Orsha for Kokhanovo; he may force Borisov or turn south by Igumen; his own army is days behind and has lost half its men.",
+     "whatWasTrueButUnknown": "Chichagov's vanguard had taken the Borisov bridgehead on 21 Nov; it lost the town on the 23rd but destroyed the bridge. The French would cross at Studyanka to the north.",
+     "options": [
+      "force-march the army",
+      "leave it to Chichagov, Wittgenstein and the vanguards",
+      "appoint one commander on the spot"
+     ],
+     "chose": "Followed on a southern parallel road; on the 10th suggested partisans watch the Igumen route; on the 13th told Chichagov to occupy the Zembin defile, while repeating that many reports pointed south.",
+     "result": "The southern warnings helped draw Chichagov the wrong way; by Chichagov's account the Zembin letter reached him only on 30 Nov. Napoleon escaped with a remnant.",
+     "grade": "A",
+     "source": "https://ru.wikisource.org/wiki/%D0%9E%D1%82%D0%BD%D0%BE%D1%88%D0%B5%D0%BD%D0%B8%D0%B5_%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2%D0%B0_%D0%A7%D0%B8%D1%87%D0%B0%D0%B3%D0%BE%D0%B2%D1%83_%E2%84%96_485_%D0%BE%D1%82_10_%D0%BD%D0%BE%D1%8F%D0%B1%D1%80%D1%8F_1812_%D0%B3%D0%BE%D0%B4%D0%B0_(%D0%97%D0%B0%D0%BF%D0%B8%D1%81%D0%BA%D0%B8_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D1%8F_%D0%9F%D0%B5%D1%82%D1%80%D0%BE%D0%B2%D0%B8%D1%87%D0%B0_%D0%95%D1%80%D0%BC%D0%BE%D0%BB%D0%BE%D0%B2%D0%B0,_1863)/%D0%94%D0%9E ; https://ru.wikisource.org/wiki/%D0%9E%D1%82%D0%BD%D0%BE%D1%88%D0%B5%D0%BD%D0%B8%D0%B5_%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2%D0%B0_%D0%A7%D0%B8%D1%87%D0%B0%D0%B3%D0%BE%D0%B2%D1%83_%E2%84%96_502_%D0%BE%D1%82_13_%D0%BD%D0%BE%D1%8F%D0%B1%D1%80%D1%8F_1812_%D0%B3%D0%BE%D0%B4%D0%B0_(%D0%97%D0%B0%D0%BF%D0%B8%D1%81%D0%BA%D0%B8_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D1%8F_%D0%9F%D0%B5%D1%82%D1%80%D0%BE%D0%B2%D0%B8%D1%87%D0%B0_%D0%95%D1%80%D0%BC%D0%BE%D0%BB%D0%BE%D0%B2%D0%B0,_1863)/%D0%94%D0%9E ; https://archive.org/details/mmoiresdelamira00bouzgoog ; https://archive.org/details/narrativeevents00wilsgoog ; https://ru.wikisource.org/wiki/%D0%A0%D0%91%D0%A1/%D0%92%D0%A2/%D0%93%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%89%D0%B5%D0%B2-%D0%9A%D1%83%D1%82%D1%83%D0%B7%D0%BE%D0%B2-%D0%A1%D0%BC%D0%BE%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9,_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%98%D0%BB%D0%BB%D0%B0%D1%80%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    }
+   ]
+  }
+ ]
+}

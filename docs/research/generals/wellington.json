@@ -1,0 +1,357 @@
+{
+ "generals": [
+  {
+   "name": "Arthur Wellesley, Duke of Wellington",
+   "traits": {
+    "aggression": 6,
+    "patience": 9,
+    "reserveShare": "15-30",
+    "risk": 5,
+    "delegation": 3,
+    "pursuit": 4,
+    "artilleryMassing": 2
+   },
+   "rules": [
+    {
+     "when": "He is not forced to fight and a victory would bring no lasting gain",
+     "does": "Declines battle and keeps his position or retires",
+     "because": "Risk outweighs gain: he prefers 'the sure game' (27 Oct 1810), since the enemy position is strong and turning it would open his own rear and the road to the sea. Counter-example: Assaye",
+     "grade": "A",
+     "source": "https://archive.org/details/SelectionsDukeOfWellington"
+    },
+    {
+     "when": "Retreat under the enemy's eyes looks more dangerous than attack",
+     "does": "Attacks at once, even outnumbered",
+     "because": "Enemy horse would follow him, his baggage is exposed and the enemy would withdraw in the night (Assaye, explained afterwards). Counter-example: Fuente Guinaldo 1811, outnumbered, stood a day and left by night",
+     "grade": "A",
+     "source": "https://archive.org/details/SelectionsDukeOfWellington"
+    },
+    {
+     "when": "He expects to be attacked",
+     "does": "Keeps the line behind the crest, lying down where the ground allows; shows mainly skirmishers, outposts and scattered batteries, some guns hidden until needed",
+     "because": "Men out of sight suffer less and the enemy misjudges his flank. Counter-example: no cover for the centre at Talavera",
+     "grade": "A",
+     "source": "https://archive.org/details/crokerpaperscorr03crokuoft"
+    },
+    {
+     "when": "An enemy column reaches the crest tired and disordered",
+     "does": "Meets it with fire and an immediate short charge",
+     "because": "Attack at the very moment the enemy is about to attack was his 'common practice'. Danger: chasing too far, as the Guards did at Talavera",
+     "grade": "A",
+     "source": "https://archive.org/details/crokerpaperscorr03crokuoft"
+    },
+    {
+     "when": "The enemy's skirmishers come on in strength",
+     "does": "Answers with a stronger screen of light companies, rifles and cacadores, 1,200-1,500 men per division",
+     "because": "The line must not be worn down before the columns arrive",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/56318"
+    },
+    {
+     "when": "The enemy shifts weight toward one flank",
+     "does": "Slides hidden brigades parallel to him behind the ridge",
+     "because": "His inner road is shorter and unseen (Vimeiro, Talavera)",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/53264"
+    },
+    {
+     "when": "The enemy army is strung out, divisions out of supporting distance and within reach",
+     "does": "Turns from defence to attack within the hour, with an outflanking division and a frontal blow",
+     "because": "The gap will soon close (Salamanca). Counter-example: did not attack the French flank march after Bucaco, fearing to have a detached corps cut off",
+     "grade": "A",
+     "source": "https://archive.org/details/SelectionsDukeOfWellington"
+    },
+    {
+     "when": "Two objects can no longer both be protected",
+     "does": "Openly abandons the less important one and shortens the line",
+     "because": "A stretched army can be beaten in parts (Fuentes de Onoro)",
+     "grade": "A",
+     "source": "https://archive.org/details/SelectionsDukeOfWellington"
+    },
+    {
+     "when": "An outpost or village in front is hard pressed",
+     "does": "Feeds it battalion by battalion and relieves tired units",
+     "because": "It breaks up the assault before the main line. Counter-example: La Haye Sainte ran out of cartridges",
+     "grade": "A",
+     "source": "https://archive.org/details/SelectionsDukeOfWellington"
+    },
+    {
+     "when": "He has superior numbers and the enemy has one good road home",
+     "does": "Attacks in several converging columns, one aimed at that road",
+     "because": "Losing the road costs the enemy guns and baggage (Vitoria). Weakness: columns arrive late",
+     "grade": "A",
+     "source": "https://archive.org/details/SelectionsDukeOfWellington"
+    },
+    {
+     "when": "An ally or unit is not trained to manoeuvre under fire",
+     "does": "Posts it behind walls or trees in a passive place, or beside steady troops",
+     "because": "If it tried to manoeuvre and fell into confusion 'all would have been lost' (Talavera)",
+     "grade": "A",
+     "source": "https://archive.org/details/SelectionsDukeOfWellington"
+    },
+    {
+     "when": "The plan depends on an ally's help",
+     "does": "Asks for a firm minimum promise before accepting battle",
+     "because": "Alone he would be too weak: one Prussian corps was his condition on 17 June 1815",
+     "grade": "A",
+     "source": "https://archive.org/details/passagesfrommyli00mfuoft"
+    },
+    {
+     "when": "His road to the sea, to Portugal or to Brussels may be turned",
+     "does": "Detaches troops or gives ground to cover it",
+     "because": "His army lives on communications; on 18 June 1815 he wrote that the enemy might turn him by Hal. Kennedy and Ropes condemn that detachment",
+     "grade": "A",
+     "source": "https://archive.org/details/SelectionsDukeOfWellington"
+    },
+    {
+     "when": "Cavalry is to charge",
+     "does": "Wants at least half kept back, lines 400-500 yards apart against horse and 200 against foot or guns, second line at a walk",
+     "because": "His cavalry galloped at everything and kept no reserve",
+     "grade": "A",
+     "source": "https://archive.org/details/SelectionsDukeOfWellington"
+    },
+    {
+     "when": "A hole opens in his line",
+     "does": "Sends the nearest uncommitted troops in a measured quantity, and goes there himself",
+     "because": "Keeps something in hand for the next blow (Waterloo, Talavera)",
+     "grade": "A",
+     "source": "https://archive.org/details/cu31924024320065"
+    },
+    {
+     "when": "The enemy can turn his position with his whole army",
+     "does": "Leaves by night, toward his base, if the turning road has not been closed in time",
+     "because": "Otherwise he may be cut off or forced to fight on worse ground (Bucaco; his attempt to close the road with Trant's militia failed)",
+     "grade": "A",
+     "source": "https://archive.org/details/SelectionsDukeOfWellington"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Assaye",
+     "time": "23 September 1803, about midday",
+     "situationAsHeKnewIt": "He expected the enemy 12-14 miles off and finds the whole army about 6 miles away behind the Kaitna, with three or four times his infantry, very many guns and masses of horse. He had been told the infantry was about to leave, but on arriving sees that this is false. Stevenson's corps is to join the attack on the 24th. His baggage is lightly guarded at Naulniah. He expects the enemy to slip away in the night if he waits.",
+     "whatWasTrueButUnknown": "The enemy did not know where his baggage was. The enemy would change front to meet him, and the piquets would go too close to Assaye.",
+     "options": [
+      "Retire to camp and attack with Stevenson next morning",
+      "Attack the cavalry wing in front of him",
+      "March round and attack the infantry on the enemy left today"
+     ],
+     "chose": "Attack the infantry on the left at once, crossing at Peepulgaon",
+     "result": "Victory; the heaviest losses came where the piquets and 74th went too close to Assaye village; about 90 guns left on the field; no pursuit",
+     "grade": "A",
+     "source": "https://archive.org/details/SelectionsDukeOfWellington"
+    },
+    {
+     "battle": "Assaye",
+     "time": "23 September 1803, before the crossing",
+     "situationAsHeKnewIt": "The Kaitna has steep banks. He sees two villages facing each other across the river beyond the enemy's left. (That no ford was known to him comes from his talk of 1834 and 1839; his 1803 memorandum simply names crossings at Peepulgaon and Warroor.)",
+     "whatWasTrueButUnknown": "There was a ford, and the enemy had left it unguarded.",
+     "options": [
+      "Search lower down the river",
+      "Cut a road down the bank, using up the daylight",
+      "Assume a ford lies between the villages and march there"
+     ],
+     "chose": "March to the villages",
+     "result": "Ford found unguarded; infantry crossed and formed between the two streams. The story of the guess is his own later account",
+     "grade": "A",
+     "source": "https://archive.org/details/notesofconversat00stanuoft"
+    },
+    {
+     "battle": "Vimeiro",
+     "time": "21 August 1808, about 9 a.m.",
+     "situationAsHeKnewIt": "Most of his brigades are on the western mountain, expecting attack from the south. Dust and columns pass beyond that side and move toward his thinly held left on the Lourinha road. The enemy is stronger in cavalry.",
+     "whatWasTrueButUnknown": "Junot was splitting his army into separated attacks and sending a second brigade after the first.",
+     "options": [
+      "Hold all brigades where they are",
+      "Attack downhill from the right",
+      "Move most of the right wing behind the village to the left"
+     ],
+     "chose": "Move four brigades in succession behind Vimeiro; keep Hill as reserve",
+     "result": "Both attacks repulsed; 13 guns taken; under half his army engaged by his account",
+     "grade": "A",
+     "source": "https://archive.org/details/SelectionsDukeOfWellington"
+    },
+    {
+     "battle": "Vimeiro",
+     "time": "21 August 1808, after the repulse",
+     "situationAsHeKnewIt": "Both French attacks are beaten and in disorder. Hill and the advanced guard are fresh. He believes the road by Torres Vedras is open. General Burrard, his senior, is now on the field.",
+     "whatWasTrueButUnknown": "The French army was badly shaken; Burrard would keep refusing.",
+     "options": [
+      "Stand and wait for Moore",
+      "Pursue only with the small cavalry",
+      "March Hill and the advanced guard to Torres Vedras while the left pursues"
+     ],
+     "chose": "Urged the march on Torres Vedras",
+     "result": "Burrard refused; the French regained Torres Vedras",
+     "grade": "A",
+     "source": "https://archive.org/details/SelectionsDukeOfWellington"
+    },
+    {
+     "battle": "Talavera",
+     "time": "28 July 1809, late morning",
+     "situationAsHeKnewIt": "The steep northern hill has been attacked in the night and at dawn. French columns now extend into the valley north of it. The Spaniards on his right are hardly threatened. His own infantry reserve is small.",
+     "whatWasTrueButUnknown": "The French commanders were divided over attacking again; Soult was coming on his rear, later than they hoped.",
+     "options": [
+      "Withdraw across the Tagus",
+      "Thicken the hill with infantry from the centre",
+      "Put cavalry in the valley and ask Cuesta for troops"
+     ],
+     "chose": "Two cavalry brigades and guns to cover the valley; borrowed Bassecourt's division and Spanish guns and horse",
+     "result": "The valley attack was checked, though the 23rd Light Dragoons suffered heavily",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/54279"
+    },
+    {
+     "battle": "Talavera",
+     "time": "28 July 1809, afternoon crisis",
+     "situationAsHeKnewIt": "Sherbrooke's men have repulsed the attack but the Guards and Germans have chased too far and are coming back broken. Mackenzie's brigade, Cotton's horse and the 48th on the hill are near.",
+     "whatWasTrueButUnknown": "The King still held about 5,000 men in reserve and would recall them.",
+     "options": [
+      "Send the cavalry alone",
+      "Fall back to the hill",
+      "Move second-line infantry into the gap so the broken units can rally behind it"
+     ],
+     "chose": "Mackenzie's men stood in the gap, Cotton covered the flank, and he brought the 48th down from the hill",
+     "result": "Line restored; he wrote that the 48th saved the battle; the French left that night",
+     "grade": "A",
+     "source": "https://archive.org/details/SelectionsDukeOfWellington"
+    },
+    {
+     "battle": "Bucaco",
+     "time": "26-27 September 1810",
+     "situationAsHeKnewIt": "Massena's army is collected below. The ridge is about nine miles long, with a lateral way along it. The Portuguese have never fought in line under him. Prepared lines lie behind him near Lisbon.",
+     "whatWasTrueButUnknown": "Massena thought the British right ended where the centre was, and had not seen the hidden troops.",
+     "options": [
+      "Retire at once to the lines",
+      "Fight on the ridge in concealed detachments",
+      "Attack the French corps as they arrive"
+     ],
+     "chose": "Fight on the ridge, reserves near the weaker left, Hill brought across the Mondego to the right",
+     "result": "Two separate French attacks thrown back; the Portuguese gained confidence",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/55231"
+    },
+    {
+     "battle": "Bucaco",
+     "time": "28 September 1810, dusk",
+     "situationAsHeKnewIt": "Watchers report columns and baggage leaving the enemy rear toward the north-west, while the front entrenches. The pass leads round his left to the Coimbra road. Trant's militia was ordered to Sardao.",
+     "whatWasTrueButUnknown": "Trant had been sent round by Oporto and would reach Sardao only that night, after the French held the ground.",
+     "options": [
+      "Attack the corps left in front",
+      "Send a large corps to block the pass",
+      "Withdraw the whole army through Coimbra"
+     ],
+     "chose": "Night withdrawal toward Coimbra and the lines",
+     "result": "Army safe and the retreat to Torres Vedras in order, but Coimbra and the position were lost; he wrote that he feared failing in the object for which he had held the ridge",
+     "grade": "A",
+     "source": "https://archive.org/details/SelectionsDukeOfWellington"
+    },
+    {
+     "battle": "Fuentes de Onoro",
+     "time": "5 May 1811, morning",
+     "situationAsHeKnewIt": "The 7th Division is isolated at Pozo Velho and turned by stronger cavalry. He is guarding both the blockade of Almeida and the Sabugal road home. His own horses are weak.",
+     "whatWasTrueButUnknown": "French infantry would not follow their cavalry closely, and Massena was running short of ammunition.",
+     "options": [
+      "Reinforce the far right and hold both objects",
+      "Retreat over the Coa",
+      "Give up the Sabugal road and swing the right back to a shorter line"
+     ],
+     "chose": "Swing back at right angles; Craufurd covers the withdrawal; Light Division then in reserve",
+     "result": "Orderly retirement; the village held; the French withdrew. He later judged that Napoleon would have beaten him",
+     "grade": "A",
+     "source": "https://archive.org/details/SelectionsDukeOfWellington"
+    },
+    {
+     "battle": "Salamanca",
+     "time": "21-22 July 1812, night to noon",
+     "situationAsHeKnewIt": "Marmont keeps turning his right toward Ciudad Rodrigo. Cavalry reinforcements will reach the French on the 22nd or 23rd. He is certain King Joseph's army will also join Marmont, date unknown. He has no superiority in numbers and about half the enemy's guns, by his own estimate. The enemy has taken the Greater Arapile.",
+     "whatWasTrueButUnknown": "The guns were 54 to 78, not one to two. Marmont would read troop shifts behind the ridge as the start of a retreat and overextend to hurry it.",
+     "options": [
+      "Attack at noon on the French right",
+      "Retreat at once",
+      "Wait under cover today, bring the 3rd Division across behind the right, prepare retreat orders"
+     ],
+     "chose": "Wait; call off a noon attack after Beresford's advice; place Pakenham hidden at Aldea Tejada; draft the retreat",
+     "result": "He was free either to attack or leave",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/62291"
+    },
+    {
+     "battle": "Salamanca",
+     "time": "22 July 1812, about 3.30 p.m.",
+     "situationAsHeKnewIt": "From the height he sees Maucune halted opposite, Thomieres still marching west with a growing gap, and two French divisions far away to the other side. Pakenham is hidden beyond the head of their march.",
+     "whatWasTrueButUnknown": "Marmont was wounded about this time (about 3 p.m. by his own account, nearer 4 by Oman); Bonnet would soon fall too.",
+     "options": [
+      "Stay on the defensive",
+      "Shadow the march and retreat tonight",
+      "Attack: Pakenham on the head, two divisions in front, two in support"
+     ],
+     "chose": "Attack, giving Pakenham his order in person",
+     "result": "French left destroyed in succession; the pursuit missed them because Alba castle had been abandoned by its Spanish garrison",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/62291"
+    },
+    {
+     "battle": "Vitoria",
+     "time": "20 June 1813",
+     "situationAsHeKnewIt": "He has reconnoitred the French in the Zadorra valley facing west, with weak guard toward Bilbao. His columns were stretched by bad roads and halted to close up.",
+     "whatWasTrueButUnknown": "No river bridge had been destroyed; the French command had been idle while Jourdan was ill.",
+     "options": [
+      "Wait for more troops",
+      "One heavy frontal attack across the bridges",
+      "Four columns: Hill on the southern heights, two in the centre, Graham on the Bayonne road"
+     ],
+     "chose": "Four converging columns on the 21st, Hill first",
+     "result": "151 guns and the baggage taken and the main road cut, but most of the French army escaped; Dalhousie late and Graham cautious",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/73069"
+    },
+    {
+     "battle": "Quatre Bras to Waterloo",
+     "time": "17 June 1815, about 9 a.m.",
+     "situationAsHeKnewIt": "The Prussians were beaten on the 16th and have gone to Wavre. Bulow's corps did not fight. The French are quiet in front. His troops have marched hard and not eaten.",
+     "whatWasTrueButUnknown": "Napoleon would send Grouchy after the Prussians late and with poor information.",
+     "options": [
+      "Stand at Quatre Bras alone",
+      "Retreat behind Brussels or to Antwerp",
+      "Retire to Mont-Saint-Jean if the Prussians promise help"
+     ],
+     "chose": "Retire in step with Wavre and accept battle if at least one Prussian corps comes",
+     "result": "Orderly retreat covered by cavalry; promise given",
+     "grade": "A",
+     "source": "https://archive.org/details/passagesfrommyli00mfuoft"
+    },
+    {
+     "battle": "Waterloo",
+     "time": "18 June 1815, before the battle",
+     "situationAsHeKnewIt": "The Prussians have promised to come. Roads are soaked. He thinks the French may turn him by Hal and fears for Brussels, Ghent and the sea. Troops under Prince Frederick and Colville, about 17,000, are out that way.",
+     "whatWasTrueButUnknown": "Napoleon had sent no serious force toward Hal.",
+     "options": [
+      "Call all of them in",
+      "Call in Colville's two brigades only",
+      "Leave them covering the right"
+     ],
+     "chose": "Left them there",
+     "result": "The flank was never attacked; he fought short of reserves. Kennedy and Ropes condemn it",
+     "grade": "A",
+     "source": "https://archive.org/details/cu31924024320065"
+    },
+    {
+     "battle": "Waterloo",
+     "time": "18 June 1815, after the loss of La Haye Sainte",
+     "situationAsHeKnewIt": "Kennedy reports the line open between Halkett and Kempt, the centre behind the farm. Brunswickers are in reserve and there are few other fresh men.",
+     "whatWasTrueButUnknown": "Napoleon would not support the success with his Guard at that moment.",
+     "options": [
+      "Retreat",
+      "Strip the left wing entirely",
+      "Send the Brunswickers and other troops, gather German remnants and all guns found"
+     ],
+     "chose": "Sent and led the Brunswickers, ordered Kennedy to bring Germans and guns",
+     "result": "Gap held with great difficulty until the Prussians took effect and the last attack failed",
+     "grade": "A",
+     "source": "https://archive.org/details/cu31924024320065"
+    }
+   ]
+  }
+ ]
+}

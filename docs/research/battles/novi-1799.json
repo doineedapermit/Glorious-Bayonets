@@ -1,0 +1,2034 @@
+{
+ "battle": "Novi",
+ "date": "1799-08-15",
+ "start": "03:20",
+ "end": "21:00",
+ "weather": "Clear, very hot and dry; no water on the slopes; full moon (calculated: full at about 12:35 UT on 15 Aug), very low in the west at 03:20, about 19 degrees up at 22:00; Starkov says it shone clearly that night. No thermometer reading found.",
+ "sunrise": "05:01",
+ "sunset": "19:06",
+ "field": {
+  "widthM": 17000,
+  "depthM": 20000,
+  "northUp": true,
+  "features": [
+   {
+    "name": "Novi (walled town)",
+    "type": "village",
+    "xM": 8641,
+    "yM": 8446,
+    "wM": 900,
+    "hM": 700,
+    "heightM": 198,
+    "note": "xM,yM = centre of every feature; wM east-west, hM north-south; heightM = metres above sea level from modern elevation tiles, to be read +/-5 m. High stone wall with loopholes and towers, ring of suburbs and gardens (Milyutin III p.46-47, A). Light guns could not breach it. Vernon (p.130, B, from Saint-Cyr) gives the wall a ditch full of running water, and a French battalion posted in the deep irrigation ditches outside."
+   },
+   {
+    "name": "Novi-Pasturana ridge, western crest",
+    "type": "hill",
+    "xM": 6000,
+    "yM": 8200,
+    "wM": 4500,
+    "hM": 1000,
+    "heightM": 205,
+    "note": "Front of the French left. Foot of slope about 185 m, crest 205-225 m: 25-40 m rise over 400-600 m, 5-10 per cent. Terraced vines, stone walls, hedges, lone houses. Infantry only. Height is at the rectangle's centre, on the forward slope; the crown behind it (y 7500-7800) is 205-230 m."
+   },
+   {
+    "name": "Belvedere height",
+    "type": "hill",
+    "xM": 7850,
+    "yM": 8050,
+    "wM": 700,
+    "hM": 500,
+    "heightM": 225,
+    "note": "Map estimate. High ground just west/south-west of Novi, held by Quesnel; never taken frontally before 16:00."
+   },
+   {
+    "name": "Ridge east of Novi, first height",
+    "type": "hill",
+    "xM": 9450,
+    "yM": 7300,
+    "wM": 1400,
+    "hM": 500,
+    "heightM": 255,
+    "note": "Plain 200 m, crest 250 m; steepest step 25 m in 200 m. Watrin's afternoon position, stormed by Lusignan. Centre moved on check to the highest ground found in the tiles; still a map estimate."
+   },
+   {
+    "name": "Ridge east of Novi, second height",
+    "type": "hill",
+    "xM": 10000,
+    "yM": 6500,
+    "wM": 1400,
+    "hM": 600,
+    "heightM": 264,
+    "note": "Map estimate. Separated from the first by a plateau of 700-800 paces (Lusignan, Hueffer I p.352-353, A). Centre moved on check: the old point lay in low ground at 236 m."
+   },
+   {
+    "name": "Monte Rotondo",
+    "type": "hill",
+    "xM": 11796,
+    "yM": 3067,
+    "wM": 1500,
+    "hM": 1500,
+    "heightM": 320,
+    "note": "Dominates the right rear. Left empty by the French: the flaw of the position (Clausewitz p.431-447, A)."
+   },
+   {
+    "name": "Medesimo / Monte Mesma heights",
+    "type": "hill",
+    "xM": 8900,
+    "yM": 2200,
+    "wM": 3500,
+    "hM": 900,
+    "heightM": 354,
+    "note": "Map estimate. High cross-ridge before Gavi; rearguard position for the French right. Corrected on check: 354 m at this centre; Monte Mesma (9798, 2096) is marked 445 m in OpenStreetMap."
+   },
+   {
+    "name": "Plain of Pozzolo",
+    "type": "other",
+    "xM": 8000,
+    "yM": 11000,
+    "wM": 9000,
+    "hM": 4500,
+    "heightM": 170,
+    "note": "Open, almost flat, falling gently north. Maize, vines on trees along avenues, ditches, scattered farms. Dry and hard in August. Cavalry ground, but view broken by crops."
+   },
+   {
+    "name": "Pozzolo Formigaro",
+    "type": "village",
+    "xM": 8175,
+    "yM": 12002,
+    "wM": 700,
+    "hM": 700,
+    "heightM": 171,
+    "note": "Suvorov's headquarters. 3.6 km north of Novi."
+   },
+   {
+    "name": "Fresonara",
+    "type": "village",
+    "xM": 486,
+    "yM": 10885,
+    "wM": 500,
+    "hM": 400,
+    "heightM": 143,
+    "note": "Kray's camp, about 4.3 to 4.9 km from the French left. Position corrected from OpenStreetMap."
+   },
+   {
+    "name": "Basaluzzo",
+    "type": "village",
+    "xM": 1834,
+    "yM": 9091,
+    "wM": 500,
+    "hM": 400,
+    "heightM": 146,
+    "note": "Seckendorff's route round the French left."
+   },
+   {
+    "name": "Pasturana",
+    "type": "village",
+    "xM": 5475,
+    "yM": 7318,
+    "wM": 400,
+    "hM": 300,
+    "heightM": 212,
+    "note": "On a spur above the Riasco. One narrow street and a steep sunken road down to the ravine: where the French guns were lost. Position corrected from OpenStreetMap."
+   },
+   {
+    "name": "Pasturana defile (sunken road)",
+    "type": "bridge",
+    "xM": 5450,
+    "yM": 7000,
+    "wM": 80,
+    "hM": 400,
+    "heightM": 178,
+    "note": "Map estimate. Single crossing of the ravine for carriages. Blocks when one wagon overturns. Moved with the village to the ravine bottom; exact line of the 1799 road unknown."
+   },
+   {
+    "name": "Serravalle Scrivia with fort",
+    "type": "works",
+    "xM": 13915,
+    "yM": 4279,
+    "wM": 600,
+    "hM": 600,
+    "heightM": 227,
+    "note": "Austrian garrison of about 500 in the fort, blockaded by Dombrowski; fort commands the valley road."
+   },
+   {
+    "name": "Gavi with fort",
+    "type": "works",
+    "xM": 9969,
+    "yM": 400,
+    "wM": 800,
+    "hM": 500,
+    "heightM": 236,
+    "note": "French fortress covering the Bocchetta road; 8.2 km south of Novi."
+   },
+   {
+    "name": "Bettole di Novi",
+    "type": "village",
+    "xM": 12450,
+    "yM": 8600,
+    "wM": 400,
+    "hM": 300,
+    "heightM": 190,
+    "note": "Hamlet on the eastern plain, Watrin's forward brigade on 14 August. Grade C position: about 3.8 km from Novi here, while Gachot says 3 km. Modern motorway services called Bettole at (12540, 8035) and (12454, 8645) support the area."
+   },
+   {
+    "name": "Cassano Spinola",
+    "type": "village",
+    "xM": 14484,
+    "yM": 9024,
+    "wM": 400,
+    "hM": 300,
+    "heightM": 187,
+    "note": "Right bank of the Scrivia."
+   },
+   {
+    "name": "Tassarolo",
+    "type": "village",
+    "xM": 7242,
+    "yM": 4834,
+    "wM": 300,
+    "hM": 300,
+    "heightM": 219,
+    "note": "Retreat road of the French right."
+   },
+   {
+    "name": "Francavilla Bisio",
+    "type": "village",
+    "xM": 4052,
+    "yM": 5518,
+    "wM": 300,
+    "hM": 300,
+    "heightM": 163,
+    "note": "Next village on the left wing's retreat road. Position corrected from OpenStreetMap (the first version was 1.15 km off)."
+   },
+   {
+    "name": "Rivalta Scrivia",
+    "type": "village",
+    "xM": 10736,
+    "yM": 18250,
+    "wM": 500,
+    "hM": 400,
+    "heightM": null,
+    "note": "Camp of Derfelden and Melas, 10 km north of Novi: 2.5-3 hours' march."
+   },
+   {
+    "name": "Novi-Gavi road",
+    "type": "road",
+    "xM": 9200,
+    "yM": 4400,
+    "wM": 1500,
+    "hM": 8000,
+    "heightM": null,
+    "note": "Main carriage road to the Bocchetta. Oblique to the French front, so lost once the right was turned."
+   },
+   {
+    "name": "Novi-Serravalle-Arquata road",
+    "type": "road",
+    "xM": 11600,
+    "yM": 6200,
+    "wM": 5500,
+    "hM": 4500,
+    "heightM": null,
+    "note": "Runs along the foot of the ridge, open to attack from the plain."
+   },
+   {
+    "name": "Pozzolo-Novi road",
+    "type": "road",
+    "xM": 8400,
+    "yM": 10200,
+    "wM": 500,
+    "hM": 3600,
+    "heightM": null,
+    "note": "Axis of Bagration's and Derfelden's attacks."
+   },
+   {
+    "name": "Rivalta-Pozzolo road",
+    "type": "road",
+    "xM": 9450,
+    "yM": 15100,
+    "wM": 2600,
+    "hM": 6300,
+    "heightM": null,
+    "note": "Derfelden's march."
+   },
+   {
+    "name": "Riasco (Braghena) ravine, stretch 1",
+    "type": "ravine",
+    "xM": 4500,
+    "yM": 7188,
+    "wM": 1120,
+    "hM": 245,
+    "heightM": 157,
+    "courseM": [
+     [
+      4000,
+      7250
+     ],
+     [
+      5000,
+      7125
+     ]
+    ],
+    "note": "15-45 m below the crest to the north, behind and parallel to the French left and centre. Infantry cross slowly; guns only on roads. Course is the valley floor traced from elevation tiles, +/-100 m."
+   },
+   {
+    "name": "Riasco (Braghena) ravine, stretch 2",
+    "type": "ravine",
+    "xM": 5375,
+    "yM": 7000,
+    "wM": 870,
+    "hM": 370,
+    "heightM": 172,
+    "courseM": [
+     [
+      5000,
+      7125
+     ],
+     [
+      5750,
+      6875
+     ]
+    ],
+    "note": "15-45 m below the crest to the north, behind and parallel to the French left and centre. Infantry cross slowly; guns only on roads. Course is the valley floor traced from elevation tiles, +/-100 m."
+   },
+   {
+    "name": "Riasco (Braghena) ravine, stretch 3",
+    "type": "ravine",
+    "xM": 6125,
+    "yM": 7000,
+    "wM": 870,
+    "hM": 370,
+    "heightM": 184,
+    "courseM": [
+     [
+      5750,
+      6875
+     ],
+     [
+      6500,
+      7125
+     ]
+    ],
+    "note": "15-45 m below the crest to the north, behind and parallel to the French left and centre. Infantry cross slowly; guns only on roads. Course is the valley floor traced from elevation tiles, +/-100 m."
+   },
+   {
+    "name": "Riasco (Braghena) ravine, stretch 4",
+    "type": "ravine",
+    "xM": 7000,
+    "yM": 7162,
+    "wM": 1120,
+    "hM": 195,
+    "heightM": 194,
+    "courseM": [
+     [
+      6500,
+      7125
+     ],
+     [
+      7500,
+      7200
+     ]
+    ],
+    "note": "15-45 m below the crest to the north, behind and parallel to the French left and centre. Infantry cross slowly; guns only on roads. Course is the valley floor traced from elevation tiles, +/-100 m."
+   },
+   {
+    "name": "Riasco (Braghena) ravine, stretch 5",
+    "type": "ravine",
+    "xM": 7875,
+    "yM": 6975,
+    "wM": 870,
+    "hM": 570,
+    "heightM": 206,
+    "courseM": [
+     [
+      7500,
+      7200
+     ],
+     [
+      8250,
+      6750
+     ]
+    ],
+    "note": "15-45 m below the crest to the north, behind and parallel to the French left and centre. Infantry cross slowly; guns only on roads. Course is the valley floor traced from elevation tiles, +/-100 m."
+   },
+   {
+    "name": "Torrente Lemme, stretch 1",
+    "type": "stream",
+    "xM": 4992,
+    "yM": 3000,
+    "wM": 1445,
+    "hM": 2000,
+    "heightM": 170,
+    "courseM": [
+     [
+      5684,
+      2000
+     ],
+     [
+      4299,
+      4000
+     ]
+    ],
+    "note": "Western limit. Nearly dry in August 1799 (Gachot, B); gravel bed passable. Course read from modern OpenStreetMap; the bed of 1799 may have differed by hundreds of metres. courseM gives the end points of the centre line."
+   },
+   {
+    "name": "Torrente Lemme, stretch 2",
+    "type": "stream",
+    "xM": 3786,
+    "yM": 5000,
+    "wM": 1085,
+    "hM": 2000,
+    "heightM": 158,
+    "courseM": [
+     [
+      4299,
+      4000
+     ],
+     [
+      3274,
+      6000
+     ]
+    ],
+    "note": "Western limit. Nearly dry in August 1799 (Gachot, B); gravel bed passable. Course read from modern OpenStreetMap; the bed of 1799 may have differed by hundreds of metres. courseM gives the end points of the centre line."
+   },
+   {
+    "name": "Torrente Lemme, stretch 3",
+    "type": "stream",
+    "xM": 2544,
+    "yM": 7000,
+    "wM": 1519,
+    "hM": 2000,
+    "heightM": 142,
+    "courseM": [
+     [
+      3274,
+      6000
+     ],
+     [
+      1815,
+      8000
+     ]
+    ],
+    "note": "Western limit. Nearly dry in August 1799 (Gachot, B); gravel bed passable. Course read from modern OpenStreetMap; the bed of 1799 may have differed by hundreds of metres. courseM gives the end points of the centre line."
+   },
+   {
+    "name": "Torrente Lemme, stretch 4",
+    "type": "stream",
+    "xM": 908,
+    "yM": 8400,
+    "wM": 1875,
+    "hM": 800,
+    "heightM": 130,
+    "courseM": [
+     [
+      1815,
+      8000
+     ],
+     [
+      0,
+      8800
+     ]
+    ],
+    "note": "Western limit. Nearly dry in August 1799 (Gachot, B); gravel bed passable. Course read from modern OpenStreetMap; the bed of 1799 may have differed by hundreds of metres. courseM gives the end points of the centre line."
+   },
+   {
+    "name": "Scrivia river, stretch 1",
+    "type": "stream",
+    "xM": 15182,
+    "yM": 3000,
+    "wM": 2293,
+    "hM": 2000,
+    "heightM": 225,
+    "courseM": [
+     [
+      16128,
+      2000
+     ],
+     [
+      14235,
+      4000
+     ]
+    ],
+    "note": "Eastern limit. Braided gravel bed, fordable in August; Nobili marched up its right (east) bank. Course read from modern OpenStreetMap; the bed of 1799 may have differed by hundreds of metres. courseM gives the end points of the centre line."
+   },
+   {
+    "name": "Scrivia river, stretch 2",
+    "type": "stream",
+    "xM": 14178,
+    "yM": 5000,
+    "wM": 513,
+    "hM": 2000,
+    "heightM": 205,
+    "courseM": [
+     [
+      14235,
+      4000
+     ],
+     [
+      14122,
+      6000
+     ]
+    ],
+    "note": "Eastern limit. Braided gravel bed, fordable in August; Nobili marched up its right (east) bank. Course read from modern OpenStreetMap; the bed of 1799 may have differed by hundreds of metres. courseM gives the end points of the centre line."
+   },
+   {
+    "name": "Scrivia river, stretch 3",
+    "type": "stream",
+    "xM": 13782,
+    "yM": 7000,
+    "wM": 1081,
+    "hM": 2000,
+    "heightM": 188,
+    "courseM": [
+     [
+      14122,
+      6000
+     ],
+     [
+      13441,
+      8000
+     ]
+    ],
+    "note": "Eastern limit. Braided gravel bed, fordable in August; Nobili marched up its right (east) bank. Course read from modern OpenStreetMap; the bed of 1799 may have differed by hundreds of metres. courseM gives the end points of the centre line."
+   },
+   {
+    "name": "Scrivia river, stretch 4",
+    "type": "stream",
+    "xM": 13221,
+    "yM": 9000,
+    "wM": 840,
+    "hM": 2000,
+    "heightM": 172,
+    "courseM": [
+     [
+      13441,
+      8000
+     ],
+     [
+      13001,
+      10000
+     ]
+    ],
+    "note": "Eastern limit. Braided gravel bed, fordable in August; Nobili marched up its right (east) bank. Course read from modern OpenStreetMap; the bed of 1799 may have differed by hundreds of metres. courseM gives the end points of the centre line."
+   },
+   {
+    "name": "Scrivia river, stretch 5",
+    "type": "stream",
+    "xM": 13188,
+    "yM": 11500,
+    "wM": 773,
+    "hM": 3000,
+    "heightM": 164,
+    "courseM": [
+     [
+      13001,
+      10000
+     ],
+     [
+      13374,
+      13000
+     ]
+    ],
+    "note": "Eastern limit. Braided gravel bed, fordable in August; Nobili marched up its right (east) bank. Course read from modern OpenStreetMap; the bed of 1799 may have differed by hundreds of metres. courseM gives the end points of the centre line."
+   },
+   {
+    "name": "Scrivia river, stretch 6",
+    "type": "stream",
+    "xM": 13068,
+    "yM": 14500,
+    "wM": 1011,
+    "hM": 3000,
+    "heightM": 150,
+    "courseM": [
+     [
+      13374,
+      13000
+     ],
+     [
+      12763,
+      16000
+     ]
+    ],
+    "note": "Eastern limit. Braided gravel bed, fordable in August; Nobili marched up its right (east) bank. Course read from modern OpenStreetMap; the bed of 1799 may have differed by hundreds of metres. courseM gives the end points of the centre line."
+   },
+   {
+    "name": "Scrivia river, stretch 7",
+    "type": "stream",
+    "xM": 12864,
+    "yM": 17500,
+    "wM": 601,
+    "hM": 3000,
+    "heightM": 135,
+    "courseM": [
+     [
+      12763,
+      16000
+     ],
+     [
+      12964,
+      19000
+     ]
+    ],
+    "note": "Eastern limit. Braided gravel bed, fordable in August; Nobili marched up its right (east) bank. Course read from modern OpenStreetMap; the bed of 1799 may have differed by hundreds of metres. courseM gives the end points of the centre line."
+   }
+  ],
+  "offMap": "Torrente Orba: runs near or beyond the western edge (x about -450 at y 2000, +80 at y 6000, -1,460 at y 8000), so it is not drawn. The first version placed it wrongly at x 500."
+ },
+ "sides": [
+  {
+   "name": "Austro-Russian army",
+   "commander": "Field Marshal Alexander Suvorov (Austrians under Melas and Kray)",
+   "men": 51239,
+   "guns": null,
+   "losses": {
+    "killedWounded": [
+     6356,
+     7406
+    ],
+    "prisoners": [
+     1260,
+     1400
+    ],
+    "guns": [
+     0,
+     3
+    ]
+   },
+   "units": [
+    {
+     "id": "K1",
+     "name": "Sztaray Infantry (IR 33)",
+     "corps": "Kray / Bellegarde",
+     "kind": "line",
+     "battalionsOrSquadrons": 3,
+     "men": 2517,
+     "guns": null,
+     "quality": "Regular; from Bellegarde's corps, which had just marched from Acqui",
+     "xM": 2175,
+     "yM": 10571,
+     "facing": "SSE",
+     "arrives": "Position given is the evening line of 14 Aug between Fresonara and Pozzolo (plans of Jomini and Milyutin). Marches in the night, pickets engaged from about 03:20; at the foot of the slope (about y 9200-9500) and attacking at about 05:00",
+     "grade": "A strength (Milyutin III p.304-305, Austrian disposition 4 Aug; may run high); map estimate position; which division each regiment belonged to follows Duffy via Wikipedia, B",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "K2",
+     "name": "Gyulai Infantry",
+     "corps": "Kray / Bellegarde",
+     "kind": "line",
+     "battalionsOrSquadrons": 2,
+     "men": 1370,
+     "guns": null,
+     "quality": "Regular; from Bellegarde's corps, which had just marched from Acqui",
+     "xM": 2325,
+     "yM": 10712,
+     "facing": "SSE",
+     "arrives": "Position given is the evening line of 14 Aug between Fresonara and Pozzolo (plans of Jomini and Milyutin). Marches in the night, pickets engaged from about 03:20; at the foot of the slope (about y 9200-9500) and attacking at about 05:00",
+     "grade": "A strength (Milyutin III p.304-305, Austrian disposition 4 Aug; may run high); map estimate position; which division each regiment belonged to follows Duffy via Wikipedia, B",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "K3",
+     "name": "Huff Infantry",
+     "corps": "Kray / Bellegarde",
+     "kind": "line",
+     "battalionsOrSquadrons": 2,
+     "men": 1500,
+     "guns": null,
+     "quality": "Regular; from Bellegarde's corps, which had just marched from Acqui",
+     "xM": 2475,
+     "yM": 10854,
+     "facing": "SSE",
+     "arrives": "Position given is the evening line of 14 Aug between Fresonara and Pozzolo (plans of Jomini and Milyutin). Marches in the night, pickets engaged from about 03:20; at the foot of the slope (about y 9200-9500) and attacking at about 05:00",
+     "grade": "A strength (Milyutin III p.304-305, Austrian disposition 4 Aug; may run high); map estimate position; which division each regiment belonged to follows Duffy via Wikipedia, B",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "K4",
+     "name": "Kheul Infantry",
+     "corps": "Kray / Bellegarde",
+     "kind": "line",
+     "battalionsOrSquadrons": 2,
+     "men": 1690,
+     "guns": null,
+     "quality": "Regular; from the siege corps of Mantua",
+     "xM": 2625,
+     "yM": 10996,
+     "facing": "SSE",
+     "arrives": "Position given is the evening line of 14 Aug between Fresonara and Pozzolo (plans of Jomini and Milyutin). Marches in the night, pickets engaged from about 03:20; at the foot of the slope (about y 9200-9500) and attacking at about 05:00",
+     "grade": "A strength (Milyutin III p.304-305, Austrian disposition 4 Aug; may run high); map estimate position; which division each regiment belonged to follows Duffy via Wikipedia, B",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "K5",
+     "name": "Nadasdy Infantry",
+     "corps": "Kray / Bellegarde",
+     "kind": "line",
+     "battalionsOrSquadrons": 3,
+     "men": 3380,
+     "guns": null,
+     "quality": "Regular; from the siege corps of Mantua",
+     "xM": 2775,
+     "yM": 11138,
+     "facing": "SSE",
+     "arrives": "Position given is the evening line of 14 Aug between Fresonara and Pozzolo (plans of Jomini and Milyutin). Marches in the night, pickets engaged from about 03:20; at the foot of the slope (about y 9200-9500) and attacking at about 05:00",
+     "grade": "A strength (Milyutin III p.304-305, Austrian disposition 4 Aug; may run high); map estimate position; which division each regiment belonged to follows Duffy via Wikipedia, B",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "K6",
+     "name": "Lattermann Infantry",
+     "corps": "Kray / Bellegarde",
+     "kind": "line",
+     "battalionsOrSquadrons": 2,
+     "men": 1339,
+     "guns": null,
+     "quality": "Regular; from the siege corps of Mantua",
+     "xM": 2925,
+     "yM": 11279,
+     "facing": "SSE",
+     "arrives": "Position given is the evening line of 14 Aug between Fresonara and Pozzolo (plans of Jomini and Milyutin). Marches in the night, pickets engaged from about 03:20; at the foot of the slope (about y 9200-9500) and attacking at about 05:00",
+     "grade": "A strength (Milyutin III p.304-305, Austrian disposition 4 Aug; may run high); map estimate position; which division each regiment belonged to follows Duffy via Wikipedia, B",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "K7",
+     "name": "Deutschmeister Infantry",
+     "corps": "Kray / Ott",
+     "kind": "line",
+     "battalionsOrSquadrons": 3,
+     "men": 2700,
+     "guns": null,
+     "quality": "Veterans of the siege of Mantua",
+     "xM": 3145,
+     "yM": 11485,
+     "facing": "SSE",
+     "arrives": "Position given is the evening line of 14 Aug between Fresonara and Pozzolo (plans of Jomini and Milyutin). Marches in the night, pickets engaged from about 03:20; at the foot of the slope (about y 9200-9500) and attacking at about 05:00",
+     "grade": "A strength (Milyutin III p.304-305, Austrian disposition 4 Aug; may run high); map estimate position; which division each regiment belonged to follows Duffy via Wikipedia, B",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "K8",
+     "name": "Terzy Infantry",
+     "corps": "Kray / Ott",
+     "kind": "line",
+     "battalionsOrSquadrons": 3,
+     "men": 2700,
+     "guns": null,
+     "quality": "Veterans of the siege of Mantua",
+     "xM": 3335,
+     "yM": 11655,
+     "facing": "SSE",
+     "arrives": "Position given is the evening line of 14 Aug between Fresonara and Pozzolo (plans of Jomini and Milyutin). Marches in the night, pickets engaged from about 03:20; at the foot of the slope (about y 9200-9500) and attacking at about 05:00",
+     "grade": "A strength (Milyutin III p.304-305, Austrian disposition 4 Aug; may run high); map estimate position; which division each regiment belonged to follows Duffy via Wikipedia, B",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "K9",
+     "name": "Mittrowsky Infantry",
+     "corps": "Kray / Ott",
+     "kind": "line",
+     "battalionsOrSquadrons": 3,
+     "men": 1548,
+     "guns": null,
+     "quality": "Veterans of the siege of Mantua",
+     "xM": 3525,
+     "yM": 11825,
+     "facing": "SSE",
+     "arrives": "Position given is the evening line of 14 Aug between Fresonara and Pozzolo (plans of Jomini and Milyutin). Marches in the night, pickets engaged from about 03:20; at the foot of the slope (about y 9200-9500) and attacking at about 05:00",
+     "grade": "A strength (Milyutin III p.304-305, Austrian disposition 4 Aug; may run high); map estimate position; which division each regiment belonged to follows Duffy via Wikipedia, B",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "K10",
+     "name": "Vukassovich Infantry",
+     "corps": "Kray / Ott",
+     "kind": "line",
+     "battalionsOrSquadrons": 2,
+     "men": 1277,
+     "guns": null,
+     "quality": "Veterans of the siege of Mantua",
+     "xM": 3715,
+     "yM": 11995,
+     "facing": "SSE",
+     "arrives": "Position given is the evening line of 14 Aug between Fresonara and Pozzolo (plans of Jomini and Milyutin). Marches in the night, pickets engaged from about 03:20; at the foot of the slope (about y 9200-9500) and attacking at about 05:00",
+     "grade": "A strength (Milyutin III p.304-305, Austrian disposition 4 Aug; may run high); map estimate position; which division each regiment belonged to follows Duffy via Wikipedia, B",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "K11",
+     "name": "Ogulin Grenzer",
+     "corps": "Kray / Ott",
+     "kind": "light",
+     "battalionsOrSquadrons": 2,
+     "men": 1769,
+     "guns": null,
+     "quality": "Border light infantry, good in vines",
+     "xM": 3905,
+     "yM": 12165,
+     "facing": "SSE",
+     "arrives": "Position given is the evening line of 14 Aug between Fresonara and Pozzolo (plans of Jomini and Milyutin). Marches in the night, pickets engaged from about 03:20; at the foot of the slope (about y 9200-9500) and attacking at about 05:00",
+     "grade": "A strength (Milyutin III p.304-305, Austrian disposition 4 Aug; may run high); map estimate position; which division each regiment belonged to follows Duffy via Wikipedia, B",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "K12",
+     "name": "Oranien Infantry",
+     "corps": "Kray / Seckendorff",
+     "kind": "line",
+     "battalionsOrSquadrons": 2,
+     "men": 1417,
+     "guns": null,
+     "quality": "Regular; from Bellegarde's corps, which had just marched from Acqui",
+     "xM": 1700,
+     "yM": 9700,
+     "facing": "S",
+     "arrives": "Flank march by Basaluzzo and the Lemme from dawn",
+     "grade": "A strength (Milyutin III p.304-305, Austrian disposition 4 Aug; may run high); map estimate position; which division each regiment belonged to follows Duffy via Wikipedia, B; Milyutin also gives Seckendorff 3 hussar squadrons; they are counted in L13 to keep the totals",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "K13",
+     "name": "Szluiner Grenzer",
+     "corps": "Kray / Seckendorff",
+     "kind": "light",
+     "battalionsOrSquadrons": 1,
+     "men": 1044,
+     "guns": null,
+     "quality": "Border light infantry",
+     "xM": 1900,
+     "yM": 9800,
+     "facing": "S",
+     "arrives": "Same",
+     "grade": "A strength (Milyutin III p.304-305, Austrian disposition 4 Aug; may run high); map estimate position; Wikipedia/Duffy puts a further Szluiner battalion with Ott; which division each regiment belonged to follows Duffy via Wikipedia, B",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "K14",
+     "name": "Kaiser Dragoons",
+     "corps": "Kray / cavalry",
+     "kind": "heavyCav",
+     "battalionsOrSquadrons": 6,
+     "men": 888,
+     "guns": null,
+     "quality": "Good",
+     "xM": 2200,
+     "yM": 11500,
+     "facing": "SSE",
+     "arrives": "Position given is the evening line of 14 Aug between Fresonara and Pozzolo (plans of Jomini and Milyutin). Marches in the night, pickets engaged from about 03:20; at the foot of the slope (about y 9200-9500) and attacking at about 05:00",
+     "grade": "A strength (Milyutin III p.304-305, Austrian disposition 4 Aug; may run high); map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "K15",
+     "name": "Archduke Joseph Hussars",
+     "corps": "Kray / cavalry",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": 8,
+     "men": 836,
+     "guns": null,
+     "quality": "Good; 4 squadrons cut the Pasturana road at dusk",
+     "xM": 2700,
+     "yM": 12000,
+     "facing": "SSE",
+     "arrives": "Position given is the evening line of 14 Aug between Fresonara and Pozzolo (plans of Jomini and Milyutin). Marches in the night, pickets engaged from about 03:20; at the foot of the slope (about y 9200-9500) and attacking at about 05:00",
+     "grade": "A strength (Milyutin III p.304-305, Austrian disposition 4 Aug; may run high); map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "K16",
+     "name": "Archduke John Dragoons",
+     "corps": "Kray / cavalry",
+     "kind": "heavyCav",
+     "battalionsOrSquadrons": 6,
+     "men": 906,
+     "guns": null,
+     "quality": "Good",
+     "xM": 3300,
+     "yM": 12600,
+     "facing": "SSE",
+     "arrives": "Position given is the evening line of 14 Aug between Fresonara and Pozzolo (plans of Jomini and Milyutin). Marches in the night, pickets engaged from about 03:20; at the foot of the slope (about y 9200-9500) and attacking at about 05:00",
+     "grade": "A strength (Milyutin III p.304-305, Austrian disposition 4 Aug; may run high); map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "B1",
+     "name": "Jaeger Regiment Bagration",
+     "corps": "Bagration, advance guard",
+     "kind": "light",
+     "battalionsOrSquadrons": 2,
+     "men": 571,
+     "guns": null,
+     "quality": "Elite light infantry",
+     "xM": 7500,
+     "yM": 11350,
+     "facing": "S",
+     "arrives": "On field; attacks between 06:00 and 10:00 (sources differ), best fit about 09:00",
+     "grade": "A strength (Russian July return, Milyutin III p.305); map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "B2",
+     "name": "Jaeger Regiment Miller",
+     "corps": "Bagration, advance guard",
+     "kind": "light",
+     "battalionsOrSquadrons": 2,
+     "men": 618,
+     "guns": null,
+     "quality": "Elite light infantry",
+     "xM": 7900,
+     "yM": 11350,
+     "facing": "S",
+     "arrives": "On field; attacks between 06:00 and 10:00 (sources differ), best fit about 09:00",
+     "grade": "A strength (Russian July return, Milyutin III p.305); map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "B3",
+     "name": "Combined Grenadiers Lomonosov",
+     "corps": "Bagration, advance guard",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 1,
+     "men": 409,
+     "guns": null,
+     "quality": "Elite",
+     "xM": 8150,
+     "yM": 11250,
+     "facing": "S",
+     "arrives": "On field; attacks between 06:00 and 10:00 (sources differ), best fit about 09:00",
+     "grade": "A strength (Russian July return, Milyutin III p.305); map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "B4",
+     "name": "Combined Grenadiers Dendrygin",
+     "corps": "Bagration, advance guard",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 1,
+     "men": 405,
+     "guns": null,
+     "quality": "Elite",
+     "xM": 8400,
+     "yM": 11250,
+     "facing": "S",
+     "arrives": "On field; attacks between 06:00 and 10:00 (sources differ), best fit about 09:00",
+     "grade": "A strength (Russian July return, Milyutin III p.305); map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "B5",
+     "name": "Combined Grenadiers Sanaev",
+     "corps": "Bagration, advance guard",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 1,
+     "men": 430,
+     "guns": null,
+     "quality": "Elite",
+     "xM": 8650,
+     "yM": 11250,
+     "facing": "S",
+     "arrives": "On field; attacks between 06:00 and 10:00 (sources differ), best fit about 09:00",
+     "grade": "A strength (Russian July return, Milyutin III p.305); map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "B6",
+     "name": "Combined Grenadiers Kalemin",
+     "corps": "Bagration, advance guard",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 1,
+     "men": 484,
+     "guns": null,
+     "quality": "Elite",
+     "xM": 8900,
+     "yM": 11250,
+     "facing": "S",
+     "arrives": "On field; attacks between 06:00 and 10:00 (sources differ), best fit about 09:00",
+     "grade": "A strength (Russian July return, Milyutin III p.305); map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "B7",
+     "name": "Cossack Regiment Denisov",
+     "corps": "Bagration, advance guard",
+     "kind": "irregularCav",
+     "battalionsOrSquadrons": null,
+     "men": 476,
+     "guns": null,
+     "quality": "Scouts, pursuit; no use against formed foot",
+     "xM": 7100,
+     "yM": 11300,
+     "facing": "S",
+     "arrives": "On field; attacks between 06:00 and 10:00 (sources differ), best fit about 09:00",
+     "grade": "A strength (Russian July return, Milyutin III p.305); map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "B8",
+     "name": "Cossack Regiment Sychov",
+     "corps": "Bagration, advance guard",
+     "kind": "irregularCav",
+     "battalionsOrSquadrons": null,
+     "men": 495,
+     "guns": null,
+     "quality": "As above",
+     "xM": 9300,
+     "yM": 11300,
+     "facing": "S",
+     "arrives": "On field; attacks between 06:00 and 10:00 (sources differ), best fit about 09:00",
+     "grade": "A strength (Russian July return, Milyutin III p.305); map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "B9",
+     "name": "Cossack Regiment Grekov",
+     "corps": "Bagration, advance guard",
+     "kind": "irregularCav",
+     "battalionsOrSquadrons": null,
+     "men": 476,
+     "guns": null,
+     "quality": "As above",
+     "xM": 9800,
+     "yM": 11400,
+     "facing": "S",
+     "arrives": "On field; attacks between 06:00 and 10:00 (sources differ), best fit about 09:00",
+     "grade": "A strength (Russian July return, Milyutin III p.305); map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "B10",
+     "name": "Cossack Regiment Semernikov",
+     "corps": "Bagration, advance guard",
+     "kind": "irregularCav",
+     "battalionsOrSquadrons": null,
+     "men": 501,
+     "guns": null,
+     "quality": "As above",
+     "xM": 10300,
+     "yM": 11400,
+     "facing": "S",
+     "arrives": "On field; attacks between 06:00 and 10:00 (sources differ), best fit about 09:00",
+     "grade": "A strength (Russian July return, Milyutin III p.305); map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "B11",
+     "name": "Karaczay Dragoons (Austrian)",
+     "corps": "Bagration, advance guard",
+     "kind": "heavyCav",
+     "battalionsOrSquadrons": 6,
+     "men": 840,
+     "guns": null,
+     "quality": "Good",
+     "xM": 8300,
+     "yM": 11600,
+     "facing": "S",
+     "arrives": "On field; attacks between 06:00 and 10:00 (sources differ), best fit about 09:00",
+     "grade": "A strength (Russian July return, Milyutin III p.305); map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "M1",
+     "name": "Dalheim Musketeers",
+     "corps": "Miloradovich",
+     "kind": "line",
+     "battalionsOrSquadrons": 2,
+     "men": 1266,
+     "guns": null,
+     "quality": "Veteran",
+     "xM": 7700,
+     "yM": 12700,
+     "facing": "S",
+     "arrives": "On field; fed in behind Bagration about 10:00",
+     "grade": "A strength (Russian July return, Milyutin III p.305); map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "M2",
+     "name": "Jung-Baden Musketeers",
+     "corps": "Miloradovich",
+     "kind": "line",
+     "battalionsOrSquadrons": 2,
+     "men": 1217,
+     "guns": null,
+     "quality": "Veteran",
+     "xM": 8200,
+     "yM": 12700,
+     "facing": "S",
+     "arrives": "On field; fed in behind Bagration about 10:00",
+     "grade": "A strength (Russian July return, Milyutin III p.305); map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "M3",
+     "name": "Miloradovich Musketeers",
+     "corps": "Miloradovich",
+     "kind": "line",
+     "battalionsOrSquadrons": 2,
+     "men": 1237,
+     "guns": null,
+     "quality": "Veteran",
+     "xM": 8700,
+     "yM": 12700,
+     "facing": "S",
+     "arrives": "On field; fed in behind Bagration about 10:00",
+     "grade": "A strength (Russian July return, Milyutin III p.305); map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "D1",
+     "name": "Rosenberg Grenadiers, led by Chubarov",
+     "corps": "Derfelden",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 2,
+     "men": 1132,
+     "guns": null,
+     "quality": "Veteran; weapon of choice the bayonet",
+     "xM": 10200,
+     "yM": 17900,
+     "facing": "S",
+     "arrives": "Camp at Rivalta; leaves before 10:00, in action about 12:00",
+     "grade": "A strength (Russian July return, Milyutin III p.305); map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "D2",
+     "name": "Foerster Musketeers",
+     "corps": "Derfelden",
+     "kind": "line",
+     "battalionsOrSquadrons": 2,
+     "men": 1229,
+     "guns": null,
+     "quality": "Veteran; weapon of choice the bayonet",
+     "xM": 10450,
+     "yM": 17900,
+     "facing": "S",
+     "arrives": "Camp at Rivalta; leaves before 10:00, in action about 12:00",
+     "grade": "A strength (Russian July return, Milyutin III p.305); map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "D3",
+     "name": "Schweikovsky Musketeers",
+     "corps": "Derfelden",
+     "kind": "line",
+     "battalionsOrSquadrons": 2,
+     "men": 1140,
+     "guns": null,
+     "quality": "Veteran; weapon of choice the bayonet",
+     "xM": 10700,
+     "yM": 17900,
+     "facing": "S",
+     "arrives": "Camp at Rivalta; leaves before 10:00, in action about 12:00",
+     "grade": "A strength (Russian July return, Milyutin III p.305); map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "D4",
+     "name": "Tyrtov Musketeers",
+     "corps": "Derfelden",
+     "kind": "line",
+     "battalionsOrSquadrons": 2,
+     "men": 1152,
+     "guns": null,
+     "quality": "Veteran; weapon of choice the bayonet",
+     "xM": 10950,
+     "yM": 17900,
+     "facing": "S",
+     "arrives": "Camp at Rivalta; leaves before 10:00, in action about 12:00",
+     "grade": "A strength (Russian July return, Milyutin III p.305); map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "D5",
+     "name": "Baranovsky Musketeers",
+     "corps": "Derfelden",
+     "kind": "line",
+     "battalionsOrSquadrons": 2,
+     "men": 1474,
+     "guns": null,
+     "quality": "Veteran; weapon of choice the bayonet",
+     "xM": 11200,
+     "yM": 17900,
+     "facing": "S",
+     "arrives": "Camp at Rivalta; leaves before 10:00, in action about 12:00",
+     "grade": "A strength (Russian July return, Milyutin III p.305); map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "L1",
+     "name": "Grenadiers Pertusi",
+     "corps": "Melas / Lusignan",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 1,
+     "men": 399,
+     "guns": null,
+     "quality": "Elite, fresh",
+     "xM": 10050,
+     "yM": 18700,
+     "facing": "S",
+     "arrives": "Camp at Rivalta; leaves about 11:00-12:00, near Novi about 14:00, attacks about 15:00",
+     "grade": "A strength (Milyutin III p.304-305, Austrian disposition 4 Aug; may run high); map estimate position; brigade from Milyutin; Lusignan's own report (Hueffer no. 160) says 9 grenadier battalions, 5 his and 4 Loudon's, with 2 of Fuerstenberg: unresolved",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "L2",
+     "name": "Grenadiers Morzin",
+     "corps": "Melas / Lusignan",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 1,
+     "men": 393,
+     "guns": null,
+     "quality": "Elite, fresh",
+     "xM": 10200,
+     "yM": 18700,
+     "facing": "S",
+     "arrives": "Camp at Rivalta; leaves about 11:00-12:00, near Novi about 14:00, attacks about 15:00",
+     "grade": "A strength (Milyutin III p.304-305, Austrian disposition 4 Aug; may run high); map estimate position; brigade from Milyutin; Lusignan's own report (Hueffer no. 160) says 9 grenadier battalions, 5 his and 4 Loudon's, with 2 of Fuerstenberg: unresolved",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "L3",
+     "name": "Grenadiers Paar",
+     "corps": "Melas / Lusignan",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 1,
+     "men": 324,
+     "guns": null,
+     "quality": "Elite, fresh",
+     "xM": 10350,
+     "yM": 18700,
+     "facing": "S",
+     "arrives": "Camp at Rivalta; leaves about 11:00-12:00, near Novi about 14:00, attacks about 15:00",
+     "grade": "A strength (Milyutin III p.304-305, Austrian disposition 4 Aug; may run high); map estimate position; brigade from Milyutin; Lusignan's own report (Hueffer no. 160) says 9 grenadier battalions, 5 his and 4 Loudon's, with 2 of Fuerstenberg: unresolved",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "L4",
+     "name": "Grenadiers Weber",
+     "corps": "Melas / Lusignan",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 1,
+     "men": 275,
+     "guns": null,
+     "quality": "Elite, fresh",
+     "xM": 10500,
+     "yM": 18700,
+     "facing": "S",
+     "arrives": "Camp at Rivalta; leaves about 11:00-12:00, near Novi about 14:00, attacks about 15:00",
+     "grade": "A strength (Milyutin III p.304-305, Austrian disposition 4 Aug; may run high); map estimate position; brigade from Milyutin; Lusignan's own report (Hueffer no. 160) says 9 grenadier battalions, 5 his and 4 Loudon's, with 2 of Fuerstenberg: unresolved",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "L5",
+     "name": "Grenadiers Goeschen",
+     "corps": "Melas / Loudon",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 1,
+     "men": 627,
+     "guns": null,
+     "quality": "Elite, fresh",
+     "xM": 10650,
+     "yM": 18700,
+     "facing": "S",
+     "arrives": "Camp at Rivalta; leaves about 11:00-12:00, near Novi about 14:00, attacks about 15:00",
+     "grade": "A strength (Milyutin III p.304-305, Austrian disposition 4 Aug; may run high); map estimate position; brigade from Milyutin; Lusignan's own report (Hueffer no. 160) says 9 grenadier battalions, 5 his and 4 Loudon's, with 2 of Fuerstenberg: unresolved",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "L6",
+     "name": "Grenadiers Weissenwolff",
+     "corps": "Melas / Loudon",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 1,
+     "men": 673,
+     "guns": null,
+     "quality": "Elite, fresh",
+     "xM": 10800,
+     "yM": 18700,
+     "facing": "S",
+     "arrives": "Camp at Rivalta; leaves about 11:00-12:00, near Novi about 14:00, attacks about 15:00",
+     "grade": "A strength (Milyutin III p.304-305, Austrian disposition 4 Aug; may run high); map estimate position; brigade from Milyutin; Lusignan's own report (Hueffer no. 160) says 9 grenadier battalions, 5 his and 4 Loudon's, with 2 of Fuerstenberg: unresolved",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "L7",
+     "name": "Grenadiers Schiaffinatti",
+     "corps": "Melas / Loudon",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 1,
+     "men": 508,
+     "guns": null,
+     "quality": "Elite, fresh",
+     "xM": 10950,
+     "yM": 18700,
+     "facing": "S",
+     "arrives": "Camp at Rivalta; leaves about 11:00-12:00, near Novi about 14:00, attacks about 15:00",
+     "grade": "A strength (Milyutin III p.304-305, Austrian disposition 4 Aug; may run high); map estimate position; brigade from Milyutin; Lusignan's own report (Hueffer no. 160) says 9 grenadier battalions, 5 his and 4 Loudon's, with 2 of Fuerstenberg: unresolved",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "L8",
+     "name": "Grenadiers Hohenfeld",
+     "corps": "Melas / Loudon",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 1,
+     "men": 221,
+     "guns": null,
+     "quality": "Elite, fresh",
+     "xM": 11100,
+     "yM": 18700,
+     "facing": "S",
+     "arrives": "Camp at Rivalta; leaves about 11:00-12:00, near Novi about 14:00, attacks about 15:00",
+     "grade": "A strength (Milyutin III p.304-305, Austrian disposition 4 Aug; may run high); map estimate position; brigade from Milyutin; Lusignan's own report (Hueffer no. 160) says 9 grenadier battalions, 5 his and 4 Loudon's, with 2 of Fuerstenberg: unresolved",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "L9",
+     "name": "Fuerstenberg Infantry (IR 36)",
+     "corps": "Melas / Mittrowsky",
+     "kind": "line",
+     "battalionsOrSquadrons": 3,
+     "men": 2081,
+     "guns": null,
+     "quality": "Regular, fresh",
+     "xM": 11250,
+     "yM": 18700,
+     "facing": "S",
+     "arrives": "Camp at Rivalta; leaves about 11:00-12:00, near Novi about 14:00, attacks about 15:00",
+     "grade": "A strength (Milyutin III p.304-305, Austrian disposition 4 Aug; may run high); map estimate position; brigade from Milyutin; Lusignan's own report (Hueffer no. 160) says 9 grenadier battalions, 5 his and 4 Loudon's, with 2 of Fuerstenberg: unresolved",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "L10",
+     "name": "Stuart Infantry (IR 18)",
+     "corps": "Melas / Nobili",
+     "kind": "line",
+     "battalionsOrSquadrons": 2,
+     "men": 1516,
+     "guns": null,
+     "quality": "Regular, fresh",
+     "xM": 11400,
+     "yM": 18700,
+     "facing": "S",
+     "arrives": "Up the right bank of the Scrivia to Serravalle (about 16:00) and Arquata",
+     "grade": "A strength (Milyutin III p.304-305, Austrian disposition 4 Aug; may run high); map estimate position; brigade from Milyutin",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "L11",
+     "name": "Lobkowitz Dragoons",
+     "corps": "Melas / Liechtenstein",
+     "kind": "heavyCav",
+     "battalionsOrSquadrons": 6,
+     "men": 598,
+     "guns": null,
+     "quality": "Good",
+     "xM": 10000,
+     "yM": 19000,
+     "facing": "S",
+     "arrives": "With Melas; 2 squadrons each to Mittrowsky and Nobili",
+     "grade": "A strength (Milyutin III p.304-305, Austrian disposition 4 Aug; may run high); map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "L12",
+     "name": "Levenehr Dragoons",
+     "corps": "Melas / Liechtenstein",
+     "kind": "heavyCav",
+     "battalionsOrSquadrons": 6,
+     "men": 667,
+     "guns": null,
+     "quality": "Good",
+     "xM": 10500,
+     "yM": 19000,
+     "facing": "S",
+     "arrives": "With Melas",
+     "grade": "A strength (Milyutin III p.304-305, Austrian disposition 4 Aug; may run high); map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "L13",
+     "name": "5th Hussars",
+     "corps": "Melas / Liechtenstein",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": 6,
+     "men": 524,
+     "guns": null,
+     "quality": "Good",
+     "xM": 11000,
+     "yM": 19000,
+     "facing": "S",
+     "arrives": "With Melas; Duffy (via Wikipedia) puts 3 squadrons with Seckendorff",
+     "grade": "A strength (Milyutin III p.304-305, Austrian disposition 4 Aug; may run high); map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "R1",
+     "name": "Rosenberg's corps (11 battalions, with 6 squadrons and 2 Cossack regiments)",
+     "corps": "Rosenberg, NOT ENGAGED",
+     "kind": "line",
+     "battalionsOrSquadrons": 11,
+     "men": 8272,
+     "guns": null,
+     "quality": "Veteran, fresh",
+     "xM": 14500,
+     "yM": 19900,
+     "facing": "S",
+     "arrives": "At Vighizzolo near Tortona, off the map to the north-east (entry point given); ordered up late afternoon, reaches Novi at night",
+     "grade": "A strength; entry point is an estimate",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "K17",
+     "name": "Kray's massed battery",
+     "corps": "Kray / artillery",
+     "kind": "heavyGun",
+     "battalionsOrSquadrons": null,
+     "men": null,
+     "guns": 40,
+     "quality": "Shells the crest after the second repulse",
+     "xM": 5600,
+     "yM": 9700,
+     "facing": "S",
+     "arrives": "Formed about 10:30, after the second attack",
+     "grade": "B (Duffy via Wikipedia); position, calibres and hour are estimates",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Novi_(1799)"
+    }
+   ]
+  },
+  {
+   "name": "French Army of Italy",
+   "commander": "General Barthelemy Joubert, killed; then General Jean Victor Moreau",
+   "men": 34929,
+   "guns": 43,
+   "losses": {
+    "killedWounded": [
+     3000,
+     12000
+    ],
+    "prisoners": [
+     1100,
+     4600
+    ],
+    "guns": [
+     18,
+     39
+    ],
+    "note": "Gachot prints 6,500 French in all (parts add to 6,663), prisoners apparently included; so 6,500 killed and wounded plus 4,600 prisoners may count prisoners twice."
+   },
+   "units": [
+    {
+     "id": "G1",
+     "name": "Grandjean's brigade: 26th Light (1 bn), 39th, 92nd Line",
+     "corps": "Left / Grouchy",
+     "kind": "line",
+     "battalionsOrSquadrons": 5,
+     "men": 3122,
+     "guns": null,
+     "quality": "Seasoned, hungry",
+     "xM": 4100,
+     "yM": 8550,
+     "facing": "NNW",
+     "arrives": "Still forming from march column at 05:00; in line by about 06:00",
+     "grade": "A division total (Jomini's table in Milyutin III p.296-298); split by battalions is my estimate; map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "G2",
+     "name": "Charpentier's brigade: 93rd, 99th Line",
+     "corps": "Left / Grouchy",
+     "kind": "line",
+     "battalionsOrSquadrons": 4,
+     "men": 2498,
+     "guns": null,
+     "quality": "Seasoned, hungry",
+     "xM": 4750,
+     "yM": 8550,
+     "facing": "N",
+     "arrives": "As above",
+     "grade": "A division total (Jomini's table in Milyutin III p.296-298); split by battalions is my estimate; map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "E1",
+     "name": "Garreau's brigade: 5th Light (1 bn), 26th, 80th Line",
+     "corps": "Left / Lemoine",
+     "kind": "line",
+     "battalionsOrSquadrons": 5,
+     "men": 3423,
+     "guns": null,
+     "quality": "Seasoned, hungry",
+     "xM": 5600,
+     "yM": 8650,
+     "facing": "NNE",
+     "arrives": "The only troops in position at dawn",
+     "grade": "A division total (Jomini's table in Milyutin III p.296-298); split by battalions is my estimate; map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "E2",
+     "name": "Seras's brigade: 20th Light, 34th Line",
+     "corps": "Left / Lemoine",
+     "kind": "line",
+     "battalionsOrSquadrons": 4,
+     "men": 2739,
+     "guns": null,
+     "quality": "Seasoned, hungry",
+     "xM": 6450,
+     "yM": 8500,
+     "facing": "NNE",
+     "arrives": "In position at dawn",
+     "grade": "A division total (Jomini's table in Milyutin III p.296-298); split by battalions is my estimate; map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "E3",
+     "name": "1st Hussars",
+     "corps": "Left / Lemoine",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": 3,
+     "men": 248,
+     "guns": null,
+     "quality": "Good",
+     "xM": 5600,
+     "yM": 7900,
+     "facing": "N",
+     "arrives": "Dawn",
+     "grade": "A division total (Jomini's table in Milyutin III p.296-298); split by battalions is my estimate; map estimate position; 660 divisional horse shared over 8 squadrons",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "P1",
+     "name": "Clausel's brigade: 29th Light, 74th Line",
+     "corps": "Left / infantry reserve",
+     "kind": "line",
+     "battalionsOrSquadrons": 4,
+     "men": 2786,
+     "guns": null,
+     "quality": "Seasoned",
+     "xM": 4800,
+     "yM": 6700,
+     "facing": "N",
+     "arrives": "In column behind Pasturana at dawn; counter-attacks about 06:30-08:00",
+     "grade": "A division total (Jomini's table in Milyutin III p.296-298); split by battalions is my estimate; map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "P2",
+     "name": "Partouneaux's brigade: 105th Line, 26th Light (1 bn)",
+     "corps": "Left / infantry reserve",
+     "kind": "line",
+     "battalionsOrSquadrons": 3,
+     "men": 2089,
+     "guns": null,
+     "quality": "Seasoned",
+     "xM": 4400,
+     "yM": 6650,
+     "facing": "N",
+     "arrives": "As above",
+     "grade": "A division total (Jomini's table in Milyutin III p.296-298); split by battalions is my estimate; map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "P3",
+     "name": "Richepanse: 1st, 3rd, 18th Cavalry, 12th Dragoons, 2nd Chasseurs",
+     "corps": "Left / cavalry reserve",
+     "kind": "heavyCav",
+     "battalionsOrSquadrons": null,
+     "men": 1002,
+     "guns": null,
+     "quality": "Good but weak in numbers",
+     "xM": 3700,
+     "yM": 7800,
+     "facing": "NW",
+     "arrives": "Covers the forming of Grouchy from about 05:00",
+     "grade": "A strength; map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "C1",
+     "name": "Colli's brigade: 14th, 24th, 68th Line, Poles",
+     "corps": "Right / centre",
+     "kind": "line",
+     "battalionsOrSquadrons": 7,
+     "men": 3878,
+     "guns": null,
+     "quality": "Seasoned",
+     "xM": 7000,
+     "yM": 8250,
+     "facing": "NNE",
+     "arrives": "On field; part sent left about 06:00",
+     "grade": "A strength; map estimate position. Saint-Cyr gives 4,260",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "S1",
+     "name": "Quesnel's brigade: 17th Light, 63rd Line",
+     "corps": "Right / Laboissiere",
+     "kind": "line",
+     "battalionsOrSquadrons": 3,
+     "men": 1699,
+     "guns": null,
+     "quality": "Well posted at the Belvedere",
+     "xM": 7700,
+     "yM": 8200,
+     "facing": "N",
+     "arrives": "On field",
+     "grade": "A division total (Jomini's table in Milyutin III p.296-298); split by battalions is my estimate; map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "S2",
+     "name": "Gardanne's brigade: 18th Light, 21st Line",
+     "corps": "Right / Laboissiere",
+     "kind": "line",
+     "battalionsOrSquadrons": 3,
+     "men": 1698,
+     "guns": null,
+     "quality": "Holds Novi and sorties",
+     "xM": 8650,
+     "yM": 8450,
+     "facing": "N",
+     "arrives": "On field",
+     "grade": "A division total (Jomini's table in Milyutin III p.296-298); split by battalions is my estimate; map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "S3",
+     "name": "6th Hussars",
+     "corps": "Right / Laboissiere",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": 3,
+     "men": 248,
+     "guns": null,
+     "quality": "Good",
+     "xM": 8600,
+     "yM": 7600,
+     "facing": "N",
+     "arrives": "On field",
+     "grade": "A division total (Jomini's table in Milyutin III p.296-298); split by battalions is my estimate; map estimate position; 660 divisional horse shared over 8 squadrons",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "S4",
+     "name": "Guerin's infantry reserve: 3rd, 106th Line",
+     "corps": "Right / reserve",
+     "kind": "line",
+     "battalionsOrSquadrons": 4,
+     "men": 2420,
+     "guns": null,
+     "quality": "Best-handled reserve of the day",
+     "xM": 8600,
+     "yM": 7350,
+     "facing": "N",
+     "arrives": "Behind Novi; 106th counter-attacks Lusignan about 16:30",
+     "grade": "A strength; map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "S5",
+     "name": "Guerin's cavalry: 16th, 19th Dragoons, 19th Chasseurs",
+     "corps": "Right / reserve",
+     "kind": "heavyCav",
+     "battalionsOrSquadrons": null,
+     "men": 425,
+     "guns": null,
+     "quality": "Very weak",
+     "xM": 8300,
+     "yM": 7200,
+     "facing": "N",
+     "arrives": "Behind Novi",
+     "grade": "A strength; map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "W1",
+     "name": "Calvin's brigade: 8th, 15th, 27th Light, 2nd Line",
+     "corps": "Right / Watrin",
+     "kind": "light",
+     "battalionsOrSquadrons": 4,
+     "men": 1748,
+     "guns": null,
+     "quality": "Veterans of the Trebbia, weak in numbers",
+     "xM": 12450,
+     "yM": 8600,
+     "facing": "N",
+     "arrives": "On the eastern plain; falls on the Russian left about 10:00; on the eastern heights from about noon",
+     "grade": "A division total (Jomini's table in Milyutin III p.296-298); split by battalions is my estimate; map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "W2",
+     "name": "Darnaud's brigade: 12th, 30th Line",
+     "corps": "Right / Watrin",
+     "kind": "line",
+     "battalionsOrSquadrons": 3,
+     "men": 1311,
+     "guns": null,
+     "quality": "As above",
+     "xM": 12600,
+     "yM": 7850,
+     "facing": "N",
+     "arrives": "As above",
+     "grade": "A division total (Jomini's table in Milyutin III p.296-298); split by battalions is my estimate; map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "W3",
+     "name": "Petitot's brigade: 62nd, 78th Line",
+     "corps": "Right / Watrin",
+     "kind": "line",
+     "battalionsOrSquadrons": 3,
+     "men": 1311,
+     "guns": null,
+     "quality": "As above",
+     "xM": 13000,
+     "yM": 7800,
+     "facing": "N",
+     "arrives": "As above",
+     "grade": "A division total (Jomini's table in Milyutin III p.296-298); split by battalions is my estimate; map estimate position",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "W4",
+     "name": "25th Chasseurs",
+     "corps": "Right / Watrin",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": 2,
+     "men": 164,
+     "guns": null,
+     "quality": "Good",
+     "xM": 12900,
+     "yM": 8300,
+     "facing": "N",
+     "arrives": "As above",
+     "grade": "A division total (Jomini's table in Milyutin III p.296-298); split by battalions is my estimate; map estimate position; 660 divisional horse shared over 8 squadrons",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "Z1",
+     "name": "Dombrowski: 17th, 55th Line, 1st Cisalpine, Polish Legion and horse",
+     "corps": "Right / Dombrowski",
+     "kind": "line",
+     "battalionsOrSquadrons": 6,
+     "men": 2120,
+     "guns": null,
+     "quality": "Mixed; the legions were ruined at the Trebbia",
+     "xM": 13100,
+     "yM": 4300,
+     "facing": "E",
+     "arrives": "Blockades Serravalle all day; retires late afternoon",
+     "grade": "A strength; map estimate position. Saint-Cyr gives 2,340",
+     "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+    },
+    {
+     "id": "X1",
+     "name": "Guns of the right: 6 x 8-pdr, 4 x 4-pdr",
+     "corps": "Artillery",
+     "kind": "footGun",
+     "battalionsOrSquadrons": null,
+     "men": null,
+     "guns": 10,
+     "quality": "Well served",
+     "xM": 8150,
+     "yM": 8050,
+     "facing": "N",
+     "arrives": "In place by mid-morning",
+     "grade": "A count (Debelle's report quoted by Gachot p.354 n.); place is an estimate",
+     "source": "https://archive.org/details/lescampagnesdes00gachgoog"
+    },
+    {
+     "id": "X2",
+     "name": "Guns of the centre: 2 x 8-pdr, 6 x 5-pdr, 2 x 4-pdr",
+     "corps": "Artillery",
+     "kind": "footGun",
+     "battalionsOrSquadrons": null,
+     "men": null,
+     "guns": 10,
+     "quality": "Well served",
+     "xM": 7000,
+     "yM": 8300,
+     "facing": "N",
+     "arrives": "In place after the first attack",
+     "grade": "A count (Debelle's report quoted by Gachot p.354 n.); place is an estimate",
+     "source": "https://archive.org/details/lescampagnesdes00gachgoog"
+    },
+    {
+     "id": "X3",
+     "name": "Guns of the left: 2 x 8-pdr, 6 x 4-pdr, 2 howitzers 5.5 in.",
+     "corps": "Artillery",
+     "kind": "footGun",
+     "battalionsOrSquadrons": null,
+     "men": null,
+     "guns": 10,
+     "quality": "None in battery when the fight began",
+     "xM": 5200,
+     "yM": 8350,
+     "facing": "N",
+     "arrives": "After 05:30",
+     "grade": "A count (Debelle's report quoted by Gachot p.354 n.); place is an estimate",
+     "source": "https://archive.org/details/lescampagnesdes00gachgoog"
+    }
+   ]
+  }
+ ],
+ "timeline": [
+  {
+   "time": "14 Aug, 9:45 (morning or evening not stated)",
+   "event": "Zach tells Kray that the enemy has taken Novi and that his aim is the relief of Tortona; urges an immediate attack.",
+   "decidedBy": "Zach (chief of staff)",
+   "knowing": "Partial reports; misreads the enemy as divided over the Scrivia.",
+   "grade": "A",
+   "source": "https://archive.org/details/bub_gb__8saAAAAYAAJ"
+  },
+  {
+   "time": "14 Aug, evening",
+   "event": "French council at Novi advises falling back to wait for Championnet. Joubert wavers and sends no orders; most of the army sleeps where it halted.",
+   "decidedBy": "Joubert",
+   "knowing": "Jomini: learned of Mantua's fall only from seeing Kray's corps. Grouchy, who was there, says the fall was known before the march and that Joubert hoped to fight before Kray joined.",
+   "grade": "A",
+   "source": "https://archive.org/details/bub_gb_0uKOgtwVOUgC"
+  },
+  {
+   "time": "14 Aug, evening",
+   "event": "Suvorov's written order to Kray (German text in Milyutin): attack at daybreak with all forces, drive the French left over Novi toward Serravalle and cut it off from Gavi. Kray answers at 8 pm that he is marching. Derfelden, Melas and Rosenberg are kept back.",
+   "decidedBy": "Suvorov",
+   "knowing": "Does not know whether all of Joubert's army is at Novi; fears a thrust down the Scrivia.",
+   "grade": "A",
+   "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+  },
+  {
+   "time": "about 03:00-03:30",
+   "event": "Outpost fire on the French left under a full moon, very low in the west.",
+   "decidedBy": "Kray",
+   "knowing": "His men have marched by night from Fresonara.",
+   "grade": "A time range (Starkov, Grouchy, Gachot)",
+   "source": "https://azbyka.ru/fiction/rasskazy-starogo-voina-o-suvorove-starkov/17/"
+  },
+  {
+   "time": "about 05:00",
+   "event": "Main Austrian attack: Bellegarde right, Ott left, Seckendorff by the Lemme. Lemoine alone is in line.",
+   "decidedBy": "Kray",
+   "knowing": "Sees an unformed enemy.",
+   "grade": "A (Jomini, Clausewitz, Lusignan; Komarovsky says 04:00)",
+   "source": "https://archive.org/details/hinterlassenewe10claugoog"
+  },
+  {
+   "time": "about 05:30-06:30",
+   "event": "Joubert is shot leading the skirmishers near Lemoine's line. Moreau takes command; the death is hidden.",
+   "decidedBy": "Chance; then Moreau",
+   "knowing": "Joubert went forward to steady a breaking line.",
+   "grade": "A event, range of times",
+   "source": "https://archive.org/details/mmoiresdumarcha08grougoog"
+  },
+  {
+   "time": "about 06:00-08:00",
+   "event": "Ott reaches the crest. Colli from the centre, Clausel, Partouneaux and Richepanse from the rear throw Ott and Bellegarde back down.",
+   "decidedBy": "Moreau, Perignon, Saint-Cyr",
+   "knowing": "Centre and right not yet attacked, so men can be spared.",
+   "grade": "A",
+   "source": "https://archive.org/details/bub_gb_0uKOgtwVOUgC"
+  },
+  {
+   "time": "about 06:00-09:00",
+   "event": "Kray repeatedly asks Bagration to attack; he refuses without the field marshal's order.",
+   "decidedBy": "Bagration",
+   "knowing": "His standing order was to draw the enemy down, not to assault.",
+   "grade": "A",
+   "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+  },
+  {
+   "time": "about 09:00",
+   "event": "Bagration assaults Novi; takes the suburbs, stops at the wall, shifts right to the Belvedere. Kray attacks again.",
+   "decidedBy": "Suvorov",
+   "knowing": "Kray is in trouble; the French have not come down.",
+   "grade": "A event; stated times run from 06:00 (Suvorov) to after midday (Grouchy); Lusignan, Clausewitz and Orlov about 09:00",
+   "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+  },
+  {
+   "time": "about 10:00",
+   "event": "Gardanne sorties from Novi; Watrin, falling back from the eastern plain, strikes the Russian left. Miloradovich's regiments go in.",
+   "decidedBy": "Watrin. Milyutin and Orlov: against Saint-Cyr's order to go round and avoid contact. Jomini and Clausewitz: his move toward Novi had been ordered",
+   "knowing": "Sees an exposed flank beside his line of retreat.",
+   "grade": "A",
+   "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+  },
+  {
+   "time": "about 12:00",
+   "event": "Derfelden arrives from Rivalta. General Russian assault pushes Watrin up to the ridge but fails at the Belvedere.",
+   "decidedBy": "Suvorov",
+   "knowing": "No French column has appeared on the Scrivia.",
+   "grade": "A",
+   "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+  },
+  {
+   "time": "about 11:00-12:00",
+   "event": "Melas leaves Rivalta with about 8,800 men.",
+   "decidedBy": "Melas on his own, or Suvorov: disputed",
+   "knowing": "The sound of the guns and reports of Russian failure.",
+   "grade": "A, disputed",
+   "source": "https://archive.org/details/bub_gb__8saAAAAYAAJ"
+  },
+  {
+   "time": "about 13:00",
+   "event": "Lull. Both sides exhausted by heat and thirst.",
+   "decidedBy": "Nobody",
+   "knowing": "",
+   "grade": "A",
+   "source": "https://azbyka.ru/fiction/rasskazy-starogo-voina-o-suvorove-starkov/17/"
+  },
+  {
+   "time": "about 14:00",
+   "event": "Melas near Novi sees Russians giving way; faces right, sends Lusignan at the ridge, Loudon and Mittrowsky round its end, Nobili up the right bank.",
+   "decidedBy": "Melas",
+   "knowing": "Disputed. Jomini and Clausewitz: he had been told to attack Novi itself. Lusignan, who was there, says the order, received about noon, was to march on Serravalle and take the French right in flank and rear, and that Melas changed it because the Russians were giving way.",
+   "grade": "A event; the order is disputed",
+   "source": "https://archive.org/details/bub_gb__8saAAAAYAAJ"
+  },
+  {
+   "time": "about 15:00-16:00",
+   "event": "Third general attack: Kray for the third time on the left, Derfelden on the Belvedere and Novi, Melas on the right. The frontal parts are again held.",
+   "decidedBy": "Suvorov",
+   "knowing": "Melas is now in place beyond the French right, so the whole line can be pressed at once.",
+   "grade": "A",
+   "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+  },
+  {
+   "time": "about 15:00-17:00",
+   "event": "Lusignan takes the first height without stopping to skirmish, waits for guns and reserve, then storms the second without firing, under case shot.",
+   "decidedBy": "Lusignan",
+   "knowing": "Flank columns are moving round behind the enemy.",
+   "grade": "A",
+   "source": "https://archive.org/details/bub_gb__8saAAAAYAAJ"
+  },
+  {
+   "time": "about 16:00-17:00",
+   "event": "Loudon and Mittrowsky appear behind Watrin; the Cisalpines panic and the division breaks. Gavi road threatened.",
+   "decidedBy": "Melas",
+   "knowing": "",
+   "grade": "A",
+   "source": "https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50"
+  },
+  {
+   "time": "about 16:30-17:30",
+   "event": "Saint-Cyr leads the 106th in a counter-attack, captures the wounded Lusignan and buys time.",
+   "decidedBy": "Saint-Cyr",
+   "knowing": "Needs minutes, not ground.",
+   "grade": "A event (Lusignan puts the fall of the second height at about 17:00 and his capture after it; Vernon puts the retreat at 17:00)",
+   "source": "https://archive.org/details/bub_gb__8saAAAAYAAJ"
+  },
+  {
+   "time": "about 16:30-18:00",
+   "event": "Moreau orders retreat. Russians break into Novi from north and east.",
+   "decidedBy": "Moreau",
+   "knowing": "Right turned, last reserve used.",
+   "grade": "A range (Gachot 16:00, Jomini just before 17:00 with the 68th still in Novi about 18:00, Milyutin full retreat about 18:00)",
+   "source": "https://archive.org/details/bub_gb_0uKOgtwVOUgC"
+  },
+  {
+   "time": "about 18:00-19:30",
+   "event": "One Sztaray battalion and four hussar squadrons fire on the sunken road at Pasturana. An overturned vehicle blocks it; guns and wagons are lost; Perignon and Grouchy are cut down and taken.",
+   "decidedBy": "Bellegarde's flank party",
+   "knowing": "",
+   "grade": "A",
+   "source": "https://archive.org/details/mmoiresdumarcha08grougoog"
+  },
+  {
+   "time": "about 20:00-21:00",
+   "event": "Colli, covering the rear, is taken. Darkness ends the fight.",
+   "decidedBy": "Colli",
+   "knowing": "",
+   "grade": "A",
+   "source": "https://archive.org/details/mmoiresdumarcha08grougoog"
+  },
+  {
+   "time": "night",
+   "event": "French stragglers and hidden men fight in Novi; the town is plundered until Suvorov has the recall beaten. Rosenberg arrives.",
+   "decidedBy": "Suvorov",
+   "knowing": "",
+   "grade": "A",
+   "source": "https://azbyka.ru/fiction/rasskazy-starogo-voina-o-suvorove-starkov/17/"
+  },
+  {
+   "time": "16-17 Aug",
+   "event": "Weak pursuit halts before the mountains.",
+   "decidedBy": "Suvorov, Vienna",
+   "knowing": "Few mules, exhausted troops, and an order to send 8,000 men to Tuscany.",
+   "grade": "A",
+   "source": "https://archive.org/details/bub_gb__8saAAAAYAAJ"
+  }
+ ],
+ "checks": [
+  {
+   "what": "Allied unit total against side total",
+   "expected": "Units sum to 59,511 = 51,239 engaged (the side total) + 8,272 of Rosenberg, listed because a player may call him",
+   "tolerance": "exact"
+  },
+  {
+   "what": "French unit total against side total",
+   "expected": "Units sum to 34,929; Milyutin prints 34,930 for the same table. Other French totals: Grouchy 33,000-34,000, Gachot 33,860, Clausewitz 35,000, Saint-Cyr 37,252, Jomini 36,000-38,000. Gunners and sappers are not counted",
+   "tolerance": "1 man"
+  },
+  {
+   "what": "French guns",
+   "expected": "Side total 43 as stated by Debelle; the itemised list gives only 30. Thirteen guns are unplaced",
+   "tolerance": "Trophies claimed: 24 so far (Melas, 16 Aug), 32 (Lusignan), 37 (Jomini), 39 (Suvorov); 18 by French admission"
+  },
+  {
+   "what": "Allied guns",
+   "expected": "Side total unknown: no return found. The only figure met is Kray's massed battery of 40 (Duffy via Wikipedia), listed as unit K17",
+   "tolerance": "null"
+  },
+  {
+   "what": "Lower Allied strength option",
+   "expected": "38,000 (Suvorov), 41,000 (Austrian journal), 44,000 (Clausewitz), 45,000 (Jomini), 44,923 (1822 Austrian plan), 51,239 (Milyutin), 51,547 (Duffy via Wikipedia)",
+   "tolerance": "use 45,000-51,000"
+  },
+  {
+   "what": "Allied losses",
+   "expected": "Russians 1,886 (Suvorov) to 2,700 (Melas); Austrians 5,730 to 6,050 including 1,260-1,344 missing",
+   "tolerance": "total about 8,000, +/-600"
+  },
+  {
+   "what": "French losses",
+   "expected": "6,663 in all, the sum of the parts in Gachot, prisoners apparently included; 9,500 (Jomini); 11,100 (Milyutin: 6,500 + 4,600, which may count prisoners twice); 16,600-20,600 (Suvorov, inflated)",
+   "tolerance": "plausible 9,500-11,500; the true figure could be lower"
+  },
+  {
+   "what": "Frontal attack by Kray alone",
+   "expected": "Gains the crest briefly, then is thrown back by reserves before 08:30",
+   "tolerance": "success in under 1 run in 5"
+  },
+  {
+   "what": "Russian frontal assaults on the Belvedere and wall",
+   "expected": "Fail from 09:00 to about 16:00 while the French right flank is covered",
+   "tolerance": "must not succeed by mass alone"
+  },
+  {
+   "what": "Turning attack by fresh Melas",
+   "expected": "Breaks the right within about 2 hours of contact (attack about 15:00, heights lost by about 17:00)",
+   "tolerance": "1-3 hours"
+  },
+  {
+   "what": "Pasturana road",
+   "expected": "Most French guns lost if the left retreats after about 17:00; most saved if it retreats by 13:00",
+   "tolerance": "18-39 guns lost in history"
+  },
+  {
+   "what": "Cavalry among the vines",
+   "expected": "Nearly useless on the ridge, deadly on the plain (Partouneaux taken in pursuit) and in the rout",
+   "tolerance": "qualitative"
+  },
+  {
+   "what": "March Rivalta-Novi",
+   "expected": "10 km in 2.5-3 hours in column",
+   "tolerance": "+/-30 min"
+  },
+  {
+   "what": "Cartridges",
+   "expected": "A Russian eyewitness had two or three rounds left at nightfall",
+   "tolerance": "resupply must matter"
+  }
+ ]
+}

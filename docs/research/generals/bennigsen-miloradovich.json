@@ -1,0 +1,524 @@
+{
+ "generals": [
+  {
+   "name": "Levin Bennigsen",
+   "traits": {
+    "aggression": 5,
+    "patience": 7,
+    "reserveShare": "20-35%",
+    "risk": 5,
+    "delegation": 6,
+    "pursuit": 2,
+    "artilleryMassing": 8
+   },
+   "rules": [
+    {
+     "when": "He is ordered back while columns are still scattered and roads are mud",
+     "does": "Stands and fights for one day on ground already chosen",
+     "because": "His stated reason: a hurried retreat could cost as much as a defeat and would abandon the cut-off columns. A later plea; Lettow-Vorbeck thinks letting guns and trains come in was the sounder reason. One clear case (Pultusk). Counter-example: he slipped away by night from Jankowo",
+     "grade": "A",
+     "source": "https://archive.org/details/zapiskigrafallbennigsenaovojnesnapoleo14 ; https://archive.org/details/11535150bsb"
+    },
+    {
+     "when": "The enemy approaches his chosen field",
+     "does": "Pushes cavalry about 1,000 paces forward as a curtain, then withdraws it through the lines to a wing or third line",
+     "because": "The enemy must not see the position or the reserves",
+     "grade": "A",
+     "source": "https://archive.org/details/zapiskigrafallbennigsenaovojnesnapoleo14"
+    },
+    {
+     "when": "One wing is pressed but the main blow is not yet clear",
+     "does": "Feeds it in steps: a few battalions, a regiment, then cavalry",
+     "because": "He keeps the mass until the real direction shows",
+     "grade": "A",
+     "source": "https://archive.org/details/zapiskigrafallbennigsenaovojnesnapoleo14"
+    },
+    {
+     "when": "The enemy turns or comes level with a flank",
+     "does": "Refuses that wing, fires batteries into the enemy flank, then counter-attacks with fresh infantry",
+     "because": "The turning force exposes its own flank",
+     "grade": "A",
+     "source": "https://archive.org/details/zapiskigrafallbennigsenaovojnesnapoleo14 ; https://archive.org/details/10526383bsb"
+    },
+    {
+     "when": "He expects large French columns in the centre",
+     "does": "Builds a deep central reserve of about 26 battalions in columns",
+     "because": "He thought mass must be met with mass",
+     "grade": "A",
+     "source": "https://archive.org/details/zapiskigrafallbennigsenaovojnesnapoleo14"
+    },
+    {
+     "when": "An enemy corps stands exposed in front of its army",
+     "does": "Plans converging columns with feints, and a quick return",
+     "because": "Local superiority without a general battle. Usually one column is late",
+     "grade": "A",
+     "source": "https://archive.org/details/zapiskigrafallbennigsenaovojnesnapoleo14 ; https://archive.org/details/bennigsenllpismaovojne1812gprilkv22"
+    },
+    {
+     "when": "Night falls on an undecided battle, with food and ammunition low or the road threatened",
+     "does": "Retreats in the dark, even against his generals' advice",
+     "because": "The army and its road matter more than the field. Pultusk (about midnight) and Eylau. Counter-example: he stayed in the Heilsberg works next day until his communications were threatened",
+     "grade": "A",
+     "source": "https://archive.org/details/zapiskigrafallbennigsenaovojnesnapoleo14 ; https://archive.org/details/10526383bsb ; https://archive.org/details/11535150bsb"
+    },
+    {
+     "when": "He decides to retreat",
+     "does": "Sends heavy guns first by the best road and hides the move with a sharp evening attack by the rearguard",
+     "because": "Guns are lost in mud and a pursuer must be made cautious",
+     "grade": "A",
+     "source": "https://archive.org/details/zapiskigrafallbennigsenaovojnesnapoleo14"
+    },
+    {
+     "when": "The enemy could come by either bank or road",
+     "does": "Scouts every road with Cossacks, keeps his mass divided, and shifts reserves over bridges prepared beforehand once enemy columns are seen turning on one point",
+     "because": "A wrong early shift would open the other side. At Heilsberg he did not wait for the report that the other bank was clear; it came while the divisions were moving",
+     "grade": "A",
+     "source": "https://archive.org/details/zapiskigrafallbennigsenaovojnesnapoleo14"
+    },
+    {
+     "when": "He believes only a weak corps faces him and leaving would yield the field",
+     "does": "May stay on bad ground longer than sense allows",
+     "because": "Friedland only. 'Honour' is his later excuse; on the same page he blames false reports and says he meant to avoid battle",
+     "grade": "A",
+     "source": "https://archive.org/details/zapiskigrafallbennigsenaovojnesnapoleo14 ; https://archive.org/details/10526383bsb"
+    },
+    {
+     "when": "An allied column is late and his flank is open",
+     "does": "Halts and strengthens the near objective instead of pressing on",
+     "because": "He fears being taken in flank. Leipzig. Wuttke adds that he expected a French break-out to the Elbe and so leaned to his right",
+     "grade": "B",
+     "source": "https://www.historyofwar.org/articles/battles_leipzig_18_october.html ; https://archive.org/details/10408927bsb"
+    },
+    {
+     "when": "A superior asks late for a change of plan or for some of his troops",
+     "does": "Refuses bluntly",
+     "because": "He thinks a late change does more harm. Leipzig, night of 17-18 October",
+     "grade": "B",
+     "source": "https://archive.org/details/10408927bsb"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Pultusk",
+     "time": "26 Dec 1806, about 3 a.m.",
+     "situationAsHeKnewIt": "At 10 last night Kamensky agreed to fight here and called Buxhoeveden, Essen and Anrep to me. Now he is ill and hands me a written order to retreat to the frontier. My columns are scattered and still coming in. I expect a serious attack today under Napoleon himself, and I expect help.",
+     "whatWasTrueButUnknown": "The help had been cancelled without his knowledge. Napoleon was not there: Lannes had about 21,000 men, joined later by 5,000 of Davout's, against about 47,000 Russians.",
+     "options": [
+      "Obey and retreat at once",
+      "Stand for one day, then leave",
+      "Attack toward the enemy on the roads",
+      "Cross the Narew and defend behind it"
+     ],
+     "chose": "Stood for one day.",
+     "result": "Held until night, then left about midnight. Both sides claimed victory; he reported 60,000 enemies under Napoleon.",
+     "grade": "A",
+     "source": "https://archive.org/details/zapiskigrafallbennigsenaovojnesnapoleo14 ; https://archive.org/details/10526383bsb ; http://az.lib.ru/e/ermolow_a_p/text_1863_zapiski_1801-1807.shtml ; https://archive.org/details/11535150bsb"
+    },
+    {
+     "battle": "Pultusk",
+     "time": "26 Dec 1806, afternoon",
+     "situationAsHeKnewIt": "Barclay on my right has asked twice for help. French troops are now level with my right wing. The left is holding after I fed it.",
+     "whatWasTrueButUnknown": "The newcomers were one division of Davout's corps (about 5,000); he thought they were Lannes's and that Davout was on his left. No Russian help was coming.",
+     "options": [
+      "Send the whole reserve straight to Barclay",
+      "Swing the right wing back, fire into the French flank, then counter-attack",
+      "Retreat to the bridges",
+      "Press the attack on the left"
+     ],
+     "chose": "Swung the right back, massed guns on the flank, sent three battalions and then a regiment, and let Barclay charge.",
+     "result": "The turning move was stopped. Night and hail ended the fight; no pursuit after dark.",
+     "grade": "A",
+     "source": "https://archive.org/details/zapiskigrafallbennigsenaovojnesnapoleo14 ; https://archive.org/details/10526383bsb ; https://archive.org/details/11535150bsb"
+    },
+    {
+     "battle": "Jankowo",
+     "time": "1-4 Feb 1807",
+     "situationAsHeKnewIt": "Cossacks have taken a courier with Napoleon's orders to Bernadotte. He means to fall on my left and rear. My army is strung out westward.",
+     "whatWasTrueButUnknown": "Bernadotte's orders were delayed two days by the capture (Wilson), so he was slow to join.",
+     "options": [
+      "Go on after Bernadotte",
+      "Concentrate at Jankowo, then retreat to a chosen field",
+      "Fight the decisive battle at Jankowo",
+      "Retreat at once by separate roads"
+     ],
+     "chose": "Ordered the army to concentrate at Jankowo, at first meaning to go and meet Napoleon; about two days later chose Eylau as the battlefield, covered the move with an evening rearguard attack, and slipped away by night.",
+     "result": "The army escaped the trap, though night marches were confused.",
+     "grade": "A",
+     "source": "https://archive.org/details/zapiskigrafallbennigsenaovojnesnapoleo14 ; http://az.lib.ru/e/ermolow_a_p/text_1863_zapiski_1801-1807.shtml ; https://archive.org/details/10526383bsb"
+    },
+    {
+     "battle": "Eylau",
+     "time": "7 Feb 1807, night",
+     "situationAsHeKnewIt": "The town in front of my centre is in French hands. I believe a greatly superior army faces me and expect heavy columns. Lestocq is still marching.",
+     "whatWasTrueButUnknown": "French numbers were far lower than the 100,000 he later claimed. Davout was coming on his left.",
+     "options": [
+      "Storm the town again at night",
+      "Leave the town and mass a central reserve behind the guns",
+      "Strengthen the left at the centre's expense",
+      "Retreat to Konigsberg at once"
+     ],
+     "chose": "Left the town and formed about 26 battalions in two deep columns behind the centre.",
+     "result": "The centre broke the morning attacks, but the left was turned in the afternoon. He later called loss of the town a plan; two witnesses disagree.",
+     "grade": "A",
+     "source": "https://archive.org/details/zapiskigrafallbennigsenaovojnesnapoleo14 ; https://archive.org/details/10526383bsb ; http://az.lib.ru/e/ermolow_a_p/text_1863_zapiski_1801-1807.shtml"
+    },
+    {
+     "battle": "Eylau",
+     "time": "8 Feb 1807, about 11 p.m.",
+     "situationAsHeKnewIt": "Lestocq has restored the left. There is no bread, ammunition is nearly gone, losses may be 20,000. Ney is near the Konigsberg road. My generals beg me to stay; Knorring, Tolstoy and Lestocq press hardest.",
+     "whatWasTrueButUnknown": "The French army was also badly shaken and did not pursue that night.",
+     "options": [
+      "Stay and renew the battle at dawn",
+      "Retreat to Konigsberg in the night",
+      "Stay on the defensive until the enemy moves",
+      "Send only the wounded and trains back"
+     ],
+     "chose": "Retreated to Konigsberg.",
+     "result": "The army was saved and supplied, but Napoleon kept the field and claimed victory. He later admitted 16,000 casualties; Wilson has him reckon at least 20,000 that night.",
+     "grade": "A",
+     "source": "https://archive.org/details/zapiskigrafallbennigsenaovojnesnapoleo14 ; https://archive.org/details/10526383bsb"
+    },
+    {
+     "battle": "Heilsberg",
+     "time": "10 June 1807",
+     "situationAsHeKnewIt": "My works cover both banks. At dawn patrols report the enemy in strength on the left bank. I still fear most a turning move on the right bank, where he could reach my rear.",
+     "whatWasTrueButUnknown": "The French attack fell on the left bank, by corps, against the works.",
+     "options": [
+      "Split the army evenly to the end",
+      "Keep the mass on the right bank",
+      "Keep forces on both banks and shift when his columns show their aim",
+      "Leave before he attacks"
+     ],
+     "chose": "Brought Bagration to the left bank early, then called three divisions across as centre reserve when columns turned on the centre. Platov's report that the right bank was clear came at the same time.",
+     "result": "The assault was beaten and a lost redoubt retaken by a flank bayonet attack. Pursuit went only about 4 versts.",
+     "grade": "A",
+     "source": "https://archive.org/details/zapiskigrafallbennigsenaovojnesnapoleo14 ; https://archive.org/details/10526383bsb ; http://az.lib.ru/e/ermolow_a_p/text_1863_zapiski_1801-1807.shtml"
+    },
+    {
+     "battle": "Friedland",
+     "time": "14 June 1807, morning",
+     "situationAsHeKnewIt": "Prisoners agree that Napoleon is marching on Konigsberg. Only the corps of Oudinot, about 10,000 with many behind, and now Lannes, seem to stand before me. My troops are tired and I want a day's rest before Wehlau.",
+     "whatWasTrueButUnknown": "Napoleon was bringing the main army here. Lannes was only holding him. Midday prisoners named Davout's corps, which was not there.",
+     "options": [
+      "Stay behind the river",
+      "Cross in full strength and crush the lone corps at once",
+      "Cross by degrees and hold till evening",
+      "March straight to Wehlau"
+     ],
+     "chose": "Crossed by degrees, with a ravine in his line and the river behind, and kept up a long skirmish.",
+     "result": "He neither destroyed the weak corps nor got away. At midday he drew his line back nearer the bridges.",
+     "grade": "A",
+     "source": "https://archive.org/details/zapiskigrafallbennigsenaovojnesnapoleo14 ; https://archive.org/details/10526383bsb ; http://az.lib.ru/e/ermolow_a_p/text_1863_zapiski_1801-1807.shtml"
+    },
+    {
+     "battle": "Friedland",
+     "time": "14 June 1807, late afternoon",
+     "situationAsHeKnewIt": "Officers in the church tower see dust on the Eylau roads. Several thousand men have gone to Allenburg. My reserves are used up.",
+     "whatWasTrueButUnknown": "Napoleon had arrived and was about to attack the left by the town with massed guns.",
+     "options": [
+      "Retreat over the bridges at once",
+      "Send heavy guns back first, then retreat",
+      "Attack before the enemy forms",
+      "Hold to sunset as planned"
+     ],
+     "chose": "Ordered heavy guns back first, then a general retreat.",
+     "result": "Too late: the attack struck while orders went out, bridges burned early, and the rest found a ford. Wilson gives 12,000 killed and wounded, a modern summary about 20,000; he admits only 4,832.",
+     "grade": "A",
+     "source": "https://archive.org/details/zapiskigrafallbennigsenaovojnesnapoleo14 ; https://archive.org/details/10526383bsb ; https://www.historyofwar.org/articles/battles_friedland.html"
+    },
+    {
+     "battle": "Tarutino",
+     "time": "18 Oct 1812, dawn",
+     "situationAsHeKnewIt": "Murat is isolated and short of cavalry. Orlov-Denisov found an unwatched forest path behind his left, and I checked it myself. My signal gun has not fired, but the French have fired three shots.",
+     "whatWasTrueButUnknown": "Other columns took those shots for the signal; Osterman was late; Kutuzov had stopped Dokhturov and called Miloradovich to the rear without telling him.",
+     "options": [
+      "Attack at once with what is ready",
+      "Advance batteries in turn and wait for the Cossacks to appear behind",
+      "Call it off",
+      "Wait for all columns"
+     ],
+     "chose": "Brought up three heavy batteries in turn and waited about half an hour for the Cossacks.",
+     "result": "Murat lost 22 guns (Ermolov; Bennigsen says 24) but escaped. Ermolov: Bennigsen took no general command.",
+     "grade": "A",
+     "source": "https://archive.org/details/bennigsenllpismaovojne1812gprilkv22 ; http://az.lib.ru/e/ermolow_a_p/text_1863_zapiski_o_1812_gode_2.shtml"
+    },
+    {
+     "battle": "Leipzig",
+     "time": "18 Oct 1813, about 1 p.m.",
+     "situationAsHeKnewIt": "Holzhausen and Zuckelhausen are taken and Macdonald is falling back. Bernadotte has not come up, so my right is open. I think Napoleon may try to break out east to the Elbe.",
+     "whatWasTrueButUnknown": "Bernadotte's army was on its way, but still hours from full effect. Napoleon was retreating west.",
+     "options": [
+      "Press on alone",
+      "Halt and wait for the junction",
+      "Shift left toward Probstheida",
+      "Send cavalry alone to close the gap"
+     ],
+     "chose": "Halted, then agreed a boundary at Paunsdorf and worked toward Zweinaundorf and Molkau.",
+     "result": "Steady gain, no breakthrough.",
+     "grade": "B",
+     "source": "https://www.historyofwar.org/articles/battles_leipzig_18_october.html ; https://archive.org/details/10408927bsb"
+    }
+   ]
+  },
+  {
+   "name": "Mikhail Miloradovich",
+   "traits": {
+    "aggression": 8,
+    "patience": 4,
+    "reserveShare": "15-30% (weak evidence)",
+    "risk": 8,
+    "delegation": 8,
+    "pursuit": 6,
+    "artilleryMassing": 5
+   },
+   "rules": [
+    {
+     "when": "The main army needs time to get away",
+     "does": "Fights hard on the first day, then gives ground slowly",
+     "because": "One sharp check makes the pursuer careful",
+     "grade": "A",
+     "source": "https://ru.wikisource.org/wiki/О_сдаче_Москвы_(Милорадович) ; https://ClausewitzStudies.org/readings/1812/Clausewitz-CampaignOf1812inRussia-EllesmereTranslation.pdf"
+    },
+    {
+     "when": "He is about to be surrounded and a fight would not save the trains",
+     "does": "Bluffs: threatens ruin and asks for a truce",
+     "because": "The pursuer also wants something, such as an undamaged city",
+     "grade": "A",
+     "source": "https://ru.wikisource.org/wiki/О_сдаче_Москвы_(Милорадович) ; https://ClausewitzStudies.org/readings/1812/Clausewitz-CampaignOf1812inRussia-EllesmereTranslation.pdf ; http://az.lib.ru/e/ermolow_a_p/text_1863_zapiski_o_1812_gode_2.shtml"
+    },
+    {
+     "when": "Beaten friends fall back on him",
+     "does": "Meets the pursuer with steady fresh troops, sends cavalry at the first wavering, then leads grenadiers with the bayonet",
+     "because": "A careless pursuer breaks at sudden resistance. Amstetten; the woods hid him, no planned ambush is recorded",
+     "grade": "A",
+     "source": "http://az.lib.ru/e/ermolow_a_p/text_1863_zapiski_1801-1807.shtml"
+    },
+    {
+     "when": "Two enemy forces converge on him",
+     "does": "Strikes the more dangerous first by a route that leaves his retreat open",
+     "because": "Passive defence between them would fail. One case, Obilesti, against a weak attack",
+     "grade": "A",
+     "source": "https://archive.org/details/10067420bsb"
+    },
+    {
+     "when": "The enemy shifts his attacks along the rearguard front",
+     "does": "Moves equal force to each point and holds the reserve back",
+     "because": "No gap opens and the reserve stays fresh",
+     "grade": "A",
+     "source": "http://az.lib.ru/e/ermolow_a_p/text_1863_zapiski_o_1812_gode_2.shtml"
+    },
+    {
+     "when": "Infantry needs an example",
+     "does": "Takes a colour or leads the charge in person",
+     "because": "His hold on the soldiers is his best weapon. Bassignana",
+     "grade": "A",
+     "source": "http://az.lib.ru/s/suworow_a_w/text_1799_italianskiy_pohod.shtml"
+    },
+    {
+     "when": "The enemy is strung out on a road",
+     "does": "Puts guns and infantry on or beside it and mauls columns one by one",
+     "because": "Each column arrives alone. Leaks: Eugene slipped round by night on 16 November 1812; recalled on 17 November, he left the road open to Davout",
+     "grade": "A",
+     "source": "http://az.lib.ru/e/ermolow_a_p/text_1863_zapiski_o_1812_gode_2.shtml ; https://ClausewitzStudies.org/readings/1812/Clausewitz-CampaignOf1812inRussia-EllesmereTranslation.pdf"
+    },
+    {
+     "when": "Guns are in danger during a retreat",
+     "does": "Sends the guns away and stays with the last troops",
+     "because": "Lost guns are a trophy; his presence holds the infantry",
+     "grade": "A",
+     "source": "https://archive.org/details/10068885bsb"
+    },
+    {
+     "when": "The enemy recoils",
+     "does": "Wants to pursue, even when it serves no purpose",
+     "because": "Temper. Weissig 1813; a colleague had to restrain him",
+     "grade": "A",
+     "source": "https://archive.org/details/10068885bsb"
+    },
+    {
+     "when": "The enemy gives a word of honour or offers talk",
+     "does": "Accepts readily",
+     "because": "Chivalry and vanity. It saved the trains at Moscow and cost him an attack near Krems in 1805",
+     "grade": "A",
+     "source": "http://az.lib.ru/e/ermolow_a_p/text_1863_zapiski_1801-1807.shtml ; https://ru.wikisource.org/wiki/О_сдаче_Москвы_(Милорадович)"
+    },
+    {
+     "when": "A battery position can stop an enemy lodgement",
+     "does": "Gallops guns to canister range and swings his line back at an angle",
+     "because": "Close fire on a crowded enemy works quickly. Borodino; rests on one admiring later account",
+     "grade": "A",
+     "source": "http://az.lib.ru/g/glinka_f_n/text_0050.shtml"
+    },
+    {
+     "when": "Routine orders, quarters and reports are needed",
+     "does": "Neglects them and leaves them to others",
+     "because": "No interest in staff work; officers could not find him. Apply a high order delay. At Tsarevo-Zaimishche he was at dinner when the ambush failed",
+     "grade": "A",
+     "source": "http://az.lib.ru/e/ermolow_a_p/text_1863_zapiski_o_1812_gode_2.shtml"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Trebbia",
+     "time": "17-19 June 1799",
+     "situationAsHeKnewIt": "French infantry stands before my two battalions. Suvorov wants attack with cold steel.",
+     "whatWasTrueButUnknown": "Not recorded in the report.",
+     "options": [
+      "Exchange volleys",
+      "Charge with the bayonet",
+      "Wait for support",
+      "Work round a flank"
+     ],
+     "chose": "Charged, and pursued over the Trebbia.",
+     "result": "Infantry overthrown; 2 officers and about 100 men taken.",
+     "grade": "A",
+     "source": "http://az.lib.ru/s/suworow_a_w/text_1799_italianskiy_pohod.shtml"
+    },
+    {
+     "battle": "Amstetten",
+     "time": "5 Nov 1805",
+     "situationAsHeKnewIt": "Bagration's rearguard is beaten and crowding the road. The French are following fast. My brigade is fresh and hidden by woods.",
+     "whatWasTrueButUnknown": "The pursuers thought they faced only a beaten rearguard.",
+     "options": [
+      "Cover the retreat and go back too",
+      "Hold hidden, then strike",
+      "Advance at once into the open",
+      "Send only cavalry"
+     ],
+     "chose": "Stood firm in the woods, sent hussars at the wavering enemy, then led grenadiers with the bayonet.",
+     "result": "The pursuit was stopped for the night.",
+     "grade": "A",
+     "source": "http://az.lib.ru/e/ermolow_a_p/text_1863_zapiski_1801-1807.shtml"
+    },
+    {
+     "battle": "Road to Krems",
+     "time": "Nov 1805, daytime",
+     "situationAsHeKnewIt": "A French captain proposes that both sides draw in their outposts and promises no attack today. I have not asked his name.",
+     "whatWasTrueButUnknown": "The French meant to attack as soon as the outposts were gone.",
+     "options": [
+      "Refuse and keep outposts",
+      "Accept and draw them in",
+      "Accept but keep a hidden screen",
+      "Retreat at once"
+     ],
+     "chose": "Accepted and drew in his outposts.",
+     "result": "The outposts were attacked as they withdrew and the French scouted his rear; only nightfall saved him. He got away at midnight behind large fires. Ermolov called it an unforgivable mistake.",
+     "grade": "A",
+     "source": "http://az.lib.ru/e/ermolow_a_p/text_1863_zapiski_1801-1807.shtml"
+    },
+    {
+     "battle": "Austerlitz",
+     "time": "2 Dec 1805, about 9 a.m.",
+     "situationAsHeKnewIt": "My column is marching over the Pratzen behind the others. I am told the enemy is far off. I have no cavalry screen, only a few borrowed hussars.",
+     "whatWasTrueButUnknown": "Soult's divisions were already climbing the same heights.",
+     "options": [
+      "Pull back and deploy",
+      "Attack from the march with what is ready",
+      "Hold Pratze village only",
+      "Call back the columns in front"
+     ],
+     "chose": "Fought from the march beside Kutuzov, battalion after battalion.",
+     "result": "The head fled; the rest held about two hours, then scattered.",
+     "grade": "A",
+     "source": "http://az.lib.ru/e/ermolow_a_p/text_1863_zapiski_1801-1807.shtml ; https://archive.org/details/10067420bsb"
+    },
+    {
+     "battle": "Obilesti",
+     "time": "14 June 1807",
+     "situationAsHeKnewIt": "One Turkish force comes from Giurgiu, another from Silistria toward my rear. Each may outnumber me. I hold Bucharest.",
+     "whatWasTrueButUnknown": "The Vizier's main body was hesitant and ready to go back.",
+     "options": [
+      "Defend Bucharest",
+      "Retreat to Moldavia",
+      "Strike the Silistria force first",
+      "Strike the Giurgiu force first"
+     ],
+     "chose": "Struck Ali Pasha at Obilesti by a road that kept Moldavia open, then turned on Giurgiu.",
+     "result": "A short fight threw Ali Pasha back; both Turkish forces withdrew and Bucharest was saved. Bernhardi calls the fight insignificant.",
+     "grade": "A",
+     "source": "https://archive.org/details/10067420bsb"
+    },
+    {
+     "battle": "Moscow",
+     "time": "14 Sept 1812",
+     "situationAsHeKnewIt": "Columns are going round both flanks and one is near the Sparrow Hills. Army trains still fill the streets. Kutuzov wants the city honoured by a fight, and wants time.",
+     "whatWasTrueButUnknown": "The French wanted Moscow intact and were ready to agree.",
+     "options": [
+      "Fight before the city",
+      "Hurry back through the streets",
+      "Threaten ruin and ask for a truce",
+      "Defend only the gates"
+     ],
+     "chose": "Sent an officer with the threat and the offer.",
+     "result": "A bloodless truce; army and most trains escaped. His own account gives him the whole idea; Clausewitz says he had orders to threaten.",
+     "grade": "A",
+     "source": "https://ru.wikisource.org/wiki/О_сдаче_Москвы_(Милорадович) ; https://ClausewitzStudies.org/readings/1812/Clausewitz-CampaignOf1812inRussia-EllesmereTranslation.pdf ; http://az.lib.ru/e/ermolow_a_p/text_1863_zapiski_o_1812_gode_2.shtml"
+    },
+    {
+     "battle": "Tsarevo-Zaimishche",
+     "time": "1 Nov 1812",
+     "situationAsHeKnewIt": "The whole French army may still be on the road. My vanguard alone cannot stop it. Woods hide my corps and the enemy does not know I am here.",
+     "whatWasTrueButUnknown": "Eugene of Wurttemberg would move too near the road and show himself while Miloradovich was still at dinner behind.",
+     "options": [
+      "Block the road at once",
+      "Hide without fires and strike the tail",
+      "Harass with cavalry only",
+      "Wait for Kutuzov"
+     ],
+     "chose": "Hid the corps and planned to hit the later columns.",
+     "result": "The ambush was seen and the chance was lost. Known only from Ermolov, who blames both men.",
+     "grade": "A",
+     "source": "http://az.lib.ru/e/ermolow_a_p/text_1863_zapiski_o_1812_gode_2.shtml"
+    },
+    {
+     "battle": "Vyazma",
+     "time": "3 Nov 1812, morning",
+     "situationAsHeKnewIt": "Enemy corps are strung out near Fedorovskoe. Platov has agreed to press from behind. I come by side roads they may not know. Kutuzov is near.",
+     "whatWasTrueButUnknown": "Kutuzov would not join. About 40,000 French were within reach.",
+     "options": [
+      "Cut the road and hold it",
+      "Attack the flank with Platov",
+      "Wait for the main army",
+      "Follow without battle"
+     ],
+     "chose": "Attacked the flank in time with Platov, then stormed the town at dusk.",
+     "result": "A clear win with about 2,000 prisoners, but the corps were not cut off.",
+     "grade": "A",
+     "source": "http://az.lib.ru/e/ermolow_a_p/text_1863_zapiski_o_1812_gode_2.shtml ; https://ClausewitzStudies.org/readings/1812/Clausewitz-CampaignOf1812inRussia-EllesmereTranslation.pdf ; http://az.lib.ru/g/glinka_f_n/text_0060.shtml"
+    },
+    {
+     "battle": "Krasny",
+     "time": "18 Nov 1812",
+     "situationAsHeKnewIt": "Prisoners say Ney is still behind with a mixed rearguard, up to 15,000 men. Fog hides them. I hold the road with batteries and infantry, with reserves behind.",
+     "whatWasTrueButUnknown": "Ney had about 6,000 under arms (Clausewitz) and many stragglers. He would try to break through, then slip away to the Dnieper.",
+     "options": [
+      "Hold the road and let him attack",
+      "Advance to meet him",
+      "Detach a force to the river",
+      "Offer surrender first"
+     ],
+     "chose": "Held the road with grape and counter-attacked with the bayonet.",
+     "result": "The columns were wrecked and over 6,000 surrendered, but Ney escaped over the river.",
+     "grade": "A",
+     "source": "http://az.lib.ru/e/ermolow_a_p/text_1863_zapiski_o_1812_gode_2.shtml ; https://ClausewitzStudies.org/readings/1812/Clausewitz-CampaignOf1812inRussia-EllesmereTranslation.pdf"
+    },
+    {
+     "battle": "Weissig",
+     "time": "12 May 1813",
+     "situationAsHeKnewIt": "The French are turning St Priest on my right through the woods. Part of my force is running. Eugene of Wurttemberg is bringing his corps.",
+     "whatWasTrueButUnknown": "Not stated by the witness.",
+     "options": [
+      "Retreat with the rest",
+      "Hold a forward battery hill and restore the flank",
+      "Throw everything into the woods",
+      "Ask for a truce"
+     ],
+     "chose": "Stayed on the hill with a battery and a few battalions while Eugene met the turning columns.",
+     "result": "Fight restored; he then wanted a pursuit and had to be talked out of it.",
+     "grade": "A",
+     "source": "https://archive.org/details/10068885bsb"
+    }
+   ]
+  }
+ ]
+}

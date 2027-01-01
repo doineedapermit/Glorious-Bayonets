@@ -1,0 +1,575 @@
+{
+ "generals": [
+  {
+   "name": "Charles William Ferdinand, Duke of Brunswick",
+   "traits": {
+    "aggression": 4,
+    "patience": 8,
+    "reserveShare": "20-35%",
+    "risk": 2,
+    "delegation": 4,
+    "pursuit": 3,
+    "artilleryMassing": 7
+   },
+   "rules": [
+    {
+     "when": "The enemy stands firm on a height whose rear he cannot see",
+     "does": "Cannonades and probes, then calls off the assault",
+     "because": "The army's whole situation (exposed road, sick men); as an extra reason he later recalled Johannisberg, where he did not know what stood behind the heights",
+     "grade": "A",
+     "source": "https://archive.org/details/memoirenzurgesc01massgoog"
+    },
+    {
+     "when": "He must cover broad hills with few men",
+     "does": "Chooses several battlefields beforehand, marks the roads to them and keeps a central reserve",
+     "because": "He cannot be strong everywhere but can arrive quickly",
+     "grade": "A",
+     "source": "https://archive.org/stream/10525877bsb/10525877bsb_djvu.txt"
+    },
+    {
+     "when": "A strong attack appears on one side",
+     "does": "Calls up nearby troops but commits the last of the reserve only when convinced no other side is threatened",
+     "because": "He fears that the visible attack is a feint",
+     "grade": "A",
+     "source": "https://archive.org/stream/10525877bsb/10525877bsb_djvu.txt"
+    },
+    {
+     "when": "French columns advance over open slopes",
+     "does": "Masses batteries and battalion guns for canister, then wheels battalions onto their flank",
+     "because": "Columns cannot answer with equal fire",
+     "grade": "A",
+     "source": "https://archive.org/stream/10525877bsb/10525877bsb_djvu.txt"
+    },
+    {
+     "when": "One wing is in serious danger",
+     "does": "Rides there in person with a large mixed reserve",
+     "because": "A central summit can feed either wing; at Kaiserslautern the enemy was already breaking off when he arrived",
+     "grade": "A",
+     "source": "https://archive.org/details/lesguerresdelar09chuquoft"
+    },
+    {
+     "when": "The enemy breaks",
+     "does": "Allows a short cavalry pursuit, inspects the next enemy position and stops",
+     "because": "Tired troops, enemy reserves and the risk to what is already won",
+     "grade": "A",
+     "source": "https://archive.org/stream/10525877bsb/10525877bsb_djvu.txt"
+    },
+    {
+     "when": "The King overrules his plan",
+     "does": "Falls silent and obeys",
+     "because": "Courtly duty and relief at sharing responsibility",
+     "grade": "A",
+     "source": "https://archive.org/details/valmy00chuqgoog"
+    },
+    {
+     "when": "Urgent or unwelcome news arrives away from gunfire",
+     "does": "Consults at length, often discounting the news, and looks for written cover from above",
+     "because": "He sees every side and seeks higher authority",
+     "grade": "A",
+     "source": "https://archive.org/details/deruntergangdesa00unse"
+    },
+    {
+     "when": "Fog or uncertainty hides the enemy on the march",
+     "does": "Wants to wait for clear sight and for more divisions",
+     "because": "He will not engage against an unknown strength",
+     "grade": "A",
+     "source": "https://archive.org/details/deruntergangdesa00unse"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Argonne manoeuvre before Valmy",
+     "time": "18-19 September 1792, evening to noon",
+     "situationAsHeKnewIt": "The French hold the Islettes pass. Hohenlohe could turn it by the Roman road while the army watches the road to Châlons. The King has just ordered everyone onto that road, on a report that the enemy is leaving.",
+     "whatWasTrueButUnknown": "The French were not leaving; they were staying to fight.",
+     "options": [
+      "Insist on the turning movement",
+      "Ask the King to wait for a second report",
+      "Obey in silence"
+     ],
+     "chose": "Obeyed in silence, though officers then contradicted the report",
+     "result": "The turning movement was lost and the army faced a prepared position the next day",
+     "grade": "A",
+     "source": "https://archive.org/details/valmy00chuqgoog"
+    },
+    {
+     "battle": "Valmy",
+     "time": "20 September 1792, about noon",
+     "situationAsHeKnewIt": "Fog has lifted. A French line and many guns hold the mill hill. Own troops are sick and hungry, the ground is sodden, and the road to Verdun is exposed.",
+     "whatWasTrueButUnknown": "How steady the new French army would be under a close assault was untested.",
+     "options": [
+      "Assault the mill hill",
+      "Continue the cannonade",
+      "Manoeuvre against the flank",
+      "Withdraw"
+     ],
+     "chose": "Started the infantry, stopped it after about 200 paces and continued the cannonade",
+     "result": "The French stood; moral advantage passed to them",
+     "grade": "A",
+     "source": "https://archive.org/details/valmy00chuqgoog"
+    },
+    {
+     "battle": "Valmy",
+     "time": "20 September 1792, mid-afternoon (1 to 3.30 in different accounts)",
+     "situationAsHeKnewIt": "French ammunition wagons have exploded and some troops wavered. From La Lune he sees the line reformed and cavalry calmly waiting.",
+     "whatWasTrueButUnknown": "The French first line had fallen back and some units were in disorder before being rallied. Whether an immediate assault would have succeeded is still disputed.",
+     "options": [
+      "Attack at once from La Lune",
+      "Call a council and decline battle",
+      "Cannonade until night"
+     ],
+     "chose": "Persuaded the King and council: Hier schlagen wir nicht",
+     "result": "No assault, ten days of waiting, then retreat from France",
+     "grade": "A",
+     "source": "https://archive.org/details/valmy00chuqgoog"
+    },
+    {
+     "battle": "Stauster Hof near Pirmasens",
+     "time": "12 September 1793, before dawn",
+     "situationAsHeKnewIt": "A deserter and an innkeeper say at 1 a.m. that the enemy is quiet. He is marching a battalion, two squadrons and half a horse battery to an ambush.",
+     "whatWasTrueButUnknown": "The French army was already marching towards him.",
+     "options": [
+      "Attack the head of the column",
+      "Retire at once",
+      "Deploy, delay and fall back by bounds while alerting the camps"
+     ],
+     "chose": "Deployed, used his guns and withdrew by bounds, leading the dragoons himself",
+     "result": "The French did not press and the camps were ready",
+     "grade": "A",
+     "source": "https://archive.org/stream/10525877bsb/10525877bsb_djvu.txt"
+    },
+    {
+     "battle": "Pirmasens",
+     "time": "14 September 1793, about 7 to 10 a.m.",
+     "situationAsHeKnewIt": "A large column is coming by the Husterhöhe. He has about 12,000 men over a wide area and hears guns from Hohenlohe.",
+     "whatWasTrueButUnknown": "The pressure on Hohenlohe was a demonstration; the main blow was here, by about 15,000 men.",
+     "options": [
+      "Commit every reserve at once",
+      "Abandon the town",
+      "Delay with cavalry, man the height and hold back the Guards until sure"
+     ],
+     "chose": "Delayed, occupied the prepared height, and brought up the reserve after about 1½ hours",
+     "result": "A firm gun line stood before the French columns came",
+     "grade": "A",
+     "source": "https://archive.org/stream/10525877bsb/10525877bsb_djvu.txt"
+    },
+    {
+     "battle": "Pirmasens",
+     "time": "14 September 1793, evening",
+     "situationAsHeKnewIt": "The French have fled, leaving some 2,000 prisoners and about 19 guns. Their camp at Hornbach is strong and is said to have fresh troops. Hohenlohe has not come up.",
+     "whatWasTrueButUnknown": "How far the beaten army was able to resist that evening cannot be shown.",
+     "options": [
+      "Storm the camp",
+      "Stay before it overnight",
+      "Return to Pirmasens"
+     ],
+     "chose": "Reconnoitred in person and marched back near sunset",
+     "result": "Tactical victory without destruction of the enemy",
+     "grade": "A",
+     "source": "https://archive.org/stream/10525877bsb/10525877bsb_djvu.txt"
+    },
+    {
+     "battle": "Kaiserslautern",
+     "time": "30 November 1793, late morning",
+     "situationAsHeKnewIt": "Hoche attacks the Galgenberg fiercely. Kalckreuth is also engaged on the right. The main reserve stands on the central Kaiserberg.",
+     "whatWasTrueButUnknown": "Hoche had known since 9 a.m. that his artillery ammunition was failing and was about to break off.",
+     "options": [
+      "Leave the left to its redoubt",
+      "Attack from the right",
+      "Take much of the central reserve to the left"
+     ],
+     "chose": "Rode to the left with large reinforcements of all arms",
+     "result": "Hoche broke off at the same moment and withdrew in order; no vigorous pursuit. The reserve move was not proved decisive.",
+     "grade": "A",
+     "source": "https://archive.org/details/lesguerresdelar09chuquoft"
+    },
+    {
+     "battle": "Auerstedt, the evening before",
+     "time": "13 October 1806, evening",
+     "situationAsHeKnewIt": "French were at Naumburg, in strength that reports disputed. A captured chasseur names Davout and three chasseur regiments west of Kösen; a local magistrate says the corps has crossed the Saale. His own ride found nothing near.",
+     "whatWasTrueButUnknown": "Davout was about to bring his whole corps over the Kösen bridge early next morning.",
+     "options": [
+      "Seize the heights towards Kösen at night",
+      "Close up all divisions",
+      "Keep to the march order and resume in the morning"
+     ],
+     "chose": "Discounted the warning and kept the march order",
+     "result": "The divisions met Davout one after another from a single road",
+     "grade": "A",
+     "source": "https://archive.org/details/oprationsdu3ecor00davo"
+    },
+    {
+     "battle": "Auerstedt",
+     "time": "14 October 1806, about 8 to 10 a.m.",
+     "situationAsHeKnewIt": "Cavalry has been repulsed in fog. Two divisions are up; Orange's division and the reserves are behind. French infantry holds Hassenhausen in unknown strength.",
+     "whatWasTrueButUnknown": "He faced a single corps of about 27,000, still arriving.",
+     "options": [
+      "Wait for Orange's division and the reserve",
+      "Attack at once with two divisions",
+      "Mask the village and march round",
+      "Call the reserve to the left"
+     ],
+     "chose": "First wished to wait, then accepted attack and pushed towards the heights on his right",
+     "result": "He was mortally wounded; nobody took effective command",
+     "grade": "A",
+     "source": "https://archive.org/details/charleswilliamfe00fitziala"
+    }
+   ]
+  },
+  {
+   "name": "Friedrich Ludwig, Prince of Hohenlohe-Ingelfingen",
+   "traits": {
+    "aggression": 7,
+    "patience": 3,
+    "reserveShare": "0-15%",
+    "risk": 6,
+    "delegation": 7,
+    "pursuit": 6,
+    "artilleryMassing": 4
+   },
+   "rules": [
+    {
+     "when": "He sees a weak enemy close at hand",
+     "does": "Collects the nearest troops and prepares an immediate attack in person",
+     "because": "Spirit, and trust in drilled infantry",
+     "grade": "A",
+     "source": "https://archive.org/details/deruntergangdesa00unse"
+    },
+    {
+     "when": "A superior order forbids attack",
+     "does": "Shows anger, then obeys",
+     "because": "Discipline and honour",
+     "grade": "A",
+     "source": "https://archive.org/details/deruntergangdesa00unse"
+    },
+    {
+     "when": "A trusted subordinate attacks without leave and succeeds",
+     "does": "Praises him and gives him a larger task",
+     "because": "He values initiative",
+     "grade": "A",
+     "source": "https://archive.org/stream/11343983bsb/11343983bsb_djvu.txt"
+    },
+    {
+     "when": "He guards a detached post",
+     "does": "Dictates exact stretches for every regiment but may leave the vital passage itself open",
+     "because": "He thinks in battalion posts",
+     "grade": "A",
+     "source": "https://archive.org/details/deruntergangdesa00unse"
+    },
+    {
+     "when": "A general ignores an order",
+     "does": "Does not enforce or check it",
+     "because": "Kindness and poor staff control",
+     "grade": "A",
+     "source": "https://archive.org/details/deruntergangdesa00unse"
+    },
+    {
+     "when": "His line is within musket range and reinforcements are promised",
+     "does": "Halts and waits in line",
+     "because": "Grawert fears an irreparable gap; the witnesses disagree on what Massenbach advised",
+     "grade": "A",
+     "source": "https://archive.org/details/deruntergangdesa00unse"
+    },
+    {
+     "when": "Troops are hungry or threaten to leave",
+     "does": "Rides among them, jokes and promises bread",
+     "because": "Personal influence is his strongest tool",
+     "grade": "A",
+     "source": "https://archive.org/details/deruntergangdesa00unse"
+    },
+    {
+     "when": "He is exhausted and has only an adviser report",
+     "does": "Refuses at first, then gives way to Massenbach's report and the enemy's word of honour",
+     "because": "Long dependence on him, scarce ammunition, no dissent from his generals",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonsconque00petrgoog"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Pirmasens, on the neighbouring front",
+     "time": "14 September 1793, morning",
+     "situationAsHeKnewIt": "Guns sound from Pirmasens. French troops also threaten his posts at Zweibrücken and Limbach.",
+     "whatWasTrueButUnknown": "The movements against him were mainly demonstrations.",
+     "options": [
+      "March with 5 battalions and 15 squadrons to Brunswick",
+      "Attack on his own front",
+      "Hold the posts"
+     ],
+     "chose": "Held the posts",
+     "result": "Brunswick won alone but had no second force to finish the French",
+     "grade": "A",
+     "source": "https://archive.org/details/lesguerresdelar08chuquoft"
+    },
+    {
+     "battle": "Kaiserslautern",
+     "time": "20 September 1794, morning to afternoon",
+     "situationAsHeKnewIt": "A large reconnaissance is under way. Blücher was told to hold, not attack, but has attacked successfully. The French are leaving Kaiserslautern.",
+     "whatWasTrueButUnknown": "French infantry was still hiding in the woods and could be caught.",
+     "options": [
+      "Rebuke Blücher and halt",
+      "Advance frontally",
+      "Send Blücher with cavalry and a guide to cut the road"
+     ],
+     "chose": "Smiled, shook his hand and sent him towards Hoheneck with special powers",
+     "result": "Many French infantry were cut down in the woods",
+     "grade": "A",
+     "source": "https://archive.org/stream/11343983bsb/11343983bsb_djvu.txt"
+    },
+    {
+     "battle": "Jena, the Landgrafenberg",
+     "time": "13 October 1806, about noon to 3 p.m.",
+     "situationAsHeKnewIt": "French advance troops have taken the heights because his outposts left them. They look weak. Massenbach brings a strict ban on attack.",
+     "whatWasTrueButUnknown": "Napoleon would put a large force on this plateau during the night.",
+     "options": [
+      "Attack before more arrive",
+      "Hold Isserstedt and Lützeroda and watch",
+      "Obey and turn to Dornburg"
+     ],
+     "chose": "Cancelled the attack and went to Dornburg",
+     "result": "The French filled the plateau overnight",
+     "grade": "A",
+     "source": "https://archive.org/details/deruntergangdesa00unse"
+    },
+    {
+     "battle": "Dornburg",
+     "time": "13 October 1806, evening",
+     "situationAsHeKnewIt": "The crossing is empty. Headquarters wants it secured. Night is falling and the troops are tired.",
+     "whatWasTrueButUnknown": "French corps would use the Saale crossings next day.",
+     "options": [
+      "Hold the pass with infantry and guns",
+      "Camp the whole force together",
+      "Canton it in villages with detailed posts"
+     ],
+     "chose": "Cantoned the force and did not hold the pass itself",
+     "result": "Holtzendorf was late, isolated and beaten apart from the army",
+     "grade": "A",
+     "source": "https://archive.org/details/deruntergangdesa00unse"
+    },
+    {
+     "battle": "Jena",
+     "time": "14 October 1806, dawn to about 8.30 a.m.",
+     "situationAsHeKnewIt": "There were noises in the night and now firing in fog. He has orders to avoid a serious battle. Grawert is moving without leave.",
+     "whatWasTrueButUnknown": "Napoleon was attacking with several corps.",
+     "options": [
+      "Withdraw behind the Ilm",
+      "Form everything at once",
+      "Treat it as an outpost fight and wait"
+     ],
+     "chose": "Waited, was convinced about 8, then formed for battle and wrote to Rüchel",
+     "result": "Tauentzien was beaten first and Rüchel came about 2 p.m.",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonsconque00petrgoog"
+    },
+    {
+     "battle": "Jena, Vierzehnheiligen",
+     "time": "14 October 1806, about noon to 1 p.m.",
+     "situationAsHeKnewIt": "Fire has slackened. The line has stood for about two hours under skirmishers. Rüchel is said to be coming. There is no infantry reserve.",
+     "whatWasTrueButUnknown": "Napoleon had very large forces not yet engaged.",
+     "options": [
+      "Storm the village with the bayonet",
+      "Wait in line for Rüchel",
+      "Break off while the line is whole"
+     ],
+     "chose": "By Marwitz's account decided on the storm, then yielded to Grawert; by Maude's he preferred to wait. He waited.",
+     "result": "The line wasted away and broke when the French advanced",
+     "grade": "A",
+     "source": "https://archive.org/details/deruntergangdesa00unse"
+    },
+    {
+     "battle": "Prenzlau",
+     "time": "28 October 1806, morning",
+     "situationAsHeKnewIt": "His men are badly fed, with five or six rounds per remaining gun. Massenbach reports 100,000 French and the road to Stettin cut; Murat gives his word of honour that it is so.",
+     "whatWasTrueButUnknown": "Massenbach had mistaken a brook for the Ucker. Only Murat's cavalry and a few infantry were near, fewer than his own force.",
+     "options": [
+      "Cut his way through",
+      "Hold the defile",
+      "Send a second officer to check",
+      "Capitulate"
+     ],
+     "chose": "Refused once, asked his generals for a way out, heard none, and capitulated",
+     "result": "About 10,000 men surrendered there",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonsconque00petrgoog"
+    }
+   ]
+  },
+  {
+   "name": "Friedrich Adolf, Count Kalckreuth",
+   "traits": {
+    "aggression": 4,
+    "patience": 7,
+    "reserveShare": "30-50%",
+    "risk": 3,
+    "delegation": 4,
+    "pursuit": 2,
+    "artilleryMassing": 6
+   },
+   "rules": [
+    {
+     "when": "He takes up a position",
+     "does": "Crowns the commanding height with his main battery and stands beside it",
+     "because": "It is the key and lets him see everything",
+     "grade": "A",
+     "source": "https://archive.org/details/deruntergangdesa00unse"
+    },
+    {
+     "when": "His advance is struck in front and flank",
+     "does": "Returns quickly to the prepared height",
+     "because": "Ground matters more than pride",
+     "grade": "A",
+     "source": "https://archive.org/details/lesguerresdelar09chuquoft"
+    },
+    {
+     "when": "Attackers climb his slope and lose order",
+     "does": "Ceases fire, advances the whole line with bayonet, charges with cavalry at the same moment, then returns",
+     "because": "One shock without a risky chase",
+     "grade": "A",
+     "source": "https://archive.org/details/lesguerresdelar09chuquoft"
+    },
+    {
+     "when": "A village on his flank is lost",
+     "does": "Leads the counter-attack himself with infantry and cavalry",
+     "because": "The flank decides the height",
+     "grade": "A",
+     "source": "https://archive.org/details/lesguerresdelar09chuquoft"
+    },
+    {
+     "when": "Others are fighting and he has no order",
+     "does": "Sends to ask, halts when told and observes",
+     "because": "Procedure; grievance is only suspected",
+     "grade": "A",
+     "source": "https://archive.org/details/deruntergangdesa00unse"
+    },
+    {
+     "when": "A large corps is beaten in front of him",
+     "does": "Keeps a second body intact and covers the withdrawal",
+     "because": "The reserve must save the army",
+     "grade": "A",
+     "source": "https://archive.org/details/deruntergangdesa00unse"
+    },
+    {
+     "when": "Retreat must cross a stream or defile",
+     "does": "Finds separate passages for foot and horse and stays with the rear-guard",
+     "because": "Avoids a jam",
+     "grade": "A",
+     "source": "https://archive.org/details/deruntergangdesa00unse"
+    },
+    {
+     "when": "He thinks a shaken corps is cut off",
+     "does": "Opens talks",
+     "because": "He trusts persuasion and spares the corps",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonsconque00petrgoog"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Kaiserslautern, Moorlautern heights",
+     "time": "29 November 1793, morning",
+     "situationAsHeKnewIt": "He holds the right with 6 battalions and 10 squadrons. The French appear beyond the Osterberg.",
+     "whatWasTrueButUnknown": "A battery at the Kreuzhof could rake the ground ahead.",
+     "options": [
+      "Stay on the height",
+      "Push to the Osterberg",
+      "Attack with cavalry only"
+     ],
+     "chose": "Pushed forward, was hit in front and flank, and returned quickly",
+     "result": "The height was kept with limited harm",
+     "grade": "A",
+     "source": "https://archive.org/details/lesguerresdelar09chuquoft"
+    },
+    {
+     "battle": "Kaiserslautern, Moorlautern heights",
+     "time": "29 November 1793, about 1 p.m.",
+     "situationAsHeKnewIt": "Huet has appeared unexpectedly from the Lauter ravine and is climbing. Help requested earlier from Brunswick, three battalions and some guns, has arrived.",
+     "whatWasTrueButUnknown": "French cavalry under Hédouville was near enough to strike the Saxon squadrons in flank.",
+     "options": [
+      "Retire on the Kaiserberg",
+      "Keep firing in line",
+      "Cease fire and charge with infantry and cavalry together"
+     ],
+     "chose": "Advanced the whole line with the bayonet while eight Saxon squadrons charged",
+     "result": "Huet's left was thrown back into the valley but saved by Hédouville's cavalry; Kalckreuth returned to position",
+     "grade": "A",
+     "source": "https://archive.org/details/lesguerresdelar09chuquoft"
+    },
+    {
+     "battle": "Kaiserslautern, Erlenbach",
+     "time": "30 November 1793, morning",
+     "situationAsHeKnewIt": "After two hours of cannonade the French hold Erlenbach on his right.",
+     "whatWasTrueButUnknown": "Hoche was short of ammunition.",
+     "options": [
+      "Shell the village",
+      "Hold the height only",
+      "Counter-attack in person"
+     ],
+     "chose": "Led two Saxon battalions and the right-wing cavalry to the Otterbach",
+     "result": "Erlenbach was retaken and the French left threatened; he was wounded",
+     "grade": "A",
+     "source": "https://archive.org/details/lesguerresdelar09chuquoft"
+    },
+    {
+     "battle": "Auerstedt",
+     "time": "14 October 1806, morning",
+     "situationAsHeKnewIt": "There is fog and heavy firing ahead. The defile is jammed. His cavalry has got round and trotted up on a royal message; the Duke is wounded; the King now tells him to halt, as he is not needed yet.",
+     "whatWasTrueButUnknown": "Davout had only one corps and no strong cavalry.",
+     "options": [
+      "March to the firing on his own responsibility",
+      "Ask for an attack on the French right",
+      "Halt and wait for orders"
+     ],
+     "chose": "Halted, rode up to look and later gave his opinion",
+     "result": "The reserve did not influence the decisive hours",
+     "grade": "A",
+     "source": "https://archive.org/details/deruntergangdesa00unse"
+    },
+    {
+     "battle": "Auerstedt, Eckartsberga",
+     "time": "14 October 1806, about 2.30 to 4.30 p.m.",
+     "situationAsHeKnewIt": "Three divisions are beaten. He is given command as senior. He finds the Guards have been taken from the reserve.",
+     "whatWasTrueButUnknown": "Davout was exhausted and short of cavalry.",
+     "options": [
+      "Counter-attack with what remains",
+      "Hold the castle height until the army is clear",
+      "Leave at once"
+     ],
+     "chose": "Held the height with his main battery, then retreated by two separate passages",
+     "result": "He covered the retreat through three successive positions, was turned on the left and left the last in such haste that twenty guns were lost",
+     "grade": "A",
+     "source": "https://archive.org/details/oprationsdu3ecor00davo"
+    },
+    {
+     "battle": "Weissensee",
+     "time": "16 October 1806, morning",
+     "situationAsHeKnewIt": "French dragoons block the road, Erfurt is reported to have surrendered, and his men are shaken.",
+     "whatWasTrueButUnknown": "Klein had only about 800 horsemen without close support.",
+     "options": [
+      "Break through with superior cavalry",
+      "Capitulate",
+      "Claim that an armistice is at hand and talk"
+     ],
+     "chose": "Leaned to capitulation; pressed by Blücher and Prince August, passed after talks",
+     "result": "The road was opened, but the time lost let Soult come up",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonsconque00petrgoog"
+    },
+    {
+     "battle": "Danzig",
+     "time": "May 1807, after 55 days of open trenches",
+     "situationAsHeKnewIt": "Powder is nearly gone, the garrison is worn out, and relief has failed.",
+     "whatWasTrueButUnknown": "The French wanted the siege ended quickly to free their army.",
+     "options": [
+      "Hold five or six more days",
+      "Sortie",
+      "Bargain for free departure"
+     ],
+     "chose": "Bargained on terms like those he once gave Mainz",
+     "result": "Capitulated about 26 May after a respected defence of 76 days",
+     "grade": "B",
+     "source": "https://de.wikisource.org/wiki/ADB:Kalckreuth,_Friedrich_Adolf_Graf_von"
+    }
+   ]
+  }
+ ]
+}

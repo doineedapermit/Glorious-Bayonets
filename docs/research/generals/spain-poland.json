@@ -1,0 +1,959 @@
+{
+ "note": "Trait scores (0-10) and the wording of rules are the compiler's judgement. Grade A = primary source or serious study opened; it grades the facts, not the general wording. 'whatWasTrueButUnknown' is hindsight.",
+ "generals": [
+  {
+   "name": "Francisco Javier Castaños",
+   "traits": {
+    "aggression": 3,
+    "patience": 8,
+    "reserveShare": "40-50 (a whole corps kept opposite the enemy front; not a tactical reserve)",
+    "risk": 3,
+    "delegation": 9,
+    "pursuit": 2,
+    "artilleryMassing": 4
+   },
+   "rules": [
+    {
+     "when": "he is given raw recruits and an impatient junta",
+     "does": "feeds recruits into old cadres, drills, and delays contact",
+     "because": "new formations would break; time is on the side of the army with a country behind it",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/53264 ; https://archive.org/details/gomez-de-arteche-y-moro-guerra-de-la-independencia-v-2"
+    },
+    {
+     "when": "the enemy sits in a strong place facing him",
+     "does": "demonstrates in front with a large force and sends the decisive force round to the road behind",
+     "because": "the defences all face the front, and a hungry enemy must come out",
+     "grade": "A",
+     "source": "https://archive.org/details/gomez-de-arteche-y-moro-guerra-de-la-independencia-v-2"
+    },
+    {
+     "when": "a serious plan is to be settled",
+     "does": "calls a council, adopts a staff draft, and gives each column commander a separate mission",
+     "because": "he trusts chosen subordinates and wants shared responsibility",
+     "grade": "A",
+     "source": "https://archive.org/details/gomez-de-arteche-y-moro-guerra-de-la-independencia-v-2"
+    },
+    {
+     "when": "letters are intercepted",
+     "does": "acts on them at once, both in movements and in bargaining",
+     "because": "they give enemy hunger, orders and intentions that his cavalry cannot",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/53264 ; https://archive.org/details/gomez-de-arteche-y-moro-guerra-de-la-independencia-v-2"
+    },
+    {
+     "when": "news of an enemy departure comes from civilians",
+     "does": "checks it, then sends one column and keeps the rest",
+     "because": "fear of a ruse; result is hours lost",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/53264"
+    },
+    {
+     "when": "the trapped enemy asks for terms",
+     "does": "refuses to suspend hostilities, offers only prisoner-of-war terms, then bends on form and repatriation",
+     "because": "he judges the enemy cannot hold, but fears relief",
+     "grade": "A",
+     "source": "https://boe.es/gazeta/dias/1808/07/23/pdfs/GMS-1808-16.pdf ; https://www.gutenberg.org/ebooks/53264"
+    },
+    {
+     "when": "command among allies is disputed",
+     "does": "proposes that the general with most troops commands and serves under him",
+     "because": "unity matters more than rank",
+     "grade": "A",
+     "source": "https://archive.org/details/gomez-de-arteche-y-moro-guerra-de-la-independencia-v-10 ; https://www.gutenberg.org/ebooks/56812"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Bailén campaign: council of Porcuna",
+     "time": "11 July 1808",
+     "situationAsHeKnewIt": "Dupont is at Andújar with an estimated 12-14,000, entrenched at the bridge. The army has about 25-30,000, half raw. Junta and troops want battle now.",
+     "whatWasTrueButUnknown": "Vedel (about 6,000) and Gobert (about 3,000) are close behind Dupont, so the French are not all at Andújar.",
+     "options": [
+      "Storm Andújar bridge in front",
+      "Fix Andújar with half, send the rest by Mengíbar to Bailén",
+      "Wait behind works for the French to starve",
+      "Ask the British to land and join"
+     ],
+     "chose": "Fix with Jones and La Peña (about 12,000); send Reding and Coupigny to Bailén; light troops to the mountain roads. British asked to stay as a coastal support.",
+     "result": "The road was cut on 18 July and Dupont beaten on the 19th. The split could have been punished had the French concentrated.",
+     "grade": "A",
+     "source": "https://archive.org/details/gomez-de-arteche-y-moro-guerra-de-la-independencia-v-2 ; https://www.gutenberg.org/ebooks/53264"
+    },
+    {
+     "battle": "Andújar demonstration",
+     "time": "15-16 July 1808",
+     "situationAsHeKnewIt": "French hold the bridge and works. Reding is testing Mengíbar. Strength at Andújar seems large.",
+     "whatWasTrueButUnknown": "Dupont is so impressed by the demonstration that he calls Vedel to him and uncovers Bailén.",
+     "options": [
+      "Assault the bridge",
+      "Cannonade and show masses on the Visos heights",
+      "March east to join Reding"
+     ],
+     "chose": "Occupied the heights, cannonaded, showed force, made no real assault.",
+     "result": "Dupont was held for three days and Vedel drawn off. The fixing half never fought the main action.",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/53264 ; https://archive.org/details/gomez-de-arteche-y-moro-guerra-de-la-independencia-v-2"
+    },
+    {
+     "battle": "Dupont's night march",
+     "time": "19 July 1808, about 02:00",
+     "situationAsHeKnewIt": "Two peasants say the French have left Andújar. No outpost has reported it. Reding should be at Bailén.",
+     "whatWasTrueButUnknown": "Dupont left about 21:00 the evening before and is five hours ahead, about to strike Reding.",
+     "options": [
+      "March at once with both divisions",
+      "Verify, then send one division",
+      "Hold Andújar against a ruse"
+     ],
+     "chose": "Verified, then sent La Peña alone; stayed at Andújar with Jones.",
+     "result": "La Peña reached the Rumblar only about 14:00, after the firing had stopped, but closed the trap. Oman thinks 08:00-09:00 was possible. The 02:00 warning by two peasants is from Arteche; Oman says he knew only at dawn.",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/53264 ; https://archive.org/details/gomez-de-arteche-y-moro-guerra-de-la-independencia-v-2"
+    },
+    {
+     "battle": "Bailén negotiation",
+     "time": "19 July 1808, 18:00",
+     "situationAsHeKnewIt": "Between 17:00 and 18:00 a French officer asks him to order La Peña to suspend hostilities while Dupont talks to Reding. Then La Peña writes that the French ask for a capitulation. The road is held at both ends.",
+     "whatWasTrueButUnknown": "Dupont's troops are exhausted and will not attack again; Vedel would obey an order to surrender.",
+     "options": [
+      "Grant free retreat",
+      "Demand prisoners of war, officers keeping swords",
+      "Attack at once"
+     ],
+     "chose": "Refused the suspension; offered only prisoner-of-war terms, generals and officers keeping sword and a case of clothes.",
+     "result": "After two days, and an intercepted order recalling Dupont, he conceded repatriation by sea: 8,242 plus about 10,000 men laid down arms. The Junta then broke the terms.",
+     "grade": "A",
+     "source": "https://boe.es/gazeta/dias/1808/07/23/pdfs/GMS-1808-16.pdf ; https://boe.es/gazeta/dias/1808/08/23/pdfs/GMS-1808-25.pdf ; https://www.gutenberg.org/ebooks/53264"
+    },
+    {
+     "battle": "Tudela",
+     "time": "21-22 November 1808",
+     "situationAsHeKnewIt": "Ney is reported turning his right rear by Soria. His line of about 10 miles has 26,000 men. O'Neille will not cross the Ebro without Palafox's order.",
+     "whatWasTrueButUnknown": "Lannes will attack next morning with about 34,000 while the Aragonese are still crossing.",
+     "options": [
+      "Fall back to Zaragoza",
+      "Take a short line at Tudela",
+      "Hold Tudela-Tarazona and beg for Aragonese troops"
+     ],
+     "chose": "Held Tudela-Tarazona, a long line, and waited for the Aragonese.",
+     "result": "A three-mile gap stayed open. He rode to fetch La Peña and was chased by cavalry; La Peña did not move. The Aragonese lost about 4,000 and 26 guns. No cavalry was sent forward, so the first warning was French horse at the gates of Tudela about 09:00 on the 23rd.",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/53264"
+    }
+   ]
+  },
+  {
+   "name": "Teodoro Reding",
+   "traits": {
+    "aggression": 7,
+    "patience": 5,
+    "reserveShare": "about 20, usually in column behind the crest",
+    "risk": 7,
+    "delegation": 5,
+    "pursuit": 3,
+    "artilleryMassing": 8
+   },
+   "rules": [
+    {
+     "when": "a river crossing is held",
+     "does": "feints at the obvious ferry or bridge and passes the main body by a ford",
+     "because": "it turns the post cheaply",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/53264 ; https://archive.org/details/gomez-de-arteche-y-moro-guerra-de-la-independencia-v-2"
+    },
+    {
+     "when": "his troops have marched and fought in great heat without food",
+     "does": "stops, even after a success, and rests them",
+     "because": "he fears collapse; superiors may call it waste",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/53264 ; https://boe.es/gazeta/dias/1808/07/23/pdfs/GMS-1808-16.pdf"
+    },
+    {
+     "when": "he is struck while in march order",
+     "does": "deploys at once on the nearest low ridge: battalions in line, second line in columns behind the crest, guns massed on the road",
+     "because": "defensive fire needs least manoeuvre from half-trained men",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/53264 ; https://archive.org/details/gomez-de-arteche-y-moro-guerra-de-la-independencia-v-2"
+    },
+    {
+     "when": "an enemy may come from behind during a battle",
+     "does": "turns about a fifth of his infantry to face him before he appears",
+     "because": "the whole position depends on the rear road",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/53264"
+    },
+    {
+     "when": "an assault has broken on his line",
+     "does": "lets regular battalions counter-attack a short way, then recalls them",
+     "because": "exploits disorder without losing the line",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/53264"
+    },
+    {
+     "when": "orders are unclear and honour is at stake",
+     "does": "stays to fight against his own judgement",
+     "because": "he feels he must prove himself to troops and public",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/54279"
+    },
+    {
+     "when": "the line collapses",
+     "does": "leads staff and horse in person at the pursuers",
+     "because": "personal courage replaces a missing reserve",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/54279"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Mengíbar",
+     "time": "16 July 1808, dawn to about 14:00",
+     "situationAsHeKnewIt": "A small French post holds the ferry; fords exist upstream. His own division is about 10,000. Orders are to open the road to Bailén.",
+     "whatWasTrueButUnknown": "Gobert is arriving and will be mortally wounded; afterwards the French abandon Bailén altogether.",
+     "options": [
+      "Force the ferry in front",
+      "Feint at the ferry, ford upstream",
+      "Wait for Coupigny"
+     ],
+     "chose": "Feinted at the ferry and crossed by the ford; drove the French toward Bailén, then turned back about 14:00 (his own report) to rest and recrossed.",
+     "result": "Tactical success. Castaños sent him unfriendly letters that afternoon (Arteche), but the withdrawal helped mislead the French.",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/53264 ; https://archive.org/details/gomez-de-arteche-y-moro-guerra-de-la-independencia-v-2"
+    },
+    {
+     "battle": "Bailén: the occupation",
+     "time": "18 July 1808, morning",
+     "situationAsHeKnewIt": "Bailén is empty. He believes that Dupont and Vedel are together at Andújar with Castaños before them, and that only the remains of Gobert's force have gone north.",
+     "whatWasTrueButUnknown": "Vedel and Dufour are a day's march away to the north-east; Dupont will march that night.",
+     "options": [
+      "Turn north after Vedel",
+      "Turn west on Dupont next morning",
+      "Entrench and wait"
+     ],
+     "chose": "Camped at Bailén with about 17,000 and ordered a march on Andújar for the next dawn, leaving pickets to the east.",
+     "result": "At 03:00 the columns were formed when Dupont ran into them: luck, but he was between the two French bodies.",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/53264 ; https://archive.org/details/gomez-de-arteche-y-moro-guerra-de-la-independencia-v-2"
+    },
+    {
+     "battle": "Bailén: the encounter",
+     "time": "19 July 1808, 03:00-05:00",
+     "situationAsHeKnewIt": "Firing on the Andújar road in the dark. Strength unknown. Vedel may appear behind.",
+     "whatWasTrueButUnknown": "Dupont's column is strung out over miles with its train and will attack in pieces.",
+     "options": [
+      "Attack down the road in column",
+      "Deploy on the ridge in front of the town",
+      "Withdraw south to the river"
+     ],
+     "chose": "Deployed in a shallow arc, 7 battalions facing east, guns massed at the centre.",
+     "result": "Each French attack was beaten in turn; 14 French guns were dismounted by the Spanish gazette's count (a victor's claim); last assault at about 12:30. Spanish loss in the gazette: 243 killed, 735 wounded.",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/53264 ; https://boe.es/gazeta/dias/1808/08/23/pdfs/GMS-1808-25.pdf"
+    },
+    {
+     "battle": "Bailén: the truce",
+     "time": "19 July 1808, after 12:30",
+     "situationAsHeKnewIt": "Dupont asks for a suspension. Men are exhausted by heat and thirst. Vedel has not appeared; La Peña has not either.",
+     "whatWasTrueButUnknown": "Vedel is two or three hours away and will attack despite the truce.",
+     "options": [
+      "Refuse and charge",
+      "Grant truce, refer terms to Castaños",
+      "Dictate surrender himself"
+     ],
+     "chose": "Granted a truce and referred terms to his chief.",
+     "result": "Vedel attacked about 17:00 and took about 1,000 men before Dupont ordered him to stop. The surrender held.",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/53264"
+    },
+    {
+     "battle": "Molins de Rey",
+     "time": "20-21 December 1808",
+     "situationAsHeKnewIt": "He commands while Vives is absent. 14-15,000 men hold a long line on a fordable river. He thinks retreat to Ordal wise. Vives answers that he may fall back if he cannot hold.",
+     "whatWasTrueButUnknown": "St-Cyr will show 4,000 at the bridge and cross below with 14,000.",
+     "options": [
+      "Retire to Ordal by night",
+      "Hold the whole line",
+      "Hold the bridge with few and mass against the fords"
+     ],
+     "chose": "Held; when the demonstration began he moved troops to the bridge end.",
+     "result": "His right was turned and the line rolled up. Only Chabran's slowness saved the army; about 1,200 prisoners.",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/54279"
+    },
+    {
+     "battle": "Valls",
+     "time": "25 February 1809",
+     "situationAsHeKnewIt": "After a night march he finds Souham alone across his road. By noon he has beaten him back and his train is across. Then St-Cyr appears with Italian cavalry, and he concludes that very heavy reinforcements have come.",
+     "whatWasTrueButUnknown": "Only St-Cyr and some horse have arrived; Pino's infantry is hours away.",
+     "options": [
+      "Press Souham and finish him",
+      "March on to Tarragona at once",
+      "Stand on the heights behind the Francolí and rest"
+     ],
+     "chose": "Recalled his men to the heights, rested, and only about 15:00 ordered retreat for dusk.",
+     "result": "St-Cyr attacked after 16:00 with both divisions and broke him. Over 3,000 men and all guns lost; Reding mortally wounded.",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/54279"
+    }
+   ]
+  },
+  {
+   "name": "Gregorio García de la Cuesta",
+   "traits": {
+    "aggression": 8,
+    "patience": 3,
+    "reserveShare": "0-5 at Medellín; about 20-25 at Talavera in Wellesley's position",
+    "risk": 9,
+    "delegation": 2,
+    "pursuit": 6,
+    "artilleryMassing": 3
+   },
+   "rules": [
+    {
+     "when": "he believes the enemy is within reach and his army is assembled",
+     "does": "seeks a general action in open country",
+     "because": "pride, public pressure, and belief that numbers and the bayonet will serve",
+     "grade": "A",
+     "source": "https://archive.org/details/gomez-de-arteche-y-moro-guerra-de-la-independencia-v-5 ; https://www.gutenberg.org/ebooks/53264"
+    },
+    {
+     "when": "he outnumbers the enemy in foot",
+     "does": "stretches the line to wrap both wings and keeps almost no reserve",
+     "because": "he wants envelopment and cover for his flanks on rivers",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/54279 ; https://archive.org/details/gomez-de-arteche-y-moro-guerra-de-la-independencia-v-5"
+    },
+    {
+     "when": "another general objects",
+     "does": "asserts seniority and does not share his reasons",
+     "because": "rank settles command in his mind",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/53264 ; https://www.gutenberg.org/ebooks/54279"
+    },
+    {
+     "when": "an ally proposes an attack on a fixed hour",
+     "does": "delays and asks for reconnaissance of fords, bridge and ground",
+     "because": "distrust; the objections are not always foolish",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/54279"
+    },
+    {
+     "when": "an enemy retires before him",
+     "does": "follows alone, fast and without waiting",
+     "because": "he reads retreat as fear",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/54279"
+    },
+    {
+     "when": "a unit runs",
+     "does": "punishes it publicly and severely",
+     "because": "he explains defeat by cowardice, not by layout",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/54279 ; https://archive.org/details/gomez-de-arteche-y-moro-guerra-de-la-independencia-v-5"
+    },
+    {
+     "when": "he commands from the field",
+     "does": "takes the highest ground on the wing he thinks decisive and rides into the rout",
+     "because": "sight and example",
+     "grade": "A",
+     "source": "https://archive.org/details/gomez-de-arteche-y-moro-guerra-de-la-independencia-v-5"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Cabezón",
+     "time": "12 June 1808",
+     "situationAsHeKnewIt": "4-5,000 volunteers, 300 horse and 4 guns hold a bridge on the Valladolid road. Lasalle is coming. The crowd wants to fight.",
+     "whatWasTrueButUnknown": "The French are trained troops about to attack at once.",
+     "options": [
+      "Barricade the bridge and hold the far bank",
+      "Cross and form in front of the river",
+      "Retire on Benavente"
+     ],
+     "chose": "Crossed and drew up in one line with the river behind.",
+     "result": "Broken at the first charge; French loss 12 killed and 30 wounded.",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/53264"
+    },
+    {
+     "battle": "Medina de Rioseco",
+     "time": "13-14 July 1808",
+     "situationAsHeKnewIt": "Blake objects that French horse will rule the plain. Cuesta is senior. Bessières is believed near with fewer men.",
+     "whatWasTrueButUnknown": "Bessières will find the gap of about a mile between the two halves.",
+     "options": [
+      "Hold the Astorga passes as Blake wishes",
+      "March on Valladolid and fight in the plain",
+      "Wait for the 5,000 left at Benavente"
+     ],
+     "chose": "Marched into the plain; the army stood in two halves out of sight of each other.",
+     "result": "Blake broken by foot in front and Lasalle on the flank; then Cuesta attacked uphill too late. Galicia lost over 3,000, the French about 400.",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/53264"
+    },
+    {
+     "battle": "Medellín: the decision to fight",
+     "time": "27-28 March 1809",
+     "situationAsHeKnewIt": "Alburquerque has joined. About 20,000 foot, 2,200-3,000 horse, 30 guns. His report gives the French 18-20,000 foot. Seville lies behind him.",
+     "whatWasTrueButUnknown": "Victor has about 13,000 foot but 4,500 horse and over 50 guns.",
+     "options": [
+      "Keep retreating and drill",
+      "Wait in the hills for Victor",
+      "Advance onto the plain and attack"
+     ],
+     "chose": "Advanced with a front of nearly four miles, four deep, three cavalry regiments on each outer wing, and one grenadier battalion behind the left as the only support.",
+     "result": "Early gains on both wings, then ruin once three of his cavalry regiments fled and French horse took the left in flank.",
+     "grade": "A",
+     "source": "https://archive.org/details/gomez-de-arteche-y-moro-guerra-de-la-independencia-v-5 ; https://www.gutenberg.org/ebooks/54279"
+    },
+    {
+     "battle": "Medellín: the crisis",
+     "time": "28 March 1809, early afternoon",
+     "situationAsHeKnewIt": "From the high ground on the left he sees his foot nearly in a battery. French dragoons charge; three cavalry regiments turn about.",
+     "whatWasTrueButUnknown": "Lasalle's squadrons will wheel behind the whole line.",
+     "options": [
+      "Form the left in squares and halt",
+      "Ride to rally the horse in person",
+      "Order the right to disengage"
+     ],
+     "chose": "Rode at the fugitives himself.",
+     "result": "Ridden down and wounded in the foot, rescued by relatives and staff. The line was rolled up.",
+     "grade": "A",
+     "source": "https://archive.org/details/gomez-de-arteche-y-moro-guerra-de-la-independencia-v-5 ; https://www.gutenberg.org/ebooks/54279"
+    },
+    {
+     "battle": "Talavera: the attack not made",
+     "time": "22-23 July 1809",
+     "situationAsHeKnewIt": "Victor is behind the Alberche. Wellesley wants to attack at dawn. Fords and bridge have not been properly examined.",
+     "whatWasTrueButUnknown": "Victor is alone and weaker than the allies; he will leave that night.",
+     "options": [
+      "Attack at dawn with Wellesley",
+      "Delay for a day and reconnoitre",
+      "Attack with the British only"
+     ],
+     "chose": "Refused the dawn attack.",
+     "result": "Victor escaped. The best allied chance of the campaign was lost.",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/54279"
+    },
+    {
+     "battle": "Talavera: pursuit and return",
+     "time": "24-27 July 1809",
+     "situationAsHeKnewIt": "The French withdraw toward Toledo. Wellesley refuses to follow for want of food.",
+     "whatWasTrueButUnknown": "Joseph, Sebastiani and Victor are uniting, about 46,000.",
+     "options": [
+      "Stay with Wellesley",
+      "Follow alone",
+      "Cover the Alberche only"
+     ],
+     "chose": "Followed alone to Santa Olalla and Torrijos, then turned back in time and accepted the walled right at Talavera.",
+     "result": "Skirmish losses. He held unassailable ground, 32,000 men on a little over a mile, and was hardly attacked.",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/54279"
+    },
+    {
+     "battle": "Talavera: Soult in the rear",
+     "time": "3-4 August 1809",
+     "situationAsHeKnewIt": "An intercepted letter shows Soult coming behind with far more men than thought. Victor may return in front.",
+     "whatWasTrueButUnknown": "Soult has about 50,000 on the Plasencia road.",
+     "options": [
+      "Stay and hold Talavera with the British wounded",
+      "March at once to join Wellesley",
+      "Retire over the bridge at Talavera"
+     ],
+     "chose": "Sent the letter on promptly and marched that night.",
+     "result": "British wounded were largely abandoned, but the armies joined. Oman defends the move.",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/54279"
+    }
+   ]
+  },
+  {
+   "name": "Joaquín Blake",
+   "traits": {
+    "aggression": 4,
+    "patience": 6,
+    "reserveShare": "25-35, second line plus small reserve",
+    "risk": 5,
+    "delegation": 4,
+    "pursuit": 2,
+    "artilleryMassing": 5
+   },
+   "rules": [
+    {
+     "when": "he can choose ground against better cavalry",
+     "does": "stands on hills with guns at the centre",
+     "because": "his army has few horse and manoeuvres slowly",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/53264 ; https://www.gutenberg.org/ebooks/54279"
+    },
+    {
+     "when": "his flanks or supply are threatened",
+     "does": "spreads detachments to guard every road, then retreats early",
+     "because": "fear of being cut off; result is weakness at the front",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/53264"
+    },
+    {
+     "when": "he has won a defence",
+     "does": "does not pursue",
+     "because": "weak cavalry and expectation of enemy supports",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/54279"
+    },
+    {
+     "when": "an ally reports an attack from a new side",
+     "does": "sends a part, asks for proof, and sends the rest late",
+     "because": "he takes the visible demonstration as the main attack (Oman; one clear case). Beresford's official dispatch blames no delay",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/56812 ; https://archive.org/details/gomez-de-arteche-y-moro-guerra-de-la-independencia-v-10"
+    },
+    {
+     "when": "his cavalry wing breaks",
+     "does": "throws back that wing and uses the second line to cover withdrawal in order",
+     "because": "he is a trained tactician who keeps his head",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/54279"
+    },
+    {
+     "when": "recent success has raised spirits",
+     "does": "attacks while a strong division is still miles away",
+     "because": "fear that the chance will pass",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/54279"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Zornoza",
+     "time": "24-31 October 1808",
+     "situationAsHeKnewIt": "He holds Bilbao's approaches with about 18,000 forward. Peasants report large French reinforcements. Shoes and stores are short.",
+     "whatWasTrueButUnknown": "Lefebvre will attack on his own, against the Emperor's wishes.",
+     "options": [
+      "Attack the small force before him at once",
+      "Fight on the position",
+      "Retire before he is trapped"
+     ],
+     "chose": "Waited a week, sent the guns away, and gave ground at the first serious push.",
+     "result": "About 600 lost; army saved, initiative gone.",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/53264"
+    },
+    {
+     "battle": "Alcañiz",
+     "time": "23 May 1809",
+     "situationAsHeKnewIt": "Suchet comes with about the same numbers. Blake has 8-9,000 on hills, 19 guns at the centre, a river behind.",
+     "whatWasTrueButUnknown": "The French division is discouraged after recent reverses.",
+     "options": [
+      "Attack",
+      "Stand and use the guns",
+      "Withdraw over the river"
+     ],
+     "chose": "Stood; sent two battalions and the horse to the threatened right (northern) flank; let the column come to the guns.",
+     "result": "The column of about 2,600 was stopped by canister and flank fire (Oman). Suchet's memoirs say a freshly dug cut at the foot of the hill halted it, and give no loss. French loss 700-800, Spanish about 300 by Oman. No pursuit.",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/54279 ; https://archive.org/details/mmoiresdumar01suchuoft"
+    },
+    {
+     "battle": "María",
+     "time": "15 June 1809, 13:00",
+     "situationAsHeKnewIt": "Suchet has not attacked all morning. Blake has about 13,000. Areizaga with 6,000 is six miles away.",
+     "whatWasTrueButUnknown": "French reinforcements are arriving that very hour.",
+     "options": [
+      "Keep waiting on the defensive",
+      "Attack by the left now",
+      "Call Areizaga first"
+     ],
+     "chose": "Attacked by the left without Areizaga.",
+     "result": "The attack failed; French horse broke his right on the road. He withdrew in order, leaving nearly all guns.",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/54279"
+    },
+    {
+     "battle": "Botorrita and Belchite",
+     "time": "16-18 June 1809",
+     "situationAsHeKnewIt": "Beaten but still in order; Areizaga has joined. Suchet is following.",
+     "whatWasTrueButUnknown": "The men's nerve is gone: one exploding caisson will empty the field.",
+     "options": [
+      "Disperse into the hills",
+      "Retire toward Tortosa",
+      "Stand again at Belchite"
+     ],
+     "chose": "Stood at Botorrita, then offered battle at Belchite.",
+     "result": "Panic after the explosion; the army dissolved with few casualties.",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/54279"
+    },
+    {
+     "battle": "Albuera: the change of front",
+     "time": "16 May 1811, about 09:00",
+     "situationAsHeKnewIt": "French columns press the bridge and village in front. French horse and then a long infantry column appear beyond his right. Beresford asks him to draw off one of his two lines and face it that way.",
+     "whatWasTrueButUnknown": "Nearly all of Soult's foot and horse will join that turning attack; the frontal attack is only a screen.",
+     "options": [
+      "Turn one whole line at once",
+      "Send one brigade-sized force and wait",
+      "Refuse"
+     ],
+     "chose": "Sent Zayas with four battalions and a battery, then others late.",
+     "result": "Zayas held at about 60 yards long enough for the British to come up. Six more battalions came late (Oman). Beresford's dispatch says the request was carried out and praises Blake; Blake's own does not mention a delay.",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/56812 ; https://archive.org/details/gomez-de-arteche-y-moro-guerra-de-la-independencia-v-10"
+    },
+    {
+     "battle": "Niebla",
+     "time": "30 June-early July 1811",
+     "situationAsHeKnewIt": "Soult has stripped western Andalusia. Blake has about 12,000 and no siege guns. Seville is thinly held.",
+     "whatWasTrueButUnknown": "The governor of Seville has shut himself in a convent and has no hope of holding the city.",
+     "options": [
+      "March on Seville",
+      "Besiege Niebla",
+      "Return to Wellington"
+     ],
+     "chose": "Sat before Niebla for several days, then re-embarked at the first alarm.",
+     "result": "Drew about 11,000 French away but took nothing.",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/56812"
+    }
+   ]
+  },
+  {
+   "name": "Józef Poniatowski",
+   "traits": {
+    "aggression": 7,
+    "patience": 6,
+    "reserveShare": "15-25; spends it to the last, often leading it himself",
+    "risk": 7,
+    "delegation": 8,
+    "pursuit": 3,
+    "artilleryMassing": 7
+   },
+   "rules": [
+    {
+     "when": "honour and public trust demand a fight, though numbers forbid it",
+     "does": "chooses a marsh or river line with few crossings and fights one day",
+     "because": "it gains time and the troops' confidence",
+     "grade": "A",
+     "source": "https://napoleon.org.pl/kampania1809.pdf ; https://archive.org/details/askenazy-le-prince-joseph-poniatowski-marechal-de-france-1763-1813"
+    },
+    {
+     "when": "an advanced post is lost",
+     "does": "leads a fresh battalion back with the bayonet in person",
+     "because": "example for young troops",
+     "grade": "A",
+     "source": "https://archive.org/details/askenazy-le-prince-joseph-poniatowski-marechal-de-france-1763-1813 ; https://napoleon.org.pl/kampania1809.pdf ; https://archive.org/details/relationdesopra00sogoog"
+    },
+    {
+     "when": "the main position is pressed at dusk",
+     "does": "masses guns and uses canister to end the day",
+     "because": "fire holds what worn infantry cannot",
+     "grade": "A",
+     "source": "https://napoleon.org.pl/kampania1809.pdf"
+    },
+    {
+     "when": "the enemy is inactive or has crossed away from his base",
+     "does": "attacks the empty provinces and fortresses, not the army",
+     "because": "he gains men, money and communications",
+     "grade": "A",
+     "source": "https://archive.org/details/relationdesopra00sogoog ; https://napoleon.org.pl/kampania1809.pdf"
+    },
+    {
+     "when": "a bold plan comes from a subordinate",
+     "does": "hears a council, accepts it, and takes responsibility",
+     "because": "he doubts himself but not the plan",
+     "grade": "A",
+     "source": "https://archive.org/details/askenazy-le-prince-joseph-poniatowski-marechal-de-france-1763-1813 ; https://napoleon.org.pl/kampania1809.pdf"
+    },
+    {
+     "when": "a strong bridgehead is found",
+     "does": "sends a detachment, warns of enemy numbers and leaves the decision to the man on the spot",
+     "because": "distance and trust",
+     "grade": "A",
+     "source": "https://napoleon.org.pl/kampania1809.pdf"
+    },
+    {
+     "when": "he holds a flank for Napoleon",
+     "does": "holds villages to the last reserve, reports facts and ammunition, asks orders",
+     "because": "his corps is small and cannot manoeuvre alone",
+     "grade": "A",
+     "source": "https://archive.org/details/bub_gb_n05DAAAAcAAJ"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Raszyn",
+     "time": "19 April 1809, morning",
+     "situationAsHeKnewIt": "About 30,000 Austrians are coming from the south-west. He has about 14,000 on paper with the Saxons, many of them recruits. Warsaw's works are weak, and the French adviser warns against going too far.",
+     "whatWasTrueButUnknown": "The Archduke will make his main effort at Falenty and the Raszyn causeway, not a wide turn of the whole line.",
+     "options": [
+      "Hold the walls of Warsaw",
+      "Fight at the Raszyn causeways",
+      "Retire over the Vistula at once"
+     ],
+     "chose": "Fought at Raszyn, advance guard at Falenty, guns at the causeway.",
+     "result": "Falenty lost, retaken, lost. The dyke was held until 21:00. Losses about 1,350 in Sołtyk, 600 in his own report. That he led the charge at Falenty himself is in Sołtyk; his own public report credits officers at his side.",
+     "grade": "A",
+     "source": "https://napoleon.org.pl/kampania1809.pdf ; https://archive.org/details/askenazy-le-prince-joseph-poniatowski-marechal-de-france-1763-1813 ; https://archive.org/details/relationdesopra00sogoog"
+    },
+    {
+     "battle": "Warsaw convention",
+     "time": "20-21 April 1809",
+     "situationAsHeKnewIt": "Saxons are leaving. Stores and sick are in the city. The Archduke offers to talk. The people cry treason.",
+     "whatWasTrueButUnknown": "The Archduke wants the city quickly and will concede much.",
+     "options": [
+      "Fight in the streets",
+      "Give up the city for time, stores and a neutral Praga",
+      "Retire without an agreement"
+     ],
+     "chose": "Gave up the city for 48 hours, all stores and terms for Praga.",
+     "result": "The army was kept whole on the right bank. He feared for his name, wrongly.",
+     "grade": "A",
+     "source": "https://archive.org/details/askenazy-le-prince-joseph-poniatowski-marechal-de-france-1763-1813 ; https://napoleon.org.pl/kampania1809.pdf"
+    },
+    {
+     "battle": "Serock (or Modlin) council",
+     "time": "late April 1809, after Grochów (26 April)",
+     "situationAsHeKnewIt": "The Austrians hold Warsaw and have failed at Praga. Russian help is doubtful. Generals advise Saxony, waiting, or Galicia.",
+     "whatWasTrueButUnknown": "Galicia is almost empty of troops.",
+     "options": [
+      "March to Saxony",
+      "Wait for the Russians",
+      "Invade Galicia on the right bank"
+     ],
+     "chose": "Took the Galician plan urged by Dąbrowski among others.",
+     "result": "Lublin, Sandomierz and Zamość fell within a month and a new army was raised. The Archduke left Warsaw. Kampania 1809 puts the council at Serock, Askenazy at Modlin.",
+     "grade": "A",
+     "source": "https://napoleon.org.pl/kampania1809.pdf ; https://archive.org/details/askenazy-le-prince-joseph-poniatowski-marechal-de-france-1763-1813 ; https://archive.org/details/relationdesopra00sogoog"
+    },
+    {
+     "battle": "Góra",
+     "time": "2-3 May 1809",
+     "situationAsHeKnewIt": "A bridgehead is being built. A report says 12,000 Austrians have crossed.",
+     "whatWasTrueButUnknown": "The report is false; about 1,800 hold an unfinished work.",
+     "options": [
+      "Call Sokolnicki back",
+      "Order the storm",
+      "Warn, reinforce, and leave it to him"
+     ],
+     "chose": "Warned Sokolnicki, sent Pelletier and support, left discretion.",
+     "result": "Night storm with the bayonet: about 1,800 men and 3 guns taken for about 300 lost.",
+     "grade": "A",
+     "source": "https://napoleon.org.pl/kampania1809.pdf"
+    },
+    {
+     "battle": "Wrzawy on the San",
+     "time": "12-14 June 1809",
+     "situationAsHeKnewIt": "The Austrians come south in force. Sandomierz needs cover. The Russians promise to help and are near.",
+     "whatWasTrueButUnknown": "The Russians will not fight.",
+     "options": [
+      "Retire behind the San at once",
+      "Hold the river fork",
+      "Move into Sandomierz"
+     ],
+     "chose": "Held the fork with about 7,300 and 14 guns, counting on the Russians; led a regiment in person.",
+     "result": "Held two days, then withdrew by night. Sandomierz capitulated on 18 June.",
+     "grade": "A",
+     "source": "https://napoleon.org.pl/kampania1809.pdf ; https://archive.org/details/relationdesopra00sogoog"
+    },
+    {
+     "battle": "Borodino: the old Smolensk road",
+     "time": "7 September 1812, 05:00-10:00",
+     "situationAsHeKnewIt": "Ordered to turn the Russian left by the old road with about 10,000. Woods hide the enemy.",
+     "whatWasTrueButUnknown": "Tuchkov's whole corps, plus militia, stands behind Utitsa.",
+     "options": [
+      "Push round wide through the forest",
+      "Take Utitsa, then batter the mound with guns",
+      "Halt and ask for help"
+     ],
+     "chose": "Took Utitsa, massed about 40 guns, then attacked the mound when flank fire slackened.",
+     "result": "Mound taken and lost during the morning. Clausewitz: about 10,000 against 15,000, only half of them regulars, so he could not master Tuchkov; later, helped by Junot, he forced the Russians back about a quarter of a mile.",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/57185 ; https://ClausewitzStudies.org/readings/1812/Clausewitz-CampaignOf1812inRussia-EllesmereTranslation.pdf"
+    },
+    {
+     "battle": "Leipzig: the Pleisse",
+     "time": "16 October 1813",
+     "situationAsHeKnewIt": "He holds Connewitz, Lössnig and Dölitz with about 5-6,000 foot and horse beside him. He sees 18-20,000 in front and on his right. All reserves are in.",
+     "whatWasTrueButUnknown": "Curial's Guard division has been ordered to him.",
+     "options": [
+      "Shorten the line to Connewitz",
+      "Hold each village by counter-attack",
+      "Counter-attack over the river"
+     ],
+     "chose": "Held each village by counter-attack; then reported that VIII corps and IV cavalry corps had lost a third, that all infantry cartridges were shot off and that little gun ammunition was left.",
+     "result": "Line kept. Merveldt captured after he rode into Franco-Polish lines by mistake.",
+     "grade": "A",
+     "source": "https://archive.org/details/bub_gb_n05DAAAAcAAJ ; https://archive.org/details/askenazy-le-prince-joseph-poniatowski-marechal-de-france-1763-1813"
+    },
+    {
+     "battle": "Leipzig: the rearguard",
+     "time": "19 October 1813, about 11:00",
+     "situationAsHeKnewIt": "Ordered to hold the southern suburb with a few hundred men left. Allies are in the streets. The bridge is behind him.",
+     "whatWasTrueButUnknown": "The bridge will be blown while he is still on the wrong side.",
+     "options": [
+      "Surrender",
+      "Leave early for the bridge",
+      "Hold, then cut through and swim"
+     ],
+     "chose": "Held, charged with his escort, then rode into the river.",
+     "result": "Drowned in the Elster, several times wounded.",
+     "grade": "A",
+     "source": "https://archive.org/details/askenazy-le-prince-joseph-poniatowski-marechal-de-france-1763-1813"
+    }
+   ]
+  },
+  {
+   "name": "Jan Henryk Dąbrowski",
+   "traits": {
+    "aggression": 7,
+    "patience": 5,
+    "reserveShare": "about 25 (one battalion or the guns and horse behind)",
+    "risk": 7,
+    "delegation": 6,
+    "pursuit": 5,
+    "artilleryMassing": 2
+   },
+   "rules": [
+    {
+     "when": "the enemy overlaps his open flank",
+     "does": "bends the line to an angle or sends a battalion and horse out to that side",
+     "because": "he is usually the army's end division",
+     "grade": "A",
+     "source": "https://archive.org/details/jeneraahenrykad00milkgoog"
+    },
+    {
+     "when": "ground is cut by ditches and walls",
+     "does": "leaves guns and horse behind and attacks by infantry echelon",
+     "because": "they cannot manoeuvre there",
+     "grade": "A",
+     "source": "https://archive.org/details/jeneraahenrykad00milkgoog"
+    },
+    {
+     "when": "a detached wing is cut off (one case: a French demi-brigade and the first Polish battalion)",
+     "does": "halts and waits for it under fire",
+     "because": "he will not abandon it; it can lose the division",
+     "grade": "A",
+     "source": "https://archive.org/details/jeneraahenrykad00milkgoog"
+    },
+    {
+     "when": "the neighbour division gives way",
+     "does": "holds a village and a hill to stop the enemy entering the gap",
+     "because": "the gap would lose the army",
+     "grade": "A",
+     "source": "https://archive.org/details/jeneraahenrykad00milkgoog"
+    },
+    {
+     "when": "the enemy has invaded his land and left his own open",
+     "does": "proposes to invade in turn",
+     "because": "an offensive raises troops and draws the enemy off",
+     "grade": "A",
+     "source": "https://napoleon.org.pl/kampania1809.pdf"
+    },
+    {
+     "when": "he has only raw levies",
+     "does": "harasses roads and depots and avoids a stand",
+     "because": "they would not last in line",
+     "grade": "A",
+     "source": "https://napoleon.org.pl/kampania1809.pdf"
+    },
+    {
+     "when": "he must hold a post at all cost",
+     "does": "fights to ruin and is slow to secure the exit",
+     "because": "he relies on stubborn infantry",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/57185"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Tidone",
+     "time": "17 June 1799, morning to evening",
+     "situationAsHeKnewIt": "On the left of Macdonald's line. A weak Austrian rear guard seems to be retiring. Ground is cut up; guns stay on the road. The enemy begins to stretch to his left.",
+     "whatWasTrueButUnknown": "Suvorov is arriving with the vanguard of the main army.",
+     "options": [
+      "Press on",
+      "Extend the left with a battalion and horse",
+      "Stay behind the Tidone"
+     ],
+     "chose": "Advanced in echelon with the left covered by the first battalion and horse.",
+     "result": "Cossacks and foot struck his flank and front; his division gave way first in the allied accounts. He records an ordered withdrawal.",
+     "grade": "A",
+     "source": "https://archive.org/details/jeneraahenrykad00milkgoog ; https://archive.org/details/2bub-gb-g-6s-waaaaqaaj"
+    },
+    {
+     "battle": "Trebbia, second day",
+     "time": "18 June 1799, about 12:00-15:00",
+     "situationAsHeKnewIt": "Ordered over the river to Tuna, Casaliggio and Gazzola in three columns. Only outposts are visible.",
+     "whatWasTrueButUnknown": "Suvorov is about to attack exactly there with his best column.",
+     "options": [
+      "Cross in one mass",
+      "Cross in three columns as ordered",
+      "Hold the east bank and report"
+     ],
+     "chose": "Crossed in three columns; when hit, formed an angle to wait for Brun's cut-off demi-brigade and the first Polish battalion.",
+     "result": "Broken. Much of two battalions taken; he was wounded, seized, and cut his way out.",
+     "grade": "A",
+     "source": "https://archive.org/details/jeneraahenrykad00milkgoog ; https://archive.org/details/2bub-gb-g-6s-waaaaqaaj"
+    },
+    {
+     "battle": "Trebbia, third day",
+     "time": "19 June 1799, 10:00 onward",
+     "situationAsHeKnewIt": "To turn the allied right by Rivalta. Yesterday's losses are heavy. The centre will attack beside him.",
+     "whatWasTrueButUnknown": "Bagration is coming at him with superior numbers.",
+     "options": [
+      "Attack frontally over the river bed",
+      "March up to Rivalta, wheel, attack in echelon",
+      "Demonstrate only"
+     ],
+     "chose": "Went by Rivalta, left guns and horse in reserve, attacked in echelon toward Tuna.",
+     "result": "Drew Bagration out and opened a gap beside him, then was thrown back; held Rivalta for a time. Both sides claim hundreds of prisoners.",
+     "grade": "A",
+     "source": "https://archive.org/details/jeneraahenrykad00milkgoog ; https://archive.org/details/2bub-gb-g-6s-waaaaqaaj"
+    },
+    {
+     "battle": "San Giorgio rearguard",
+     "time": "20 June 1799, noon",
+     "situationAsHeKnewIt": "The army retires by narrow roads with its train. Enemy light troops are between his division and the army.",
+     "whatWasTrueButUnknown": "The allies are too tired for a full pursuit all day.",
+     "options": [
+      "Drop the train and march",
+      "Cover it with columns on both wings",
+      "Counter-attack"
+     ],
+     "chose": "Covered it with a demi-brigade and the second battalion facing front and flanks, then moved in closed columns.",
+     "result": "Train saved by his account; detachments left behind were lost.",
+     "grade": "A",
+     "source": "https://archive.org/details/jeneraahenrykad00milkgoog"
+    },
+    {
+     "battle": "Serock (or Modlin) council",
+     "time": "late April 1809, after Grochów (26 April)",
+     "situationAsHeKnewIt": "Warsaw is lost, the enemy is on both banks near it. Others speak of Saxony or of waiting.",
+     "whatWasTrueButUnknown": "Galicia is nearly undefended.",
+     "options": [
+      "Go to Saxony",
+      "Wait",
+      "Invade Galicia and raise Greater Poland behind the enemy"
+     ],
+     "chose": "Advised invasion and went himself to raise Greater Poland.",
+     "result": "Both moves worked; the levies cut roads but could not face a full division.",
+     "grade": "A",
+     "source": "https://napoleon.org.pl/kampania1809.pdf"
+    },
+    {
+     "battle": "Borisov bridgehead",
+     "time": "20-21 November 1812",
+     "situationAsHeKnewIt": "Minsk is lost. He reaches Borisov at midnight with six battalions. He must hold the bridge for the Emperor. The enemy is close.",
+     "whatWasTrueButUnknown": "Lambert will attack at dawn with about 8,000 men and 36 guns; a gully leads round the works.",
+     "options": [
+      "Occupy the works by night",
+      "Bivouac on the far bank and relieve at dawn",
+      "Burn the bridge"
+     ],
+     "chose": "Bivouacked on the left bank in the dark, leaving one battalion in the works.",
+     "result": "Held into the afternoon, then turned by the gully; over 3,000 men, 24 guns and the intact bridge lost.",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/57185"
+    }
+   ]
+  }
+ ]
+}
