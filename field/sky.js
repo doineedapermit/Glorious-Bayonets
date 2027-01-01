@@ -1,0 +1,156 @@
+// Owner: sky-water-weather: the sky dome, the sun by hour and date, clouds and their shadows, the haze, the mist lying in the valleys, and every light uniform.
+// The clear sky is worked out on the processor from the real make-up of the air (Rayleigh, haze, ozone, light scattered many times), so dawn, noon and dusk colour themselves.
+// Clouds are marched through at half size into a picture of their own, steadied from frame to frame, and the dome lays them over the sky at full size.
+(() => {
+const F = FIELD, T = THREE, { clamp, lerp, ease } = F, { PI, exp, sqrt, max, min, abs, sin, cos, acos, asin, floor, hypot, pow } = Math;
+
+// ---------- shared GLSL. Replaced while this file loads, before any material is made ----------
+const plain = F.shared; F.shared = () => ({ ...plain(), uCloudGo: { value: new T.Vector4(0, 0, .5, 6) } });      // drift of the clouds x, z; threshold of the cover; sharpness
+F.glsl.sky = `uniform vec4 uCloudGo;
+// the haze seen along a direction, away from and towards the sun
+vec3 airGlow(vec3 v){ float s = max(dot(v, uSunDir), 0.); return mix(uAirColor, uAirSun, .3 * s * s + .7 * pow(s, 9.)); }
+// clear sky in a direction, quick version for reflections on metal and wet things (the dome and the water have a finer one)
+vec3 skyColour(vec3 d){ float h = max(d.y, 0.); return mix(airGlow(d), uSkyColor * .8, 1. - exp(-h * 4.)); }
+`;
+F.glsl.clouds = `// where clouds stand over a point of the plain: below 0 none, 1 a full one
+float cloudField(vec2 xz){ vec2 q = (xz - uCloudGo.xy) / 13700.; return ((textureLod(uNoise, q, 0.).r * .68 + textureLod(uNoise, mat2(.8, .6, -.6, .8) * q * 3.37 + .31, 0.).r * .32) - uCloudGo.z) * uCloudGo.w; }
+// how much sun the clouds and the mist let through at a world point, 0..1
+float cloudShade(vec3 p){ float e = max(uSunDir.y, .08), f = cloudField(p.xz + uSunDir.xz / e * (uCloud.y - p.y)), c = mix(1., mix(.05, .16, uLook), smoothstep(.02, .55, f));
+  return uMist.x > 0. ? c * exp(-uMist.x * max(uMist.y - p.y, 0.) / max(e, .15) * .45) : c; }
+`;
+F.glsl.air = `// mist between the eye and a point, as an optical depth: dense below uMist.y, thinning above it over uMist.z metres, its top in slow waves
+float mistDepth(vec3 p){ vec3 v = p - uEye; float d = length(v), k = max(uMist.z, 1.), w = (texture(uNoise, p.xz / 1900. - uCloudGo.xy * 3e-5).r - .5) * 2.2 * k * (1. - exp(-d / 300.)), a = uEye.y - uMist.y, b = p.y - uMist.y - w;
+  float ma = exp(-max(a, 0.) / k), mb = exp(-max(b, 0.) / k), t = abs(a - b) < 1. ? ma : (max(-min(a, b), 0.) - max(-max(a, b), 0.) + k * abs(ma - mb)) / abs(a - b); return min(t, 1.) * uMist.x * d; }
+vec3 mistColour(vec3 v){ float s = max(dot(v, uSunDir), 0.), deep = exp(-uMist.x * max(uMist.y - uEye.y, 0.) * .5); return uSkyColor * mix(.5, .66, deep) + uSunColor * mix(.35, 1., deep) * smoothstep(-.02, .2, uSunDir.y) * (.11 + .1 * s * s + .32 * pow(s, 12.)); }
+// the air between the eye and a point: haze by distance, and the mist
+vec3 air(vec3 c, vec3 p){ vec3 v = p - uEye; float d = length(v); v /= max(d, .01); vec3 t = exp(-uAir * d); c = c * t + airGlow(v) * (1. - t); if (uMist.x > 0.) { float m = exp(-mistDepth(p)); c = c * m + mistColour(v) * (1. - m); } return c; }
+`;
+
+// ---------- the air, in kilometres ----------
+const RE = 6360, TOP = 100, RAY = [.0058, .0135, .0331], OZ = [.00065, .00188, .000085], S0 = [3.5, 3.55, 3.68], AZ = 32, EL = 26;
+const hazeAt = h => .018 * exp(h * 2.75);                     // loss by haze per km at the ground: 0 a washed clear day, 1 a thick summer's afternoon (one sees some 12 km)
+const atmosphere = mie => {
+  const HM = 1.15, dens = h => [exp(-h / 8), exp(-h / HM), max(0, 1 - abs(h - 25) / 15)];
+  const edge = (r, mu, R) => { const b = r * mu, q = b * b - r * r + R * R; return q < 0 ? -1 : -b + sqrt(q); }, hits = (r, mu) => mu < 0 && r * r * (1 - mu * mu) < RE * RE;
+  const depth = (h, mu, n) => { const r = RE + h, L = edge(r, mu, RE + TOP); let a = 0, b = 0, c = 0, was = 0; for (let i = 1; i <= n; i++) { const t = L * (i / n) ** 2, m = (t + was) / 2, d = dens(max(0, sqrt(r * r + m * m + 2 * r * m * mu) - RE)), s = t - was; a += d[0] * s; b += d[1] * s; c += d[2] * s; was = t; } return [a, b, c]; };
+  const through = ([a, b, c]) => RAY.map((k, i) => exp(-(k * a + mie * 1.1 * b + OZ[i] * c)));
+  // sunlight left at a height for a sun at mu: a table
+  const NH = 20, NM = 80, tab = new Float32Array(NH * NM * 3); for (let i = 0; i < NH; i++) { const h = TOP * .6 * (i / (NH - 1)) ** 2; for (let j = 0; j < NM; j++) { const mu = -.2 + 1.2 * (j / (NM - 1)) ** 1.5; tab.set(hits(RE + h, mu) ? [0, 0, 0] : through(depth(h, mu, 18)), (i * NM + j) * 3); } }
+  const sunAt = (h, mu, o) => { const x = min(NH - 1.001, sqrt(h / (TOP * .6)) * (NH - 1)), y = min(NM - 1.001, pow(max(0, (mu + .2) / 1.2), 1 / 1.5) * (NM - 1)), i = x | 0, j = y | 0, a = x - i, b = y - j, p = (i * NM + j) * 3; for (let c = 0; c < 3; c++) o[c] = lerp(lerp(tab[p + c], tab[p + 3 + c], b), lerp(tab[p + NM * 3 + c], tab[p + NM * 3 + 3 + c], b), a); return o; };
+  // light that has been scattered more than once: the same from all sides, by height and sun
+  const MH = 8, MM = 14, many = new Float32Array(MH * MM * 3), o = [0, 0, 0]; for (let i = 0; i < MH; i++) for (let j = 0; j < MM; j++) { const h = .01 + 40 * (i / (MH - 1)) ** 2, mu = -.25 + 1.25 * j / (MM - 1), sh = sqrt(max(0, 1 - mu * mu)), L = [0, 0, 0], K = [0, 0, 0];
+    for (let u = 0; u < 8; u++) for (let w = 0; w < 4; w++) { const m = -1 + (u + .5) / 4, f = (w + .5) / 4 * PI, r = RE + h, c = m * mu + sqrt(1 - m * m) * sh * cos(f), g = hits(r, m), D = g ? -r * m - sqrt(r * r * m * m - r * r + RE * RE) : edge(r, m, RE + TOP), tr = [1, 1, 1]; let was = 0;
+      for (let s = 1; s <= 10; s++) { const t = D * (s / 10) ** 2, q = (t + was) / 2, dt = t - was, rr = sqrt(r * r + q * q + 2 * r * q * m), d = dens(max(0, rr - RE)); was = t; sunAt(max(0, rr - RE), (r * mu + q * c) / rr, o); for (let k = 0; k < 3; k++) { const sc = RAY[k] * d[0] + mie * d[1], e = exp(-(sc + mie * .1 * d[1] + OZ[k] * d[2]) * dt); L[k] += tr[k] * (1 - e) * o[k] / (4 * PI) / 32; K[k] += tr[k] * (1 - e) / 32; tr[k] *= e; } }
+      if (g) { sunAt(0, mu, o); for (let k = 0; k < 3; k++) L[k] += tr[k] * o[k] * max(0, mu) * .18 / PI / 32; } }
+    for (let k = 0; k < 3; k++) many[(i * MM + j) * 3 + k] = L[k] / (1 - min(.95, K[k])); }
+  const manyAt = (h, mu, k) => { const x = min(MH - 1.001, sqrt(h / 40) * (MH - 1)), y = clamp((mu + .25) / 1.25 * (MM - 1), 0, MM - 1.001), i = x | 0, j = y | 0, a = x - i, b = y - j, p = (i * MM + j) * 3 + k; return lerp(lerp(many[p], many[p + 3], b), lerp(many[p + MM * 3], many[p + MM * 3 + 3], b), a); };
+  // the whole dome for one height of the sun: first half scattered by the air itself, second half by haze (its glow round the sun is put on in the shader)
+  const dome = el => { const d = new Float32Array(AZ * EL * 2 * 4), mu = sin(el), sh = cos(el), h0 = .2, r = RE + h0; for (let j = 0; j < EL; j++) { const e = PI / 2 * (j / (EL - 1)) ** 2, m = sin(e), L = edge(r, m, RE + TOP);
+      for (let i = 0; i < AZ; i++) { const c = m * mu + cos(e) * sh * cos(i / (AZ - 1) * PI), ph = 3 / (16 * PI) * (1 + c * c), tr = [1, 1, 1], A = [0, 0, 0], B = [0, 0, 0]; let was = 0;
+        for (let s = 1; s <= 22; s++) { const t = L * (s / 22) ** 2, q = (t + was) / 2, dt = t - was, rr = sqrt(r * r + q * q + 2 * r * q * m), hh = max(0, rr - RE), ds = dens(hh), ms = (r * mu + q * c) / rr; was = t; sunAt(hh, ms, o); for (let k = 0; k < 3; k++) { const ra = RAY[k] * ds[0], mi = mie * ds[1], x = ra + mi * 1.1 + OZ[k] * ds[2], v = (1 - exp(-x * dt)) / max(x, 1e-9) * tr[k] * S0[k] * PI; A[k] += v * (ra * ph * o[k] + (ra + mi) * manyAt(hh, ms, k)); B[k] += v * mi * o[k]; tr[k] *= exp(-x * dt); } }
+        d.set(A, (j * AZ + i) * 4); d.set(B, ((j + EL) * AZ + i) * 4); } }
+    const sun = through(depth(.2, max(mu, .002), 40)).map((v, k) => v * S0[k] * ease(-.012, .012, mu)); return { d, sun, el }; };
+  return { dome };
+};
+const glow = c => { const hg = g => (1 - g * g) / pow(1 + g * g - 2 * g * c, 1.5) / (4 * PI); return .88 * hg(.72) + .12 * hg(.94); };
+const look = (A, az, j) => { const i = Math.round(az / PI * (AZ - 1)), e = PI / 2 * (j / (EL - 1)) ** 2, g = glow(sin(e) * sin(A.el) + cos(e) * cos(A.el) * cos(az)), p = (j * AZ + i) * 4, q = ((j + EL) * AZ + i) * 4; return [0, 1, 2].map(k => A.d[p + k] + A.d[q + k] * g); };
+// what the rest of the field needs from the dome: mean light from above, haze away from and towards the sun
+const gist = A => { const S = [0, 0, 0]; let W = 0; for (let j = 0; j < EL; j++) { const e = PI / 2 * (j / (EL - 1)) ** 2, w = sin(e) * cos(e) * (j + .01); for (let i = 0; i < AZ; i += 2) { const L = look(A, i / (AZ - 1) * PI, j); W += w; for (let k = 0; k < 3; k++) S[k] += L[k] * w; } } A.sky = S.map(v => v / W);
+  const side = look(A, PI * .62, 1), to = look(A, 0, 1), s = max(0, cos(A.el)), w = .3 * s * s + .7 * pow(s, 9); A.away = side; A.to = side.map((v, k) => v + (to[k] - v) / max(w, .3)); return A; };
+
+// ---------- clouds ----------
+// a tiling block of noise: r billows (Perlin broken by cells), g small cells, b smaller, a smooth
+const block = N => { const d = new Uint8Array(N * N * N * 4), cells = (n, seed) => { const r = F.random(seed), p = Float32Array.from({ length: n * n * n * 3 }, r); return (x, y, z) => { x *= n; y *= n; z *= n; const X = floor(x), Y = floor(y), Z = floor(z); let m = 9; for (let k = -1; k < 2; k++) for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) { const q = (((Z + k + n) % n) * n * n + ((Y + j + n) % n) * n + (X + i + n) % n) * 3, a = X + i + p[q] - x, b = Y + j + p[q + 1] - y, c = Z + k + p[q + 2] - z, e = a * a + b * b + c * c; if (e < m) m = e; } return 1 - min(1, sqrt(m)); }; },
+  soft = (n, seed) => { const r = F.random(seed), g = Float32Array.from({ length: n * n * n }, r), s = t => t * t * (3 - 2 * t); return (x, y, z) => { x *= n; y *= n; z *= n; const X = floor(x), Y = floor(y), Z = floor(z), a = s(x - X), b = s(y - Y), c = s(z - Z), q = (i, j, k) => g[((Z + k) % n) * n * n + ((Y + j) % n) * n + (X + i) % n]; return lerp(lerp(lerp(q(0, 0, 0), q(1, 0, 0), a), lerp(q(0, 1, 0), q(1, 1, 0), a), b), lerp(lerp(q(0, 0, 1), q(1, 0, 1), a), lerp(q(0, 1, 1), q(1, 1, 1), a), b), c); }; };
+  const c1 = cells(4, 3), c2 = cells(8, 5), c3 = cells(15, 7), s1 = soft(4, 9), s2 = soft(8, 11), s3 = soft(16, 13); for (let z = 0, i = 0; z < N; z++) for (let y = 0; y < N; y++) for (let x = 0; x < N; x++, i += 4) { const a = x / N, b = y / N, c = z / N, A = c1(a, b, c), B = c2(a, b, c), C = c3(a, b, c), S = s1(a, b, c) * .55 + s2(a, b, c) * .3 + s3(a, b, c) * .15; d[i] = clamp(A * .5 + B * .3 + S * .55 - .2) * 255; d[i + 1] = B * 255; d[i + 2] = C * 255; d[i + 3] = S * 255; }
+  const t = new T.Data3DTexture(d, N, N, N); t.format = T.RGBAFormat; t.wrapS = t.wrapT = t.wrapR = T.RepeatWrapping; t.minFilter = t.magFilter = T.LinearFilter; t.needsUpdate = true; return t; };
+
+const RAYS = 'uniform mat3 uRay; out vec2 vP; in vec3 position; void main(){ vP = position.xy; gl_Position = vec4(position.xy, 1., 1.); }';
+// the fine sky: table in, colour out. Used by dome, clouds and water. Needs uDome (the table)
+const FINE = `uniform sampler2D uDome;
+float hg(float c, float g){ return (1. - g * g) / pow(1. + g * g - 2. * g * c, 1.5) * .0795775; }
+vec3 clearSky(vec3 d){ vec3 u = uSunDir; float e = asin(clamp(d.y, 0., 1.)), a = acos(clamp(dot(normalize(d.xz + 1e-6), normalize(u.xz + 1e-6)), -1., 1.)) / 3.14159265, c = dot(d, u);
+  vec2 q = vec2((.5 + a * ${AZ - 1}.) / ${AZ}., (.5 + sqrt(e / 1.5707963) * ${EL - 1}.) / ${2 * EL}.); vec3 r = texture(uDome, q).rgb + texture(uDome, q + vec2(0, .5)).rgb * (.88 * hg(c, .72) + .12 * hg(c, .94));
+  // the painters' sky: blue held back to slate and milk, a cream band over the horizon
+  float l = dot(r, vec3(.25, .6, .15)), h = smoothstep(0., .6, d.y); vec3 w = mix(vec3(1.13, 1.03, .8), vec3(.84, .98, 1.12), h) * l * mix(1.02, .92, h); return mix(r, mix(r, w, .68), uLook); }
+vec2 foldDir(vec3 d){ d.y = max(d.y, 0.); d /= abs(d.x) + d.y + abs(d.z); return vec2(d.x + d.z, d.x - d.z) * .5 + .5; }
+`;
+const MARCH = `precision highp sampler3D; uniform sampler3D uBlock; uniform vec4 uMarch; uniform vec3 uCloudSun, uCloudSky;
+float bulk(vec3 p, float h, bool fine){ vec3 w = vec3(p.x - uCloudGo.x, p.y * 1.15, p.z - uCloudGo.y); vec4 a = textureLod(uBlock, w / 3300., 0.); float flat_ = uCloud.w, f = cloudField(p.xz + (a.ba - .5) * 900. * h * (1. - flat_)) + (a.r - .5) * mix(1.5, .6, flat_) - .12 * (1. - flat_); if (f <= 0.) return 0.;
+  float top = mix(clamp(.12 + f * .62, 0., 1.), .5 + .5 * a.a + .2 * min(f, 1.), flat_), d = min(f * 1.4, 1.) * smoothstep(0., mix(.07, .22, flat_), h - (1. - a.r) * .1 * (1. - .4 * flat_)) * (1. - smoothstep(top * .35, top, h)); if (d <= 0.) return 0.;
+  vec4 m = textureLod(uBlock, w / 1270. + .37, 0.); float e = 1. - (m.r * .65 + m.g * .35); if (fine) { vec4 b = textureLod(uBlock, w / 390. + vec3(uTime * .0008, -uTime * .0014, 0.), 0.); e = mix(e, 1. - (b.r * .5 + b.g * .3 + b.b * .2), .36); } e = mix(e, .8 - e, clamp((.1 - h) * 6., 0., .5));
+  return clamp((d - e * mix(1.02, .8, uLook) * mix(1., .55, flat_)) * mix(3.2, 2.2, uLook) + .12, 0., 1.) * step(.001, d); }
+// light and cover of the clouds along a ray from the eye (premultiplied), with the air before them
+vec4 march(vec3 d, float jitter){ if (d.y < -.004 || uCloud.x <= 0.) return vec4(0.); float y = max(d.y, .0), R = 6.36e6, H0 = max(uCloud.y - uEye.y, 50.), H1 = H0 + uCloud.z, b = R * y, t0 = -b + sqrt(b * b + 2. * R * H0 + H0 * H0), t1 = -b + sqrt(b * b + 2. * R * H1 + H1 * H1);
+  if (t0 > 70000.) return vec4(0.); float n = uMarch.x, len = min(t1 - t0, 14000.), dt = len / n, t = t0 + dt * jitter, c = dot(d, uSunDir), T = 1., where = 0., sum = 0.; vec3 L = vec3(0.); float s = uCloud.z * .05;
+  vec3 ph = vec3(mix(hg(c, .78), hg(c, -.18), .35), mix(hg(c, .4), hg(c, -.1), .4), .0795775) * 3.14159;
+  for (float i = 0.; i < n && T > .015; i++, t += dt) { vec3 p = uEye + d * t; float h = (p.y + t * t * (1. - y * y) / (2. * R) - uCloud.y) / uCloud.z; if (h < 0. || h > 1.) continue; float q = bulk(p, h, true); if (q <= .003) continue;
+    float o = 0., l = s * .8, at = 0.; for (float j = 0.; j < uMarch.y; j++) { at += l; vec3 g = p + uSunDir * at; float k = h + uSunDir.y * at / uCloud.z; if (k > 1.) break; o += bulk(g, k, j < 1.) * l; l *= 1.9; } o *= .034;
+    vec3 e = exp(-o * vec3(1., .32, .09)); float a = 1. - exp(-q * .034 * dt), up = .35 + .65 * smoothstep(0., .9, h);
+    vec3 lit = uCloudSun * (dot(e * ph, vec3(1.15, .95, .75)) + .1 * e.z) * mix(.72, 1., 1. - exp(-o * 2. - q * 2.)) + uCloudSky * up * mix(1., .72, min(q, 1.)) + uGroundColor * .55 * (1. - h); lit *= mix(1., .55, uCloud.w * smoothstep(.2, 1.4, q) * (1. - h) * .6);
+    L += lit * a * T; where += t * a * T; sum += a * T; T *= 1. - a; }
+  if (sum < .002) return vec4(0.); where /= sum; float hh = uCloud.y - uEye.y, k = where * 1150. / max(hh, 1.) * (1. - exp(-hh / 1150.)); vec3 v = exp(-uAir * k * .8); L = L * v + clearSky(d) * (1. - v) * sum; float fade = 1. - smoothstep(38000., 68000., where); return vec4(L, sum) * fade; }
+`;
+const full = () => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3)); return g; };
+
+F.module('sky', async (field, own) => { const U = field.U, G = F.glsl, lv = field.level, low = lv.name === 'low', { gl } = field, tri = full(), quad = new T.Mesh(tri), stage = new T.Scene(), still = new T.OrthographicCamera(); quad.frustumCulled = false; stage.add(quad);
+  const noise3 = block(low ? 40 : 64), half = new Uint16Array(AZ * EL * 2 * 4), table = new T.DataTexture(half, AZ, EL * 2, T.RGBAFormat, T.HalfFloatType); table.minFilter = table.magFilter = T.LinearFilter; table.wrapS = table.wrapT = T.ClampToEdgeWrapping;
+  // how much of the cloud field lies above a given value: so cloud .4 really covers four tenths
+  const ranks = (() => { const d = U.uNoise.value.image.data, N = 256, a = [], s = (u, v) => d[((v * N & 255) * N + (u * N & 255)) * 4] / 255; for (let j = 0; j < 90; j++) for (let i = 0; i < 90; i++) { const u = i * .173, v = j * .131, x = (.8 * u - .6 * v) * 3.37 + .31, y = (.6 * u + .8 * v) * 3.37 + .31; a.push(s(u + 64, v + 64) * .68 + s(x + 512, y + 512) * .32); } return a.sort((p, q) => p - q); })();
+  const mine = { uDome: { value: table }, uBlock: { value: noise3 }, uRay: { value: new T.Matrix3() }, uMarch: { value: new T.Vector4(low ? 14 : lv.name === 'medium' ? 26 : 40, low ? 2 : lv.name === 'medium' ? 4 : 5, 0, 0) }, uCloudSun: { value: new T.Vector3() }, uCloudSky: { value: new T.Vector3() }, uWas: { value: null }, uWasRay: { value: new T.Matrix3() }, uKeep: { value: 0 }, uFold: { value: 0 }, uClouds: { value: null } }, all = { ...U, ...mine };
+  const raw = (name, frag, o = {}) => new T.RawShaderMaterial({ name: 'field-' + name, glslVersion: T.GLSL3, uniforms: all, vertexShader: RAYS, fragmentShader: frag, depthTest: false, depthWrite: false, ...o });
+  const cloudMat = raw('clouds', G.head + G.sky + G.clouds + FINE + MARCH + `uniform mat3 uRay, uWasRay; uniform sampler2D uWas; uniform float uKeep, uFold; in vec2 vP; layout(location = 0) out vec4 o;
+void main(){ vec3 d; if (uFold > .5) { vec2 p = vec2(vP.x + vP.y, vP.x - vP.y) * .5; d = normalize(vec3(p.x, 1. - abs(p.x) - abs(p.y), p.y)); d.y = max(d.y, .01); } else d = normalize(uRay * vec3(vP, 1.)); if (d.y < -.03) { o = vec4(0.); return; }
+  float j = fract(52.9829189 * fract(dot(gl_FragCoord.xy + 5.588238 * mod(uMarch.z, 64.), vec2(.06711056, .00583715)))); o = march(d, j); if (uKeep > 0.) { vec3 q = inverse(uWasRay) * d; vec2 uv = q.xy / q.z; if (q.z > 0. && max(abs(uv.x), abs(uv.y)) < 1.) o = mix(o, texture(uWas, uv * .5 + .5), uKeep); } }`);
+  const domeMat = raw('sky', G.head + G.sky + G.clouds + G.air + FINE + `uniform mat3 uRay; uniform sampler2D uClouds; in vec2 vP; layout(location = 0) out vec4 o;
+// thin ice cloud far above: drawn-out threads, seen only where the sky is open
+float mares(vec2 q){ vec2 w = vec2(texture(uNoise, q * .13).r, texture(uNoise, q * .11 + .5).r) - .5; q = mat2(.9, .44, -.44, .9) * q + w * .5; float a = texture(uNoise, q * vec2(.07, .3)).r, b = texture(uNoise, q * vec2(.16, 1.5) + w * .2).r, e = texture(uNoise, q * vec2(.5, 4.1) + w * .4).g, c = texture(uNoise, q * .09 + .2).r; return smoothstep(.5, .95, a * .5 + b * .3 + e * .16 + (c - .5) * .9 + .06); }
+void main(){ vec3 d = normalize(uRay * vec3(vP, 1.)), c = clearSky(d); vec4 k = texture(uClouds, vP * .5 + .5);
+  if (d.y > .012) { vec2 q = d.xz / (d.y + .06) * .62 - uCloudGo.xy * 1.6e-5; float m = mares(q) * smoothstep(.012, .2, d.y) * mix(.5, .3, uLook) * (1. - uCloud.w); float s = max(dot(d, uSunDir), 0.); c = mix(c, uSunColor * (.34 + .5 * pow(s, 10.)) + uSkyColor * .45, m); }
+  float s = dot(d, uSunDir); vec3 disc = uSunColor / max(max(uSunColor.r, uSunColor.g), .001) * min(14000. * max(uSunColor.r, 0.), 4000.) * smoothstep(.9999875, .9999915, s);
+  float mist = uMist.x > 0. ? exp(-mistDepth(uEye + d * 20000.)) : 1.; c = mix(mistColour(d), c * (1. - k.a) + k.rgb, mist); c += min(disc * mist * pow(1. - k.a, 3.), vec3(18.)); o = vec4(c, 1.); }`, { depthTest: true, depthFunc: T.LessEqualDepth });
+  const dome = new T.Mesh(tri, domeMat); dome.frustumCulled = false; dome.renderOrder = 100; own.add(dome);
+  // the torn upper side of the mist: lumps and wisps about its top, lit from the sun's side
+  const mistMat = raw('mist', G.head + G.sky + G.clouds + G.air + G.veil + `precision highp sampler3D; uniform sampler3D uBlock; uniform mat3 uRay; uniform vec4 uMarch; in vec2 vP; layout(location = 0) out vec4 o;
+float wisp(vec3 p){ vec3 w = vec3(p.x - uCloudGo.x * .6, p.y * 2.2, p.z - uCloudGo.y * .6); float h = (p.y - uMist.y) / uMist.z, n = textureLod(uBlock, w / 900., 0.).a * .6 + textureLod(uBlock, w / 260. + uWall * .002, 0.).r * .55; return smoothstep(.5 + h * .22, .78 + h * .22, n) * (1. - smoothstep(.6, 1.7, h)); }
+void main(){ vec3 r = uRay * vec3(vP, 1.); float l = length(r); vec3 v = r / l; float D = min(sceneMetres() * l, 7000.), lo = uMist.y - uMist.z * .9, hi = uMist.y + uMist.z * 1.7, a = (lo - uEye.y) / v.y, b = (hi - uEye.y) / v.y; if (abs(v.y) < 1e-4) { a = -1e5; b = 1e5; } float t0 = max(min(a, b), 1.), t1 = min(max(a, b), D); if (uEye.y > hi && v.y > 0. || t1 <= t0) discard;
+  const float N = ${low ? 7 : 14}.; float dt = (t1 - t0) / N, t = t0 + dt * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))), T = 1.; vec3 L = vec3(0.), m = mistColour(v); for (float i = 0.; i < N; i++, t += dt) { vec3 p = uEye + v * t; float q = wisp(p) * smoothstep(0., 60., t); if (q < .01) continue; float k = 1. - exp(-q * uMist.x * 1.3 * min(dt, 260.)), s = clamp(q - wisp(p + uSunDir * 22.) + .5, 0., 1.); vec3 e = exp(-uAir * t); L += ((m * .72 + uSunColor * .22 * s) * e + airGlow(v) * (1. - e)) * k * T; T *= 1. - k; }
+  o = vec4(L, 1. - T); }`, { transparent: true, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor, blendSrcAlpha: T.OneFactor, blendDstAlpha: T.OneMinusSrcAlphaFactor }), mist = new T.Mesh(tri, mistMat); mist.renderOrder = -50; own.veil(mist); mist.visible = false;
+
+  const target = (w, h) => new T.WebGLRenderTarget(w, h, { type: T.HalfFloatType, depthBuffer: false, minFilter: T.LinearFilter, magFilter: T.LinearFilter }); let here = null, there = null; const fold = target(low ? 128 : 256, low ? 128 : 256); mine.uFold.value = 0;
+  const pass = (to, folded, keep) => { mine.uFold.value = folded ? 1 : 0; mine.uKeep.value = keep; quad.material = cloudMat; gl.setRenderTarget(to); gl.render(stage, still); mine.uMarch.value.z = (mine.uMarch.value.z + 1) % 64; };
+  let airs = {}, key = '', A = null, B = null, cur = null, count = 0, last = { go: [0, 0], sig: '', fold: -1e9 }, drift = null, uploaded = ''; const was = new T.Matrix3(), sunP = new T.Vector3();
+  const air = h => { const k = Math.round(h * 20); return airs[k] || (Object.keys(airs).length > 6 && (airs = {}), airs[k] = atmosphere(hazeAt(k / 20))); };
+  const low_ = el => el < .42 ? el : .42 + (el - .42) * .36;        // painters keep the sun low: above 24 degrees it climbs slowly
+  const V3 = (u, a) => u.value.set(a[0], a[1], a[2]), lum = a => a[0] * .25 + a[1] * .6 + a[2] * .15, tint = (a, w, k) => { const l = lum(a); return a.map((v, i) => lerp(v, l * w[i], k)); };
+  const half16 = T.DataUtils.toHalfFloat;
+
+  const update = () => { const s = field.state, w = s.weather || {}, p = U.uLook.value, rain = w.rain || 0, snow = w.snow || 0, haze = clamp((w.haze || 0) * .8 + .1), cloud = clamp(max(w.cloud ?? .35, rain > .02 ? .8 + rain * .2 : 0, snow > .02 ? .85 + snow * .15 : 0));
+    const sun = F.sun(field.map.lat, s.day ?? field.map.day, s.now), el = asin(sun.y), elP = low_(el), k = [Math.round(el * 500), Math.round(haze * 20)].join(); if (k !== key) { key = k; const a = air(haze); A = gist(a.dome(el)); B = abs(elP - el) < .004 ? A : gist(a.dome(elP)); uploaded = ''; }
+    const up = key + p.toFixed(3); if (up !== uploaded) { uploaded = up; for (let i = 0; i < half.length; i++) half[i] = half16(lerp(A.d[i], B.d[i], p)); table.needsUpdate = true; }
+    const e = lerp(el, elP, p), flat_ = hypot(sun.x, sun.z) || 1e-6; U.uSunDir.value.set(sun.x / flat_ * cos(e), sin(e), sun.z / flat_ * cos(e));
+    const mix3 = (a, b) => a.map((v, i) => lerp(v, b[i], p)), sky = mix3(A.sky, B.sky), direct = mix3(A.sun, B.sun), mu = max(0, sin(e)), thick = ease(.72, 1, cloud), snowy = max(w.snowcover || 0, 0);
+    // light that comes down through and off the clouds
+    const open = 1 - cloud * .92, milk = lerp(.5, .21, thick) * (1 - rain * .35) * (1 - snow * .1), grey = [.98, 1, 1.03], light = direct.map((v, i) => (v * mu + sky[i])), above = sky.map((v, i) => v * open + cloud * milk * lerp(light[i], lum(light) * grey[i], .35 + .4 * thick) + [.0035, .005, .0085][i]), ground = [.16, .145, .09].map(v => lerp(v, .72, snowy)), below = above.map((v, i) => ground[i] * (v + direct[i] * mu * (1 - cloud * .9)));
+    const far = (a, q) => a.map((v, i) => lerp(v, above[i] * q, cloud * .25 + thick * .7));
+    const P = (a, t, q) => tint(a, t, q * p), sunC = direct.map((v, i) => v * lerp(1, [1.07, .95, .76][i], p)), skyC = P(above, [1.04, 1, .87], .62), away = P(far(A === B ? A.away : mix3(A.away, B.away), 1.02), [1.05, 1, .84], .5), to = P(far(mix3(A.to, B.to), 1.15), [1.16, 1, .72], .45);
+    V3(U.uSunColor, sunC); V3(U.uSkyColor, skyC); V3(U.uGroundColor, P(below, [1.2, 1, .72], .5)); V3(U.uAirColor, away); V3(U.uAirSun, to);
+    V3(mine.uCloudSun, sunC.map(v => v * lerp(1, 1.02, p))); V3(mine.uCloudSky, P(sky.map((v, i) => lerp(v, lum(sky) * grey[i], .45) + direct[i] * mu * .07), [1.03, .98, .93], .6).map(v => v * lerp(1.12, .9, thick)));
+    const m = hazeAt(haze) * 1e-3 + rain * 3.2e-4 + snow * 7e-4, K = lerp(1, 1.35, p); V3(U.uAir, RAY.map((v, i) => (v * 1e-3 * lerp(1, .8, p) + m * lerp([.93, 1, 1.08][i], 1.02, p)) * K));
+    const fog = clamp(w.fog || 0), floor_ = w.fogtop ?? (own.low ??= (() => { const z = Array.from(field.map.z).filter((_, i) => i % 37 === 0).sort((a, b) => a - b); return z[z.length * .22 | 0]; })()) + 8; U.uMist.value.set(fog * fog * .026 + fog * .0009, floor_, 7 + 9 * (1 - fog), 0); mist.visible = fog > .01;
+    // clouds: fair weather heaps low and apart, then a broken sheet, then one grey lid
+    const base = 1150 - 450 * thick - 250 * max(rain, snow) + (own.mean ??= field.map.z.reduce((a, b) => a + b, 0) / field.map.z.length), c2 = clamp(cloud * lerp(1, .9, p) + p * .1 * (1 - thick)); U.uCloud.value.set(c2, base, lerp(lerp(900, 1500, min(1, cloud * 1.6)), 1000, thick) * lerp(1, 1.12, p), ease(.55, .95, cloud));
+    if (!drift) { const q = w.wind || [2, 0], v = hypot(...q); drift = v > .2 ? [q[0] / v * (3 + v * 1.5), -q[1] / v * (3 + v * 1.5)] : [3, 0]; }        // the upper wind is taken once: a drift summed over hours must not leap when the breeze below turns
+    const t = U.uTime.value, go = [drift[0] * t + 3100, drift[1] * t + 1700], f = clamp(1 - c2 * 1.02, 0, 1), q = ranks[min(ranks.length - 1, f * ranks.length | 0)] - (c2 > .9 ? (c2 - .9) * 1.6 : 0); U.uCloudGo.value.set(go[0], go[1], c2 <= .01 ? 2 : q, lerp(7.5, 5, p));
+    const bright = lum(sunC) * mu * (1 - cloud * .72) + lum(skyC); U.uExposure.value = clamp(.66 * pow(1.9 / max(bright, .02), .58), .4, 7) * lerp(1, .93, p);
+
+    // ---------- the picture of the clouds ----------
+    const W = Math.ceil(field.width * (low ? .34 : .5)), H = Math.ceil(field.height * (low ? .34 : .5)); if (!here || here.width !== W || here.height !== H) { here && here.dispose(); there && there.dispose(); here = target(W, H); there = target(W, H); count = 0; }
+    const c = field.lens, ty = Math.tan(c.fov * PI / 360), tx = ty * c.aspect, M = c.matrixWorld.elements; mine.uRay.value.set(M[0] * tx, M[4] * ty, -M[8], M[1] * tx, M[5] * ty, -M[9], M[2] * tx, M[6] * ty, -M[10]);
+    const sig = [c2, uploaded, base | 0, rain, snow].join(), moved = hypot(go[0] - last.go[0], go[1] - last.go[1]), jump = moved > 400 || !count, same = was.equals(mine.uRay.value); if (sig !== last.sig) count = min(count, 3);
+    if (cloud <= .005) { if (count !== -1) { mine.uKeep.value = 0; pass(here, false, 0); count = -1; } } else { if (count < 0 || jump) count = 0;
+      if (!(same && count > 30 && moved < 1.5 && sig === last.sig)) { for (let n = jump ? (low ? 3 : 8) : 1; n > 0; n--) { mine.uWasRay.value.copy(count ? was : mine.uRay.value); mine.uWas.value = here.texture; pass(there, false, count ? min(1 - 1 / (count + 1), same ? .95 : .88, exp(-moved / 90)) : 0); [here, there] = [there, here]; was.copy(mine.uRay.value); count++; } last.go = go; }
+      const wall = U.uWall.value; if (jump || sig !== last.sig || wall - last.fold > 1.5) { pass(fold, true, 0); last.fold = wall; } }
+    last.sig = sig; was.copy(mine.uRay.value); mine.uClouds.value = here.texture; gl.setRenderTarget(null); };
+  return { update, fine: FINE, table: mine.uDome, fold, clouds: () => here, dispose() { for (const x of [here, there, fold, table, noise3, cloudMat, domeMat, mistMat, tri]) x && x.dispose(); } }; });
+})();

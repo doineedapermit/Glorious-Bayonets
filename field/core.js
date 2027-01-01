@@ -1,0 +1,70 @@
+// The stage: opens the canvas, starts the modules (or their stand-ins), and draws shadows, solid things, veils (smoke, rain) and the final picture in that order.
+// Owner: architect. It decides nothing about the battle; it shows the state it is given.
+(() => {
+const F = FIELD, T = THREE;
+// distances in metres at a 45 degree lens; field.reach() corrects for zoom, so a spyglass brings detail nearer
+F.LEVELS = {
+  high: { name: 'high', dpr: 1.5, samples: 4, shadow: 2048, slices: [45, 240, 1400], veil: .5, far: 20000, man: [14, 45, 160, 650], tree: [60, 250, 1200], grass: 90, puffs: 6000, detail: 1 },
+  medium: { name: 'medium', dpr: 1, samples: 2, shadow: 1536, slices: [40, 200, 900], veil: .5, far: 16000, man: [8, 28, 100, 400], tree: [35, 160, 800], grass: 50, puffs: 3000, detail: .6 },
+  low: { name: 'low', dpr: 1, samples: 0, shadow: 1024, slices: [60, 400], veil: .33, far: 12000, man: [0, 14, 60, 220], tree: [0, 80, 400], grass: 0, puffs: 1000, detail: .3 },
+};
+F.open = async (canvas, { scene = 'plain', look = 'living', level = 'high', only = '', standin = '', width, height } = {}) => {
+  const L = { ...(F.LEVELS[level] || F.LEVELS.high) }, map = await F.map(scene), U = F.U = F.shared(); U.uNoise.value = F.noise();
+  const gl = new T.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false }); gl.outputColorSpace = T.LinearSRGBColorSpace; gl.toneMapping = T.NoToneMapping; gl.autoClear = false; gl.info.autoReset = false; gl.shadowMap.enabled = false; gl.debug.checkShaderErrors = true;
+  let drawing = ''; const broken = new Set(), say = (where, e) => { const m = where + ': ' + (e && e.stack || e); F.problems.push(m.slice(0, 1500)); console.error('[field] ' + m); };
+  gl.debug.onShaderError = (g, p, v, f) => { const log = s => { const t = g.getShaderInfoLog(s) || ''; const n = +(t.match(/0:(\d+)/) || [])[1]; return t && t.slice(0, 400) + (n ? '\n  > ' + g.getShaderSource(s).split('\n').slice(n - 2, n + 1).join('\n  > ') : ''); }; if (drawing) broken.add(drawing); say((drawing || 'core') + ' shader', log(v) + log(f) + (g.getProgramInfoLog(p) || '')); };
+  const solid = new T.Scene(), veils = new T.Scene(), dark = new T.Scene(), camera = new T.PerspectiveCamera(45, 1, .5, L.far), tally = {}, ms = {}; for (const s of [solid, veils, dark]) s.matrixWorldAutoUpdate = true;
+  const field = { gl, lens: camera, scene, map, level: L, look: look === 'painting' ? 1 : 0, U, state: { now: 0, units: [], events: [], fallen: [], fires: [], weather: {} }, t0: 0, ms, say, cpu: 0, frames: 0 };
+  field.rel = t => t - field.t0;                                                                     // battle seconds -> uTime, small enough for a shader
+  const zoom = () => Math.tan(camera.fov * Math.PI / 360) / Math.tan(Math.PI / 8);
+  field.reach = (x, y, h = 0) => Math.hypot(x - U.uEye.value.x, -y - U.uEye.value.z, h - U.uEye.value.y) * zoom();      // how far a thing looks
+  const frustum = new T.Frustum(), ball = new T.Sphere(), pv = new T.Matrix4();
+  field.sees = (x, y, h, r) => { ball.center.set(x, h, -y); ball.radius = r; return frustum.intersectsSphere(ball); };
+  const line = new T.Vector3(); field.screen = (x, y, h) => { line.set(x, h ?? field.land.height(x, y), -y).project(camera); return { x: (line.x + 1) / 2 * canvas.clientWidth, y: (1 - line.y) / 2 * canvas.clientHeight, front: line.z < 1 }; };
+  field.ground = (px, py) => { const o = camera.position, d = new T.Vector3(px / canvas.clientWidth * 2 - 1, 1 - py / canvas.clientHeight * 2, .5).unproject(camera).sub(o).normalize(); let a = 0; for (let s = 1; s < 20000; a = s, s = s * 1.03 + .5) if (o.y + d.y * s < field.land.height(o.x + d.x * s, -(o.z + d.z * s))) { let b = s; for (let i = 0; i < 20; i++) { const m = (a + b) / 2; o.y + d.y * m < field.land.height(o.x + d.x * m, -(o.z + d.z * m)) ? b = m : a = m; } return [o.x + d.x * b, -(o.z + d.z * b)]; } return null; };
+
+  // what a module is handed: everything it adds goes through here, so it can be counted, cleared away, or replaced by its stand-in
+  const smooth = (old, v) => field.frames < 3 || old === undefined ? v : Math.min(old * 1.05, v * .3 + old * .7);      // the first frames compile shaders and do not count
+  const pairs = new Set();
+  const hand = name => { const mine = new Set(), hook = m => { m.onBeforeRender = (r, s, c, g) => { drawing = name; const q = tally[name] || (tally[name] = { calls: 0, triangles: 0 }), n = (g.index ? g.index.count : g.attributes.position.count), k = Math.min(n, g.drawRange.count); q.calls++; q.triangles += k / 3 * (g.isInstancedBufferGeometry ? g.instanceCount === Infinity ? 1 : g.instanceCount : m.isInstancedMesh ? m.count : 1); }; return m; };
+    return { name, mine,
+      add(mesh, { cast = false } = {}) { hook(mesh); solid.add(mesh); const e = { mesh }; if (cast && mesh.material.depth) { e.twin = hook(new T.Mesh(mesh.geometry, mesh.material.depth)); e.twin.matrixAutoUpdate = false; e.twin.matrixWorldAutoUpdate = false; dark.add(e.twin); pairs.add(e); } mine.add(e); mesh.userData.entry = e; return mesh; },
+      veil(mesh) { hook(mesh); mesh.frustumCulled = false; veils.add(mesh); const e = { mesh }; mine.add(e); mesh.userData.entry = e; return mesh; },
+      remove(mesh) { const e = mesh.userData.entry; if (!e) return; mesh.removeFromParent(); if (e.twin) e.twin.removeFromParent(); pairs.delete(e); mine.delete(e); },
+      clear() { for (const e of [...mine]) this.remove(e.mesh); } }; };
+  const own = {}, bad = {}, using = {}, forced = standin.split(','), keep = ['land', 'sky', 'camera', 'picture', 'uniforms', 'formations'], MODELS = { men: ['crowd'], uniforms: ['men', 'horses', 'crowd'], horses: ['men', 'crowd'], guns: ['men', 'horses', 'crowd'], formations: ['men', 'horses', 'guns', 'crowd'], crowd: ['men', 'horses', 'guns'] }, want = only && only.split(','), wanted = n => !want || keep.includes(n) || want.includes(n) || want.some(w => (MODELS[w] || []).includes(n));
+  const start = async (name, real) => { const make = real ? F.modules[name] : F.standins[name]; own[name] && own[name].clear(); own[name] = hand(name); field[name] = null; if (!make) return false; const a = performance.now(); try { field[name] = await make(field, own[name]) || {}; using[name] = real ? 'real' : 'stand-in'; ms[name + ' start'] = performance.now() - a; return true; } catch (e) { say(name + (real ? '' : ' stand-in') + ' would not start', e); own[name].clear(); field[name] = null; return false; } };
+  for (const n of F.ORDER) { if (!wanted(n)) { own[n] = hand(n); continue; } if (F.modules[n] && !forced.includes(n) && !forced.includes('all') && await start(n, true)) continue; await start(n, false); }
+  field.using = using;
+  const call = (n, f, ...a) => { const m = field[n]; if (!m || !m[f]) return; const t = performance.now(); try { m[f](...a); } catch (e) { say(n + '.' + f, e); if ((bad[n] = (bad[n] || 0) + 1) === 3) { field[n] = null; if (using[n] === 'real') start(n, false).then(ok => { if (ok && field[n].look) call(n, 'look', field.look); }); else own[n].clear(); } } ms[n] = smooth(ms[n], performance.now() - t); };
+
+  // ---------- targets ----------
+  const SH = L.shadow, SN = L.slices.length, shade = new T.WebGLRenderTarget(SH * SN, SH, { format: T.RedFormat, depthTexture: new T.DepthTexture(SH * SN, SH, T.UnsignedIntType) }); shade.depthTexture.compareFunction = T.LessEqualCompare; shade.depthTexture.minFilter = shade.depthTexture.magFilter = T.LinearFilter;
+  U.uShadow.value = shade.depthTexture; U.uShadowN.value.set(SN, 1 / SH, 1, 0); const lamp = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1), half = new T.Matrix4().set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1);
+  let main, veil; const fit = () => { const w = width || canvas.clientWidth || 1280, h = height || canvas.clientHeight || 720, d = width ? 1 : Math.min(devicePixelRatio || 1, L.dpr), W = Math.round(w * d), H = Math.round(h * d); if (main && main.width === W && main.height === H) return; gl.setPixelRatio(1); gl.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); if (main) main.dispose(), main.depthTexture.dispose(), veil.dispose();
+    main = new T.WebGLRenderTarget(W, H, { type: T.HalfFloatType, samples: L.samples, depthTexture: new T.DepthTexture(W, H, T.UnsignedIntType) }); veil = new T.WebGLRenderTarget(Math.ceil(W * L.veil), Math.ceil(H * L.veil), { type: T.HalfFloatType, depthBuffer: false }); U.uDepth.value = main.depthTexture; U.uView.value.set(W, H, veil.width / W, 0); field.width = W; field.height = H; };
+  const c = new T.Vector3(), r = new T.Vector3(), up = new T.Vector3(), fw = new T.Vector3();
+  const shadows = () => { const sun = U.uSunDir.value, on = sun.y > .01; U.uShadowN.value.z = on ? 1 : 0; if (!on) return; for (const e of pairs) { const m = e.mesh; e.twin.visible = m.visible && m.userData.cast !== false; e.twin.geometry = m.geometry; e.twin.frustumCulled = m.frustumCulled; m.updateMatrixWorld(); e.twin.matrixWorld.copy(m.matrixWorld); }
+    gl.setRenderTarget(shade); shade.viewport.set(0, 0, SH * SN, SH); shade.scissor.copy(shade.viewport); gl.setRenderTarget(shade); gl.clear(); camera.getWorldDirection(fw); let from = camera.near; const t = Math.tan(camera.fov * Math.PI / 360), diag = t * Math.hypot(1, camera.aspect), z = 1 / zoom(), ground = Math.max(5, camera.position.y - field.land.height(camera.position.x, -camera.position.z));
+    L.slices.forEach((s, i) => { const to = Math.max(s * z, ground * [1.2, 2.5, 6][i]), mid = (from + to) / 2, R = Math.max(Math.hypot(to * diag, to - mid), 6), step = R * 2 / SH; c.copy(camera.position).addScaledVector(fw, mid); lamp.left = lamp.bottom = -R; lamp.right = lamp.top = R; lamp.near = 0; lamp.far = R * 2 + 1600; lamp.updateProjectionMatrix();
+      lamp.up.set(0, 0, -1); lamp.position.copy(sun); lamp.lookAt(0, 0, 0); r.setFromMatrixColumn(lamp.matrixWorld.makeRotationFromQuaternion(lamp.quaternion), 0); up.setFromMatrixColumn(lamp.matrixWorld, 1); const a = c.dot(r), b = c.dot(up); c.addScaledVector(r, Math.round(a / step) * step - a).addScaledVector(up, Math.round(b / step) * step - b);      // whole texels, so shadows do not crawl
+      lamp.position.copy(c).addScaledVector(sun, R + 800); lamp.updateMatrixWorld(); U.uShadowM.value[i].multiplyMatrices(half, pv.multiplyMatrices(lamp.projectionMatrix, lamp.matrixWorldInverse)); shade.viewport.set(i * SH, 0, SH, SH); shade.scissor.copy(shade.viewport); shade.scissorTest = true; gl.setRenderTarget(shade); gl.render(dark, lamp); from = to * .9; }); };
+
+  // ---------- one picture ----------
+  let wall = 0, lookAt = field.look;
+  field.show = state => { if (!field.t0) field.t0 = Math.floor(state.now / 3600) * 3600; field.state = state; };
+  field.setLook = (v, now) => { field.look = v === 'painting' || v === 1 ? 1 : 0; if (now) lookAt = field.look; for (const n of F.ORDER) call(n, 'look', field.look); };
+  field.frame = (dt = 1 / 60) => { const a = performance.now(), s = field.state, w = s.weather || {}; wall += Math.min(dt, .1); fit(); gl.info.reset(); for (const k in tally) delete tally[k];
+    lookAt += F.clamp(field.look - lookAt, -dt / .8, dt / .8); U.uLook.value = lookAt; U.uTime.value = field.rel(s.now); U.uWall.value = wall; U.uWind.value.set(...(w.wind ? [w.wind[0], -w.wind[1]] : [2, 0])); U.uWet.value = w.wet || 0; U.uSnow.value = w.snowcover || 0;
+    for (const n of broken) { broken.delete(n); own[n].clear(); field[n] = null; if (using[n] === 'real') start(n, false); }      // a module whose shader fails is replaced before the next picture
+    call('camera', 'update', dt); camera.near = F.clamp((camera.position.y - (field.land ? field.land.height(camera.position.x, -camera.position.z) : 0)) * .15, .15, 20); camera.far = L.far; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); U.uEye.value.copy(camera.position); U.uDepthRange.value.set(camera.near, camera.far); frustum.setFromProjectionMatrix(pv.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+    for (const n of F.ORDER) if (n !== 'camera' && n !== 'picture') call(n, 'update', dt);
+    const b = performance.now(); if (field.land) shadows(); ms.shadows = smooth(ms.shadows, performance.now() - b);
+    gl.setRenderTarget(main); gl.clear(); gl.render(solid, camera); gl.setRenderTarget(veil); gl.setClearColor(0, 0); gl.clear(); gl.render(veils, camera); gl.setRenderTarget(null);
+    call('picture', 'draw', { colour: main.texture, depth: main.depthTexture, veil: veil.texture }); field.cpu = smooth(field.cpu, performance.now() - a); field.frames++; };
+  field.stats = () => { const seen = new Set(), bytes = t => { if (!t || !t.isTexture || seen.has(t)) return 0; seen.add(t); const i = t.image || {}, b = t.type === T.FloatType ? 4 : t.type === T.HalfFloatType ? 2 : 1, ch = t.format === T.RedFormat ? 1 : t.format === T.RGFormat ? 2 : 4; return (i.width || 0) * (i.height || 0) * (i.depth || 1) * (t.isDepthTexture ? 4 : b * ch) * (t.generateMipmaps ? 1.33 : 1); }; let tex = 0; tex += main.width * main.height * 12 * (1 + L.samples) + veil.width * veil.height * 8 + bytes(shade.texture); for (const sc of [solid, veils]) sc.traverse(o => { if (o.material) for (const q of Object.values(o.material.uniforms || {})) for (const v of [].concat(q.value)) tex += bytes(v); });
+    const by = {}; for (const n of F.ORDER) if (using[n]) by[n] = { from: using[n], calls: tally[n] ? tally[n].calls : 0, triangles: Math.round(tally[n] ? tally[n].triangles : 0), cpu: +(ms[n] || 0).toFixed(2), start: Math.round(ms[n + ' start'] || 0) };
+    return { calls: gl.info.render.calls, triangles: gl.info.render.triangles, cpu: +field.cpu.toFixed(1), shadowCpu: +(ms.shadows || 0).toFixed(1), textureMB: +(tex / 1048576).toFixed(0), geometries: gl.info.memory.geometries, units: field.state.units.length, men: field.state.units.reduce((n, q) => n + (q.men || 0), 0), modules: by, problems: F.problems }; };
+  field.close = () => { for (const n of F.ORDER) { call(n, 'dispose'); own[n] && own[n].clear(); } shade.dispose(); main && main.dispose(); veil && veil.dispose(); gl.dispose(); };
+  field.setLook(look, true); return field; };
+})();
