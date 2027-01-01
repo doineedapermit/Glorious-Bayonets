@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battle table</title>
+<style>
+:root { --paper: #f3ecda; --card: #fbf7ec; --ink: #2b2a25; --soft: #6d6756; --line: #cfc4a6; --own: #27517f; --foe: #a33a2c; --mark: #b5770d; --go: #27517f; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--paper); color: var(--ink); font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+h1, h2, h3, .name { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-weight: 600; margin: 0; }
+[hidden] { display: none !important; }
+button, select, input { font: inherit; color: inherit; }
+button { border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: 7px 12px; cursor: pointer; min-height: 38px; }
+button:hover { border-color: var(--soft); }
+button.main { background: var(--go); border-color: var(--go); color: #fff; }
+button.on { background: var(--ink); border-color: var(--ink); color: var(--card); }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
+select, input[type=number] { border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: 7px 8px; min-height: 38px; max-width: 100%; }
+#table { display: grid; grid-template: auto 1fr / minmax(0, 1fr) 320px; height: 100%; }
+#bar { grid-column: 1 / 3; display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; padding: 8px 14px; border-bottom: 1px solid var(--line); background: var(--card); z-index: 3; }
+#time { font-size: 24px; font-variant-numeric: tabular-nums; min-width: 66px; }
+#air { color: var(--soft); min-width: 90px; }
+.group { display: flex; gap: 4px; align-items: center; }
+.group button { padding: 7px 10px; }
+.push { margin-left: auto; }
+#map { position: relative; overflow: hidden; touch-action: none; min-height: 0; }
+#map canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; }
+#map canvas.aim { cursor: crosshair; }
+#side { border-left: 1px solid var(--line); background: var(--card); display: flex; flex-direction: column; min-height: 0; }
+#tabs { display: flex; border-bottom: 1px solid var(--line); }
+#tabs button { flex: 1; border: 0; border-radius: 0; background: none; border-bottom: 3px solid transparent; }
+#tabs button.on { color: var(--ink); background: none; border-bottom-color: var(--ink); font-weight: 600; }
+.list { overflow: auto; flex: 1; min-height: 0; }
+.row { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid #e5dcc4; border-radius: 0; background: none; padding: 9px 14px; }
+.row:hover { background: #f4edd9; }
+.row.on, .row.on:hover { background: #e3e8ec; color: var(--ink); border-color: #e5dcc4; }
+.row.needs { background: #fbedcd; }
+.row small { display: block; color: var(--soft); font-size: 13px; }
+.row b { font-weight: 600; }
+.empty { padding: 14px; color: var(--soft); }
+#hint { position: absolute; left: 12px; bottom: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; max-width: min(440px, calc(100% - 24px)); pointer-events: none; }
+#ask { position: absolute; z-index: 2; width: 268px; background: var(--card); border: 1px solid var(--soft); border-radius: 8px; padding: 12px; box-shadow: 0 6px 20px rgba(60, 45, 10, .25); }
+#ask h3 { font-size: 16px; margin-bottom: 8px; padding-right: 22px; }
+#ask .do { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+#ask select { width: 100%; }
+#ask .x { position: absolute; top: 4px; right: 4px; border: 0; background: none; min-height: 32px; padding: 2px 9px; font-size: 18px; }
+#news { position: absolute; z-index: 1; top: 12px; left: 50%; transform: translateX(-50%); width: min(520px, calc(100% - 24px)); background: #fbedcd; border: 1px solid var(--mark); border-radius: 8px; padding: 12px 14px; }
+#news p { margin: 0 0 4px; } #news .group { margin-top: 8px; }
+#sheet { position: fixed; inset: 0; background: rgba(60, 50, 25, .35); display: grid; place-items: center; z-index: 9; padding: 12px; overflow: auto; }
+#sheet > div { background: var(--card); border-radius: 10px; padding: 24px 26px; width: min(600px, 100%); max-height: 100%; overflow: auto; }
+#sheet h1 { font-size: 26px; margin-bottom: 4px; } #sheet p { margin: 0 0 14px; color: var(--soft); }
+.ask { display: grid; grid-template-columns: 130px 1fr; gap: 10px 14px; align-items: center; margin: 16px 0; }
+.ask label { color: var(--soft); } .ask select, .ask input { width: 100%; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; margin: 12px 0; }
+td, th { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: right; font-weight: 400; } td:first-child { text-align: left; } th { font-weight: 600; }
+#trouble { background: var(--foe); color: #fff; padding: 6px 14px; font-size: 13px; grid-column: 1 / 3; }
+#scale { position: absolute; right: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 4px; }
+#scale button { width: 40px; padding: 0; font-size: 18px; }
+@media (max-width: 800px) {
+  #table { grid-template: auto minmax(0, 1fr) 36vh / minmax(0, 1fr); } #bar, #trouble { grid-column: 1; } #bar { padding: 6px 8px; gap: 6px 8px; } #side { border-left: 0; border-top: 1px solid var(--line); }
+  #air { display: none; } #time { font-size: 20px; min-width: 54px; } .push { margin-left: 0; } .ask { grid-template-columns: 1fr; gap: 4px; } .ask label { margin-top: 6px; }
+  #hint { font-size: 13px; bottom: 6px; left: 6px; right: 56px; max-width: none; }
+}
+</style>
+</head>
+<body>
+<div id="table">
+  <header id="bar">
+    <span id="time" class="name">--:--</span><span id="air"></span>
+    <span class="group" id="clockbar"><button id="play" class="main">Start the clock</button><span id="speeds" class="group"></span></span>
+    <span class="group" id="turnbar"><button id="end" class="main">End turn</button><select id="minutes" aria-label="Length of a turn"><option value="5">5 minutes</option><option value="10" selected>10 minutes</option></select></span>
+    <span class="group push"><select id="level" aria-label="What you see"><option value="clear">Clear: see all</option><option value="reports">Smoke and reports</option><option value="eye">The general's eye</option></select><button id="menu">New battle</button></span>
+  </header>
+  <main id="map"><canvas></canvas>
+    <div id="hint"></div>
+    <div id="news" hidden></div>
+    <div id="ask" hidden></div>
+    <div id="scale"><button id="plus" aria-label="Closer">+</button><button id="minus" aria-label="Farther">−</button><button id="whole" aria-label="Whole field">▢</button></div>
+  </main>
+  <aside id="side"><div id="tabs"><button data-tab="army" class="on">Your army</button><button data-tab="reports">Reports</button><button data-tab="orders">Orders</button></div><div id="list" class="list"></div></aside>
+</div>
+<div id="sheet" hidden><div></div></div>
+<script src="load.js"></script>
+<script src="play.js"></script>
+</body>
+</html>
