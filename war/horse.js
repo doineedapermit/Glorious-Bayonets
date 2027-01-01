@@ -304,7 +304,7 @@ WAR.module('horse', {
     for (const u of riders) {
       if (WAR.isOut(u)) continue;
       const m = memory(u);
-      if (m.startChase) { m.startChase = false; chase(battle, u, battle.byId.get(u.want.target)); }
+      if (m.startChase) { m.startChase = false; const prey = battle.byId.get(u.want.target); if (prey && WAR.isSteady(u)) chase(battle, u, prey); }        // he may have been struck himself in between
       if (m.refuse) { m.refuse = false; retire(battle, u); }
       if (m.busy) phases(battle, u);
       if (hunted.size) answer(battle, u);

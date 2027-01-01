@@ -14,7 +14,7 @@ const around = [];
 
 const fresh = u => u.mind.fire = {
   n: 0, at: [null, null, null], shelter: [1, 1, 1], clear: [1, 1, 1], smoke: [0, 0, 0],    // up to three targets and what lies between
-  seen: -1e9, luck: 1, lucky: -1e9, hot: 0, last: -1e9, calm: 0, store: u.arm === 'guns' ? V.cartridges.gunStore : V.cartridges.store,
+  seen: -1e9, full: u.rounds, luck: 1, lucky: -1e9, hot: 0, last: -1e9, calm: 0, store: u.arm === 'guns' ? V.cartridges.gunStore : V.cartridges.store,
   ground: 1, laid: 0, back: null, backShare: 0, shots: 0, horses: 1, broken: 0, over: null,
 };
 
@@ -67,12 +67,13 @@ const air = battle => {
   S.clock += battle.dt / F.life * (1 + M.len(w[0], w[1]) / F.windLife);
   S.dx += w[0] * F.drift * battle.dt; S.dy += w[1] * F.drift * battle.dt;
 };
+let aged = -1, thinned = 1;                                        // cells filled in the same step have thinned alike: one exponential for all of them
 const smoke = (battle, x1, y1, x2, y2) => {
   const S = cloudsOf(battle); if (!S.any) return 0;
-  const dx = x2 - x1, dy = y2 - y1, way = M.len(dx, dy), n = max(1, Math.ceil(way / 60)); let kg = 0;
+  const dx = x2 - x1, dy = y2 - y1, way = M.len(dx, dy), n = max(1, Math.ceil(way / CELL)); let kg = 0;
   for (let i = 0; i < n; i++) {
     const c = cellAt(S, x1 + dx * (i + 0.5) / n, y1 + dy * (i + 0.5) / n);
-    if (S.kg[c] > 0.01) { const old = S.clock - S.at[c]; if (old < 8) kg += S.kg[c] * M.exp(-old); }
+    if (S.kg[c] > 0.01) { const old = S.clock - S.at[c]; if (old < 8) kg += S.kg[c] * (old === aged ? thinned : (aged = old, thinned = M.exp(-old))); }
   }
   return 1 - M.exp(-kg * V.smoke.thick / (CELL * CELL) * way / n);
 };
@@ -315,7 +316,7 @@ const teams = u => u.mind.fire ? u.mind.fire.horses : 1;
 
 // ---------- cartridges: only behind the fight, from the wagons of the division ----------
 const supply = (battle, u, m, dt) => {
-  const C = V.cartridges, guns = u.arm === 'guns', full = guns ? V.gun.rounds : V.musket.rounds;
+  const C = V.cartridges, guns = u.arm === 'guns', full = guns ? m.full : V.musket.rounds;
   m.calm = u.speed < 0.3 && battle.now - u.hitAt > C.quiet && battle.now - u.firedAt > C.quiet && !m.over && !WAR.isOut(u)
     && u.state !== 'routing' ? m.calm + dt : 0;
   if (!m.calm || m.store <= 0 || u.rounds >= full || m.calm < (guns ? C.gunWait : C.wait)) return;

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// The real battles, side by side with history: node war/tools/real.js [battle=austerlitz] [A=plan|general] [B=plan|general] [seeds=20] [seconds=55]
+// The real battles, side by side with history: node war/tools/real.js [battle=austerlitz] [A=plan|general|led] [B=plan|general|led] [seeds=20] [seconds=55]
+// plan = the historical orders and nobody who thinks afterwards; general = the computer general with no historical orders; led = the historical orders, and the general goes on from there.
 // A game of a great battle takes some 5-20 s of work: for 20 seeds give one battle and seconds=300; what was not played is counted.
 // plan = the orders really given; general = the computer general with the profile of the man. Without A and B: both follow history.
 // PLAN 6 row 1: the real winner in 80 of 100 or more, lower where historians call it close. Nothing here is fed back into the engine.
@@ -20,7 +21,7 @@ const HISTORY = {
     held: [['Borodino village French', -134, 1227, 250, 'fr', h(6), h(7)], ['fleches French for good', 430, -1400, 250, 'fr', h(10, 30), h(13), true], ['central battery French', 339, 215, 250, 'fr', h(14), h(16)]] },
 };
 const data = (WAR, job) => {
-  const plans = {}, control = {}; for (const s of ['A', 'B']) { control[s] = job[s]; plans[s] = job[s] === 'plan' ? 'historical' : 'none'; }
+  const plans = {}, control = {}; for (const s of ['A', 'B']) { control[s] = job[s] === 'led' ? 'general' : job[s]; plans[s] = job[s] === 'general' ? 'none' : 'historical'; }
   const d = WAR.prepare ? WAR.prepare(job.battle, { plans, control }) : WAR.scenes[job.battle](); for (const s of d.sides) if (job[s.id] === 'general' && !WAR.prepare) s.plan = []; return { d, control };
 };
 const run = (job, WAR) => {

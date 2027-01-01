@@ -66,7 +66,7 @@ WAR.values = {
     gallopDown: 0.16,          // the same downhill; aware/15 1 (Austrian manual 1808)
   },
   ground: {                    // factor on pace; "half to two thirds on broken ground", PLAN and blind/09 2.5
-    wood: 0.5,                 // closed foot in a thick wood, a park less in proportion; PLAN
+    wood: 0.6,                 // closed foot in a thick wood, a park less in proportion; PLAN (half to two thirds, of which disorder takes its part besides)
     woodHorse: 0.4,            // estimate
     woodGuns: 0.15,            // off the road; blind/15 1 "woods blocked guns", the number is an estimate
     woodLoose: 0.7,            // skirmishers in a thick wood; estimate after aware/15 1
@@ -577,6 +577,12 @@ WAR.values = {
     squareNear: 150,           // m, formed horse facing him so near keeps him in square even if it stands; estimate after blind/11 2
     squareStay: 300,           // m, once in square he stays while formed horse faces him so near; estimate
     trots: 2,                  // m/s, a horseman faster than this and towards us is coming (trot 3.5-4, walk 1.6); blind/11 2
+    massFrom: 1000,            // m, formed enemy horse so near keeps foot in close column; battles/salamanca 6 (Maucune "in squares or dense columns, for they had seen cavalry"), blind/11 6; figure estimate
+    massIf: 0.4,               // riders a man of the battalion needed for that; estimate
+    massClose: 600,            // m, and while it is so near they do not deploy before foot until that is within
+    massTo: 150,               // m; both estimates, same case
+    massShare: 0.7,            // horse of their own against that of the enemy which sets them free of it; estimate
+    massOwn: 600,              // m, unless horse of their own stands so near; estimate after blind/11 (horse behind the intervals)
     squareKeep: 60,            // s he stays in square after the horse is gone; estimate
     squareHaste: 0.5,          // he tries if at least this share of the usual time is left: a half-made square is worth more than a line; estimate
     liesDown: 1.15,            // drill from which men are made to lie down under guns and get up again in order: veterans; blind/06 (Wellington's practice, not usual elsewhere)
@@ -622,6 +628,11 @@ WAR.values = {
     press: 600,                // m from the goal: formed enemies nearer than this are attacked too before he calls it done; estimate
     commit: 900,               // s of close fight before his second line goes in beside the first; estimate after blind/09 4 (30-40 min till relief)
     superior: 1.2,             // his fit foot against what he sees, to do that; estimate
+    calm: 300,                 // s without an enemy in sight after which the ground is his though half his men lag behind; estimate
+    sallyTo: 700,              // m: guns so near with nobody to guard them are attacked by two battalions; estimate (10 min at the quick step)
+    guard: 350,                // m within which formed foot or horse guards a battery; estimate
+    sallyFor: 1200,            // s after which they give it up; estimate
+    sallyAgain: 900,           // s until he tries again; estimate
     pressFar: 1000,            // m: formed enemies so near are attacked by a general who has done what he was told; estimate
     pressAfter: 600,           // s he first stands and re-forms; estimate after blind/09 4
     pressIf: 1.5,              // times as strong as what he sees, by men and quality; a bold man less; estimate after blind/16
@@ -639,8 +650,10 @@ WAR.values = {
     horseBehind: 350,          // m his horse stands behind his foot; blind/11 4 (300-400 yards)
     horseFar: 400,             // m a cavalry division stands behind the corps it supports; estimate
     behind: 350,               // m a supporting division stands behind another; estimate
+    beside: 600,               // m between two divisions that support the same one, side by side; estimate (front of a division of 8 battalions, two in depth)
     back: 350,                 // m a relieved battalion goes back; estimate
     rideTo: 1100,              // m at which a general of horse sees a chance for his regiments; estimate (4-5 min at the trot)
+    rideSaved: 350,            // m, the same while he marches to his place or has an order to attack still to come; estimate
     rideIf: 0.4,               // chance times nearness he wants; estimate
     rideFor: 600,              // s such a ride may take before he calls them back; estimate
     windFor: 0.7,              // wind he wants in the horses for it; estimate after blind/11 5

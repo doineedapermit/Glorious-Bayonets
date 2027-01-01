@@ -70,13 +70,15 @@ const SPEC = () => ({
     plans: {
       historical: { name: 'As Wellington did it', text: 'Pakenham strikes the head of the French left from the side; then Leith, Cole and Pack go in from the front, one after the other, with a strong second line.', orders: [
         // he gave Pakenham his order in person at 15:45, then rode back and told the others: md 6
-        { to: 'pakenham', when: { kind: 'at', t: '15:50' }, task: { do: 'attack', place: 'pico', effort: 0.9 }, why: 'take the heights in your front and drive everything before you' },
+        { to: 'pakenham', when: { kind: 'at', t: '15:50' }, task: { do: 'attack', place: 'pico', effort: 0.9 }, why: 'take the heights in your front and drive everything before you',
+          then: [{ task: { do: 'attack', place: 'plateau', effort: 0.8 } }] },      // the second half of the same order: on along the heights, into Maucune's flank
         { to: 'durban', when: { kind: 'at', t: '15:50' }, task: { do: 'support', who: 'pakenham' }, why: 'on the outer flank' },
         { to: 'bradford', when: { kind: 'at', t: '16:05' }, task: { do: 'go', x: -850, y: 620, facing: 270 }, why: 'closes up on Leith\'s right' },
         { to: 'leith', task: { do: 'hold', place: 'arapiles', facing: 270 }, why: 'lies down behind the crest under the guns' },
         { to: 'leith', when: { kind: 'arrives', who: 'bradford', x: -850, y: 620, till: '16:45', else: 'act' }, task: { do: 'attack', place: 'plateau', effort: 0.8 }, why: 'forward when Bradford is beside him' },
         { to: 'bradford', when: { kind: 'at', t: '16:45' }, task: { do: 'support', who: 'leith' } },
         { to: 'spry', task: { do: 'support', who: 'leith' }, why: 'the second line of the division' },
+        { to: 'le-marchant', when: { kind: 'at', t: '16:35' }, task: { do: 'go', x: -1150, y: 250, facing: 270 }, why: 'forward on Leith\'s right rear, in sight of the plateau; way estimate' },
         { to: 'le-marchant', when: { kind: 'arrives', who: 'leith', x: -450, y: -350, till: '17:30', else: 'act' }, task: { do: 'attack', x: -350, y: -650, effort: 1 }, why: 'charge at all hazards as soon as the infantry is engaged' },
         { to: 'g-anson', when: { kind: 'at', t: '16:45' }, task: { do: 'support', who: 'le-marchant' } },
         { to: 'cole', when: { kind: 'at', t: '17:00' }, task: { do: 'attack', place: 'centre', effort: 0.8 }, why: 'up the slope against Clausel' },
@@ -130,7 +132,8 @@ const SPEC = () => ({
       historical: { name: 'As it happened', text: 'The left hurries on to cut the road; the rest closes up behind it. Clausel strikes back with what is fresh, then Ferey covers the retreat.', orders: [
         { to: 'maucune', task: { do: 'hold', place: 'plateau', facing: 90 }, why: 'take the plateau and keep it' },
         { to: 'dijeon', task: { do: 'hold', x: -350, y: -420, facing: 90 }, why: 'the reserve guns open fire on Leith' },
-        { to: 'thomieres', task: { do: 'go', place: 'miranda-road', facing: 180 }, why: 'he marched past Maucune instead of staying behind him' },
+        // a division in march column is some 1.5 km long and the engine moves it as one body: he sets out later, so that his head is near the Pico at 16:45 as in the record
+        { to: 'thomieres', when: { kind: 'at', t: '16:05' }, task: { do: 'go', place: 'miranda-road', facing: 180 }, why: 'he marched past Maucune instead of staying behind him' },
         { to: 'curto', task: { do: 'support', who: 'thomieres' }, why: 'too close behind, nobody was sent to look ahead' },
         { to: 'taupin', task: { do: 'support', who: 'maucune' } },
         { to: 'clausel', task: { do: 'go', x: 400, y: -800, facing: 90 }, why: 'reserve behind the centre' },
