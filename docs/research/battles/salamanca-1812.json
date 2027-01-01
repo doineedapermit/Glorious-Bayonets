@@ -18,8 +18,8 @@
     "yM": 4630,
     "wM": 450,
     "hM": 300,
-    "heightM": 889,
-    "note": "rock face on south, gentle saddle north; about 40 m above the gap; height from 30 m grid model, true rock top may be some metres higher"
+    "heightM": 894,
+    "note": "rock face on south, gentle saddle north; about 40 m above the gap (853 m); height from IGN 5 m grid"
    },
    {
     "name": "Arapil Grande (Greater Arapile)",
@@ -28,8 +28,8 @@
     "yM": 3790,
     "wM": 650,
     "hM": 220,
-    "heightM": 896,
-    "note": "isolated; crags at each end, ploughed or rye slope in middle of north face ending in a perpendicular bank about 1.2 m high; about 35-40 m above the gap"
+    "heightM": 907,
+    "note": "isolated; crags at each end, ploughed or rye slope in middle of north face ending in a perpendicular bank about 1.2 m high; about 54 m above the gap. IGN survey pillar 907.381 m at about x 7764, y 3781; west end about 902 m"
    },
    {
     "name": "Teso de San Miguel",
@@ -38,7 +38,7 @@
     "yM": 4560,
     "wM": 700,
     "hM": 350,
-    "heightM": 862,
+    "heightM": 864,
     "note": "low ridge behind Arapiles; Wellington's likely viewpoint; hides the reserves"
    },
    {
@@ -79,7 +79,7 @@
     "wM": 2000,
     "hM": 500,
     "heightM": 900,
-    "note": "ridge before the forest; clear slope in front rising about 35 m in 1,000 m; line runs SW-NE"
+    "note": "ridge before the forest; line runs SW-NE. Crest up to 911 m near x 7620, y 1910 (IGN 5 m grid); west end rises about 45 m in the last 900 m, north-east end far gentler"
    },
    {
     "name": "Calvarrasa plateau and Pena cliff",
@@ -700,7 +700,7 @@
      "battalionsOrSquadrons": 9,
      "men": 1032,
      "guns": 0,
-     "quality": "excellent, first great charge; lost 105; 8 squadrons charged (one of the 4th detached)",
+     "quality": "excellent, first great charge; lost 105; 8 squadrons charged (one of the 4th detached); charged with the sun behind them",
      "xM": 5290,
      "yM": 4430,
      "facing": "S",
@@ -812,7 +812,7 @@
      "battalionsOrSquadrons": 1,
      "men": 140,
      "guns": 6,
-     "quality": "6-pounders (C)",
+     "quality": "6-pounders (C); place disputed: Napier has it advancing with the heavy cavalry on Pakenham's left",
      "xM": 2750,
      "yM": 4450,
      "facing": "SE",
@@ -832,7 +832,7 @@
      "xM": 7360,
      "yM": 4600,
      "facing": "S",
-     "arrives": "on Arapil Chico from about 15:00 (Oman)",
+     "arrives": "on Arapil Chico some time after the cannonade began, perhaps about 15:00 (Oman gives no hour)",
      "grade": "A for role (Oman from Dickson Papers; Dyneley letter quoted B); men mean of return",
      "source": "https://www.gutenberg.org/cache/epub/62291/pg62291.txt"
     },
@@ -1891,7 +1891,7 @@
    "event": "1st Division told to attack the Arapil Grande; cancelled, on Beresford's advice",
    "decidedBy": "Wellington",
    "knowing": "Beresford reports French strongly posted",
-   "grade": "A",
+   "grade": "A; Marmont 11:00, Tomkinson about 12:00",
    "source": "https://www.gutenberg.org/cache/epub/62291/pg62291.txt"
   },
   {
@@ -1946,7 +1946,7 @@
    "time": "about 15:45 (range 15:00-16:45)",
    "event": "Marmont, leaving the Arapil Grande to correct his left, is hit by a shell",
    "decidedBy": "",
-   "knowing": "Memoirs say about 15:00; his own dispatch of 31 July says 16:15",
+   "knowing": "Memoirs say about 15:00; his own dispatch of 31 July says 16:15. He says he had already ordered Maucune back up the slope; Oman says no counter-order was sent",
    "grade": "A; hour disputed",
    "source": "https://archive.org/details/mmoiresduducdera04pari"
   },
@@ -2050,13 +2050,13 @@
    "time": "after 20:00",
    "event": "Pursuit goes toward Huerta; cavalry had been recalled; French crowd over Alba bridge until about 03:00",
    "decidedBy": "Wellington; Cotton",
-   "knowing": "Wellington still believes Alba is held",
+   "knowing": "Wellington still believes Alba is held; Oman says he learned the truth late that night (p. 466) or on the 23rd (p. 415)",
    "grade": "A",
    "source": "https://www.gutenberg.org/cache/epub/62291/pg62291.txt"
   },
   {
    "time": "23 July, about 14:00",
-   "event": "Garcia Hernandez: KGL dragoons break squares of Foy's rearguard, allied loss 117-127, French about 1,100",
+   "event": "Garcia Hernandez: KGL dragoons break a steady square of the 76th, then a column and an ill-formed square of the 6th leger; a square of the 69th holds. Allied loss 117-127, French about 1,100",
    "decidedBy": "Squadron leaders of Bock",
    "knowing": "",
    "grade": "A; hour B",
@@ -2066,7 +2066,7 @@
  "checks": [
   {
    "what": "French visible allied strength at 14:00",
-   "expected": "7th, part of 4th and glimpses behind the Arapil Chico only; 3rd Division never visible from either Arapil (terrain model agrees)",
+   "expected": "7th, part of 4th and glimpses behind the Arapil Chico only; 3rd Division never visible from either Arapil (IGN 5 m grid agrees: sampled points about 4-41 m below the line of sight)",
    "tolerance": "none"
   },
   {
@@ -2111,7 +2111,7 @@
   },
   {
    "what": "French army total loss",
-   "expected": "14,000 (Oman); 12,435 French return including 18 and 23 July",
+   "expected": "about 14,000 (Oman, estimate, up to 15,000); 12,435 French return including 18 and 23 July",
    "tolerance": "12,000-14,500"
   },
   {
@@ -2121,8 +2121,8 @@
   },
   {
    "what": "French guns lost",
-   "expected": "20 (11 certified on the field)",
-   "tolerance": "11-20"
+   "expected": "20 by the returns (11 certified on the field; French return 12; Marmont 9)",
+   "tolerance": "9-20"
   },
   {
    "what": "Player as Marmont keeps the divisions closed up",
@@ -2172,6 +2172,16 @@
   {
    "what": "Data note: positions",
    "expected": "One moment, about 16:40-17:00. Earlier places are in \"arrives\". Ferey, Sarrut, Brennier and Boyer are shown on the move as on Oman's plan.",
+   "tolerance": "note"
+  },
+  {
+   "what": "Data note: French guns",
+   "expected": "78 by the Paris return of 15 July (Oman); Napier gives 74",
+   "tolerance": "74-78"
+  },
+  {
+   "what": "Data note: review",
+   "expected": "Second reader re-added all strengths, checked positions against Oman's 1914 plan and replaced hill heights with IGN survey data. See 'Checked' in the .md",
    "tolerance": "note"
   }
  ]

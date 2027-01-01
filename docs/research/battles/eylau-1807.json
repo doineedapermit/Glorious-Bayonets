@@ -472,7 +472,7 @@
    "losses": {
     "killedWounded": [
      18000,
-     29600
+     28500
     ],
     "prisoners": [
      900,
@@ -483,7 +483,7 @@
      null
     ]
    },
-   "note": "Side total = sum of units. On the field at daybreak 49600 incl. Colbert; Davout adds 15,100 (A), Ney the rest after dark (only his lead brigade fought). Petre p.173-174: 82,000-83,000 before 4,000 lost on the 7th, 48,000-49,000 at daybreak. Others: Dumas 68,500; Lettow 67,000 without Ney and 75,800 with him; Hoepfner 80,000; Bennigsen 90,000. Units are not always separate: battery men are null because crews are in corps totals. Guns are counted from Hoepfner's 92 in the first line plus a modern list (B). Losses: bulletin 7,600 rejected by all critics; low figure = the most Napoleon ever admitted (Petre p.200), high = Berthier note in Lettow, which probably includes the 7th. Guns lost: no reliable figure (Davydov: 28 pieces left on the field for the night, not taken away); 5 eagles (Bogdanovich).",
+   "note": "Side total = sum of units. On the field at daybreak 49600 incl. Colbert; Davout adds 15,100 (A), Ney the rest after dark (only his lead brigade fought). Petre p.173-174: 82,000-83,000 before 4,000 lost on the 7th, 48,000-49,000 at daybreak. Others: Dumas 68,500; Lettow 67,000 without Ney and 75,800 with him; Hoepfner 80,000; Bennigsen 90,000. Units are not always separate: battery men are null because crews are in corps totals. Guns are counted from Hoepfner's 92 in the first line plus a modern list (B). Losses: bulletin 7,600 rejected by all critics; low figure = the most Napoleon ever admitted (Petre p.200), high = Berthier note in Lettow (4,893 + 23,589 = 28,482 killed and wounded, plus 1,152 prisoners = 29,634), which probably includes the 7th. Prisoners: 916 (first Russian claim, Hoepfner), 1,152 (Berthier), nearly 2,000 (Bennigsen). Guns lost: no reliable figure (Davydov: 28 pieces left on the field for the night, not taken away); 5 eagles (Bogdanovich).",
    "units": [
     {
      "id": "f3-13l",
@@ -1214,11 +1214,11 @@
      "men": 2000,
      "guns": 0,
      "quality": "veteran, horses worn",
-     "xM": 3500,
-     "yM": 2500,
+     "xM": 2780,
+     "yM": 4080,
      "facing": "NE",
      "arrives": "field at daybreak",
-     "grade": "unit A; men C (remainder, as Lasalle; likely too high); position estimate",
+     "grade": "unit A; men C (remainder of Petre's Murat figure; likely too high; Hoepfner p.228 counts this brigade inside Lasalle's division); position estimate on the left wing between windmill and Althof (Hoepfner p.238, Petre p.175); charged the Russian column by the church",
      "source": "https://en.wikipedia.org/wiki/Battle_of_Eylau_order_of_battle ; https://archive.org/details/napoleonscampaig00petruoft ; https://archive.org/details/10594714bsb ; https://archive.org/details/lettovforbekoistorijavojny1806i1807gg11"
     },
     {
@@ -1562,7 +1562,7 @@
      45
     ]
    },
-   "note": "Side total = sum of units = 67,000 Russians at daybreak (Petre p.174) + 5,584 with Lestocq (Hoepfner). Men per unit are shares, not returns. Others: Hoepfner 58,000 + 5,584; Plotho 65,000-70,000; Lettow 74,000 + 8,500. Guns: a modern company list gives 444 Russian, 26 attached Prussian, 16 with Lestocq; Petre has 460, Bogdanovich only 250. Lettow's Prussian battalions are larger. Losses: Hoepfner 18,000 from rosters; Plotho 25,000; Lettow and Bogdanovich 26,000, to which Lestocq's 800-900 may be added; Davydov, by comparing rolls, 37,000 (stragglers surely included; left out of the range). Prisoners: 12,000-15,000 is the French bulletin and not credible; Bogdanovich says several hundred. Guns: Bogdanovich none; French claims 16, 24 and 45.",
+   "note": "Side total = sum of units = 67,000 Russians at daybreak (Petre p.174) + 5,584 with Lestocq (Hoepfner). Men per unit are shares, not returns. Others: Hoepfner 58,000 + 5,584; Plotho 65,000-70,000; Lettow 74,000 + 8,500. Guns: a modern company list gives 444 Russian, 26 attached Prussian, 16 with Lestocq; Petre has 460, Bogdanovich only 250. Lettow's Prussian battalions are larger. Losses: Hoepfner 18,000 from rosters; Plotho 25,000; Lettow and Bogdanovich 26,000, to which Lestocq's 800-900 may be added; Davydov, by comparing rolls, 37,000 (stragglers surely included; left out of the range). Prisoners: 12,000-15,000 is the French bulletin and not credible; Bogdanovich says several hundred. Guns: Bogdanovich none; French claims 16, 24 and 45. Gun total may double-count up to 26: Hoepfner p.226 puts the attached Prussian batteries in or beside the 60-gun battery, so read 460-486. Lestocq's 5,584 includes about 1 1/2 battalions left at Althof.",
    "units": [
     {
      "id": "r5-sevsk",
@@ -2809,7 +2809,7 @@
      "yM": 3195,
      "facing": "SW",
      "arrives": "field at daybreak",
-     "grade": "A (number: Hoepfner p.226); position map estimate; men C (14 a gun assumed)",
+     "grade": "A (number: Hoepfner p.226); position map estimate; men C (14 a gun assumed); the plan draws these 70 in three groups, near (4490,3540), (4714,3150) and (5060,2990)",
      "source": "https://archive.org/details/10594714bsb"
     },
     {
@@ -2985,7 +2985,7 @@
      "yM": 4080,
      "facing": "SW",
      "arrives": "field at daybreak",
-     "grade": "B; crews unknown; position estimate. Hoepfner p.226 has 4 Prussian batteries here, 2 of them inside the 60-gun battery",
+     "grade": "B; crews unknown; position estimate. Hoepfner p.226 has 4 Prussian batteries here, 2 of them inside the 60-gun battery; possible double count with the 60-gun battery",
      "source": "https://en.wikipedia.org/wiki/Battle_of_Eylau_order_of_battle ; https://archive.org/details/10594714bsb"
     },
     {
@@ -3001,7 +3001,7 @@
      "yM": 4150,
      "facing": "SW",
      "arrives": "field at daybreak",
-     "grade": "B; crews unknown; position estimate. Hoepfner p.226 has 4 Prussian batteries here, 2 of them inside the 60-gun battery",
+     "grade": "B; crews unknown; position estimate. Hoepfner p.226 has 4 Prussian batteries here, 2 of them inside the 60-gun battery; possible double count with the 60-gun battery",
      "source": "https://en.wikipedia.org/wiki/Battle_of_Eylau_order_of_battle ; https://archive.org/details/10594714bsb"
     },
     {
@@ -3017,7 +3017,7 @@
      "yM": 4220,
      "facing": "SW",
      "arrives": "field at daybreak",
-     "grade": "B; crews unknown; position estimate. Hoepfner p.226 has 4 Prussian batteries here, 2 of them inside the 60-gun battery",
+     "grade": "B; crews unknown; position estimate. Hoepfner p.226 has 4 Prussian batteries here, 2 of them inside the 60-gun battery; possible double count with the 60-gun battery",
      "source": "https://en.wikipedia.org/wiki/Battle_of_Eylau_order_of_battle ; https://archive.org/details/10594714bsb"
     },
     {
@@ -3026,14 +3026,14 @@
      "corps": "Lestocq",
      "kind": "line",
      "battalionsOrSquadrons": 3,
-     "men": 1440,
+     "men": 1212,
      "guns": 0,
      "quality": "very good",
      "xM": 1592,
      "yM": 6850,
      "facing": "E",
      "arrives": "Althof about 13:00; Schmoditten about 14:00-15:00; before Kutschitten about 16:00",
-     "grade": "unit A; men C (Hoepfner's 5,584 shared by battalion, squadron and gun)",
+     "grade": "unit A; men C: 5,584 (Scharnhorst/Hoepfner) covers 9 1/2 battalions incl. those left at Althof; shared at 404 a battalion. Lettow thinks the real total 7,600-8,500",
      "source": "https://archive.org/details/10594714bsb ; https://archive.org/details/lettovforbekoistorijavojny1806i1807gg11"
     },
     {
@@ -3042,14 +3042,14 @@
      "corps": "Lestocq",
      "kind": "line",
      "battalionsOrSquadrons": 2,
-     "men": 960,
+     "men": 808,
      "guns": 0,
      "quality": "very good",
      "xM": 1592,
      "yM": 6850,
      "facing": "E",
      "arrives": "Althof about 13:00; Schmoditten about 14:00-15:00; before Kutschitten about 16:00",
-     "grade": "unit A; men C (Hoepfner's 5,584 shared by battalion, squadron and gun)",
+     "grade": "unit A; men C: 5,584 (Scharnhorst/Hoepfner) covers 9 1/2 battalions incl. those left at Althof; shared at 404 a battalion. Lettow thinks the real total 7,600-8,500",
      "source": "https://archive.org/details/10594714bsb ; https://archive.org/details/lettovforbekoistorijavojny1806i1807gg11"
     },
     {
@@ -3058,14 +3058,14 @@
      "corps": "Lestocq",
      "kind": "line",
      "battalionsOrSquadrons": 2,
-     "men": 960,
+     "men": 808,
      "guns": 0,
      "quality": "very good",
      "xM": 1592,
      "yM": 6850,
      "facing": "E",
      "arrives": "Althof about 13:00; Schmoditten about 14:00-15:00; before Kutschitten about 16:00",
-     "grade": "unit A; men C (Hoepfner's 5,584 shared by battalion, squadron and gun)",
+     "grade": "unit A; men C: 5,584 (Scharnhorst/Hoepfner) covers 9 1/2 battalions incl. those left at Althof; shared at 404 a battalion. Lettow thinks the real total 7,600-8,500",
      "source": "https://archive.org/details/10594714bsb ; https://archive.org/details/lettovforbekoistorijavojny1806i1807gg11"
     },
     {
@@ -3074,14 +3074,14 @@
      "corps": "Lestocq",
      "kind": "grenadier",
      "battalionsOrSquadrons": 1,
-     "men": 480,
+     "men": 404,
      "guns": 0,
      "quality": "very good",
      "xM": 1592,
      "yM": 6850,
      "facing": "E",
      "arrives": "Althof about 13:00; Schmoditten about 14:00-15:00; before Kutschitten about 16:00",
-     "grade": "unit A; men C (Hoepfner's 5,584 shared by battalion, squadron and gun)",
+     "grade": "unit A; men C: 5,584 (Scharnhorst/Hoepfner) covers 9 1/2 battalions incl. those left at Althof; shared at 404 a battalion. Lettow thinks the real total 7,600-8,500",
      "source": "https://archive.org/details/10594714bsb ; https://archive.org/details/lettovforbekoistorijavojny1806i1807gg11"
     },
     {
@@ -3201,15 +3201,15 @@
      "name": "Grenadier Battalion Schlieffen and 2 coys Stutterheim fusiliers",
      "corps": "Lestocq, left at Althof",
      "kind": "grenadier",
-     "battalionsOrSquadrons": 1,
-     "men": null,
+     "battalionsOrSquadrons": 1.5,
+     "men": 608,
      "guns": 0,
      "quality": "good",
      "xM": 1592,
      "yM": 6850,
      "facing": "W",
      "arrives": "stays at Althof to hold the bridge",
-     "grade": "A; men not stated separately, not in the side total (Lettow's 8,500 includes them)",
+     "grade": "unit A; men C: 5,584 (Scharnhorst/Hoepfner) covers 9 1/2 battalions incl. those left at Althof; shared at 404 a battalion. Lettow thinks the real total 7,600-8,500",
      "source": "https://archive.org/details/lettovforbekoistorijavojny1806i1807gg11"
     }
    ]
@@ -3298,19 +3298,19 @@
   },
   {
    "time": "about 10:30",
-   "event": "A Russian column comes within about 100 paces of Napoleon at the cemetery; Guard battalion in front, duty squadron and Bruyere in flank destroy it.",
+   "event": "A Russian column (one battalion in Bogdanovich and Davydov, 4,000-6,000 men by Napoleon) reaches the church, 100 paces from Napoleon by Davydov; the duty squadron in front and Bruyere in rear destroy it. Petre, after Dumas, adds a Guard battalion; the 58th Bulletin says the Guard foot did not move.",
    "decidedBy": "Napoleon",
    "knowing": "Sees it himself as the air clears.",
    "grade": "A",
-   "source": "https://archive.org/details/correspondancede14napouoft ; https://archive.org/details/napoleonscampaig00petruoft"
+   "source": "https://archive.org/details/10594714bsb ; http://az.lib.ru/d/dawydow_d_w/text_0050.shtml ; https://archive.org/details/napoleonscampaig00petruoft"
   },
   {
    "time": "about 10:30-11:30",
-   "event": "Murat charges with about 70-80 squadrons: Grouchy, then d'Hautpoul (mortally wounded), then the Guard (Dahlmann killed), through both Russian lines and back. Gap closed.",
+   "event": "Murat's cavalry charges. The reserve had 70-80 squadrons, but by the French report in Hoepfner about 40 struck the centre: Grouchy, d'Hautpoul (mortally wounded), then the Guard (Dahlmann killed); Klein covered St Hilaire and Milhaud faced Bagovut. Through both Russian lines and back; gap closed.",
    "decidedBy": "Napoleon",
    "knowing": "No formed infantry left between town and St Hilaire except the Guard.",
    "grade": "A",
-   "source": "https://archive.org/details/correspondancede14napouoft ; https://archive.org/details/napoleonscampaig00petruoft ; https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand2"
+   "source": "https://archive.org/details/10594714bsb ; https://archive.org/details/correspondancede14napouoft ; https://archive.org/details/napoleonscampaig00petruoft"
   },
   {
    "time": "about 11:30-13:00",
@@ -3337,7 +3337,7 @@
    "source": "https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand2"
   },
   {
-   "time": "about 14:00-15:00",
+   "time": "about 14:00-16:00",
    "event": "Davout crowns the Kreegeberg with 30 guns, takes Auklappen and Kutschitten (51st and 4 companies of 108th). Russian left bent at right angles; Friedland road cut.",
    "decidedBy": "Davout",
    "knowing": "Sees the Russian rear; has only Gudin left.",
@@ -3345,18 +3345,18 @@
    "source": "https://archive.org/details/oprationsdu3ecor00davo ; https://archive.org/details/lettovforbekoistorijavojny1806i1807gg11"
   },
   {
-   "time": "about 15:00-16:00",
+   "time": "about 14:30-16:00",
    "event": "36 horse guns from the right (Kutaisov, Ermolov) unlimber one by one near Auklappen and stop the French.",
-   "decidedBy": "Steinheil, Kutaisov, Ermolov",
+   "decidedBy": "Steinheil (Bogdanovich); led by Kutaisov (Bogdanovich) or Ermolov (his own memoirs)",
    "knowing": "Bennigsen absent for over an hour seeking Lestocq (Danilevsky in Lettow).",
-   "grade": "A",
-   "source": "https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand2 ; https://archive.org/details/lettovforbekoistorijavojny1806i1807gg11"
+   "grade": "A; leader disputed",
+   "source": "https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand2 ; https://archive.org/details/lettovforbekoistorijavojny1806i1807gg11 ; https://archive.org/details/zapiskialeksejapetrovichaermolovach141"
   },
   {
    "time": "14:00 received",
    "event": "Fezensac gives Ney the order to come to the left.",
    "decidedBy": "Napoleon",
-   "knowing": "Sent between 08:00 and 09:00; Ney heard no guns.",
+   "knowing": "Sent about 08:00 (Petre) or 09:00 (Fezensac, edition opened); Ney had no idea of the battle.",
    "grade": "A",
    "source": "https://archive.org/details/bnf-bpt6k65140428"
   },
@@ -3370,7 +3370,7 @@
   },
   {
    "time": "about 16:30-17:30",
-   "event": "Lestocq attacks the birch wood in line, first volley at 50 paces; half an hour of fire; Friant driven back. Auklappen retaken. Davout rallies by Klein Sausgarten and the Kreegeberg.",
+   "event": "Lestocq attacks the birch wood in line, without firing until 50 paces (from the trees: Scharnhorst; from the French columns inside: Hoepfner); half an hour of fire; Friant and Gudin's 12th Line driven back. Auklappen retaken (Davout denies it). Davout rallies by Klein Sausgarten and the Kreegeberg.",
    "decidedBy": "Lestocq / Davout",
    "knowing": "Dusk. Davout knows no help is at hand.",
    "grade": "A",
@@ -3385,12 +3385,12 @@
    "source": "https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand2"
   },
   {
-   "time": "about 19:30-22:00",
-   "event": "Ney's lead brigade takes Schloditten; Taurida Grenadiers and Voronezh counter-attack: Hoepfner, Bogdanovich and Bennigsen say they retook it, Dumas that they were repulsed. Either way Ney ends the night back by Althof.",
+   "time": "about 20:00-22:00",
+   "event": "Ney's lead brigade takes Schloditten. Taurida Grenadiers and Voronezh counter-attack: Hoepfner, Bogdanovich and Bennigsen say they retook it; notes of Ney's staff that night, Fezensac and the Russian Ermolov say they were beaten off and Ney then left of his own will. He ends the night by Althof.",
    "decidedBy": "Ney / Bennigsen",
    "knowing": "Ney does not know how the day stands; Bennigsen fears for the Koenigsberg road.",
-   "grade": "A",
-   "source": "https://archive.org/details/10594714bsb ; https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand2"
+   "grade": "A; outcome disputed, repulse better supported",
+   "source": "https://archive.org/details/10594714bsb ; https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand2 ; https://archive.org/details/napoleonscampaig00petruoft ; https://archive.org/details/zapiskialeksejapetrovichaermolovach141"
   },
   {
    "time": "about 22:00-24:00",
@@ -3418,7 +3418,7 @@
   {
    "what": "French killed and wounded",
    "expected": "about 25,000",
-   "tolerance": "18,000-29,600"
+   "tolerance": "18,000-28,500"
   },
   {
    "what": "Allied killed and wounded",

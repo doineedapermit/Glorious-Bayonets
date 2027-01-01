@@ -20,7 +20,7 @@
     "wM": 900,
     "hM": 600,
     "heightM": 161,
-    "note": "Centre from modern OpenStreetMap coordinates; extent is a map estimate. At the bend of the Russbach; mill on its flank; several bridges. Wooden/thatched parts burned on the evening of the 5th."
+    "note": "Centre from modern OpenStreetMap coordinates; extent is a map estimate. At the bend of the Russbach; mill on its flank; several bridges. Wooden/thatched parts burned on the evening of the 5th. The OpenStreetMap town node lies at 15331, 15121, so allow about 200 m in distances from Wagram."
    },
    {
     "name": "Parbasdorf (Baumersdorf)",
@@ -45,12 +45,12 @@
    {
     "name": "Square tower of Markgrafneusiedl",
     "type": "works",
-    "xM": 20950,
-    "yM": 12600,
+    "xM": 20990,
+    "yM": 12130,
     "wM": 30,
     "hM": 30,
-    "heightM": 165,
-    "note": "Old square stone tower on the crest, double ditch; Napoleon's signal mark. Map estimate."
+    "heightM": 159,
+    "note": "Tower of the ruined fortified church of St Martin (a ruin since at least 1683, turned into a windmill in 1817), on the lip above the village; old square stone tower with double ditch and Napoleon's signal mark (Angeli, Pelet). Position from OpenStreetMap and https://de.wikipedia.org/wiki/Kirchenruine_Markgrafneusiedl (grade B). That this ruin is the tower of the battle accounts is likely but inferred; Angeli puts the tower on the highest point of the projecting angle, so allow up to 300 m north. The ground goes on rising to about 165 m some 250 m north."
    },
    {
     "name": "Aderklaa",
@@ -215,12 +215,12 @@
    {
     "name": "Kagran",
     "type": "village",
-    "xM": 6440,
-    "yM": 9250,
+    "xM": 7510,
+    "yM": 8760,
     "wM": 500,
     "hM": 300,
     "heightM": null,
-    "note": "Centre from modern OpenStreetMap coordinates; extent is a map estimate. "
+    "note": "Old village green with its church (OpenStreetMap); the earlier point was the modern station, over 1 km off. Extent is a map estimate."
    },
    {
     "name": "Leopoldau",
@@ -416,7 +416,7 @@
     "wM": 10000,
     "hM": 10,
     "heightM": null,
-    "note": "1 m deep and at most 4 m wide (Angeli; the width digit is an OCR reading) or 3 yards wide and 2 feet deep (Petre). Willows, osiers, boggy edges. Infantry can wade; horse and guns need the bridges. Line is a map estimate.",
+    "note": "1 m deep and at most 4 m wide (Angeli; the width digit is an OCR reading) or 3 yards wide and 2 1/2 feet deep (Petre p. 358, page image read). Willows, osiers, boggy edges. Infantry can wade; horse and guns need the bridges. Line is a map estimate.",
     "lineM": [
      [
       17200,
@@ -496,7 +496,97 @@
     "wM": 11000,
     "hM": 2500,
     "heightM": null,
-    "note": "French base island with about 100 heavy guns; the arm borders the whole south-west edge. Map estimate."
+    "note": "French base island with about 100 heavy guns. The box only marks the area; its corners cover dry land at the Muehlau bridgehead (about 10860, 3810) and near Gross-Enzersdorf. lineM is the near arm read off the Johnston map of 6 July, fitted on Aspern, Essling, Enzersdorf and Muehlleiten: error up to about 350 m.",
+    "lineM": [
+     [
+      7993,
+      7960
+     ],
+     [
+      8178,
+      7075
+     ],
+     [
+      8637,
+      6487
+     ],
+     [
+      9424,
+      6189
+     ],
+     [
+      10372,
+      5980
+     ],
+     [
+      10041,
+      5379
+     ],
+     [
+      9281,
+      5014
+     ],
+     [
+      8856,
+      4241
+     ],
+     [
+      9551,
+      4082
+     ],
+     [
+      10221,
+      4385
+     ],
+     [
+      10419,
+      3829
+     ],
+     [
+      10677,
+      3485
+     ],
+     [
+      11346,
+      3990
+     ],
+     [
+      11986,
+      4645
+     ],
+     [
+      12609,
+      4861
+     ],
+     [
+      13323,
+      4636
+     ],
+     [
+      13987,
+      4215
+     ],
+     [
+      14285,
+      3435
+     ],
+     [
+      13875,
+      2487
+     ],
+     [
+      13441,
+      1495
+     ],
+     [
+      13449,
+      595
+     ],
+     [
+      13247,
+      -77
+     ]
+    ]
    },
    {
     "name": "Austrian redoubts Aspern-Enzersdorf",
@@ -546,8 +636,8 @@
    "commander": "Archduke Charles",
    "men": 135119,
    "guns": 446,
-   "menNote": "Sum of counted units, all infantry and cavalry; gunners are not in the returns (Petre allows several thousand). Includes V Corps (7,644 men, 32 guns) that stayed on the Danube. Archduke John (12,308) is listed but not counted. Morning report of 4 July by Angeli: about 121,500 infantry and 14,700 cavalry = 136,200. Regiment figures for the Advance Guard add up to less than the corps figure of 14,365 (difference 1,049), those of I Corps to 200 more than 21,693; rounding between B and Petre/Angeli cavalry figures explains the rest. Men in an artillery entry are null where no crew figure was found.",
-   "gunsNote": "Petre 446 including V Corps, 414 without; Angeli states 410 though his corps figures add to 446; Strobl 452.",
+   "menNote": "Sum of counted units, all infantry and cavalry; gunners are not in the returns (with them Petre has about 142,000, the first two digits cut off on the scan and inferred). Includes V Corps (7,644 men, 32 guns) that stayed on the Danube. Archduke John (12,308) is listed but not counted. Morning report of 4 July by Angeli: about 121,500 infantry and 14,700 cavalry = 136,200. Regiment figures for the Advance Guard add up to less than the corps figure of 14,365 (difference 1,049), those of I Corps to 200 more than 21,693; rounding between B and Petre/Angeli cavalry figures explains the rest. Men in an artillery entry are null where no crew figure was found. Other totals: Petre 139,500 foot + 18,600 horse = 158,100 with John, about 145,000 without; Angeli concludes 128,000 on the field; Strobl 117,600; Gill 136,000 (C, quoted in Wikipedia). Klenau: Petre 17,600 against 13,740 (Angeli) and 13,742 (B). Grenadiers: 17 battalions here as in B, 24 in Angeli.",
+   "gunsNote": "Petre 446 including V Corps, 414 without; Angeli states 410 though his corps figures add to 446; Strobl 452. By corps Angeli and Petre differ: III 52/58, IV 68/60, V 68/32, VI 74/64.",
    "losses": {
     "killedWounded": [
      20000,
@@ -562,7 +652,7 @@
      40
     ]
    },
-   "lossesNote": "Total of all kinds: 25,000 (Strobl), 31,335 plus missing (Austrian account in Petre), 37,146 (Petre after Binder). 20,000 prisoners and 40 guns are bulletin claims; Petre has 20 guns; Schneidawind (https://archive.org/details/carlerzherzogvo00schngoog) has over 20,000 killed and wounded, under 8,000 prisoners, 9 guns.",
+   "lossesNote": "Total of all kinds: about 25,000 (Angeli: 7,000 on the 5th, 18,000 on the 6th; also Strobl), 31,335 plus missing (Austrian account in Petre), 37,146 (Petre after Binder). 20,000 prisoners and 40 guns are bulletin claims; Petre has 20 guns; Schneidawind (https://archive.org/details/carlerzherzogvo00schngoog) has over 20,000 killed and wounded, under 8,000 prisoners, 9 guns. Angeli: 7,000 prisoners, 9 dismounted guns lost. Gill: 38,870 men and 20 guns (C, quoted in Wikipedia).",
    "units": [
     {
      "id": "A-AG-vecsey",
@@ -845,8 +935,8 @@
      "men": 6271,
      "guns": 0,
      "quality": "solid",
-     "xM": 15800,
-     "yM": 15300,
+     "xM": 16000,
+     "yM": 15350,
      "facing": "S",
      "arrives": "on field 5 July",
      "grade": "B (regiment strengths); positions: map estimate",
@@ -855,8 +945,8 @@
      "positions": [
       {
        "time": "5 July 18:30",
-       "xM": 15800,
-       "yM": 15300
+       "xM": 16000,
+       "yM": 15350
       },
       {
        "time": "6 July 04:00",
@@ -1694,9 +1784,9 @@
      "battalionsOrSquadrons": 0,
      "men": null,
      "guns": 6,
-     "quality": "outranged and dismounted",
-     "xM": 20950,
-     "yM": 12550,
+     "quality": "outranged and dismounted; Angeli has one 6-pounder and two 12-pounder batteries here on the 5th, one 12-pounder battery on the 6th",
+     "xM": 20990,
+     "yM": 12180,
      "facing": "S",
      "arrives": "on field 5 July",
      "grade": "A (existence); six pieces is the usual battery, C; positions: map estimate",
@@ -1705,18 +1795,18 @@
      "positions": [
       {
        "time": "5 July 18:30",
-       "xM": 20950,
-       "yM": 12550
+       "xM": 20990,
+       "yM": 12180
       },
       {
        "time": "6 July 04:00",
-       "xM": 20950,
-       "yM": 12550
+       "xM": 20990,
+       "yM": 12180
       },
       {
        "time": "6 July 10:00",
-       "xM": 20950,
-       "yM": 12550
+       "xM": 20990,
+       "yM": 12180
       }
      ]
     },
@@ -1880,8 +1970,8 @@
       },
       {
        "time": "6 July 04:00",
-       "xM": 6300,
-       "yM": 12800
+       "xM": 5600,
+       "yM": 14900
       },
       {
        "time": "6 July 10:00",
@@ -1914,8 +2004,8 @@
       },
       {
        "time": "6 July 04:00",
-       "xM": 6600,
-       "yM": 12600
+       "xM": 5900,
+       "yM": 14700
       },
       {
        "time": "6 July 10:00",
@@ -1948,8 +2038,8 @@
       },
       {
        "time": "6 July 04:00",
-       "xM": 6000,
-       "yM": 12500
+       "xM": 5300,
+       "yM": 14600
       },
       {
        "time": "6 July 10:00",
@@ -1982,8 +2072,8 @@
       },
       {
        "time": "6 July 04:00",
-       "xM": 6300,
-       "yM": 12000
+       "xM": 5100,
+       "yM": 15200
       },
       {
        "time": "6 July 10:00",
@@ -2016,8 +2106,8 @@
       },
       {
        "time": "6 July 04:00",
-       "xM": 6600,
-       "yM": 12300
+       "xM": 5500,
+       "yM": 15300
       },
       {
        "time": "6 July 10:00",
@@ -2050,8 +2140,8 @@
       },
       {
        "time": "6 July 04:00",
-       "xM": 6500,
-       "yM": 12000
+       "xM": 5300,
+       "yM": 14900
       },
       {
        "time": "6 July 10:00",
@@ -2344,7 +2434,7 @@
      "xM": null,
      "yM": null,
      "facing": "W",
-     "arrives": "advance guard about 16:00, Obersiebenbrunn about 18:00 6 July; no effect",
+     "arrives": "vanguard east of Untersiebenbrunn about 16:00, Obersiebenbrunn 17:00 (Petre) or 18:00 (Angeli) 6 July; no effect",
      "grade": "A (men); guns A Petre",
      "source": "https://archive.org/details/11802814bsb",
      "countedInSideTotal": false,
@@ -2373,7 +2463,7 @@
    "commander": "Napoleon I",
    "men": 181375,
    "guns": 554,
-   "menNote": "Sum of counted units, gunners included, with everything that came up on 6 July. Corps returns in B total 175,589; Petre has 154,100 infantry and cavalry without gunners and about 180,000 with them; Angeli quotes 172,552 from French records and 189,535 as the ration strength. Differences here: Army of Italy taken from Petre (23,200 plus gunners) instead of B (16,659), III Corps units add to 39,709 against 42,541 for the corps, Guard to 13,609 against 12,625, II Corps to 30,507 against 30,469. Reynier's 6,000 on the Lobau are listed but not counted. In two days Petre gives only 18,000 infantry to II Corps where B has about 27,000: unresolved.",
+   "menNote": "Sum of counted units, gunners included, with everything that came up on 6 July. Corps returns in B total 175,589; Petre has 154,100 infantry and cavalry without gunners and about 180,000 with them; Angeli quotes 172,552 from French records and 189,535 as the ration strength. Differences here: Army of Italy taken from Petre (23,200 plus gunners) instead of B (16,659), III Corps units add to 39,709 against 42,541 for the corps, Guard to 13,609 against 12,625, II Corps to 30,507 against 30,469. Reynier's 6,000 on the Lobau are listed but not counted. In two days Petre gives only 18,000 infantry to II Corps where B has about 27,000: unresolved. Further totals: Angeli concludes 180,000; Strobl 202,000 of whom about 30,000 detached; Schneidawind 160,000; Gill 171,939 (C, quoted in Wikipedia).",
    "gunsNote": "554 field guns by Petre's corps table. Other counts: about 414 (sum of B), 433 (Rothenberg quoted in B), 395 (Strobl). Fixed guns on the Lobau extra.",
    "losses": {
     "killedWounded": [
@@ -2389,7 +2479,7 @@
      21
     ]
    },
-   "lossesNote": "The bulletin admitted about 1,500 killed and 3,000-4,000 wounded, which is not credible. B lists 8,946 for II Corps, about 6,065 for III, 8,315 for IV. 14,000 killed and wounded is the old Austrian-side figure in Schneidawind; 27,500 is Petre after Binder; both give 7,000 prisoners.",
+   "lossesNote": "The bulletin admitted about 1,500 killed and 3,000-4,000 wounded, which is not credible. B lists 8,946 for II Corps, about 6,065 for III, 8,315 for IV. 14,000 killed and wounded is the old Austrian-side figure in Schneidawind; 27,500 is Petre after Binder; both give 7,000 prisoners. Angeli gives about 25,000 in all (after the Massena memoirs) and 21 guns; Strobl 20,000 in all; Gill 35,060 and 21 guns (C, quoted in Wikipedia).",
    "units": [
     {
      "id": "F-G-fus",
@@ -3114,8 +3204,8 @@
      "men": 4322,
      "guns": 0,
      "quality": "best line infantry of the army",
-     "xM": 22600,
-     "yM": 10600,
+     "xM": 22000,
+     "yM": 9700,
      "facing": "N",
      "arrives": "on field 5 July",
      "grade": "men: division total B split by battalion count; positions: map estimate",
@@ -3124,8 +3214,8 @@
      "positions": [
       {
        "time": "5 July 18:30",
-       "xM": 22600,
-       "yM": 10600
+       "xM": 22000,
+       "yM": 9700
       },
       {
        "time": "6 July 04:00",
@@ -3148,8 +3238,8 @@
      "men": 4321,
      "guns": 0,
      "quality": "best line infantry of the army",
-     "xM": 22900,
-     "yM": 10300,
+     "xM": 22300,
+     "yM": 9400,
      "facing": "N",
      "arrives": "on field 5 July",
      "grade": "men: division total B split by battalion count; positions: map estimate",
@@ -3158,8 +3248,8 @@
      "positions": [
       {
        "time": "5 July 18:30",
-       "xM": 22900,
-       "yM": 10300
+       "xM": 22300,
+       "yM": 9400
       },
       {
        "time": "6 July 04:00",
@@ -3182,8 +3272,8 @@
      "men": 3892,
      "guns": 0,
      "quality": "best line infantry of the army",
-     "xM": 22100,
-     "yM": 11000,
+     "xM": 21700,
+     "yM": 10300,
      "facing": "N",
      "arrives": "on field 5 July",
      "grade": "men: division total B split by battalion count; positions: map estimate",
@@ -3192,8 +3282,8 @@
      "positions": [
       {
        "time": "5 July 18:30",
-       "xM": 22100,
-       "yM": 11000
+       "xM": 21700,
+       "yM": 10300
       },
       {
        "time": "6 July 04:00",
@@ -3216,8 +3306,8 @@
      "men": 1946,
      "guns": 0,
      "quality": "best line infantry of the army",
-     "xM": 22300,
-     "yM": 10700,
+     "xM": 21900,
+     "yM": 10050,
      "facing": "N",
      "arrives": "on field 5 July",
      "grade": "men: division total B split by battalion count; positions: map estimate",
@@ -3226,8 +3316,8 @@
      "positions": [
       {
        "time": "5 July 18:30",
-       "xM": 22300,
-       "yM": 10700
+       "xM": 21900,
+       "yM": 10050
       },
       {
        "time": "6 July 04:00",
@@ -3250,8 +3340,8 @@
      "men": 3892,
      "guns": 0,
      "quality": "best line infantry of the army",
-     "xM": 21900,
-     "yM": 10700,
+     "xM": 21400,
+     "yM": 10300,
      "facing": "N",
      "arrives": "on field 5 July",
      "grade": "men: division total B split by battalion count; positions: map estimate",
@@ -3260,8 +3350,8 @@
      "positions": [
       {
        "time": "5 July 18:30",
-       "xM": 21900,
-       "yM": 10700
+       "xM": 21400,
+       "yM": 10300
       },
       {
        "time": "6 July 04:00",
@@ -3454,8 +3544,8 @@
      "men": 1219,
      "guns": 0,
      "quality": "excellent; figure looks low for 24 squadrons",
-     "xM": 25000,
-     "yM": 10300,
+     "xM": 24000,
+     "yM": 8200,
      "facing": "N",
      "arrives": "on field 5 July",
      "grade": "B; positions: map estimate",
@@ -3464,13 +3554,13 @@
      "positions": [
       {
        "time": "5 July 18:30",
-       "xM": 25000,
-       "yM": 10300
+       "xM": 24000,
+       "yM": 8200
       },
       {
        "time": "6 July 04:00",
-       "xM": 24800,
-       "yM": 8700
+       "xM": 24300,
+       "yM": 7900
       },
       {
        "time": "6 July 10:00",
@@ -3488,8 +3578,8 @@
      "men": 1182,
      "guns": 0,
      "quality": "good; dragoons",
-     "xM": 23900,
-     "yM": 9900,
+     "xM": 22900,
+     "yM": 9200,
      "facing": "N",
      "arrives": "on field 5 July",
      "grade": "B; positions: map estimate",
@@ -3498,8 +3588,8 @@
      "positions": [
       {
        "time": "5 July 18:30",
-       "xM": 23900,
-       "yM": 9900
+       "xM": 22900,
+       "yM": 9200
       },
       {
        "time": "6 July 04:00",
@@ -3522,8 +3612,8 @@
      "men": 2300,
      "guns": 0,
      "quality": "good; dragoons",
-     "xM": 24300,
-     "yM": 10100,
+     "xM": 23300,
+     "yM": 8800,
      "facing": "N",
      "arrives": "on field 5 July",
      "grade": "B; positions: map estimate",
@@ -3532,13 +3622,13 @@
      "positions": [
       {
        "time": "5 July 18:30",
-       "xM": 24300,
-       "yM": 10100
+       "xM": 23300,
+       "yM": 8800
       },
       {
        "time": "6 July 04:00",
-       "xM": 24100,
-       "yM": 9000
+       "xM": 23500,
+       "yM": 8500
       },
       {
        "time": "6 July 10:00",
@@ -3827,7 +3917,7 @@
      "battalionsOrSquadrons": 2,
      "men": 1310,
      "guns": 0,
-     "quality": "weak",
+     "quality": "weak; routed about 09:00 on the 6th into the bridgehead, part through Essling to Enzersdorf",
      "xM": 9500,
      "yM": 7300,
      "facing": "NW",
@@ -3848,8 +3938,8 @@
       },
       {
        "time": "6 July 10:00",
-       "xM": 11000,
-       "yM": 5900
+       "xM": 10800,
+       "yM": 4250
       }
      ]
     },
@@ -3861,7 +3951,7 @@
      "battalionsOrSquadrons": 5,
      "men": 3274,
      "guns": 0,
-     "quality": "weak",
+     "quality": "weak; routed about 09:00 on the 6th into the bridgehead, part through Essling to Enzersdorf",
      "xM": 9700,
      "yM": 7000,
      "facing": "NW",
@@ -3882,8 +3972,8 @@
       },
       {
        "time": "6 July 10:00",
-       "xM": 11600,
-       "yM": 5600
+       "xM": 11150,
+       "yM": 4450
       }
      ]
     },
@@ -3963,7 +4053,7 @@
      "battalionsOrSquadrons": 0,
      "men": null,
      "guns": 10,
-     "quality": "captured about 09:00-10:00 on the 6th",
+     "quality": "captured about 09:00-10:00 on the 6th (ten by Angeli, most by Pelet, all by Petre and Savary); the 10:00 position is where they were lost",
      "xM": 9400,
      "yM": 7500,
      "facing": "NW",
@@ -4976,11 +5066,11 @@
    "source": "https://archive.org/details/11802814bsb"
   },
   {
-   "time": "5 July 12:00-13:00",
+   "time": "5 July 12:00-14:00",
    "event": "Fan-wise French advance begins.",
    "decidedBy": "Napoleon",
    "knowing": "Gap seen between the Russbach and Bisamberg groups.",
-   "grade": "A (Petre: general advance later in the afternoon; hour lost in the scan)",
+   "grade": "A (Angeli about 13:00; Petre and Pelet about 14:00)",
    "source": "https://archive.org/details/11802814bsb"
   },
   {
@@ -4996,7 +5086,7 @@
    "event": "Napoleon orders an immediate attack on the whole Russbach line.",
    "decidedBy": "Napoleon",
    "knowing": "Trees and the crest hide Austrian numbers; some think they are retiring.",
-   "grade": "A",
+   "grade": "A (Petre and Pelet 18:00-19:00; Angeli after 19:00)",
    "source": "https://archive.org/details/bub_gb_dHmaN-evsjsC"
   },
   {
@@ -5027,7 +5117,7 @@
    "time": "5 July 23:00-24:00",
    "event": "Charles writes a double envelopment for 4 a.m.; Napoleon orders concentration on the centre.",
    "decidedBy": "Both",
-   "knowing": "Charles sees French massed toward Wagram. Napoleon expects any threat on his right, not his left.",
+   "knowing": "Charles sees French massed toward Wagram. Napoleon expects any threat on his right, not his left (Pelet's reconstruction of his reasoning).",
    "grade": "A",
    "source": "https://archive.org/details/bub_gb_dHmaN-evsjsC"
   },
@@ -5036,7 +5126,7 @@
    "event": "Klenau receives the order that told him to march at 1 a.m.",
    "decidedBy": "Operations office",
    "knowing": "Courier delay.",
-   "grade": "A (Angeli also prints 1:15 in a note)",
+   "grade": "A (Angeli, text, twice)",
    "source": "https://archive.org/details/11802814bsb"
   },
   {
@@ -5051,7 +5141,7 @@
    "time": "6 July before 04:06",
    "event": "Saxon evacuation of Aderklaa noticed; a Klenau squadron, then Stutterheim occupy it.",
    "decidedBy": "Bernadotte; Bellegarde",
-   "knowing": "Bernadotte thinks himself exposed.",
+   "knowing": "Bernadotte thinks himself exposed (Pelet); no source opened names an order for it.",
    "grade": "A",
    "source": "https://archive.org/details/11802814bsb"
   },
@@ -5089,7 +5179,7 @@
   },
   {
    "time": "6 July about 10:00",
-   "event": "Nansouty charges Liechtenstein's grenadiers and fails, but gains time.",
+   "event": "Nansouty charges Liechtenstein's grenadiers and fails, but gains time. Pelet: the battalion Georgy is broken; Angeli: the grenadiers stand.",
    "decidedBy": "Bessieres",
    "knowing": "Guard cavalry not yet up.",
    "grade": "A",
@@ -5113,7 +5203,7 @@
   },
   {
    "time": "6 July about 11:00-12:00",
-   "event": "Charles leads cavalry and five battalions to the left; charge takes ten guns, then fails.",
+   "event": "Charles comes to the left with five battalions and some cavalry of II Corps; the cavalry there charges, takes ten guns, then fails.",
    "decidedBy": "Archduke Charles",
    "knowing": "Cavalry is scattered.",
    "grade": "A",
@@ -5128,8 +5218,8 @@
    "source": "https://archive.org/details/bub_gb_dHmaN-evsjsC"
   },
   {
-   "time": "6 July 12:00-13:30",
-   "event": "Macdonald's block gains ground, is shot at from three sides and stops; Durutte, Pacthod, Seras, Wrede and Young Guard sent in.",
+   "time": "6 July 12:00-14:00 and after",
+   "event": "Macdonald's block gains ground, is shot at from three sides and stops; Durutte, Pacthod, Seras, Wrede and Young Guard sent in (Petre: soon after 14:00).",
    "decidedBy": "Macdonald; Napoleon",
    "knowing": "Only two Old Guard regiments remain in hand.",
    "grade": "A",
@@ -5148,12 +5238,12 @@
    "event": "Charles learns John can only reach Leopoldsdorf about 17:00 and orders retreat.",
    "decidedBy": "Archduke Charles",
    "knowing": "John's note of 10:30 from Marchegg; no reserve left.",
-   "grade": "A (Pelet: about 13:00)",
+   "grade": "A (Angeli 14:30; Petre after about 14:00; Pelet about 13:00)",
    "source": "https://archive.org/details/11802814bsb"
   },
   {
    "time": "6 July about 16:00-18:00",
-   "event": "John's troops reach the eastern edge; Rosenberg says nothing can be done.",
+   "event": "John's vanguard is between Schoenfeld and Untersiebenbrunn about 16:00; Obersiebenbrunn about 17:00 (Petre) or 18:00 (Angeli); patrols reach Markgrafneusiedl. Rosenberg says nothing can be done.",
    "decidedBy": "Archduke John",
    "knowing": "Gunfire moving away.",
    "grade": "A",
@@ -5215,7 +5305,7 @@
   {
    "what": "Macdonald's block alone against III Corps and grenadiers",
    "expected": "gains some ground and stalls with crippling loss",
-   "tolerance": "from about 8,000 to as few as 1,500 in the ranks (Petre)"
+   "tolerance": "from about 8,000 to as few as 1,500 in the ranks (Petre); composition 8 deployed + 13 in column + Seras (Petre, Pelet 8+13) or 5 + 20 battalions (Angeli)"
   },
   {
    "what": "Retreat order",
@@ -5223,8 +5313,8 @@
    "tolerance": "13:00-15:00"
   },
   {
-   "what": "Archduke John at the eastern edge",
-   "expected": "16:00-18:00 on 6 July",
+   "what": "Archduke John at Obersiebenbrunn",
+   "expected": "17:00-18:00 on 6 July",
    "tolerance": "plus or minus 1 h; he alters nothing"
   },
   {

@@ -268,8 +268,8 @@
     "yM": 1566,
     "wM": 1142,
     "hM": 1533,
-    "heightM": 188,
-    "note": "usually a brook, torrent by afternoon; width 15 m is a guess; line from 10999,800 to 9857,2333"
+    "heightM": 185,
+    "note": "usually a brook, torrent by afternoon; width 15 m is a guess; line from 10999,800 to 9857,2333; height is the lowest ground near the two ends, terrain model"
    },
    {
     "name": "Wuetende Neisse, reach 2",
@@ -278,8 +278,8 @@
     "yM": 2863,
     "wM": 899,
     "hM": 1061,
-    "heightM": 181,
-    "note": "usually a brook, torrent by afternoon; width 15 m is a guess; line from 9857,2333 to 8958,3394"
+    "heightM": 180,
+    "note": "usually a brook, torrent by afternoon; width 15 m is a guess; line from 9857,2333 to 8958,3394; height is the lowest ground near the two ends, terrain model"
    },
    {
     "name": "Wuetende Neisse, reach 3",
@@ -289,7 +289,7 @@
     "wM": 1425,
     "hM": 518,
     "heightM": 176,
-    "note": "usually a brook, torrent by afternoon; width 15 m is a guess; line from 8958,3394 to 7533,3912"
+    "note": "usually a brook, torrent by afternoon; width 15 m is a guess; line from 8958,3394 to 7533,3912; height is the lowest ground near the two ends, terrain model"
    },
    {
     "name": "Wuetende Neisse, reach 4",
@@ -298,8 +298,8 @@
     "yM": 4117,
     "wM": 1125,
     "hM": 411,
-    "heightM": 175,
-    "note": "usually a brook, torrent by afternoon; width 15 m is a guess; line from 7533,3912 to 6408,4323"
+    "heightM": 171,
+    "note": "usually a brook, torrent by afternoon; width 15 m is a guess; line from 7533,3912 to 6408,4323; height is the lowest ground near the two ends, terrain model"
    },
    {
     "name": "Wuetende Neisse, reach 5",
@@ -308,8 +308,8 @@
     "yM": 5185,
     "wM": 1448,
     "hM": 1725,
-    "heightM": 218,
-    "note": "usually a brook, torrent by afternoon; width 15 m is a guess; line from 6408,4323 to 4960,6048"
+    "heightM": 164,
+    "note": "usually a brook, torrent by afternoon; width 15 m is a guess; line from 6408,4323 to 4960,6048; height is the lowest ground near the two ends, terrain model"
    },
    {
     "name": "Wuetende Neisse, reach 6",
@@ -318,8 +318,8 @@
     "yM": 6599,
     "wM": 544,
     "hM": 1103,
-    "heightM": 157,
-    "note": "usually a brook, torrent by afternoon; width 15 m is a guess; line from 4960,6048 to 4416,7151"
+    "heightM": 156,
+    "note": "usually a brook, torrent by afternoon; width 15 m is a guess; line from 4960,6048 to 4416,7151; height is the lowest ground near the two ends, terrain model"
    },
    {
     "name": "Wuetende Neisse, reach 7",
@@ -328,8 +328,8 @@
     "yM": 7471,
     "wM": 233,
     "hM": 641,
-    "heightM": 156,
-    "note": "usually a brook, torrent by afternoon; width 15 m is a guess; line from 4416,7151 to 4183,7792"
+    "heightM": 154,
+    "note": "usually a brook, torrent by afternoon; width 15 m is a guess; line from 4416,7151 to 4183,7792; height is the lowest ground near the two ends, terrain model"
    },
    {
     "name": "Wuetende Neisse, reach 8",
@@ -338,8 +338,8 @@
     "yM": 8115,
     "wM": 675,
     "hM": 646,
-    "heightM": 154,
-    "note": "usually a brook, torrent by afternoon; width 15 m is a guess; line from 4183,7792 to 3508,8438"
+    "heightM": 152,
+    "note": "usually a brook, torrent by afternoon; width 15 m is a guess; line from 4183,7792 to 3508,8438; height is the lowest ground near the two ends, terrain model"
    },
    {
     "name": "Wuetende Neisse, reach 9",
@@ -348,8 +348,8 @@
     "yM": 8702,
     "wM": 647,
     "hM": 529,
-    "heightM": 151,
-    "note": "usually a brook, torrent by afternoon; width 15 m is a guess; line from 3508,8438 to 2861,8967"
+    "heightM": 149,
+    "note": "usually a brook, torrent by afternoon; width 15 m is a guess; line from 3508,8438 to 2861,8967; height is the lowest ground near the two ends, terrain model"
    },
    {
     "name": "Wuetende Neisse, reach 10",
@@ -359,7 +359,7 @@
     "wM": 247,
     "hM": 839,
     "heightM": 147,
-    "note": "usually a brook, torrent by afternoon; width 15 m is a guess; line from 2861,8967 to 2614,9806"
+    "note": "usually a brook, torrent by afternoon; width 15 m is a guess; line from 2861,8967 to 2614,9806; height is the lowest ground near the two ends, terrain model"
    },
    {
     "name": "Wuetende Neisse, reach 11",
@@ -368,8 +368,8 @@
     "yM": 10172,
     "wM": 50,
     "hM": 732,
-    "heightM": 154,
-    "note": "usually a brook, torrent by afternoon; width 15 m is a guess; line from 2614,9806 to 2664,10538"
+    "heightM": 145,
+    "note": "usually a brook, torrent by afternoon; width 15 m is a guess; line from 2614,9806 to 2664,10538; height is the lowest ground near the two ends, terrain model"
    },
    {
     "name": "Wuetende Neisse, reach 12",
@@ -378,8 +378,8 @@
     "yM": 10930,
     "wM": 502,
     "hM": 784,
-    "heightM": 144,
-    "note": "usually a brook, torrent by afternoon; width 15 m is a guess; line from 2664,10538 to 3166,11322"
+    "heightM": 142,
+    "note": "usually a brook, torrent by afternoon; width 15 m is a guess; line from 2664,10538 to 3166,11322; height is the lowest ground near the two ends, terrain model"
    },
    {
     "name": "Wuetende Neisse, reach 13",
@@ -388,8 +388,8 @@
     "yM": 11813,
     "wM": 68,
     "hM": 982,
-    "heightM": 141,
-    "note": "usually a brook, torrent by afternoon; width 15 m is a guess; line from 3166,11322 to 3234,12304"
+    "heightM": 140,
+    "note": "usually a brook, torrent by afternoon; width 15 m is a guess; line from 3166,11322 to 3234,12304; height is the lowest ground near the two ends, terrain model"
    },
    {
     "name": "Katzbach, reach 1",
@@ -399,7 +399,7 @@
     "wM": 1270,
     "hM": 181,
     "heightM": 149,
-    "note": "usually fordable, waist deep at Schmogwitz by evening; width 25 m is a guess; line from 311,10373 to 1581,10554"
+    "note": "usually fordable, waist deep at Schmogwitz by evening; width 25 m is a guess; line from 311,10373 to 1581,10554; height is the lowest ground near the two ends, terrain model"
    },
    {
     "name": "Katzbach, reach 2",
@@ -409,7 +409,7 @@
     "wM": 895,
     "hM": 502,
     "heightM": 145,
-    "note": "usually fordable, waist deep at Schmogwitz by evening; width 25 m is a guess; line from 1581,10554 to 2476,11056"
+    "note": "usually fordable, waist deep at Schmogwitz by evening; width 25 m is a guess; line from 1581,10554 to 2476,11056; height is the lowest ground near the two ends, terrain model"
    },
    {
     "name": "Katzbach, reach 3",
@@ -418,8 +418,8 @@
     "yM": 11604,
     "wM": 458,
     "hM": 1096,
-    "heightM": 143,
-    "note": "usually fordable, waist deep at Schmogwitz by evening; width 25 m is a guess; line from 2476,11056 to 2934,12152"
+    "heightM": 142,
+    "note": "usually fordable, waist deep at Schmogwitz by evening; width 25 m is a guess; line from 2476,11056 to 2934,12152; height is the lowest ground near the two ends, terrain model"
    },
    {
     "name": "Katzbach, reach 4",
@@ -428,8 +428,8 @@
     "yM": 12305,
     "wM": 357,
     "hM": 307,
-    "heightM": 142,
-    "note": "usually fordable, waist deep at Schmogwitz by evening; width 25 m is a guess; line from 2934,12152 to 3291,12459"
+    "heightM": 139,
+    "note": "usually fordable, waist deep at Schmogwitz by evening; width 25 m is a guess; line from 2934,12152 to 3291,12459; height is the lowest ground near the two ends, terrain model"
    },
    {
     "name": "Katzbach, reach 5",
@@ -438,8 +438,8 @@
     "yM": 12816,
     "wM": 1001,
     "hM": 715,
-    "heightM": 138,
-    "note": "usually fordable, waist deep at Schmogwitz by evening; width 25 m is a guess; line from 3291,12459 to 4292,13174"
+    "heightM": 136,
+    "note": "usually fordable, waist deep at Schmogwitz by evening; width 25 m is a guess; line from 3291,12459 to 4292,13174; height is the lowest ground near the two ends, terrain model"
    },
    {
     "name": "Katzbach, reach 6",
@@ -448,8 +448,8 @@
     "yM": 13400,
     "wM": 1662,
     "hM": 452,
-    "heightM": 134,
-    "note": "usually fordable, waist deep at Schmogwitz by evening; width 25 m is a guess; line from 4292,13174 to 5954,13626"
+    "heightM": 133,
+    "note": "usually fordable, waist deep at Schmogwitz by evening; width 25 m is a guess; line from 4292,13174 to 5954,13626; height is the lowest ground near the two ends, terrain model"
    },
    {
     "name": "Katzbach, reach 7",
@@ -458,8 +458,8 @@
     "yM": 13814,
     "wM": 1024,
     "hM": 377,
-    "heightM": 131,
-    "note": "usually fordable, waist deep at Schmogwitz by evening; width 25 m is a guess; line from 5954,13626 to 6978,14003"
+    "heightM": 129,
+    "note": "usually fordable, waist deep at Schmogwitz by evening; width 25 m is a guess; line from 5954,13626 to 6978,14003; height is the lowest ground near the two ends, terrain model"
    },
    {
     "name": "Bridge of Kroitsch",
@@ -509,7 +509,7 @@
     "wM": 1000,
     "hM": 100,
     "heightM": 151,
-    "note": "about 400 toises (780 m), horse by twos or singly (Sebastiani); one road not over 15 ft wide (Macdonald)"
+    "note": "about 400 toises (780 m), horse by twos or singly (Sebastiani); the road at the foot of the slope 12 or 15 ft wide at most (Macdonald)"
    },
    {
     "name": "Plinsengrund",
@@ -519,7 +519,37 @@
     "wM": 2500,
     "hM": 150,
     "heightM": 200,
-    "note": "Langeron's advance guard stood behind it; map estimate"
+    "note": "first obstacle; Langeron's advance guard stood behind it until about 12:30; map estimate"
+   },
+   {
+    "name": "Liegnitz-Jauer road at Mahlitsch",
+    "type": "road",
+    "xM": 10109,
+    "yM": 6980,
+    "wM": 27,
+    "hM": 1394,
+    "heightM": 179,
+    "note": "the road III Corps was ordered to take and did not; line from 10096,7677 to 10123,6283, read from the Johnston plan, map estimate"
+   },
+   {
+    "name": "Silberfliess",
+    "type": "marsh",
+    "xM": 4116,
+    "yM": 4934,
+    "wM": 1370,
+    "hM": 2128,
+    "heightM": 208,
+    "note": "marshy brook through Hennersdorf to Schlaupe, in front of Langeron's main line (Friederich p. 298); line from 3431,3870 to 4801,5998, map estimate"
+   },
+   {
+    "name": "Bluecher's lime tree",
+    "type": "other",
+    "xM": 5777,
+    "yM": 8761,
+    "wM": 30,
+    "hM": 30,
+    "heightM": 199,
+    "note": "marked on the Johnston plan; map estimate"
    },
    {
     "name": "Moenchswald edge",
@@ -538,18 +568,18 @@
     "yM": 3800,
     "wM": 5800,
     "hM": 4000,
-    "heightM": 232,
+    "heightM": null,
     "note": "Lauriston's axis; straight-line box only, map estimate"
    },
    {
     "name": "Brechtelshof",
     "type": "village",
-    "xM": 7633,
-    "yM": 7385,
+    "xM": 7908,
+    "yM": 5890,
     "wM": 250,
     "hM": 250,
-    "heightM": 185,
-    "note": "Bluecher's headquarters; York's columns hidden near by; map estimate"
+    "heightM": 178,
+    "note": "Bluecher's headquarters; midpoint of modern Brachow (OpenStreetMap) and the Johnston plan, map estimate, about 500 m"
    }
   ]
  },
@@ -557,12 +587,12 @@
   {
    "name": "Allied Army of Silesia",
    "commander": "Bluecher (chief of staff Gneisenau)",
-   "men": 79395,
+   "men": 81303,
    "guns": 252,
    "losses": {
     "killedWounded": [
      1000,
-     4000
+     2875
     ],
     "prisoners": [
      null,
@@ -752,11 +782,11 @@
     },
     {
      "id": "Y1",
-     "name": "1st Brigade Steinmetz: 4 grenadier battalions, 2 Jaeger coys",
+     "name": "1st Brigade Steinmetz: 3 grenadier battalions, 2 Jaeger coys (Silesian Grenadiers are in Schlaupe)",
      "corps": "York",
      "kind": "grenadier",
-     "battalionsOrSquadrons": 4.5,
-     "men": 3181,
+     "battalionsOrSquadrons": 3.5,
+     "men": 2474,
      "guns": 0,
      "quality": "elite",
      "xM": 5989,
@@ -848,11 +878,11 @@
     },
     {
      "id": "Y7",
-     "name": "8th Brigade Huenerbein: Brandenburg and 12th Reserve",
+     "name": "8th Brigade Huenerbein: Brandenburg (two battalions) and 12th Reserve (three)",
      "corps": "York",
      "kind": "line",
-     "battalionsOrSquadrons": 6,
-     "men": 4163,
+     "battalionsOrSquadrons": 5,
+     "men": 3469,
      "guns": 0,
      "quality": "veteran",
      "xM": 5385,
@@ -864,11 +894,11 @@
     },
     {
      "id": "Y8",
-     "name": "8th Brigade: 14th Silesian Landwehr",
+     "name": "8th Brigade: 14th Silesian Landwehr, less one battalion",
      "corps": "York",
      "kind": "militia",
-     "battalionsOrSquadrons": 4,
-     "men": 2775,
+     "battalionsOrSquadrons": 3,
+     "men": 2081,
      "guns": 0,
      "quality": "new militia, poorly clothed, many barefoot; brave but wasting fast",
      "xM": 5500,
@@ -877,6 +907,22 @@
      "arrives": "second line",
      "grade": "division or brigade total A, split by battalion is my estimate; position map estimate",
      "source": "https://archive.org/details/bub_gb_HOkaAAAAYAAJ"
+    },
+    {
+     "id": "Y20",
+     "name": "Schlaupe detachment, Huenerbein: one battalion each of the Brandenburg Fusiliers, 14th Landwehr and Silesian Grenadiers",
+     "corps": "York",
+     "kind": "line",
+     "battalionsOrSquadrons": 3,
+     "men": 2095,
+     "guns": 0,
+     "quality": "mixed",
+     "xM": 5060,
+     "yM": 5860,
+     "facing": "W",
+     "arrives": "fusiliers from morning, the others about 14:30",
+     "grade": "three battalions A (Friederich p. 304, Bogdanovich p. 54); men by battalion average, estimate; Bogdanovich adds four squadrons, left here with their parent units; position map estimate",
+     "source": "https://archive.org/details/istorijavojny1813godazanezavisimostgerm24"
     },
     {
      "id": "Y9",
@@ -1056,23 +1102,23 @@
     },
     {
      "id": "L1",
-     "name": "Advance guard, Rudzevich: 4 battalions (12th, 22nd Jaegers, another)",
+     "name": "Advance guard, Rudzevich: 29th and 45th Jaegers, 22nd Division",
      "corps": "Langeron",
      "kind": "light",
      "battalionsOrSquadrons": 4,
-     "men": 2031,
+     "men": 1908,
      "guns": 0,
      "quality": "veteran",
      "xM": 2905,
      "yM": 4805,
      "facing": "NW",
      "arrives": "on field morning; falls back to the left about 12:30",
-     "grade": "4 battalions A; identity and men my inference from corps average; position map estimate",
-     "source": "https://archive.org/details/bub_gb_HOkaAAAAYAAJ"
+     "grade": "4 battalions A (Friederich p. 299); regiments A (Bogdanovich p. 55, who adds Archangelgorod and Old Ingermanland behind them; those are counted in L10); men 4/9 of the division total, estimate; position map estimate",
+     "source": "https://archive.org/details/istorijavojny1813godazanezavisimostgerm24"
     },
     {
      "id": "L2",
-     "name": "Advance guard horse, Emanuel: 6 squadrons and 2 Cossack regiments",
+     "name": "Advance guard horse, Emanuel: 6 squadrons (Kiev Dragoons and Livland Mounted Jaegers fought here) and 2 Cossack regiments",
      "corps": "Langeron",
      "kind": "lightCav",
      "battalionsOrSquadrons": 6,
@@ -1083,7 +1129,7 @@
      "yM": 4500,
      "facing": "NW",
      "arrives": "on field morning",
-     "grade": "squadrons A; men from averages (estimate); position map estimate",
+     "grade": "squadrons A; men from averages (estimate); position map estimate; the Kiev Dragoons are not in the corps total of the mid-August state",
      "source": "https://archive.org/details/bub_gb_HOkaAAAAYAAJ"
     },
     {
@@ -1120,18 +1166,18 @@
     },
     {
      "id": "L5",
-     "name": "15th Division Kornilov (Vitebsk, Kozelsk, Kura, Kolyvan)",
+     "name": "15th Division Kornilov (Vitebsk, Kozelsk, Kura, Kolyvan; 12th Jaegers on the brook, 22nd Jaegers in Hermannsdorf)",
      "corps": "Langeron",
      "kind": "line",
-     "battalionsOrSquadrons": 5,
-     "men": 2505,
+     "battalionsOrSquadrons": 8,
+     "men": 4008,
      "guns": 0,
      "quality": "veteran",
      "xM": 4250,
      "yM": 3350,
      "facing": "NW",
      "arrives": "on field from morning",
-     "grade": "division A; 5 of 8 battalions is my inference; position map estimate",
+     "grade": "men and 8 battalions A (mid-August state); places of the Jaegers A (Bogdanovich p. 55); Friederich counts three battalions fewer in the corps; position map estimate",
      "source": "https://archive.org/details/bub_gb_HOkaAAAAYAAJ"
     },
     {
@@ -1139,15 +1185,15 @@
      "name": "7th Division Talyzin (Pskov, Moscow, Sofia, Libau)",
      "corps": "Langeron",
      "kind": "line",
-     "battalionsOrSquadrons": 6,
-     "men": 3169,
+     "battalionsOrSquadrons": 7,
+     "men": 3697,
      "guns": 0,
      "quality": "veteran",
      "xM": 5248,
      "yM": 4466,
      "facing": "NW",
      "arrives": "on field from morning",
-     "grade": "division or brigade total A, split by battalion is my estimate; position map estimate",
+     "grade": "7 of 10 battalions of the division A; men split by battalion is an estimate; Friederich counts one battalion fewer in the corps; position map estimate",
      "source": "https://archive.org/details/bub_gb_HOkaAAAAYAAJ"
     },
     {
@@ -1162,7 +1208,7 @@
      "xM": 5004,
      "yM": 5918,
      "facing": "W",
-     "arrives": "on field from morning; with a Brandenburg battalion",
+     "arrives": "on field from morning",
      "grade": "division or brigade total A, split by battalion is my estimate; position map estimate",
      "source": "https://archive.org/details/istorijavojny1813godazanezavisimostgerm24"
     },
@@ -1211,7 +1257,7 @@
      "yM": 1126,
      "facing": "W",
      "arrives": "leaves for Peterwitz about 12:30; recalled 20:00; does not fight",
-     "grade": "8 battalions A; that they were Urusov's is my inference; position map estimate",
+     "grade": "8 battalions A; the whole 8th Division is an inference, and two of its regiments stood with the advance guard in the morning (Bogdanovich p. 55); position map estimate",
      "source": "https://archive.org/details/bub_gb_HOkaAAAAYAAJ"
     },
     {
@@ -1405,8 +1451,8 @@
      "men": 1553,
      "guns": 0,
      "quality": "good, tired",
-     "xM": 2700,
-     "yM": 10000,
+     "xM": 2950,
+     "yM": 9900,
      "facing": "E",
      "arrives": "plateau edge about 17:30",
      "grade": "men A (III Corps state of 15 August); position map estimate",
@@ -1473,7 +1519,7 @@
      "yM": 4700,
      "facing": "SE",
      "arrives": "Hennersdorf front about 15:30",
-     "grade": "610 per battalion is my estimate; position disputed, follows Gerard's report",
+     "grade": "610 per battalion is my estimate; position map estimate and disputed, follows Gerard's report",
      "source": "https://archive.org/details/mmoiresdelanger00fabrgoog"
     },
     {
@@ -1489,7 +1535,7 @@
      "yM": 4950,
      "facing": "SE",
      "arrives": "storms Hennersdorf about 16:00",
-     "grade": "610 per battalion is my estimate; position disputed: Friederich puts the division on the plateau",
+     "grade": "610 per battalion is my estimate; position map estimate and disputed: Friederich puts the division on the plateau",
      "source": "https://archive.org/details/mmoiresdelanger00fabrgoog"
     },
     {
@@ -1505,7 +1551,7 @@
      "yM": 5200,
      "facing": "SE",
      "arrives": "Hennersdorf front about 16:00",
-     "grade": "610 per battalion is my estimate; position disputed as above",
+     "grade": "610 per battalion is my estimate; position map estimate and disputed as above",
      "source": "https://archive.org/details/mmoiresdelanger00fabrgoog"
     },
     {
@@ -1521,7 +1567,7 @@
      "yM": 5400,
      "facing": "SE",
      "arrives": "Seichau road about midday",
-     "grade": "men A (1,165, Broughton table); position map estimate",
+     "grade": "men B (1,165, table in a US Army thesis); position map estimate",
      "source": "https://archive.org/details/DTIC_ADA293453"
     },
     {
@@ -1553,24 +1599,24 @@
      "yM": 5900,
      "facing": "SE",
      "arrives": "place and use unknown",
-     "grade": "62 is 90 less 14 with Ledru and the 14 above; men and position estimates",
+     "grade": "62 is 90 less 14 with Ledru and the 14 above; men estimate; position map estimate",
      "source": "https://archive.org/details/bub_gb_HOkaAAAAYAAJ"
     },
     {
      "id": "F16",
-     "name": "16th Division Maison",
+     "name": "16th Division Maison (152nd, 153rd, 154th)",
      "corps": "V Lauriston",
      "kind": "line",
-     "battalionsOrSquadrons": 12,
-     "men": 7500,
+     "battalionsOrSquadrons": 9,
+     "men": 6400,
      "guns": 0,
      "quality": "young, steady",
      "xM": 2500,
      "yM": 4200,
      "facing": "SE",
      "arrives": "crosses the Plinsengrund about 14:00",
-     "grade": "17,000 for two divisions A; split my estimate; position map estimate",
-     "source": "https://archive.org/details/bub_gb_HOkaAAAAYAAJ"
+     "grade": "9 battalions B (Lauriston's staff return; Friederich lists 12 with the 151st); 17,000 for two divisions with horse and guns A (Friederich p. 302); split is an estimate from the corps return of 5 August (B); position map estimate",
+     "source": "https://losthistory.net/g.vanuythoven/1813%20French%20V%20Corps%20losses.htm"
     },
     {
      "id": "F17",
@@ -1578,15 +1624,15 @@
      "corps": "V Lauriston",
      "kind": "line",
      "battalionsOrSquadrons": 12,
-     "men": 7500,
+     "men": 7850,
      "guns": 0,
      "quality": "young, steady",
      "xM": 2368,
      "yM": 3708,
      "facing": "E",
      "arrives": "about 14:30",
-     "grade": "17,000 for two divisions A; split my estimate; position map estimate",
-     "source": "https://archive.org/details/bub_gb_HOkaAAAAYAAJ"
+     "grade": "17,000 for two divisions with horse and guns A (Friederich p. 302); split is an estimate from the corps return of 5 August (B); position map estimate",
+     "source": "https://losthistory.net/g.vanuythoven/1813%20French%20V%20Corps%20losses.htm"
     },
     {
      "id": "F18",
@@ -1594,15 +1640,15 @@
      "corps": "V Lauriston",
      "kind": "lightCav",
      "battalionsOrSquadrons": 7,
-     "men": 650,
+     "men": 1400,
      "guns": 0,
      "quality": "regular",
      "xM": 1900,
      "yM": 3500,
      "facing": "E",
      "arrives": "about 12:30",
-     "grade": "squadrons A; men estimate; position map estimate",
-     "source": "https://archive.org/details/bub_gb_HOkaAAAAYAAJ"
+     "grade": "7 squadrons A; the corps return has 1,545 men on 5 August and 1,328 on 1 September (B); 1,400 is an estimate; position map estimate",
+     "source": "https://losthistory.net/g.vanuythoven/1813%20French%20V%20Corps%20losses.htm"
     },
     {
      "id": "F19",
@@ -1633,7 +1679,7 @@
      "yM": 5000,
      "facing": "SE",
      "arrives": "reserve",
-     "grade": "74 less 16 with Puthod and the 40 above, estimate",
+     "grade": "74 less 16 with Puthod and the 40 above, estimate; position map estimate",
      "source": "https://archive.org/details/bub_gb_HOkaAAAAYAAJ"
     },
     {
@@ -1649,7 +1695,7 @@
      "yM": 9950,
      "facing": "SE",
      "arrives": "plateau 14:00-15:30",
-     "grade": "6,358 for two divisions A, split by squadrons; position map estimate",
+     "grade": "about 6,000 horse for the two divisions A (Friederich p. 315); the exact figure comes from a thesis table that prints the same numbers for Arrighi's corps, so one entry is a copying error (C); split by squadrons is an estimate; position map estimate",
      "source": "https://archive.org/details/DTIC_ADA293453"
     },
     {
@@ -1665,7 +1711,7 @@
      "yM": 9650,
      "facing": "SE",
      "arrives": "plateau 14:30-16:00",
-     "grade": "6,358 for two divisions A, split by squadrons; position map estimate",
+     "grade": "about 6,000 horse for the two divisions A (Friederich p. 315); the exact figure comes from a thesis table that prints the same numbers for Arrighi's corps, so one entry is a copying error (C); split by squadrons is an estimate; position map estimate",
      "source": "https://archive.org/details/DTIC_ADA293453"
     },
     {
@@ -1681,7 +1727,7 @@
      "yM": 11300,
      "facing": "E",
      "arrives": "not engaged",
-     "grade": "men A (Broughton table); position map estimate",
+     "grade": "13 squadrons A, not engaged A; men C, from the same doubtful thesis table; by Friederich's corps total it could be about 2,500; position map estimate",
      "source": "https://archive.org/details/DTIC_ADA293453"
     },
     {
@@ -1704,6 +1750,14 @@
   }
  ],
  "timeline": [
+  {
+   "time": "23:00 (25 August)",
+   "event": "Macdonald issues the orders for the march on Jauer",
+   "decidedBy": "Macdonald",
+   "knowing": "Believes that the Allies are retreating",
+   "grade": "B",
+   "source": "https://en.wikipedia.org/wiki/Battle_of_the_Katzbach"
+  },
   {
    "time": "05:00",
    "event": "York leaves the Jauer camp in two columns for Bellwitzhof and Brechtelshof",
@@ -1738,7 +1792,7 @@
   },
   {
    "time": "11:00",
-   "event": "Bluecher halts, then issues orders for a general attack at 14:00",
+   "event": "Bluecher orders a general attack: Langeron's main body over the Katzbach by Riemberg, York by Kroitsch and Dohnau, Sacken to hold the force at Liegnitz; all columns to start at 14:00",
    "decidedBy": "Bluecher, Gneisenau",
    "knowing": "Thinks that the French are in two separate groups at Goldberg and Liegnitz",
    "grade": "A",
@@ -1754,7 +1808,7 @@
   },
   {
    "time": "11:30",
-   "event": "III Corps moves, towards Kroitsch and not by its own road",
+   "event": "III Corps moves, towards Kroitsch and not by its own road; Koch says noon, Friederich only \"in the afternoon\"",
    "decidedBy": "Souham",
    "knowing": "Wants to save time; does not know that Sebastiani is using the defile",
    "grade": "A",
@@ -1785,6 +1839,14 @@
    "source": "https://archive.org/details/bub_gb_HOkaAAAAYAAJ"
   },
   {
+   "time": "14:00",
+   "event": "Lauriston tries to turn Langeron's left in three columns; Witt's 4th Ukrainian Regiment and Emanuel's Kiev Dragoons and Livland Mounted Jaegers throw them back",
+   "decidedBy": "Lauriston",
+   "knowing": "Wants to avoid a frontal attack on the heights",
+   "grade": "A",
+   "source": "https://archive.org/details/istorijavojny1813godazanezavisimostgerm24"
+  },
+  {
    "time": "14:15",
    "event": "Sacken already has a 12-pounder battery on the Taubenberg; answers: Hurra",
    "decidedBy": "Sacken",
@@ -1802,7 +1864,7 @@
   },
   {
    "time": "15:00",
-   "event": "York's first line advances; 8th Brigade breaks a French battalion with bayonet and butt",
+   "event": "York's first line advances; Othegraven's battalion of the 8th Brigade destroys a French battalion with bayonet and butt (172 prisoners, 191 Prussian casualties); two others take four guns",
    "decidedBy": "York, on Bluecher's order to go in column",
    "knowing": "Muskets will not fire",
    "grade": "A",
@@ -1818,7 +1880,7 @@
   },
   {
    "time": "15:30",
-   "event": "Juergass charges the guns with too few squadrons, takes some, is thrown back; part of a horse battery lost; the French reach the infantry",
+   "event": "Juergass charges the guns with too few squadrons, overruns four batteries, is thrown back; part of a horse battery lost; the French reach the infantry",
    "decidedBy": "Juergass",
    "knowing": "Does not wait for the Russians",
    "grade": "A",
@@ -1834,7 +1896,7 @@
   },
   {
    "time": "17:00",
-   "event": "Lanskoy charges the flank, Karpov the rear, Yurkovsky the front; Neverovsky follows and Lieven closes the gap",
+   "event": "Lanskoy charges the flank, Karpov the rear, Yurkovsky the front; Neverovsky follows and Lieven closes the gap; Sebastiani puts the great charge at 18:30",
    "decidedBy": "Sacken",
    "knowing": "Patrols find no French in the villages on that flank",
    "grade": "A",
@@ -1873,8 +1935,16 @@
    "source": "https://archive.org/details/istorijavojny1813godazanezavisimostgerm24"
   },
   {
+   "time": "18:00",
+   "event": "Macdonald, with Gerard and Lauriston, hears that the cavalry is off the plateau and halts the attack in the south",
+   "decidedBy": "Macdonald",
+   "knowing": "An aide brings the news; he cannot see the ground for darkness",
+   "grade": "A",
+   "source": "https://archive.org/details/mmoiresdelanger00fabrgoog"
+  },
+  {
    "time": "18:30",
-   "event": "Albert and Ricard ford at Schmogwitz with 12 guns and meet Sacken's batteries",
+   "event": "Albert and Ricard ford at Schmogwitz with 12 guns and meet Sacken's batteries; the clock time is uncertain, Russian accounts give between 18:00 and 19:00 or 21:00",
    "decidedBy": "Tarayre for Souham",
    "knowing": "Do not know that the left is beaten",
    "grade": "A",
@@ -1892,7 +1962,7 @@
    "time": "19:30",
    "event": "Albert and Ricard go back through the ford",
    "decidedBy": "Ricard, Albert",
-   "knowing": "Cannot judge the enemy's strength in the dark",
+   "knowing": "Cannot judge the enemy's strength in the dark; Koch brings Ricard the news that the right is beaten",
    "grade": "A",
    "source": "https://archive.org/details/bub_gb_HOkaAAAAYAAJ"
   },
@@ -1947,7 +2017,7 @@
   {
    "what": "Allied losses on the day",
    "expected": "2,875 (Sacken 575, York 900, Langeron 1,400)",
-   "tolerance": "1,000-4,000"
+   "tolerance": "1,000-3,500"
   },
   {
    "what": "Guns taken on the field",
@@ -1972,10 +2042,10 @@
  ],
  "notes": {
   "positions": "Units at about 14:00-15:00, except that late arrivals stand where they entered the fight. All positions are map estimates: the Johnston plan fitted to modern village centres, residuals mostly under 200 m. Plan: https://archive.org/details/dr_battle-of-katzbach-26-august-1813-ak-johnston-frgs-william-blackwoo-13200098 ; villages and streams: https://www.openstreetmap.org/ ; heights: https://registry.opendata.aws/terrain-tiles/",
-  "totals": "Side totals are the sums of the units listed. They are paper strengths of mid-August for formations on or next to the field; losses of 18-25 August are not deducted. For strength on the day multiply by about 0.85 (estimate). Plotho gives 65,000-70,000 Allies engaged; Wagner 58,000-60,000 French engaged.",
-  "corpsTotals": "Friederich, Anlage II: Sacken 18,353, York 38,484, Langeron 34,551. York's printed sub-totals add to 38,789, which is 305 more than his printed total; pioneers (153) are left out here. Langeron's printed sub-totals add to 34,351 with artillery of 2,506.",
+  "totals": "Side totals are the sums of the units listed. They are paper strengths of mid-August for formations on or next to the field; losses of 18-25 August are not deducted. For strength on the day multiply by about 0.87 (estimate: Bogdanovich takes off 12,000 and gets 85,000 for the whole Silesian army, at most 75,000 without St-Priest and Pahlen). Other figures: Plotho 65,000-70,000 Allies. French: Bogdanovich about 65,000 present, 48,000 engaged; Wagner 58,000-60,000 engaged. The gun totals are establishment, not guns in action: Bogdanovich thinks at most 200 on each side.",
+  "corpsTotals": "Friederich, Anlage II: Sacken 18,353, York 38,484, Langeron 34,551. York's printed sub-totals add to 38,789, which is 305 more than his printed total; pioneers (153) are left out here. Langeron's printed sub-totals add to 34,351 with artillery of 2,506. An independent state of 10 August (B, https://losthistory.net/g.vanuythoven/1813%20OB%20Silesia%2010-08-1813.htm) gives Sacken 17,912, York 38,221 and Langeron 35,304.",
   "sunTimes": "Calculated for 51.1 N 16.1 E in local mean time; not from a source of 1813.",
-  "losses": "Null means not known. Allied 2,875 is for all causes of loss in Bogdanovich; prisoners are not separated. Allied guns: half a horse battery was overrun, and whether it was recovered is not stated. French prisoners: 1,200-1,400 in Bluecher's report to the king; 4,916 men and 67 officers in Sacken's letter, which probably includes the next days.",
+  "losses": "Null means not known. Allied losses: 2,875 for all causes in Bogdanovich (Sacken 575, York 900, Langeron 1,400); Langeron gives 1,400 for himself and not over 800 for York and Sacken; Bluecher's report said that the loss could not exceed 1,000 (Wagner). Prisoners are not separated. Sacken's own letter (Bogdanovich, appendix) gives 91 killed, 393 wounded, 1 captured, 93 missing, 578 in all. Allied guns: half a horse battery was overrun, and whether it was recovered is not stated. French prisoners: 1,200-1,400 in Bluecher's report to the king; 4,916 men and 67 officers in Sacken's letter, which probably includes the next days. French killed, wounded and drowned for the battle and the next three days: 7,000-8,000 by Langeron's estimate, an enemy's guess. V Corps return, 5 August to 1 September: 17,203 lost, of them 11,630 in Puthod's division (B, https://losthistory.net/g.vanuythoven/1813%20French%20V%20Corps%20losses.htm).",
   "absent": [
    {
     "name": "St-Priest's corps",
@@ -1984,8 +2054,8 @@
     "where": "Landshut"
    },
    {
-    "name": "Pahlen II and Yuzefovich, part of Langeron; about 9 battalions, number inferred",
-    "men": null,
+    "name": "Pahlen II and Yuzefovich, part of Langeron; one infantry brigade (Bogdanovich), probably five battalions of the 22nd Division (inferred)",
+    "men": 2385,
     "guns": null,
     "where": "Schoenau and Konradswaldau"
    },
@@ -2019,6 +2089,7 @@
     "guns": 16,
     "where": "Bunzlau"
    }
-  ]
+  ],
+  "checked": "Independently checked; see the section Checked in the .md."
  }
 }

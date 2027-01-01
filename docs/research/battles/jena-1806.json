@@ -15,7 +15,7 @@
    "lat": 50.925,
    "lon": 11.43
   },
-  "note": "Grid: 70,110 m per degree east, 111,250 m per degree north. Village centres: OpenStreetMap (https://overpass.kumi.systems/api/interpreter). Heights: EU-DEM 25 m (https://api.opentopodata.org/v1/eudem25m). Other outlines and troop positions: 1807 Weimar plan (https://archive.org/details/kpbc.umk.pl.Kartografia_044_POWER_005_01_265640), georeferenced on 17 villages, RMS error about 210 m.",
+  "note": "Grid: 70,110 m per degree east, 111,250 m per degree north. Village centres: OpenStreetMap (https://overpass.kumi.systems/api/interpreter). Heights: EU-DEM 25 m (https://api.opentopodata.org/v1/eudem25m). Other outlines and troop positions: 1807 Weimar plan (https://archive.org/details/kpbc.umk.pl.Kartografia_044_POWER_005_01_265640), georeferenced on 17 villages, RMS error about 210 m. River course: OpenStreetMap, checked 2nd pass.",
   "features": [
    {
     "name": "Jena",
@@ -24,7 +24,7 @@
     "yM": 402,
     "wM": 1200,
     "hM": 900,
-    "heightM": 145,
+    "heightM": 160,
     "note": "Town at the foot of the scarp. Modern centre from OpenStreetMap; 1806 extent estimated from the 1807 plan."
    },
    {
@@ -55,7 +55,7 @@
     "wM": 1300,
     "hM": 900,
     "heightM": 381,
-    "note": "Highest ground of the field; Tauentzien's main position. Long open slopes north and west."
+    "note": "Highest ground of the field; Tauentzien's main position. Long open slopes north and west. EU-DEM gives 376 m at this point and up to 385 m within 250 m."
    },
    {
     "name": "Floh-Berg / Schnecke height",
@@ -84,7 +84,7 @@
     "yM": 6000,
     "wM": 900,
     "hM": 1800,
-    "heightM": 340,
+    "heightM": 318,
     "note": "Second position of the retreat. Map estimate."
    },
    {
@@ -144,7 +144,7 @@
     "yM": 5379,
     "wM": 450,
     "hM": 300,
-    "heightM": 338,
+    "heightM": 347,
     "note": "Centre of the battle 9:30-13:00. In a slight fold, gardens and hedges; line troops outside are in the open."
    },
    {
@@ -338,14 +338,54 @@
     "note": "Hohenlohe's headquarters, a moated castle and a defile. Crest to the east stands about 60 m higher."
    },
    {
-    "name": "Saale",
+    "name": "Saale (1)",
     "type": "stream",
-    "xM": 12700,
-    "yM": 1600,
-    "wM": 120,
-    "hM": 5200,
+    "xM": 11450,
+    "yM": 250,
+    "wM": 400,
+    "hM": 500,
+    "heightM": 145,
+    "note": "Course from OpenStreetMap (modern, regulated bed). Leaves the field on the east side near y 2600; Loebstedt and Zwaetzen stand on the west bank. Unfordable with artillery except at bridges; bridge at Jena. Centre line (x,y): [[10892, -500], [11252, 0], [11649, 500], [11534, 1000], [12227, 1500], [12618, 2000], [13346, 2500], [13889, 3000]]"
+   },
+   {
+    "name": "Saale (2)",
+    "type": "stream",
+    "xM": 11590,
+    "yM": 750,
+    "wM": 150,
+    "hM": 500,
+    "heightM": 145,
+    "note": "Course from OpenStreetMap (modern, regulated bed). Leaves the field on the east side near y 2600; Loebstedt and Zwaetzen stand on the west bank. Unfordable with artillery except at bridges; bridge at Jena. Centre line (x,y): [[10892, -500], [11252, 0], [11649, 500], [11534, 1000], [12227, 1500], [12618, 2000], [13346, 2500], [13889, 3000]]"
+   },
+   {
+    "name": "Saale (3)",
+    "type": "stream",
+    "xM": 11880,
+    "yM": 1250,
+    "wM": 700,
+    "hM": 500,
+    "heightM": 144,
+    "note": "Course from OpenStreetMap (modern, regulated bed). Leaves the field on the east side near y 2600; Loebstedt and Zwaetzen stand on the west bank. Unfordable with artillery except at bridges; bridge at Jena. Centre line (x,y): [[10892, -500], [11252, 0], [11649, 500], [11534, 1000], [12227, 1500], [12618, 2000], [13346, 2500], [13889, 3000]]"
+   },
+   {
+    "name": "Saale (4)",
+    "type": "stream",
+    "xM": 12420,
+    "yM": 1750,
+    "wM": 400,
+    "hM": 500,
+    "heightM": 143,
+    "note": "Course from OpenStreetMap (modern, regulated bed). Leaves the field on the east side near y 2600; Loebstedt and Zwaetzen stand on the west bank. Unfordable with artillery except at bridges; bridge at Jena. Centre line (x,y): [[10892, -500], [11252, 0], [11649, 500], [11534, 1000], [12227, 1500], [12618, 2000], [13346, 2500], [13889, 3000]]"
+   },
+   {
+    "name": "Saale (5)",
+    "type": "stream",
+    "xM": 12980,
+    "yM": 2250,
+    "wM": 740,
+    "hM": 500,
     "heightM": 142,
-    "note": "Unfordable with artillery except at bridges; bridge at Jena. Course simplified."
+    "note": "Course from OpenStreetMap (modern, regulated bed). Leaves the field on the east side near y 2600; Loebstedt and Zwaetzen stand on the west bank. Unfordable with artillery except at bridges; bridge at Jena. Centre line (x,y): [[10892, -500], [11252, 0], [11649, 500], [11534, 1000], [12227, 1500], [12618, 2000], [13346, 2500], [13889, 3000]]"
    },
    {
     "name": "Kleinromstedt",
@@ -525,8 +565,8 @@
      "men": 1900,
      "guns": 0,
      "quality": "veteran",
-     "xM": 9250,
-     "yM": 3000,
+     "xM": 9480,
+     "yM": 3020,
      "facing": "N",
      "arrives": "on field",
      "positionTime": "06:00",
@@ -576,13 +616,13 @@
      "men": 1900,
      "guns": 0,
      "quality": "veteran",
-     "xM": 9050,
-     "yM": 2950,
+     "xM": 9400,
+     "yM": 2700,
      "facing": "NW",
-     "arrives": "on field",
+     "arrives": "on field; in column at first, to support on the right (Hoepfner)",
      "positionTime": "06:00",
      "grade": "corps total A, unit share C (total split by battalion); position map estimate",
-     "source": "https://archive.org/details/campagne-de-prusse-1806-vol.-1-iena ; https://archive.org/details/kpbc.umk.pl.Kartografia_044_POWER_005_01_265640"
+     "source": "https://archive.org/details/campagne-de-prusse-1806-vol.-1-iena ; https://archive.org/details/kpbc.umk.pl.Kartografia_044_POWER_005_01_265640 ; https://archive.org/details/derkriegvonundi00hpgoog"
     },
     {
      "id": "F-V-7",
@@ -593,13 +633,13 @@
      "men": 2850,
      "guns": 0,
      "quality": "veteran",
-     "xM": 9150,
-     "yM": 2750,
+     "xM": 9190,
+     "yM": 3060,
      "facing": "NW",
-     "arrives": "on field",
+     "arrives": "on field; first line of Gazan",
      "positionTime": "06:00",
      "grade": "corps total A, unit share C (total split by battalion); position map estimate",
-     "source": "https://archive.org/details/campagne-de-prusse-1806-vol.-1-iena ; https://archive.org/details/kpbc.umk.pl.Kartografia_044_POWER_005_01_265640"
+     "source": "https://archive.org/details/campagne-de-prusse-1806-vol.-1-iena ; https://archive.org/details/kpbc.umk.pl.Kartografia_044_POWER_005_01_265640 ; https://archive.org/details/derkriegvonundi00hpgoog"
     },
     {
      "id": "F-V-8",
@@ -610,13 +650,13 @@
      "men": 2850,
      "guns": 0,
      "quality": "veteran",
-     "xM": 9250,
-     "yM": 2550,
+     "xM": 9230,
+     "yM": 2800,
      "facing": "NW",
-     "arrives": "on field",
+     "arrives": "on field; second line of Gazan",
      "positionTime": "06:00",
      "grade": "corps total A, unit share C (total split by battalion); position map estimate",
-     "source": "https://archive.org/details/campagne-de-prusse-1806-vol.-1-iena ; https://archive.org/details/kpbc.umk.pl.Kartografia_044_POWER_005_01_265640"
+     "source": "https://archive.org/details/campagne-de-prusse-1806-vol.-1-iena ; https://archive.org/details/kpbc.umk.pl.Kartografia_044_POWER_005_01_265640 ; https://archive.org/details/derkriegvonundi00hpgoog"
     },
     {
      "id": "F-V-9",
@@ -989,7 +1029,7 @@
      "facing": "NW",
      "arrives": "about 09:30",
      "positionTime": "09:30",
-     "grade": "corps total A, unit share C (total split by battalion); position map estimate",
+     "grade": "corps total A, unit share C (total split by battalion); position map estimate; Foucart's table gives the advance guard 5 battalions, only 4 are named",
      "source": "https://archive.org/details/campagne-de-prusse-1806-vol.-1-iena ; https://archive.org/details/kpbc.umk.pl.Kartografia_044_POWER_005_01_265640"
     },
     {
@@ -1089,7 +1129,7 @@
      "xM": 9700,
      "yM": 3300,
      "facing": "NW",
-     "arrives": "about 11:00, reserve behind the centre",
+     "arrives": "about 11:00, behind the centre; after 14:00 supports the cavalry on the left and fires (Hoepfner, Foucart)",
      "positionTime": "11:00",
      "grade": "division total A, regiment split even C; position map estimate; regiments B",
      "source": "https://archive.org/details/campagne-de-prusse-1806-vol.-1-iena ; https://en.wikipedia.org/wiki/Battle_of_Jena%E2%80%93Auerstedt_order_of_battle"
@@ -1106,7 +1146,7 @@
      "xM": 9850,
      "yM": 3200,
      "facing": "NW",
-     "arrives": "about 11:00, reserve behind the centre",
+     "arrives": "about 11:00, behind the centre; after 14:00 supports the cavalry on the left and fires (Hoepfner, Foucart)",
      "positionTime": "11:00",
      "grade": "division total A, regiment split even C; position map estimate; regiments B",
      "source": "https://archive.org/details/campagne-de-prusse-1806-vol.-1-iena ; https://en.wikipedia.org/wiki/Battle_of_Jena%E2%80%93Auerstedt_order_of_battle"
@@ -1123,7 +1163,7 @@
      "xM": 10000,
      "yM": 3100,
      "facing": "NW",
-     "arrives": "about 11:00, reserve behind the centre",
+     "arrives": "about 11:00, behind the centre; after 14:00 supports the cavalry on the left and fires (Hoepfner, Foucart)",
      "positionTime": "11:00",
      "grade": "division total A, regiment split even C; position map estimate; regiments B",
      "source": "https://archive.org/details/campagne-de-prusse-1806-vol.-1-iena ; https://en.wikipedia.org/wiki/Battle_of_Jena%E2%80%93Auerstedt_order_of_battle"
@@ -1140,7 +1180,7 @@
      "xM": 10150,
      "yM": 3000,
      "facing": "NW",
-     "arrives": "about 11:00, reserve behind the centre",
+     "arrives": "about 11:00, behind the centre; after 14:00 supports the cavalry on the left and fires (Hoepfner, Foucart)",
      "positionTime": "11:00",
      "grade": "division total A, regiment split even C; position map estimate; regiments B",
      "source": "https://archive.org/details/campagne-de-prusse-1806-vol.-1-iena ; https://en.wikipedia.org/wiki/Battle_of_Jena%E2%80%93Auerstedt_order_of_battle"
@@ -1303,8 +1343,8 @@
   {
    "name": "Prussians and Saxons",
    "commander": "Hohenlohe; Ruechel from about 14:00",
-   "men": 51618,
-   "guns": 114,
+   "men": 51030,
+   "guns": 128,
    "losses": {
     "killedWounded": [
      10000,
@@ -1315,12 +1355,12 @@
      15000
     ],
     "guns": [
-     100,
-     175
+     55,
+     126
     ],
-    "note": "No Prussian return exists. Gun range C: upper value is every gun present (Petre: 104 regular and 71 battalion guns)."
+    "note": "No Prussian return exists. Guns: 24 Prussian field guns (Hoepfner) plus about 31 Saxon (48 present, 17 brought off, Montbe; 48 is C) make the lower figure; the upper adds all 71 battalion guns, few of which escaped. Killed, wounded and prisoners are secondary estimates, not checked against a return. Saxon part: almost 6,000 prisoners from Niesemeuschel's division (Montbe p. 147)."
    },
-   "totalNote": "Units add to exactly 51,618. Petre: 38,000 + 15,000 = 53,000; Hoepfner about 50,000; Smith 54,070. Most unit strengths are shares of division totals, not returns. Guns listed 114 against Petre's 104, because Ruechel's batteries are entered at full establishment; 71 battalion guns are not listed. Off the unit list: remnants of Fusilier Bns Ruehle and Rabenau with Ruechel, strength unknown.",
+   "totalNote": "Units add to exactly 51,030. Petre: 38,000 + 15,000 = 53,000; Hoepfner about 50,000; Smith 54,070. Most unit strengths are shares of division totals, not returns. Guns listed 128 against Petre's 104, because every battery is entered at full establishment (Ruechel's 32 may really have been 20); 71 battalion guns are not listed. Off the unit list: Fusilier Bns Ruehle and Rabenau near Kapellendorf and Koetschau, strength unknown; 5 Saxon hussar squadrons at Liebstedt, not engaged.",
    "units": [
     {
      "id": "P-T-1",
@@ -1528,20 +1568,20 @@
     },
     {
      "id": "P-T-A2",
-     "name": "Howitzer battery Tuellmann (Saxon)",
+     "name": "Battery Tuellmann (Saxon, 4-pdr Granatstuecke, shell guns)",
      "corps": "Tauentzien",
      "kind": "footGun",
      "battalionsOrSquadrons": null,
-     "men": null,
-     "guns": null,
+     "men": 98,
+     "guns": 8,
      "quality": "good",
      "xM": 9350,
      "yM": 4300,
      "facing": "S",
      "arrives": "on field",
      "positionTime": "06:00",
-     "grade": "unit A; guns unknown",
-     "source": "https://archive.org/details/derkriegvonundi00hpgoog"
+     "grade": "unit and calibre A; battery men A (establishment, Montbe); guns C: 8 a battery is my inference from 106 mobile Saxon guns less 50 battalion guns over 7 batteries",
+     "source": "https://archive.org/details/derkriegvonundi00hpgoog ; https://archive.org/details/diechurschsisch00montgoog ; https://archive.org/details/10408332bsb"
     },
     {
      "id": "P-G-1",
@@ -1646,23 +1686,6 @@
      "source": "https://archive.org/details/derkriegvonundi00hpgoog ; https://en.wikipedia.org/wiki/Battle_of_Jena%E2%80%93Auerstedt_order_of_battle ; https://archive.org/details/kpbc.umk.pl.Kartografia_044_POWER_005_01_265640"
     },
     {
-     "id": "P-G-7",
-     "name": "1st Bn Mueffling",
-     "corps": "Grawert",
-     "kind": "line",
-     "battalionsOrSquadrons": 1,
-     "men": 500,
-     "guns": 0,
-     "quality": "beaten at Saalfeld",
-     "xM": 7000,
-     "yM": 5950,
-     "facing": "SE",
-     "arrives": "second line behind Zastrow and Sanitz",
-     "positionTime": "11:00",
-     "grade": "unit A; men C (Smith's 7,500 infantry shared over the battalions); position map estimate",
-     "source": "https://archive.org/details/derkriegvonundi00hpgoog ; https://en.wikipedia.org/wiki/Battle_of_Jena%E2%80%93Auerstedt_order_of_battle ; https://archive.org/details/kpbc.umk.pl.Kartografia_044_POWER_005_01_265640"
-    },
-    {
      "id": "P-G-A1",
      "name": "12-pdr battery Glasenapp",
      "corps": "Grawert",
@@ -1703,14 +1726,14 @@
      "kind": "horseGun",
      "battalionsOrSquadrons": null,
      "men": 76,
-     "guns": 6,
+     "guns": 8,
      "quality": "well drilled, no war since 1795",
      "xM": 7000,
      "yM": 5150,
      "facing": "SE",
-     "arrives": "about 09:00; lost to 10e chasseurs, retaken",
+     "arrives": "about 09:00; lost to 10e chasseurs; retaken but its limbers were gone and the guns could not be moved",
      "positionTime": "09:30",
-     "grade": "unit A; guns B",
+     "grade": "unit A; guns C (Prussian establishment of 8; Ney claims 7 taken, Wikipedia list has 6)",
      "source": "https://archive.org/details/derkriegvonundi00hpgoog ; https://en.wikipedia.org/wiki/Battle_of_Jena%E2%80%93Auerstedt_order_of_battle ; https://archive.org/details/kpbc.umk.pl.Kartografia_044_POWER_005_01_265640"
     },
     {
@@ -1807,17 +1830,17 @@
      "men": 2400,
      "guns": 0,
      "quality": "solid; short of bread in the days before",
-     "xM": 6650,
-     "yM": 4900,
+     "xM": 6750,
+     "yM": 5560,
      "facing": "SE",
-     "arrives": "about 10:00-10:30",
+     "arrives": "about 10:00-10:30; second line behind the right wing, later in the first line between Hahn and Hohenlohe",
      "positionTime": "11:00",
      "grade": "unit A; men C (about 600 a battalion, 480 if engaged at Saalfeld); position map estimate",
-     "source": "https://archive.org/details/derkriegvonundi00hpgoog ; https://archive.org/details/kpbc.umk.pl.Kartografia_044_POWER_005_01_265640"
+     "source": "https://archive.org/details/derkriegvonundi00hpgoog ; https://archive.org/details/kpbc.umk.pl.Kartografia_044_POWER_005_01_265640 ; https://archive.org/details/10408331bsb"
     },
     {
      "id": "P-S-2",
-     "name": "Dyherrn brigade: Kurfuerst, Xaver, Clemens",
+     "name": "Dyherrn brigade: 1st Bn Mueffling (Prussian), 1 bn Kurfuerst, Xaver 2 bn, 1st Bn Clemens",
      "corps": "Saxon",
      "kind": "line",
      "battalionsOrSquadrons": 5,
@@ -1829,8 +1852,8 @@
      "facing": "SE",
      "arrives": "reserve near Kleinromstedt, later committed",
      "positionTime": "11:00",
-     "grade": "unit A; men C (about 600 a battalion, 480 if engaged at Saalfeld); position map estimate",
-     "source": "https://archive.org/details/derkriegvonundi00hpgoog ; https://archive.org/details/kpbc.umk.pl.Kartografia_044_POWER_005_01_265640"
+     "grade": "unit A (Hoepfner p. 317; 1809 eyewitness); men C (480 a battalion after Saalfeld); position map estimate",
+     "source": "https://archive.org/details/derkriegvonundi00hpgoog ; https://archive.org/details/kpbc.umk.pl.Kartografia_044_POWER_005_01_265640 ; https://archive.org/details/10408331bsb"
     },
     {
      "id": "P-S-3",
@@ -1897,7 +1920,7 @@
      "facing": "S",
      "arrives": "on field",
      "positionTime": "06:00",
-     "grade": "unit A; men C (about 600 a battalion, 480 if engaged at Saalfeld); position map estimate",
+     "grade": "unit A; men C (about 600 a battalion, 480 if engaged at Saalfeld); position map estimate; Hoepfner gives 4 Bila and 2 Gettkandt, the 1809 eyewitness 2 and perhaps 2",
      "source": "https://archive.org/details/derkriegvonundi00hpgoog ; https://archive.org/details/kpbc.umk.pl.Kartografia_044_POWER_005_01_265640"
     },
     {
@@ -1953,11 +1976,11 @@
     },
     {
      "id": "P-S-10",
-     "name": "Saxon hussars",
+     "name": "Saxon hussars, 3 sqn",
      "corps": "Saxon cavalry",
      "kind": "lightCav",
-     "battalionsOrSquadrons": 8,
-     "men": 600,
+     "battalionsOrSquadrons": 3,
+     "men": 225,
      "guns": 0,
      "quality": "weakened at Saalfeld",
      "xM": 5700,
@@ -1965,16 +1988,16 @@
      "facing": "SE",
      "arrives": "about 10:00, from Hohlstedt",
      "positionTime": "11:00",
-     "grade": "unit A; men C (about 600 a battalion, 480 if engaged at Saalfeld); position map estimate",
-     "source": "https://archive.org/details/derkriegvonundi00hpgoog ; https://en.wikipedia.org/wiki/Battle_of_Jena%E2%80%93Auerstedt_order_of_battle ; https://archive.org/details/kpbc.umk.pl.Kartografia_044_POWER_005_01_265640"
+     "grade": "squadrons A (the other 5 were at Liebstedt beyond the Ilm and took no part); men C (75 a squadron); position map estimate",
+     "source": "https://archive.org/details/derkriegvonundi00hpgoog ; https://en.wikipedia.org/wiki/Battle_of_Jena%E2%80%93Auerstedt_order_of_battle ; https://archive.org/details/kpbc.umk.pl.Kartografia_044_POWER_005_01_265640 ; https://archive.org/details/10408331bsb ; https://archive.org/details/10408332bsb"
     },
     {
      "id": "P-S-A1",
-     "name": "Battery Ernst (Saxon)",
+     "name": "Battery Ernst (Saxon, heavy 8-pdr)",
      "corps": "Saxon",
-     "kind": "heavyGun",
+     "kind": "footGun",
      "battalionsOrSquadrons": null,
-     "men": 75,
+     "men": 98,
      "guns": 8,
      "quality": "good",
      "xM": 6000,
@@ -1982,16 +2005,16 @@
      "facing": "E",
      "arrives": "on field",
      "positionTime": "06:00",
-     "grade": "unit A; guns B; calibre B disputed; gunners C; position map estimate",
-     "source": "https://archive.org/details/derkriegvonundi00hpgoog ; https://en.wikipedia.org/wiki/Battle_of_Jena%E2%80%93Auerstedt_order_of_battle ; https://archive.org/details/kpbc.umk.pl.Kartografia_044_POWER_005_01_265640"
+     "grade": "unit and calibre A; battery men A (establishment, Montbe); guns C: 8 a battery is my inference from 106 mobile Saxon guns less 50 battalion guns over 7 batteries; position map estimate",
+     "source": "https://archive.org/details/derkriegvonundi00hpgoog ; https://en.wikipedia.org/wiki/Battle_of_Jena%E2%80%93Auerstedt_order_of_battle ; https://archive.org/details/kpbc.umk.pl.Kartografia_044_POWER_005_01_265640 ; https://archive.org/details/diechurschsisch00montgoog ; https://archive.org/details/10408332bsb"
     },
     {
      "id": "P-S-A2",
-     "name": "Battery Hausmann (Saxon)",
+     "name": "Battery Hausmann (Saxon, 8-pdr)",
      "corps": "Saxon",
-     "kind": "heavyGun",
+     "kind": "footGun",
      "battalionsOrSquadrons": null,
-     "men": 75,
+     "men": 98,
      "guns": 8,
      "quality": "good",
      "xM": 7000,
@@ -1999,25 +2022,25 @@
      "facing": "E",
      "arrives": "on field",
      "positionTime": "06:00",
-     "grade": "unit A; guns B; calibre B disputed; gunners C; position map estimate",
-     "source": "https://archive.org/details/derkriegvonundi00hpgoog ; https://en.wikipedia.org/wiki/Battle_of_Jena%E2%80%93Auerstedt_order_of_battle ; https://archive.org/details/kpbc.umk.pl.Kartografia_044_POWER_005_01_265640"
+     "grade": "unit and calibre A; battery men A (establishment, Montbe); guns C: 8 a battery is my inference from 106 mobile Saxon guns less 50 battalion guns over 7 batteries; position map estimate",
+     "source": "https://archive.org/details/derkriegvonundi00hpgoog ; https://en.wikipedia.org/wiki/Battle_of_Jena%E2%80%93Auerstedt_order_of_battle ; https://archive.org/details/kpbc.umk.pl.Kartografia_044_POWER_005_01_265640 ; https://archive.org/details/diechurschsisch00montgoog ; https://archive.org/details/10408332bsb"
     },
     {
      "id": "P-S-A3",
-     "name": "Battery Bonniot (Saxon)",
+     "name": "Battery Bonniot (Saxon, 12-pdr)",
      "corps": "Saxon",
      "kind": "heavyGun",
      "battalionsOrSquadrons": null,
-     "men": 75,
-     "guns": 10,
+     "men": 98,
+     "guns": 8,
      "quality": "good",
      "xM": 7300,
      "yM": 2450,
      "facing": "E",
      "arrives": "on field",
      "positionTime": "06:00",
-     "grade": "unit A; guns B; calibre B disputed; gunners C; position map estimate",
-     "source": "https://archive.org/details/derkriegvonundi00hpgoog ; https://en.wikipedia.org/wiki/Battle_of_Jena%E2%80%93Auerstedt_order_of_battle ; https://archive.org/details/kpbc.umk.pl.Kartografia_044_POWER_005_01_265640"
+     "grade": "unit and calibre A; battery men A (establishment, Montbe); guns C: 8 a battery is my inference from 106 mobile Saxon guns less 50 battalion guns over 7 batteries; position map estimate; only 6 of its pieces can have been 12-pounders, the rest howitzers",
+     "source": "https://archive.org/details/derkriegvonundi00hpgoog ; https://en.wikipedia.org/wiki/Battle_of_Jena%E2%80%93Auerstedt_order_of_battle ; https://archive.org/details/kpbc.umk.pl.Kartografia_044_POWER_005_01_265640 ; https://archive.org/details/diechurschsisch00montgoog ; https://archive.org/details/10408332bsb"
     },
     {
      "id": "P-S-A4",
@@ -2025,33 +2048,33 @@
      "corps": "Saxon",
      "kind": "horseGun",
      "battalionsOrSquadrons": null,
-     "men": 75,
-     "guns": 10,
+     "men": 97,
+     "guns": 8,
      "quality": "good",
      "xM": 6200,
      "yM": 4750,
      "facing": "E",
      "arrives": "on field",
      "positionTime": "06:00",
-     "grade": "unit A; guns B; calibre B disputed; gunners C; position map estimate",
-     "source": "https://archive.org/details/derkriegvonundi00hpgoog ; https://en.wikipedia.org/wiki/Battle_of_Jena%E2%80%93Auerstedt_order_of_battle ; https://archive.org/details/kpbc.umk.pl.Kartografia_044_POWER_005_01_265640"
+     "grade": "unit and calibre A; battery men A (establishment, Montbe); guns C: 8 a battery is my inference from 106 mobile Saxon guns less 50 battalion guns over 7 batteries; position map estimate",
+     "source": "https://archive.org/details/derkriegvonundi00hpgoog ; https://en.wikipedia.org/wiki/Battle_of_Jena%E2%80%93Auerstedt_order_of_battle ; https://archive.org/details/kpbc.umk.pl.Kartografia_044_POWER_005_01_265640 ; https://archive.org/details/diechurschsisch00montgoog ; https://archive.org/details/10408332bsb"
     },
     {
      "id": "P-S-A5",
-     "name": "Battery Kotsch (Saxon)",
+     "name": "Battery Kotsch (Saxon, 4-pdr Granatstuecke, shell guns)",
      "corps": "Saxon",
      "kind": "footGun",
      "battalionsOrSquadrons": null,
-     "men": null,
-     "guns": null,
+     "men": 98,
+     "guns": 8,
      "quality": "lost guns at Saalfeld",
      "xM": 6000,
      "yM": 5750,
      "facing": "SE",
      "arrives": "with Dyherrn",
      "positionTime": "11:00",
-     "grade": "unit A; guns unknown",
-     "source": "https://archive.org/details/derkriegvonundi00hpgoog"
+     "grade": "unit and calibre A; battery men A (establishment, Montbe); guns C: 8 a battery is my inference from 106 mobile Saxon guns less 50 battalion guns over 7 batteries; position map estimate; 7 were brought off the field",
+     "source": "https://archive.org/details/derkriegvonundi00hpgoog ; https://archive.org/details/diechurschsisch00montgoog ; https://archive.org/details/10408332bsb"
     },
     {
      "id": "P-H-1",
@@ -2300,8 +2323,8 @@
      "men": 550,
      "guns": 0,
      "quality": "fresh",
-     "xM": 3600,
-     "yM": 5000,
+     "xM": 2700,
+     "yM": 4900,
      "facing": "E",
      "arrives": "about 14:00, Werlitzgraben",
      "positionTime": "14:30",
@@ -2351,8 +2374,8 @@
      "men": 1650,
      "guns": 0,
      "quality": "fresh",
-     "xM": -5500,
-     "yM": 5200,
+     "xM": -5000,
+     "yM": 6650,
      "facing": "E",
      "arrives": "off field to the west, Webicht wood before Weimar, about 16:00",
      "positionTime": "16:00",
@@ -2368,8 +2391,8 @@
      "men": 600,
      "guns": 0,
      "quality": "excellent riders and horses",
-     "xM": -5300,
-     "yM": 5400,
+     "xM": -4800,
+     "yM": 6850,
      "facing": "E",
      "arrives": "off field to the west, Webicht, about 16:00",
      "positionTime": "16:00",
@@ -2441,8 +2464,8 @@
      "facing": "E",
      "arrives": "about 14:00",
      "positionTime": "14:30",
-     "grade": "unit A; guns and gunners C (full establishment; the 1807 narrative gives Ruechel only 20)",
-     "source": "https://archive.org/details/derkriegvonundi00hpgoog"
+     "grade": "unit A; guns and gunners C (full establishment; the 1807 narrative gives Ruechel only 20); Hoepfner puts it with the advance guard cavalry, the 1809 eyewitness in the left reserve",
+     "source": "https://archive.org/details/derkriegvonundi00hpgoog ; https://archive.org/details/10408331bsb"
     },
     {
      "id": "P-R-A5",
@@ -2453,8 +2476,8 @@
      "men": 45,
      "guns": 4,
      "quality": "fresh",
-     "xM": -5400,
-     "yM": 5300,
+     "xM": -4950,
+     "yM": 6700,
      "facing": "E",
      "arrives": "off field, Webicht",
      "positionTime": "14:30",
@@ -2538,7 +2561,7 @@
    "source": "https://archive.org/details/derkriegvonundi00hpgoog"
   },
   {
-   "time": "about 08:30",
+   "time": "about 08:30-09:00",
    "event": "Tauentzien, ammunition gone, withdraws on Kleinromstedt; Dornberg lost; 22 guns stuck in the Krippendorf ravine",
    "decidedBy": "Tauentzien, Hohenlohe",
    "knowing": "Own losses; French on both flanks",
@@ -2566,7 +2589,7 @@
    "event": "Ney goes in unasked between Lannes and Augereau; 10e chasseurs take Steinwehr's battery, lose it to countercharges; his battalions form square",
    "decidedBy": "Ney",
    "knowing": "Sees a gap and a fight; has about 4,500 men",
-   "grade": "A",
+   "grade": "A; Jomini has Ney setting out about 10:30",
    "source": "https://archive.org/details/napoleonsconque00petrgoog"
   },
   {
@@ -2586,11 +2609,11 @@
    "source": "https://archive.org/details/derkriegvonundi00hpgoog"
   },
   {
-   "time": "about 10:30",
+   "time": "about 10:30-11:30",
    "event": "Vierzehnheiligen taken by the 40e, 21e leger and Ney's voltigeurs",
    "decidedBy": "Lannes, Ney",
    "knowing": "Village seen to be the hinge",
-   "grade": "A",
+   "grade": "A; Jomini, quoted in the 1809 eyewitness book, says between 11 and 12",
    "source": "https://archive.org/details/campagne-de-prusse-1806-vol.-1-iena"
   },
   {
@@ -2614,7 +2637,7 @@
    "event": "Isserstedt and forest taken by Desjardins, lost, retaken for good about noon",
    "decidedBy": "Augereau",
    "knowing": "Needs to link with Lannes",
-   "grade": "A",
+   "grade": "A; Jomini brings Desjardins on only at about 13:00",
    "source": "https://archive.org/details/campagne-de-prusse-1806-vol.-1-iena"
   },
   {
@@ -2650,8 +2673,8 @@
    "source": "https://archive.org/details/campagne-de-prusse-1806-vol.-1-iena"
   },
   {
-   "time": "14:15-15:00",
-   "event": "Ruechel attacks uphill from Kapellendorf to within about 200 paces of the guns; broken in under half an hour, himself shot",
+   "time": "about 14:15-15:00",
+   "event": "Ruechel attacks uphill from Kapellendorf; French batteries and skirmishers give way at about 200 paces, then fresh lines turn his flanks; broken in under half an hour, himself shot",
    "decidedBy": "Ruechel, Massenbach",
    "knowing": "Sees the flight; told the only way is through Kapellendorf",
    "grade": "A",
@@ -2659,7 +2682,7 @@
   },
   {
    "time": "about 15:00",
-   "event": "Niesemeuschel's Saxons, still at the Schnecke, surrounded near Koetschau and destroyed",
+   "event": "Niesemeuschel's Saxons (Nehrhoff at the Schnecke, Burgsdorf between Isserstedt and Koetschau) surrounded near Koetschau and destroyed",
    "decidedBy": "Zeschwitz; Murat",
    "knowing": "No retreat order reached them in time",
    "grade": "A",
@@ -2698,7 +2721,7 @@
   },
   {
    "what": "Tauentzien's stand",
-   "expected": "About 8,000 hold the Dornberg line against about 20,000 from 06:00 to about 08:30",
+   "expected": "About 8,000 hold the Dornberg line against about 20,000 from 06:00 to 08:30-09:00",
    "tolerance": "07:45-09:15"
   },
   {
@@ -2743,7 +2766,7 @@
   },
   {
    "what": "End state",
-   "expected": "French about 5,000-7,500 k/w; allies about 10,000 k/w and 10,000-15,000 prisoners; allied artillery nearly all lost",
+   "expected": "French about 5,000-7,500 k/w; allies about 10,000 k/w and 10,000-15,000 prisoners; allied field guns lost about 55, plus most of the 71 battalion guns",
    "tolerance": "ranges as given"
   },
   {

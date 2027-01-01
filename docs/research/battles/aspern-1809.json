@@ -52,29 +52,29 @@
     "xM": 5634,
     "yM": 6472,
     "wM": 36,
-    "hM": 10,
+    "hM": 18,
     "heightM": null,
-    "note": "Three storeys, 36 x 10 m, brick, walls 1.35 m thick up to the first floor and 1 m above, iron-lined doors, 48 windows or loopholes (Koch). Still stands."
+    "note": "Three storeys, brick, walls 1.35-1.45 m thick at the base and 1 m above, iron-lined doors, 48-49 openings. Koch 36 x 10 m, Hoen about 33 x 16 m; today's outline is 36 x 18 m (OpenStreetMap), used here. Garrison 100 (Koch) to 300 in three reliefs (Hoen). Still stands."
    },
    {
     "name": "Essling castle garden wall",
     "type": "works",
-    "xM": 5714,
-    "yM": 6142,
+    "xM": 5520,
+    "yM": 6600,
     "wM": 110,
     "hM": 370,
     "heightM": null,
-    "note": "Walled garden about 150 paces wide, projecting about 500 paces (Angeli); metres at 0.74 m a pace. Axis and centre estimated."
+    "note": "Walled garden west of the granary, projecting NORTH from the north front: about 150 paces wide, up to 500 paces long (Angeli p. 326, Hoen p. 70); metres at 0.74 m a pace. Loopholed. Exact centre estimated (C)."
    },
    {
     "name": "Langer Garten meadow",
     "type": "other",
     "xM": 5694,
     "yM": 5822,
-    "wM": 440,
-    "hM": 185,
+    "wM": 185,
+    "hM": 440,
     "heightM": null,
-    "note": "About 600 x 250 paces south of Essling (Angeli). The gap between it and the Danube is the way round the village. Position estimated."
+    "note": "Narrow hedged meadow with an avenue, running south from the middle of Essling towards the Danube (Hoen p. 70); about 600 x 250 paces (Angeli). The gap between it and the arm is the way round the village. Position estimated (C)."
    },
    {
     "name": "Ditch, bank and road Aspern-Essling (the 'rideau')",
@@ -240,7 +240,7 @@
     "name": "French bridge over the Stadlau arm",
     "type": "bridge",
     "xM": 3830,
-    "yM": 3840,
+    "yM": 3912,
     "wM": 20,
     "hM": 140,
     "heightM": null,
@@ -274,7 +274,7 @@
     "wM": 4500,
     "hM": 3800,
     "heightM": 157,
-    "note": "Island about 3,800 x 4,500 (Angeli), half wood, half meadow, cut by ditches. Assembly ground and refuge. Position by affine fit to the map, +/-500 m."
+    "note": "Island about 3,800 x 4,500 (Angeli), half wood, half meadow, cut by ditches. Assembly ground and refuge. The rectangle is only a bounding box and overlaps the north bank: the island is the land SOUTH of the Stadlau arm path. Position +/-500 m."
    },
    {
     "name": "Main-stream bridges, Kaiserebersdorf to Lobgrund",
@@ -284,7 +284,7 @@
     "wM": 80,
     "hM": 1000,
     "heightM": null,
-    "note": "240 toises (468 m) to the first island, then 120 toises (234 m) (Bulletin); 774 in all (Angeli, unit lost in the scan). Boats moored with poor anchors. Broken about 17:00 on 20 May, about 10:00 and after on 21 May, about 08:00-09:00 on 22 May for good. +/-500 m."
+    "note": "240 toises (468 m) to the first island, then 120 toises (234 m) (Bulletin); 774 m in all (Koch), 825 yards (Petre). Boats and rafts with poor anchors. Broken from about 17:00 on 20 May until about 11:00 on 21 May (Lejeune: new break 10:00), again in the afternoon and night, finally about 08:00-09:00 on 22 May. Mended and broken again that afternoon (Drieu in Saski). +/-500 m."
    },
    {
     "name": "Main Danube",
@@ -304,7 +304,7 @@
     "wM": 500,
     "hM": 500,
     "heightM": 157,
-    "note": "Small walled town, 1,800 people; held by about 100 French, lost about 17:00 on 21 May."
+    "note": "Small walled town, 1,800 people. Given up with little or no fight, entered by the Austrians about 16:30 (Hoen) to 17:00 on 21 May; 30 stragglers taken (Hoen). Other accounts give a garrison of about 100."
    },
    {
     "name": "Hirschstetten",
@@ -411,7 +411,7 @@
    "reconciliation": {
     "unitMenSum": 103191,
     "unitGunSum": 264,
-    "explanation": "men: the side total is the sum of the rows, 103,191. The source prints 90,226 foot and 12,918 horse, 103,144; the 47 difference is the source's own (its II Corps regiments add to 20,797 against a printed 20,810, its IV Corps regiments to 20,280 against 20,220). 4,000-6,000 gunners are not in any row. guns: 288 is the official Relation; the unit list names only 264, so 24 guns are unlocated; Angeli and Strobl give 300. Angeli counts 80,800 foot and 15,000 horse, the Relation 75,000 in all. Prisoner range: 837 prisoners, or 2,740 with 1,903 missing. V Corps (Reuss) was not on the field."
+    "explanation": "men: the side total is the sum of the rows, 103,191. The source prints 90,226 foot and 12,918 horse, 103,144; the 47 difference is the source's own (its II Corps regiments add to 20,797 against a printed 20,810, its IV Corps regiments to 20,280 against 20,220). 4,000-6,000 gunners are not in any row. guns: 288 is the official Relation; the unit list names only 264, so 24 guns are unlocated; Angeli and Strobl give 300. Angeli counts 80,800 foot and 15,000 horse, the Relation 75,000 in all. Prisoner range: 837 prisoners, or 2,740 with 1,903 missing. V Corps (Reuss) was not on the field. Hoen (war archive, 1906) counts 84,550 foot and 14,360 horse with 292 guns engaged, 98,910 in all: about 4,300 below this row sum. He gives the grenadiers 24 guns and the 1st column 52, so the missing 24 guns may lie partly there; he gives the cavalry reserve only 18."
    },
    "units": [
     {
@@ -1042,7 +1042,7 @@
      "positionAt": "21 May about 18:00",
      "grade": "strength B; position C (map estimate, +/-400 m)",
      "source": "https://en.wikipedia.org/wiki/Battle_of_Aspern-Essling_order_of_battle ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-1-ak-johnston-frg-13200068",
-     "note": "Angeli Beilage 9 lists a Jaeger battalion 3 in V Corps; Bowden and Tarbox put it here. Unresolved."
+     "note": "Angeli Beilage 9 lists a Jaeger battalion 3 in V Corps; Bowden and Tarbox put it here. Unresolved. Hoen p. 34: the 3rd Jaeger battalion stayed with V Corps and did not fight."
     },
     {
      "id": "A038",
@@ -2230,7 +2230,7 @@
      "xM": 5460,
      "yM": 7440,
      "facing": "SW",
-     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May in action about 08:00",
+     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May first in action 08:00-09:00 (Hoen), after 09:00 (Koch) or about 11:00 (Angeli)",
      "positionAt": "22 May about 07:00-09:00",
      "grade": "strength B; position C (map estimate, +/-400 m)",
      "source": "https://en.wikipedia.org/wiki/Battle_of_Aspern-Essling_order_of_battle ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-2-ak-johnston-frg-13200069"
@@ -2247,7 +2247,7 @@
      "xM": 5400,
      "yM": 7590,
      "facing": "SW",
-     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May in action about 08:00",
+     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May first in action 08:00-09:00 (Hoen), after 09:00 (Koch) or about 11:00 (Angeli)",
      "positionAt": "22 May about 07:00-09:00",
      "grade": "strength B; position C (map estimate, +/-400 m)",
      "source": "https://en.wikipedia.org/wiki/Battle_of_Aspern-Essling_order_of_battle ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-2-ak-johnston-frg-13200069"
@@ -2264,7 +2264,7 @@
      "xM": 5330,
      "yM": 7750,
      "facing": "SW",
-     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May in action about 08:00",
+     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May first in action 08:00-09:00 (Hoen), after 09:00 (Koch) or about 11:00 (Angeli)",
      "positionAt": "22 May about 07:00-09:00",
      "grade": "strength B; position C (map estimate, +/-400 m)",
      "source": "https://en.wikipedia.org/wiki/Battle_of_Aspern-Essling_order_of_battle ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-2-ak-johnston-frg-13200069"
@@ -2281,7 +2281,7 @@
      "xM": 5270,
      "yM": 7910,
      "facing": "SW",
-     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May in action about 08:00",
+     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May first in action 08:00-09:00 (Hoen), after 09:00 (Koch) or about 11:00 (Angeli)",
      "positionAt": "22 May about 07:00-09:00",
      "grade": "strength B; position C (map estimate, +/-400 m)",
      "source": "https://en.wikipedia.org/wiki/Battle_of_Aspern-Essling_order_of_battle ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-2-ak-johnston-frg-13200069"
@@ -2298,7 +2298,7 @@
      "xM": 5220,
      "yM": 8080,
      "facing": "SW",
-     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May in action about 08:00",
+     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May first in action 08:00-09:00 (Hoen), after 09:00 (Koch) or about 11:00 (Angeli)",
      "positionAt": "22 May about 07:00-09:00",
      "grade": "strength B; position C (map estimate, +/-400 m)",
      "source": "https://en.wikipedia.org/wiki/Battle_of_Aspern-Essling_order_of_battle ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-2-ak-johnston-frg-13200069"
@@ -2315,7 +2315,7 @@
      "xM": 5200,
      "yM": 8230,
      "facing": "SW",
-     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May in action about 08:00",
+     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May first in action 08:00-09:00 (Hoen), after 09:00 (Koch) or about 11:00 (Angeli)",
      "positionAt": "22 May about 07:00-09:00",
      "grade": "strength B; position C (map estimate, +/-400 m)",
      "source": "https://en.wikipedia.org/wiki/Battle_of_Aspern-Essling_order_of_battle ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-2-ak-johnston-frg-13200069"
@@ -2332,7 +2332,7 @@
      "xM": 5200,
      "yM": 8370,
      "facing": "SW",
-     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May in action about 08:00",
+     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May first in action 08:00-09:00 (Hoen), after 09:00 (Koch) or about 11:00 (Angeli)",
      "positionAt": "22 May about 07:00-09:00",
      "grade": "strength B; position C (map estimate, +/-400 m)",
      "source": "https://en.wikipedia.org/wiki/Battle_of_Aspern-Essling_order_of_battle ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-2-ak-johnston-frg-13200069"
@@ -2349,7 +2349,7 @@
      "xM": 5180,
      "yM": 8520,
      "facing": "SW",
-     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May in action about 08:00",
+     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May first in action 08:00-09:00 (Hoen), after 09:00 (Koch) or about 11:00 (Angeli)",
      "positionAt": "22 May about 07:00-09:00",
      "grade": "strength B; position C (map estimate, +/-400 m)",
      "source": "https://en.wikipedia.org/wiki/Battle_of_Aspern-Essling_order_of_battle ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-2-ak-johnston-frg-13200069"
@@ -2366,7 +2366,7 @@
      "xM": 5180,
      "yM": 8650,
      "facing": "SW",
-     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May in action about 08:00",
+     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May first in action 08:00-09:00 (Hoen), after 09:00 (Koch) or about 11:00 (Angeli)",
      "positionAt": "22 May about 07:00-09:00",
      "grade": "strength B; position C (map estimate, +/-400 m)",
      "source": "https://en.wikipedia.org/wiki/Battle_of_Aspern-Essling_order_of_battle ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-2-ak-johnston-frg-13200069"
@@ -2383,7 +2383,7 @@
      "xM": 5170,
      "yM": 8700,
      "facing": "SW",
-     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May in action about 08:00",
+     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May first in action 08:00-09:00 (Hoen), after 09:00 (Koch) or about 11:00 (Angeli)",
      "positionAt": "22 May about 07:00-09:00",
      "grade": "strength B; position C (map estimate, +/-400 m)",
      "source": "https://en.wikipedia.org/wiki/Battle_of_Aspern-Essling_order_of_battle ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-2-ak-johnston-frg-13200069"
@@ -2400,7 +2400,7 @@
      "xM": 5160,
      "yM": 8790,
      "facing": "SW",
-     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May in action about 08:00",
+     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May first in action 08:00-09:00 (Hoen), after 09:00 (Koch) or about 11:00 (Angeli)",
      "positionAt": "22 May about 07:00-09:00",
      "grade": "strength B; position C (map estimate, +/-400 m)",
      "source": "https://en.wikipedia.org/wiki/Battle_of_Aspern-Essling_order_of_battle ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-2-ak-johnston-frg-13200069"
@@ -2417,7 +2417,7 @@
      "xM": 5160,
      "yM": 8840,
      "facing": "SW",
-     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May in action about 08:00",
+     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May first in action 08:00-09:00 (Hoen), after 09:00 (Koch) or about 11:00 (Angeli)",
      "positionAt": "22 May about 07:00-09:00",
      "grade": "strength B; position C (map estimate, +/-400 m)",
      "source": "https://en.wikipedia.org/wiki/Battle_of_Aspern-Essling_order_of_battle ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-2-ak-johnston-frg-13200069"
@@ -2434,7 +2434,7 @@
      "xM": 5160,
      "yM": 8880,
      "facing": "SW",
-     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May in action about 08:00",
+     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May first in action 08:00-09:00 (Hoen), after 09:00 (Koch) or about 11:00 (Angeli)",
      "positionAt": "22 May about 07:00-09:00",
      "grade": "strength B; position C (map estimate, +/-400 m)",
      "source": "https://en.wikipedia.org/wiki/Battle_of_Aspern-Essling_order_of_battle ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-2-ak-johnston-frg-13200069"
@@ -2451,7 +2451,7 @@
      "xM": 5170,
      "yM": 8940,
      "facing": "SW",
-     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May in action about 08:00",
+     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May first in action 08:00-09:00 (Hoen), after 09:00 (Koch) or about 11:00 (Angeli)",
      "positionAt": "22 May about 07:00-09:00",
      "grade": "strength B; position C (map estimate, +/-400 m)",
      "source": "https://en.wikipedia.org/wiki/Battle_of_Aspern-Essling_order_of_battle ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-2-ak-johnston-frg-13200069"
@@ -2468,7 +2468,7 @@
      "xM": 5170,
      "yM": 8970,
      "facing": "SW",
-     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May in action about 08:00",
+     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May first in action 08:00-09:00 (Hoen), after 09:00 (Koch) or about 11:00 (Angeli)",
      "positionAt": "22 May about 07:00-09:00",
      "grade": "strength B; position C (map estimate, +/-400 m)",
      "source": "https://en.wikipedia.org/wiki/Battle_of_Aspern-Essling_order_of_battle ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-2-ak-johnston-frg-13200069"
@@ -2485,7 +2485,7 @@
      "xM": 5170,
      "yM": 9020,
      "facing": "SW",
-     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May in action about 08:00",
+     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May first in action 08:00-09:00 (Hoen), after 09:00 (Koch) or about 11:00 (Angeli)",
      "positionAt": "22 May about 07:00-09:00",
      "grade": "strength B; position C (map estimate, +/-400 m)",
      "source": "https://en.wikipedia.org/wiki/Battle_of_Aspern-Essling_order_of_battle ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-2-ak-johnston-frg-13200069"
@@ -2502,7 +2502,7 @@
      "xM": 5550,
      "yM": 7290,
      "facing": "SW",
-     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May in action about 08:00",
+     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May first in action 08:00-09:00 (Hoen), after 09:00 (Koch) or about 11:00 (Angeli)",
      "positionAt": "22 May about 07:00-09:00",
      "grade": "strength B; position C (map estimate, +/-400 m)",
      "source": "https://en.wikipedia.org/wiki/Battle_of_Aspern-Essling_order_of_battle ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-2-ak-johnston-frg-13200069"
@@ -2519,7 +2519,7 @@
      "xM": 5560,
      "yM": 7200,
      "facing": "SW",
-     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May in action about 08:00",
+     "arrives": "21 May at Gerasdorf, ordered 17:00 to Breitenlee; 22 May first in action 08:00-09:00 (Hoen), after 09:00 (Koch) or about 11:00 (Angeli)",
      "positionAt": "22 May about 07:00-09:00",
      "grade": "strength B; position C (map estimate, +/-400 m)",
      "source": "https://en.wikipedia.org/wiki/Battle_of_Aspern-Essling_order_of_battle ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-2-ak-johnston-frg-13200069"
@@ -2548,7 +2548,7 @@
    "reconciliation": {
     "unitMenSum": 68107,
     "unitGunSum": 150,
-    "explanation": "Paper strength of formations wholly or partly across by 22 May. The source total is 73,452; the 1st and 2nd Carabiniers and 2nd Cuirassiers (1,687) are left out because Saski shows they did not cross, leaving 71,765. The rows add to 68,107: 3,060 gunners and engineers are not broken down by unit, and the source's own rows fall short of its printed totals by 479 in II Corps and 119 in the cavalry reserve (3,060+479+119=3,658). Guns: rows 150, printed 152, the 2 missing being in IV Corps. Real numbers on the left bank were lower: about 24,000 foot and 5,500 horse at midday 21 May (Pelet), about 31,000 that evening (Petre), 50-55,000 foot, up to 12,000 horse and at most 144 guns on 22 May (Petre). Losses: Thiers 15-16,000, Binder 20-30,000, Koch 30-31,000; the Bulletin's 4,100 is not credible. Demont and the 9th Hussars squadron have no strength."
+    "explanation": "Paper strength of formations wholly or partly across by 22 May. The source total is 73,452; the 1st and 2nd Carabiniers and 2nd Cuirassiers (1,687) are left out because Saski shows they did not cross, leaving 71,765. The rows add to 68,107: 3,060 gunners and engineers are not broken down by unit, and the source's own rows fall short of its printed totals by 479 in II Corps and 119 in the cavalry reserve (3,060+479+119=3,658). Guns: rows 150, printed 152, the 2 missing being in IV Corps. Real numbers on the left bank were lower: about 24,000 foot and 5,500 horse at midday 21 May (Pelet), 22,400 foot and 9,000 horse that evening (Petre), 50-55,000 foot, up to 12,000 horse and at most 144 guns on 22 May (Petre). Losses: Thiers 15-16,000, Binder 20-30,000, Koch 30-31,000; the Bulletin's 4,100 is not credible. Hoen: 55,000 foot and 10,600 horse engaged by 22 May, without about 5,000 under Demont. Saski's comparison of returns shows a drop of nearly 19,000, an indication only. Demont, the 9th Hussars squadron and the disputed Badeners count as null in the sum."
    },
    "units": [
     {
@@ -2647,13 +2647,14 @@
      "men": 1241,
      "guns": 0,
      "quality": "excellent",
-     "xM": 5600,
-     "yM": 8310,
+     "xM": 4861,
+     "yM": 6598,
      "facing": "N",
      "arrives": "evening 20 May",
      "positionAt": "21 May about 18:00",
      "grade": "strength B; position C (map estimate, +/-400 m)",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Aspern-Essling_order_of_battle ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-1-ak-johnston-frg-13200068"
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Aspern-Essling_order_of_battle ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-1-ak-johnston-frg-13200068",
+     "note": "Moved: was behind the Austrian line (Johnston's earlier charge). Now his second cavalry line. Hoen has it behind Essling that evening."
     },
     {
      "id": "F007",
@@ -2664,13 +2665,14 @@
      "men": 1200,
      "guns": 0,
      "quality": "excellent; 24th largely taken 19:00 21 May",
-     "xM": 5880,
-     "yM": 8270,
+     "xM": 5950,
+     "yM": 5700,
      "facing": "N",
-     "arrives": "21 May morning",
+     "arrives": "evening 20 May",
      "positionAt": "21 May about 18:00",
      "grade": "strength B; position C (map estimate, +/-400 m)",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Aspern-Essling_order_of_battle ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-1-ak-johnston-frg-13200068"
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Aspern-Essling_order_of_battle ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-1-ak-johnston-frg-13200068",
+     "note": "Moved: Hoen p. 71 has it, with La Grange, closing the gap between the long garden and the Stadlau arm. Position C."
     },
     {
      "id": "F008",
@@ -2684,7 +2686,7 @@
      "xM": 3670,
      "yM": 6890,
      "facing": "N",
-     "arrives": "split by the bridge break evening 20 May; over by 21 May",
+     "arrives": "split by the bridge break evening 20 May; reunited about 13:00 on 21 May",
      "positionAt": "21 May about 18:00",
      "grade": "strength B; position C (map estimate, +/-400 m)",
      "source": "https://en.wikipedia.org/wiki/Battle_of_Aspern-Essling_order_of_battle ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-1-ak-johnston-frg-13200068"
@@ -2732,13 +2734,14 @@
      "men": 1288,
      "guns": 0,
      "quality": "elite, helmet and double cuirass",
-     "xM": 6160,
-     "yM": 8230,
+     "xM": 5381,
+     "yM": 6609,
      "facing": "NE",
-     "arrives": "21 May morning",
+     "arrives": "21 May about 13:00-14:00",
      "positionAt": "21 May about 18:00",
      "grade": "strength B; position C (map estimate, +/-400 m)",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Aspern-Essling_order_of_battle ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-1-ak-johnston-frg-13200068"
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Aspern-Essling_order_of_battle ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-1-ak-johnston-frg-13200068",
+     "note": "Moved to Johnston's second cavalry line; was plotted behind the Austrian line."
     },
     {
      "id": "F012",
@@ -2749,13 +2752,14 @@
      "men": 1291,
      "guns": 0,
      "quality": "elite, helmet and double cuirass",
-     "xM": 6370,
-     "yM": 7970,
+     "xM": 5341,
+     "yM": 6831,
      "facing": "NE",
-     "arrives": "21 May morning",
+     "arrives": "21 May about 13:00-14:00",
      "positionAt": "21 May about 18:00",
      "grade": "strength B; position C (map estimate, +/-400 m)",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Aspern-Essling_order_of_battle ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-1-ak-johnston-frg-13200068"
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Aspern-Essling_order_of_battle ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-1-ak-johnston-frg-13200068",
+     "note": "Moved to Johnston's second cavalry line; was plotted behind the Austrian line."
     },
     {
      "id": "F013",
@@ -2958,9 +2962,10 @@
      "yM": 5360,
      "facing": "N",
      "arrives": "21 May about 19:00",
-     "positionAt": "21 May about 18:00",
+     "positionAt": "21 May about 19:00",
      "grade": "strength B; position C (map estimate, +/-400 m)",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Aspern-Essling_order_of_battle ; https://archive.org/details/campagnedeenall01goog ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-1-ak-johnston-frg-13200068"
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Aspern-Essling_order_of_battle ; https://archive.org/details/campagnedeenall01goog ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-1-ak-johnston-frg-13200068",
+     "note": "Hoen: 3rd Cuirassiers 18:00-19:00, 12th only later that evening."
     },
     {
      "id": "F025",
@@ -2991,11 +2996,11 @@
      "xM": 4860,
      "yM": 6030,
      "facing": "N",
-     "arrives": "22 May, in part",
+     "arrives": "disputed: 21 May 14:30-17:00 (Hoen); stopped on the right bank (French relation in Saski p. 352)",
      "positionAt": "22 May about 07:00-09:00",
      "grade": "strength B; position C (map estimate, +/-400 m)",
      "source": "https://en.wikipedia.org/wiki/Battle_of_Aspern-Essling_order_of_battle ; https://archive.org/details/campagnedeenall01goog ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-2-ak-johnston-frg-13200069",
-     "note": "Saski: only partly across; how many squadrons is not stated."
+     "note": "Saski: only partly across; how many squadrons is not stated. Hoen has it in action on both days."
     },
     {
      "id": "F027",
@@ -3009,11 +3014,11 @@
      "xM": 5590,
      "yM": 5710,
      "facing": "N",
-     "arrives": "22 May, in part",
+     "arrives": "disputed: 21 May 14:30-17:00 (Hoen); stopped on the right bank (French relation in Saski p. 352)",
      "positionAt": "22 May about 07:00-09:00",
      "grade": "strength B; position C (map estimate, +/-400 m)",
      "source": "https://en.wikipedia.org/wiki/Battle_of_Aspern-Essling_order_of_battle ; https://archive.org/details/campagnedeenall01goog ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-2-ak-johnston-frg-13200069",
-     "note": "As La Grange."
+     "note": "As La Grange. Hoen has it in action on both days."
     },
     {
      "id": "F028",
@@ -3484,14 +3489,14 @@
      "men": null,
      "guns": 0,
      "quality": "conscript fourth battalions; guarded the bridge wood, not engaged",
-     "xM": 4760,
-     "yM": 5370,
+     "xM": 3900,
+     "yM": 4300,
      "facing": "NE",
      "arrives": "22 May morning",
      "positionAt": "22 May about 07:00-09:00",
      "grade": "presence A; strength unknown; position C (map estimate)",
      "source": "https://archive.org/details/campagnedeenall01goog ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-2-ak-johnston-frg-13200069",
-     "note": "Strength not found; contributes null."
+     "note": "About 5,000 men (Hoen p. 79), not added to the total because part may not have crossed and the source list omits it. Guarded the Lobau and bridgehead (Hoen, Saski); Angeli has it behind Essling."
     },
     {
      "id": "F056",
@@ -3510,6 +3515,24 @@
      "grade": "presence A; strength unknown; position C (map estimate)",
      "source": "https://archive.org/details/campagnedeenall01goog ; https://archive.org/details/dr_battle-of-aspern-or-essling-21--22-may-1809-sheet-2-ak-johnston-frg-13200069",
      "note": "Strength not found."
+    },
+    {
+     "id": "F057",
+     "name": "3rd Baden Infantry (presence disputed)",
+     "corps": "IV Corps (Massena), division Legrand",
+     "kind": "line",
+     "battalionsOrSquadrons": null,
+     "men": null,
+     "guns": 0,
+     "quality": "allied line",
+     "xM": 3600,
+     "yM": 6270,
+     "facing": "N",
+     "arrives": "21 May morning",
+     "positionAt": "21 May about 18:00",
+     "grade": "presence disputed; position C",
+     "source": "https://archive.org/details/aspern00hoen ; https://archive.org/details/campagnedeenall01goog",
+     "note": "Hoen puts it at the Aspern brickworks, four companies in the works and eight beside it; Koch and Angeli also have Badeners there. Saski says they were elsewhere. Strength not found."
     }
    ]
   }
@@ -3533,7 +3556,7 @@
   },
   {
    "time": "20 May about 17:30",
-   "event": "Main bridge broken; passage resumes about 03:00",
+   "event": "Main bridge broken; infantry over the last arm in the night, main passage open again only about 11:00 on 21 May (Hoen; others 03:00)",
    "decidedBy": "the river",
    "knowing": "Warning given and not acted on by reinforcement of the moorings",
    "grade": "A",
@@ -3543,7 +3566,7 @@
    "time": "21 May 06:00",
    "event": "Molitor in Aspern, Boudet at Essling; the villages are not fortified",
    "decidedBy": "Massena",
-   "knowing": "Lannes expects a 6-8,000 man rearguard; Massena, from Aspern church tower, and Mouton say the whole army is near",
+   "knowing": "Lannes expects a 6-8,000 man rearguard; Mouton says the whole army is near. Massena, from Aspern tower: army (Pelet, Lejeune) or rearguards (Hoen)",
    "grade": "A",
    "source": "https://archive.org/details/bub_gb_Qfc6pLdiVBIC"
   },
@@ -3557,15 +3580,15 @@
   },
   {
    "time": "21 May about 10:00",
-   "event": "A heavy boat breaks the main bridge; further breaks through the afternoon",
-   "decidedBy": "Captain Magdeburg's boats and the flood",
+   "event": "A heavy boat breaks the main bridge (Lejeune); passage resumes late morning, further breaks in the afternoon and night",
+   "decidedBy": "the flood; no Austrian attack boats yet",
    "knowing": "Charles does not know it that day",
-   "grade": "A",
+   "grade": "A for the break, hour disputed",
    "source": "https://archive.org/details/campagnedeenall01goog"
   },
   {
    "time": "21 May 12:00",
-   "event": "All columns march in battalion masses",
+   "event": "Hour ordered for all columns. Real starts by Hoen: Hiller 11:30-12:45, 3rd column 12:30, 2nd 13:00, 4th and 5th 14:00. Battalion masses on the plain",
    "decidedBy": "Archduke Charles",
    "knowing": "Open plain, strong French cavalry expected",
    "grade": "A",
@@ -3581,7 +3604,7 @@
   },
   {
    "time": "21 May about 15:00-16:30",
-   "event": "Second and third attacks on Aspern by Hiller and Bellegarde; one by the Gemeinde-Au costs 700 men in minutes",
+   "event": "Further attacks on Aspern by Hiller and Bellegarde; first entry about 16:00 thrown out by Massena. One by the Gemeinde-Au costs 700 men in minutes (Petre; Hoen near 18:00)",
    "decidedBy": "Hiller, Bellegarde",
    "knowing": "Village held by a single division",
    "grade": "A",
@@ -3620,7 +3643,7 @@
    "source": "https://archive.org/details/10409169bsb"
   },
   {
-   "time": "21 May about 18:00",
+   "time": "21 May about 18:00 (relief of Molitor up to 20:00)",
    "event": "Carra Saint-Cyr arrives; Legrand relieves Molitor",
    "decidedBy": "Massena",
    "knowing": "Aspern half lost",
@@ -3628,7 +3651,7 @@
    "source": "https://archive.org/details/mmoiresdemassen01massgoog"
   },
   {
-   "time": "21 May 18:00-20:00",
+   "time": "21 May 18:00-20:00 (Hoen about 20:00-23:00)",
    "event": "Three attacks on Essling fail",
    "decidedBy": "Rosenberg, Dedovich",
    "knowing": "French cavalry beaten off",
@@ -3636,8 +3659,8 @@
    "source": "https://archive.org/details/11802814bsb"
   },
   {
-   "time": "21 May about 19:00",
-   "event": "Last French charge, with Saint-Germain's two regiments; Espagne killed; 24th Chasseurs cut off",
+   "time": "21 May about 19:00-21:00",
+   "event": "Last French charges, with Saint-Germain's cuirassiers; Espagne killed (Hoen: near 21:00); 24th Chasseurs cut off",
    "decidedBy": "Bessieres",
    "knowing": "Massed Austrian guns are ruining the centre",
    "grade": "A",
@@ -3661,7 +3684,7 @@
   },
   {
    "time": "22 May 03:00-07:00",
-   "event": "Fog. Massena retakes Aspern with Carra Saint-Cyr; General Weber, about 800 men and 6 guns taken",
+   "event": "Fog. Massena retakes Aspern with Carra Saint-Cyr and Legrand; about 800 men and 4-6 guns taken. General Weber captured here (Koch) or in the centre about 08:00 (Hoen)",
    "decidedBy": "Massena",
    "knowing": "Austrians in the church cannot be seen or supported",
    "grade": "A",
@@ -3684,11 +3707,11 @@
    "source": "https://archive.org/details/bub_gb_Qfc6pLdiVBIC"
   },
   {
-   "time": "22 May 07:30-09:00",
-   "event": "Parts of II Corps give way; Charles rallies IR15 Zach and brings up sixteen grenadier battalions; advance stalls",
+   "time": "22 May 07:30-09:00 (grenadiers up to 11:00)",
+   "event": "Parts of II Corps give way; Charles rallies IR15 Zach; advance stalls. Sixteen or seventeen grenadier battalions come up: d'Aspre's eight attack 08:00-09:00 (Hoen), or only about 11:00 (Angeli)",
    "decidedBy": "Archduke Charles",
    "knowing": "Sees the breach himself from close by",
-   "grade": "A",
+   "grade": "A, hours disputed",
    "source": "https://archive.org/details/11802814bsb"
   },
   {
@@ -3701,7 +3724,7 @@
   },
   {
    "time": "22 May about 09:00",
-   "event": "Large break, not repaired that day. Charles told by telegraph from the Bisamberg",
+   "event": "Large break; mended and broken again in the afternoon (Drieu), nothing useful crosses. Charles told by telegraph from the Bisamberg",
    "decidedBy": "Napoleon orders withdrawal to the villages; Charles orders attack",
    "knowing": "Both now know the French are cut off",
    "grade": "A",
@@ -3717,7 +3740,7 @@
   },
   {
    "time": "22 May after 11:00",
-   "event": "Bellegarde and the grenadiers press the centre; Saint-Hilaire mortally hurt; line withdrawn to the ditch",
+   "event": "Bellegarde and the grenadiers press the centre; Saint-Hilaire mortally hurt (Hoen: already about 09:00); line withdrawn to the ditch",
    "decidedBy": "Archduke Charles; Lannes",
    "knowing": "French gun fire slackening",
    "grade": "A",
@@ -3743,7 +3766,7 @@
    "time": "22 May from 13:00",
    "event": "Charles stops the assaults for want of ammunition; cannonade to dusk",
    "decidedBy": "Archduke Charles",
-   "knowing": "Resupply not expected before night; fears a renewed French attack",
+   "knowing": "IV Corps guns out of rounds about noon to 16:00; fears a renewed French attack",
    "grade": "A",
    "source": "https://archive.org/details/11802814bsb"
   },
@@ -3775,7 +3798,7 @@
  "checks": [
   {
    "what": "Crossing rate",
-   "expected": "About 30,000 French on the left bank at dusk 21 May, 60,000 or a little more by 08:00 22 May, none after about 09:00",
+   "expected": "About 30,000 French on the left bank engaged at dusk 21 May (up to 11,000 more in reserve, Hoen), 60-66,000 by 08:00 22 May, almost none after about 09:00",
    "tolerance": "+/-15%"
   },
   {
@@ -3795,12 +3818,12 @@
   },
   {
    "what": "Lannes' attack 22 May",
-   "expected": "Gains about 1-1.5 km, bends II Corps, does not break through before grenadiers arrive",
-   "tolerance": "+/-500 m"
+   "expected": "Gains about 2 km (Hoen; about 3 km by Boudin de Roville), bends II Corps, stalls from about 08:00 and does not break through, whether or not the grenadiers are yet in line",
+   "tolerance": "1-3 km"
   },
   {
    "what": "Losses",
-   "expected": "Austrians about 23,300; French 20,000 or more",
+   "expected": "Austrians about 23,300; French 19,000-25,000",
    "tolerance": "Austrian +/-15%; French 15,000-31,000"
   },
   {

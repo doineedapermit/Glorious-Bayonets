@@ -11,7 +11,7 @@
    45.465,
    27.085
   ],
-  "method": "Affine fit of the manuscript plan by Eng.-Maj. Voyevodsky to Bogza, Martinesti, Caiata, Dumbraveni, Vajaitoarea and Slobozia Ciorasti; residuals up to about 0.9 km. Distances tested: ford to camp 7.3 km against 7 versts (7.5 km); wood to Martinesti 6.8 km against 6 versts (6.4 km). Checker: the plan's own scale bar gives 5.9 versts ford to camp and 6.5 versts wood to Martinesti; Bogdanovich gives 5 versts ford to camp. So the relation's 7 versts is not exact and the fit is stretched by up to about 20%.",
+  "method": "Affine fit of the manuscript plan by Eng.-Maj. Voyevodsky to Bogza, Martinesti, Caiata, Dumbraveni, Vajaitoarea and Slobozia Ciorasti; residuals up to about 0.9 km. Distances tested: ford to camp 7.6 km against 7 versts (7.5 km); wood to Martinesti 6.8 km against 6 versts (6.4 km). Checker: the plan's own scale bar gives 5.9 versts ford to camp and 6.5 versts wood to Martinesti; Bogdanovich gives 5 versts ford to camp. So the relation's 7 versts is not exact and the fit is stretched by up to about 20%.",
   "plan": "https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
   "elevations": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N45/N45E027.hgt.gz",
   "places": "https://nominatim.openstreetmap.org"
@@ -1218,6 +1218,10 @@
     "guns": [
      80,
      80
+    ],
+    "colours": [
+     50,
+     100
     ]
    },
    "units": [
@@ -1394,7 +1398,7 @@
      "note": "Remainder after the located bodies. Russian Wikipedia, citing Bayov, puts 20,000 at Odaia (B)."
     }
    ],
-   "note": "90,000 is the low figure of Suvorov's 90,000-100,000 and of Smitt and Petrov; all are enemy estimates. Coburg's own information beforehand was \"50,000 and more\" (Witzleben p. 313). Petrov and Anthing repeat a count said to be the Turks' own, 100,000-115,000. No Ottoman return was found; Unlu 2025 names the archive files and chronicles (see md). Guns are those captured: 67 field, 7 siege, 6 mortars (relation); 77 Witzleben; 79 Raan.",
+   "note": "90,000 is the low figure of Suvorov's 90,000-100,000 and of Smitt and Petrov; all are enemy estimates. Coburg's own information beforehand was \"50,000 and more\" (Witzleben p. 313). Petrov and Anthing repeat a count said to be the Turks' own, 100,000-115,000. No Ottoman return was found; Unlu 2025 names the archive files and chronicles (see md). Guns are those captured: 67 field, 7 siege, 6 mortars (relation); 77 Witzleben; 79 Raan. Ottoman papers as cited by Unlu date the defeat 23 September N.S.",
    "sources": [
     "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 536, relation)",
     "https://archive.org/details/suworowundpolen00smitgoog (Smitt, I, pp. 415-445)",
@@ -1484,7 +1488,7 @@
    "event": "Jaeger square crosses, canister crossfire; Burnashev and hussars charge; camp taken by Cossacks and arnauts.",
    "decidedBy": "Suvorov",
    "knowing": "He is with the jaeger square.",
-   "grade": "A for event; clock time estimated",
+   "grade": "A for event; clock time estimated; Petrov has the camp occupied only about noon",
    "source": "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 536, relation); https://archive.org/details/suworowundpolen00smitgoog (Smitt, I, pp. 415-445)"
   },
   {
@@ -1524,7 +1528,7 @@
    "event": "General advance resumes. 40,000 horse fall on Coburg, whose left is nearly enveloped.",
    "decidedBy": "Grand Vizier; Coburg turns Mittrowsky, Pellegrini and cavalry to the left",
    "knowing": "Russians have moved off round Bogza.",
-   "grade": "A",
+   "grade": "A; Witzleben puts the attacks on Karaiczay and on the left before the last pause",
    "source": "https://archive.org/details/suworowundpolen00smitgoog (Smitt, I, pp. 415-445); https://archive.org/details/prinzfriedrichjo01witz (Witzleben 1859, I, pp. 287-333)"
   },
   {
@@ -1532,7 +1536,7 @@
    "event": "Coburg asks repeatedly for the Russians to close on him; Suvorov instead turns Bogza and threatens the flank.",
    "decidedBy": "Suvorov",
    "knowing": "Judges a flank threat relieves Coburg better.",
-   "grade": "A",
+   "grade": "A for event; Smitt, Bogdanovich and Anthing have Bogza turned, Petrov has it stormed frontally; clock time estimated",
    "source": "https://archive.org/details/suworowundpolen00smitgoog (Smitt, I, pp. 415-445); http://adjudant.ru/rtwar/bogdan11.htm"
   },
   {

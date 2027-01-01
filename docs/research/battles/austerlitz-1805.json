@@ -29,7 +29,7 @@
     "wM": 500,
     "hM": 350,
     "heightM": 296,
-    "note": "Extent is a map estimate. Entrenched, 18 guns, 17th Light. Rises about 15 m above the ground on the east, 80 m on the west (cs.wikipedia)."
+    "note": "Extent is a map estimate. Entrenched, 18 guns, 17th Light. Rises about 15 m above the ground on the east, 80 m on the west (cs.wikipedia). Stutterheim calls the garrison the 27th; that is a slip."
    },
    {
     "name": "Pratzeberg (today Mohyla miru)",
@@ -102,14 +102,14 @@
     "note": "map estimate. Objective of 4 battalions in the allied disposition."
    },
    {
-    "name": "Sokolnitz pheasantry (walled park)",
+    "name": "Sokolnitz pheasantry (park)",
     "type": "wood",
     "xM": 4650,
     "yM": 5600,
     "wM": 500,
     "hM": 1100,
     "heightM": null,
-    "note": "map estimate. Gun loopholes in the wall are a later legend (cs.wikipedia)."
+    "note": "map estimate. cs.wikipedia: no wall stood on the side facing the plateau in 1805, and the gun loopholes are a later legend."
    },
    {
     "name": "Tellnitz",
@@ -379,7 +379,7 @@
     "wM": 2200,
     "hM": 1300,
     "heightM": null,
-    "note": "map estimate after Slovak. Thin ice; drained in December 1805; no longer exists."
+    "note": "map estimate after Slovak. Ice: too weak for the fugitives (Stutterheim), firm on the whole with breaks here and there (Schonhals). Drained in December 1805; no longer exists."
    },
    {
     "name": "Menitz pond",
@@ -462,11 +462,11 @@
    "losses": {
     "killedWounded": [
      6000,
-     8245
+     8528
     ],
     "prisoners": [
      573,
-     573
+     760
     ],
     "guns": [
      null,
@@ -595,12 +595,12 @@
      "men": 1947,
      "guns": 0,
      "quality": "veteran, rested; trained at Boulogne",
-     "xM": 4700,
+     "xM": 5450,
      "yM": 12500,
      "facing": "E",
      "arrives": "on field",
-     "grade": "men C: apportioned from the corps figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/tudestactiquesp00unkngoog"
+     "grade": "men C: apportioned from the corps figure (B); position: map estimate after the order of 20:30 (Caffarelli's old ground, left level with and behind the Santon); Slovak draws the corps some 3.5 km further west, near Latein",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/tudestactiquesp00unkngoog ; https://archive.org/details/correspondancede11napouoft"
     },
     {
      "id": "F-I2",
@@ -611,12 +611,12 @@
      "men": 1947,
      "guns": 0,
      "quality": "veteran, rested; trained at Boulogne",
-     "xM": 4700,
+     "xM": 5450,
      "yM": 12300,
      "facing": "E",
      "arrives": "on field",
-     "grade": "men C: apportioned from the corps figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/tudestactiquesp00unkngoog"
+     "grade": "men C: apportioned from the corps figure (B); position: map estimate after the order of 20:30 (Caffarelli's old ground, left level with and behind the Santon); Slovak draws the corps some 3.5 km further west, near Latein",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/tudestactiquesp00unkngoog ; https://archive.org/details/correspondancede11napouoft"
     },
     {
      "id": "F-I3",
@@ -627,12 +627,12 @@
      "men": 1946,
      "guns": 0,
      "quality": "veteran, rested; trained at Boulogne",
-     "xM": 4700,
+     "xM": 5450,
      "yM": 12100,
      "facing": "E",
      "arrives": "on field",
-     "grade": "men C: apportioned from the corps figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/tudestactiquesp00unkngoog"
+     "grade": "men C: apportioned from the corps figure (B); position: map estimate after the order of 20:30 (Caffarelli's old ground, left level with and behind the Santon); Slovak draws the corps some 3.5 km further west, near Latein",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/tudestactiquesp00unkngoog ; https://archive.org/details/correspondancede11napouoft"
     },
     {
      "id": "F-I4",
@@ -643,12 +643,12 @@
      "men": 1947,
      "guns": 0,
      "quality": "veteran, rested; trained at Boulogne",
-     "xM": 5000,
+     "xM": 5750,
      "yM": 12500,
      "facing": "E",
      "arrives": "on field",
-     "grade": "men C: apportioned from the corps figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/tudestactiquesp00unkngoog"
+     "grade": "men C: apportioned from the corps figure (B); position: map estimate after the order of 20:30 (Caffarelli's old ground, left level with and behind the Santon); Slovak draws the corps some 3.5 km further west, near Latein",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/tudestactiquesp00unkngoog ; https://archive.org/details/correspondancede11napouoft"
     },
     {
      "id": "F-I5",
@@ -659,12 +659,12 @@
      "men": 1947,
      "guns": 0,
      "quality": "veteran, rested; trained at Boulogne",
-     "xM": 5000,
+     "xM": 5750,
      "yM": 12300,
      "facing": "E",
      "arrives": "on field",
-     "grade": "men C: apportioned from the corps figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/tudestactiquesp00unkngoog"
+     "grade": "men C: apportioned from the corps figure (B); position: map estimate after the order of 20:30 (Caffarelli's old ground, left level with and behind the Santon); Slovak draws the corps some 3.5 km further west, near Latein",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/tudestactiquesp00unkngoog ; https://archive.org/details/correspondancede11napouoft"
     },
     {
      "id": "F-I6",
@@ -675,12 +675,12 @@
      "men": 1946,
      "guns": 0,
      "quality": "veteran, rested; trained at Boulogne",
-     "xM": 5000,
+     "xM": 5750,
      "yM": 12100,
      "facing": "E",
      "arrives": "on field",
-     "grade": "men C: apportioned from the corps figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/tudestactiquesp00unkngoog"
+     "grade": "men C: apportioned from the corps figure (B); position: map estimate after the order of 20:30 (Caffarelli's old ground, left level with and behind the Santon); Slovak draws the corps some 3.5 km further west, near Latein",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/tudestactiquesp00unkngoog ; https://archive.org/details/correspondancede11napouoft"
     },
     {
      "id": "F-I7",
@@ -691,12 +691,12 @@
      "men": null,
      "guns": 24,
      "quality": "veteran",
-     "xM": 4850,
+     "xM": 5600,
      "yM": 12700,
      "facing": "E",
      "arrives": "on field",
-     "grade": "guns B; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle"
+     "grade": "guns B; position: map estimate after the order of 20:30 (Caffarelli's old ground, left level with and behind the Santon); Slovak draws the corps some 3.5 km further west, near Latein",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/correspondancede11napouoft"
     },
     {
      "id": "F-K1",
@@ -764,19 +764,19 @@
     },
     {
      "id": "F-D1",
-     "name": "108th Line (Heudelet)",
+     "name": "108th Line and voltigeurs of the 15th Light (Heudelet)",
      "corps": "III Corps (Davout): Friant, Bourcier",
      "kind": "line",
      "battalionsOrSquadrons": 2,
-     "men": 694,
+     "men": 660,
      "guns": 0,
      "quality": "veteran, but exhausted: 112 km in 44 h, many stragglers",
      "xM": 0,
      "yM": 3300,
      "facing": "E",
-     "arrives": "enters W edge from Raigern; ~08:30-09:00 at Tellnitz",
-     "grade": "men C: apportioned from the corps figure (B); field-edge entry is a device, Raigern lies 4.5 km further W; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://www.napoleon.org/en/history-of-the-two-empires/articles/napoleons-perfect-battle-an-interview-with-jacques-garnier/ ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova"
+     "arrives": "enters W edge from Raigern; Davout: Tellnitz in his hands at 09:30, then lost again",
+     "grade": "men C: one fifth of the division's \"3,300 et quelques hommes\" at the start of the action (A, Davout to Napoleon, 26 Dec 1805); field-edge entry is a device, Raigern lies 4.5 km further W; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://www.napoleon.org/en/history-of-the-two-empires/articles/napoleons-perfect-battle-an-interview-with-jacques-garnier/ ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://archive.org/details/correspondanced03davogoog"
     },
     {
      "id": "F-D2",
@@ -784,15 +784,15 @@
      "corps": "III Corps (Davout): Friant, Bourcier",
      "kind": "line",
      "battalionsOrSquadrons": 2,
-     "men": 694,
+     "men": 660,
      "guns": 0,
      "quality": "veteran, but exhausted: 112 km in 44 h, many stragglers",
      "xM": 0,
      "yM": 3900,
      "facing": "E",
      "arrives": "enters W edge from Raigern; ~10:00 at Sokolnitz",
-     "grade": "men C: apportioned from the corps figure (B); field-edge entry is a device, Raigern lies 4.5 km further W; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://www.napoleon.org/en/history-of-the-two-empires/articles/napoleons-perfect-battle-an-interview-with-jacques-garnier/ ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova"
+     "grade": "men C: one fifth of the division's \"3,300 et quelques hommes\" at the start of the action (A, Davout to Napoleon, 26 Dec 1805); field-edge entry is a device, Raigern lies 4.5 km further W; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://www.napoleon.org/en/history-of-the-two-empires/articles/napoleons-perfect-battle-an-interview-with-jacques-garnier/ ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://archive.org/details/correspondanced03davogoog"
     },
     {
      "id": "F-D3",
@@ -800,15 +800,15 @@
      "corps": "III Corps (Davout): Friant, Bourcier",
      "kind": "line",
      "battalionsOrSquadrons": 2,
-     "men": 694,
+     "men": 660,
      "guns": 0,
      "quality": "veteran, but exhausted: 112 km in 44 h, many stragglers",
      "xM": 0,
      "yM": 4100,
      "facing": "E",
      "arrives": "enters W edge from Raigern; ~10:00 at Sokolnitz",
-     "grade": "men C: apportioned from the corps figure (B); field-edge entry is a device, Raigern lies 4.5 km further W; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://www.napoleon.org/en/history-of-the-two-empires/articles/napoleons-perfect-battle-an-interview-with-jacques-garnier/ ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova"
+     "grade": "men C: one fifth of the division's \"3,300 et quelques hommes\" at the start of the action (A, Davout to Napoleon, 26 Dec 1805); field-edge entry is a device, Raigern lies 4.5 km further W; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://www.napoleon.org/en/history-of-the-two-empires/articles/napoleons-perfect-battle-an-interview-with-jacques-garnier/ ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://archive.org/details/correspondanced03davogoog"
     },
     {
      "id": "F-D4",
@@ -816,15 +816,15 @@
      "corps": "III Corps (Davout): Friant, Bourcier",
      "kind": "light",
      "battalionsOrSquadrons": 2,
-     "men": 694,
+     "men": 660,
      "guns": 0,
-     "quality": "veteran, but exhausted: 112 km in 44 h, many stragglers",
+     "quality": "largely conscripts (Davout); exhausted by the march",
      "xM": 0,
      "yM": 4500,
      "facing": "E",
      "arrives": "enters W edge from Raigern; after 10:00 at Sokolnitz",
-     "grade": "men C: apportioned from the corps figure (B); field-edge entry is a device, Raigern lies 4.5 km further W; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://www.napoleon.org/en/history-of-the-two-empires/articles/napoleons-perfect-battle-an-interview-with-jacques-garnier/ ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova"
+     "grade": "men C: one fifth of the division's \"3,300 et quelques hommes\" at the start of the action (A, Davout to Napoleon, 26 Dec 1805); field-edge entry is a device, Raigern lies 4.5 km further W; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://www.napoleon.org/en/history-of-the-two-empires/articles/napoleons-perfect-battle-an-interview-with-jacques-garnier/ ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://archive.org/details/correspondanced03davogoog"
     },
     {
      "id": "F-D5",
@@ -832,15 +832,15 @@
      "corps": "III Corps (Davout): Friant, Bourcier",
      "kind": "line",
      "battalionsOrSquadrons": 2,
-     "men": 694,
+     "men": 660,
      "guns": 0,
      "quality": "veteran, but exhausted: 112 km in 44 h, many stragglers",
      "xM": 0,
      "yM": 4700,
      "facing": "E",
      "arrives": "enters W edge from Raigern; after 10:00 at Sokolnitz",
-     "grade": "men C: apportioned from the corps figure (B); field-edge entry is a device, Raigern lies 4.5 km further W; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://www.napoleon.org/en/history-of-the-two-empires/articles/napoleons-perfect-battle-an-interview-with-jacques-garnier/ ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova"
+     "grade": "men C: one fifth of the division's \"3,300 et quelques hommes\" at the start of the action (A, Davout to Napoleon, 26 Dec 1805); field-edge entry is a device, Raigern lies 4.5 km further W; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://www.napoleon.org/en/history-of-the-two-empires/articles/napoleons-perfect-battle-an-interview-with-jacques-garnier/ ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://archive.org/details/correspondanced03davogoog"
     },
     {
      "id": "F-D6",
@@ -868,11 +868,11 @@
      "guns": 0,
      "quality": "tired",
      "xM": 0,
-     "yM": 2500,
+     "yM": 2950,
      "facing": "E",
      "arrives": "~09:00-10:00 west of Tellnitz",
      "grade": "men C: apportioned from the corps figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/correspondanced03davogoog"
     },
     {
      "id": "F-B2",
@@ -884,11 +884,11 @@
      "guns": 0,
      "quality": "tired",
      "xM": 0,
-     "yM": 2350,
+     "yM": 2860,
      "facing": "E",
      "arrives": "~09:00-10:00 west of Tellnitz",
      "grade": "men C: apportioned from the corps figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/correspondanced03davogoog"
     },
     {
      "id": "F-B3",
@@ -900,11 +900,11 @@
      "guns": 0,
      "quality": "tired",
      "xM": 0,
-     "yM": 2200,
+     "yM": 2770,
      "facing": "E",
      "arrives": "~09:00-10:00 west of Tellnitz",
      "grade": "men C: apportioned from the corps figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/correspondanced03davogoog"
     },
     {
      "id": "F-B4",
@@ -916,11 +916,11 @@
      "guns": 0,
      "quality": "tired",
      "xM": 0,
-     "yM": 2050,
+     "yM": 2680,
      "facing": "E",
      "arrives": "~09:00-10:00 west of Tellnitz",
      "grade": "men C: apportioned from the corps figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/correspondanced03davogoog"
     },
     {
      "id": "F-B5",
@@ -931,12 +931,12 @@
      "men": 118,
      "guns": 0,
      "quality": "tired",
-     "xM": 0,
-     "yM": 1900,
+     "xM": null,
+     "yM": null,
      "facing": "E",
-     "arrives": "~09:00-10:00 west of Tellnitz",
-     "grade": "men C: apportioned from the corps figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "arrives": "did not come: left at Raigern to watch the road (Davout)",
+     "grade": "absence A (Davout); men C",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/correspondanced03davogoog"
     },
     {
      "id": "F-B6",
@@ -948,11 +948,11 @@
      "guns": 0,
      "quality": "tired",
      "xM": 0,
-     "yM": 1750,
+     "yM": 2590,
      "facing": "E",
      "arrives": "~09:00-10:00 west of Tellnitz",
      "grade": "men C: apportioned from the corps figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/correspondanced03davogoog"
     },
     {
      "id": "F-D7",
@@ -983,7 +983,7 @@
      "yM": 8250,
      "facing": "E",
      "arrives": "attacks ~09:00",
-     "grade": "men C; position: map estimate",
+     "grade": "men C; position: map estimate. Ambert's 500-600 per battalion would give only 1,000-1,200",
      "source": "https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://archive.org/details/mmoires03thieuoft"
     },
     {
@@ -999,7 +999,7 @@
      "yM": 8500,
      "facing": "E",
      "arrives": "attacks ~09:00",
-     "grade": "men C: Saint-Hilaire 6,800 (C) less 10th Light ~1,500 (C) and Vare 3,200 (B); position: map estimate",
+     "grade": "men C: Saint-Hilaire 6,800 (C) less 10th Light ~1,500 (C) and Vare 3,200 (B); position: map estimate. Ambert's 500-600 per battalion would give only 1,000-1,200",
      "source": "https://archive.org/details/mmoires03thieuoft ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova"
     },
     {
@@ -1015,7 +1015,7 @@
      "yM": 8650,
      "facing": "E",
      "arrives": "attacks ~09:00",
-     "grade": "men C: Saint-Hilaire 6,800 (C) less 10th Light ~1,500 (C) and Vare 3,200 (B); position: map estimate",
+     "grade": "men C: Saint-Hilaire 6,800 (C) less 10th Light ~1,500 (C) and Vare 3,200 (B); position: map estimate. Ambert's 500-600 per battalion would give only 1,000-1,200",
      "source": "https://archive.org/details/mmoires03thieuoft ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova"
     },
     {
@@ -1031,7 +1031,7 @@
      "yM": 8850,
      "facing": "E",
      "arrives": "attacks ~09:00",
-     "grade": "men B, halved; position: map estimate",
+     "grade": "men B, halved; position: map estimate. Ambert's 500-600 per battalion would give only 1,000-1,200",
      "source": "https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://archive.org/details/mmoires03thieuoft"
     },
     {
@@ -1047,7 +1047,7 @@
      "yM": 9000,
      "facing": "E",
      "arrives": "attacks ~09:00",
-     "grade": "men B, halved; position: map estimate",
+     "grade": "men B, halved; position: map estimate. Ambert's 500-600 per battalion would give only 1,000-1,200",
      "source": "https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://archive.org/details/mmoires03thieuoft"
     },
     {
@@ -1063,7 +1063,7 @@
      "yM": 9500,
      "facing": "E",
      "arrives": "attacks ~09:00",
-     "grade": "men B; position: map estimate",
+     "grade": "men B; position: map estimate. Ambert's 500-600 per battalion would give only 1,000-1,200",
      "source": "https://cs.wikipedia.org/wiki/Bitva_u_Slavkova"
     },
     {
@@ -1079,7 +1079,7 @@
      "yM": 9650,
      "facing": "E",
      "arrives": "attacks ~09:00",
-     "grade": "men B; brigade disputed (Schiner: Ambert; Ferey: en.wikipedia); position: map estimate",
+     "grade": "men B; brigade disputed (Schiner: Ambert; Ferey: en.wikipedia); position: map estimate. Ambert's 500-600 per battalion would give only 1,000-1,200",
      "source": "https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://archive.org/details/tudestactiquesp00unkngoog"
     },
     {
@@ -1095,7 +1095,7 @@
      "yM": 9650,
      "facing": "E",
      "arrives": "attacks ~09:00",
-     "grade": "men C: Vandamme 7,600 (B) less 24th Light and 4th Line, divided by three; position: map estimate",
+     "grade": "men C: Vandamme 7,600 (B) less 24th Light and 4th Line, divided by three; position: map estimate. Ambert's 500-600 per battalion would give only 1,000-1,200",
      "source": "https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://archive.org/details/tudestactiquesp00unkngoog ; https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle"
     },
     {
@@ -1111,7 +1111,7 @@
      "yM": 9850,
      "facing": "E",
      "arrives": "attacks ~09:00",
-     "grade": "men C: Vandamme 7,600 (B) less 24th Light and 4th Line, divided by three; position: map estimate",
+     "grade": "men C: Vandamme 7,600 (B) less 24th Light and 4th Line, divided by three; position: map estimate. Ambert's 500-600 per battalion would give only 1,000-1,200",
      "source": "https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://archive.org/details/tudestactiquesp00unkngoog ; https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle"
     },
     {
@@ -1127,7 +1127,7 @@
      "yM": 9850,
      "facing": "E",
      "arrives": "attacks ~09:00",
-     "grade": "men C: Vandamme 7,600 (B) less 24th Light and 4th Line, divided by three; position: map estimate",
+     "grade": "men C: Vandamme 7,600 (B) less 24th Light and 4th Line, divided by three; position: map estimate. Ambert's 500-600 per battalion would give only 1,000-1,200",
      "source": "https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://archive.org/details/tudestactiquesp00unkngoog ; https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle"
     },
     {
@@ -1203,11 +1203,11 @@
      "men": 1167,
      "guns": 0,
      "quality": "veteran, rested; trained at Boulogne",
-     "xM": 4700,
-     "yM": 7000,
+     "xM": 5200,
+     "yM": 7150,
      "facing": "E",
      "arrives": "on field",
-     "grade": "men C: Legrand 6,000 (Stutterheim's upper figure, A) less the Tellnitz infantry, divided by three; position: map estimate",
+     "grade": "men C: Legrand 6,000 (Stutterheim's upper figure, A) less the Tellnitz infantry, divided by three; position: map estimate, moved out of Kobelnitz pond. East of the brook after the order of 20:30 and the French officer's note in Stutterheim; Slovak draws the brigade west of the pond",
      "source": "https://gutenberg.org/cache/epub/66641/pg66641-images.html ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
     },
     {
@@ -1219,11 +1219,11 @@
      "men": 1166,
      "guns": 0,
      "quality": "veteran, rested; trained at Boulogne",
-     "xM": 4700,
-     "yM": 6700,
+     "xM": 5200,
+     "yM": 6750,
      "facing": "E",
      "arrives": "on field",
-     "grade": "men C: Legrand 6,000 (Stutterheim's upper figure, A) less the Tellnitz infantry, divided by three; position: map estimate",
+     "grade": "men C: Legrand 6,000 (Stutterheim's upper figure, A) less the Tellnitz infantry, divided by three; position: map estimate, moved out of Kobelnitz pond. East of the brook after the order of 20:30 and the French officer's note in Stutterheim; Slovak draws the brigade west of the pond",
      "source": "https://gutenberg.org/cache/epub/66641/pg66641-images.html ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
     },
     {
@@ -1271,8 +1271,8 @@
      "yM": null,
      "facing": "E",
      "arrives": "only in the afternoon, from Brunn",
-     "grade": "strength not found; position: map estimate",
-     "source": "https://archive.org/details/tudestactiquesp00unkngoog"
+     "grade": "strength not found; position: map estimate. Davout saw it on the field in the afternoon (A); Ambert wrongly says next day",
+     "source": "https://archive.org/details/tudestactiquesp00unkngoog ; https://archive.org/details/correspondanced03davogoog"
     },
     {
      "id": "F-SA1",
@@ -1943,8 +1943,8 @@
      "yM": 13500,
      "facing": "E",
      "arrives": "on field",
-     "grade": "men C: apportioned from the corps figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle"
+     "grade": "men C: apportioned from the corps figure (B); position: map estimate. PRESENCE DISPUTED: Ambert, from the War Depot, says the 16th and 22nd Chasseurs were not on the field and that Milhaud led the 13th and 21st; en.wikipedia lists all four",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/tudestactiquesp00unkngoog"
     },
     {
      "id": "F-N2",
@@ -1959,8 +1959,8 @@
      "yM": 13300,
      "facing": "E",
      "arrives": "on field",
-     "grade": "men C: apportioned from the corps figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle"
+     "grade": "men C: apportioned from the corps figure (B); position: map estimate. PRESENCE DISPUTED: Ambert, from the War Depot, says the 16th and 22nd Chasseurs were not on the field and that Milhaud led the 13th and 21st; en.wikipedia lists all four",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/tudestactiquesp00unkngoog"
     },
     {
      "id": "F-HA",
@@ -1983,7 +1983,7 @@
   {
    "name": "Russia and Austria",
    "commander": "Kutuzov in name; Alexander I in fact; plan by Weyrother",
-   "men": 85400,
+   "men": 82575,
    "guns": 278,
    "losses": {
     "killedWounded": [
@@ -2006,15 +2006,15 @@
      "corps": "Russian Imperial Guard (Constantine)",
      "kind": "guard",
      "battalionsOrSquadrons": 2,
-     "men": 1346,
+     "men": 1500,
      "guns": 0,
      "quality": "elite, little battle experience",
      "xM": 12900,
      "yM": 9450,
      "facing": "W",
      "arrives": "leaves camp ~08:00; on the Blasowitz heights ~09:00-10:00",
-     "grade": "men C: apportioned from the column figure (B); battalion split C; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 1346); position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-G2",
@@ -2022,15 +2022,15 @@
      "corps": "Russian Imperial Guard (Constantine)",
      "kind": "guard",
      "battalionsOrSquadrons": 2,
-     "men": 1346,
+     "men": 1400,
      "guns": 0,
      "quality": "elite, little battle experience",
      "xM": 12900,
      "yM": 9200,
      "facing": "W",
      "arrives": "leaves camp ~08:00; on the Blasowitz heights ~09:00-10:00",
-     "grade": "men C: apportioned from the column figure (B); battalion split C; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 1346); position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-G3",
@@ -2038,15 +2038,15 @@
      "corps": "Russian Imperial Guard (Constantine)",
      "kind": "guard",
      "battalionsOrSquadrons": 2,
-     "men": 1346,
+     "men": 1000,
      "guns": 0,
      "quality": "elite, little battle experience",
      "xM": 13150,
      "yM": 9450,
      "facing": "W",
      "arrives": "leaves camp ~08:00; on the Blasowitz heights ~09:00-10:00",
-     "grade": "men C: apportioned from the column figure (B); battalion split C; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 1346); position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-G4",
@@ -2054,15 +2054,15 @@
      "corps": "Russian Imperial Guard (Constantine)",
      "kind": "light",
      "battalionsOrSquadrons": 1,
-     "men": 673,
+     "men": 530,
      "guns": 0,
      "quality": "elite, little battle experience",
      "xM": 12650,
      "yM": 9550,
      "facing": "W",
      "arrives": "leaves camp ~08:00; on the Blasowitz heights ~09:00-10:00",
-     "grade": "men C: apportioned from the column figure (B); battalion split C; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 673); position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-G5",
@@ -2070,15 +2070,15 @@
      "corps": "Russian Imperial Guard (Constantine)",
      "kind": "grenadier",
      "battalionsOrSquadrons": 3,
-     "men": 2019,
+     "men": 2300,
      "guns": 0,
      "quality": "elite, little battle experience",
      "xM": 13150,
      "yM": 9150,
      "facing": "W",
      "arrives": "leaves camp ~08:00; on the Blasowitz heights ~09:00-10:00",
-     "grade": "men C: apportioned from the column figure (B); battalion split C; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 2019); position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-G6",
@@ -2086,15 +2086,15 @@
      "corps": "Russian Imperial Guard (Constantine)",
      "kind": "heavyCav",
      "battalionsOrSquadrons": 5,
-     "men": 760,
+     "men": 800,
      "guns": 0,
      "quality": "elite",
      "xM": 13400,
      "yM": 9500,
      "facing": "W",
      "arrives": "charges ~13:00",
-     "grade": "men C: taken equal to the Horse Guards; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://ru.wikipedia.org/wiki/Аустерлицкое_сражение"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 760); position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://ru.wikipedia.org/wiki/Аустерлицкое_сражение ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-G7",
@@ -2102,15 +2102,15 @@
      "corps": "Russian Imperial Guard (Constantine)",
      "kind": "heavyCav",
      "battalionsOrSquadrons": 5,
-     "men": 760,
+     "men": 1000,
      "guns": 0,
      "quality": "elite",
      "xM": 13400,
      "yM": 9300,
      "facing": "W",
      "arrives": "charges ~12:30-13:00",
-     "grade": "men B; position: map estimate",
-     "source": "https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 760); position: map estimate",
+     "source": "https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-G8",
@@ -2118,15 +2118,15 @@
      "corps": "Russian Imperial Guard (Constantine)",
      "kind": "lightCav",
      "battalionsOrSquadrons": 5,
-     "men": 690,
+     "men": 800,
      "guns": 0,
      "quality": "elite",
      "xM": 13400,
      "yM": 9100,
      "facing": "W",
      "arrives": "on field",
-     "grade": "men B; position: map estimate",
-     "source": "https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 690); position: map estimate",
+     "source": "https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-G9",
@@ -2134,15 +2134,15 @@
      "corps": "Russian Imperial Guard (Constantine)",
      "kind": "irregularCav",
      "battalionsOrSquadrons": null,
-     "men": null,
+     "men": 300,
      "guns": 0,
      "quality": "elite",
      "xM": 13500,
      "yM": 8950,
      "facing": "W",
      "arrives": "on field",
-     "grade": "strength not found; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-G10",
@@ -2157,8 +2157,8 @@
      "yM": 9250,
      "facing": "W",
      "arrives": "on field",
-     "grade": "men B; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-GA1",
@@ -2214,15 +2214,15 @@
      "corps": "Advance guard of the army (Bagration)",
      "kind": "light",
      "battalionsOrSquadrons": 3,
-     "men": 1840,
+     "men": 1300,
      "guns": 0,
      "quality": "veteran of the retreat from Braunau; best led",
      "xM": 10900,
      "yM": 13300,
      "facing": "W",
      "arrives": "advances ~09:00-10:00",
-     "grade": "men C: apportioned from the column figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 1840); position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-B2",
@@ -2230,15 +2230,15 @@
      "corps": "Advance guard of the army (Bagration)",
      "kind": "light",
      "battalionsOrSquadrons": 3,
-     "men": 1840,
+     "men": 800,
      "guns": 0,
      "quality": "veteran of the retreat from Braunau; best led",
      "xM": 10400,
      "yM": 12200,
      "facing": "W",
      "arrives": "advances ~09:00-10:00",
-     "grade": "men C: apportioned from the column figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 1840); position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-B3",
@@ -2246,15 +2246,15 @@
      "corps": "Advance guard of the army (Bagration)",
      "kind": "line",
      "battalionsOrSquadrons": 3,
-     "men": 1840,
+     "men": 2000,
      "guns": 0,
      "quality": "veteran of the retreat from Braunau; best led",
      "xM": 11200,
      "yM": 12100,
      "facing": "W",
      "arrives": "advances ~09:00-10:00",
-     "grade": "men C: apportioned from the column figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 1840); position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-B4",
@@ -2262,15 +2262,15 @@
      "corps": "Advance guard of the army (Bagration)",
      "kind": "line",
      "battalionsOrSquadrons": 3,
-     "men": 1840,
+     "men": 2400,
      "guns": 0,
      "quality": "veteran of the retreat from Braunau; best led",
      "xM": 11200,
      "yM": 12500,
      "facing": "W",
      "arrives": "advances ~09:00-10:00",
-     "grade": "men C: apportioned from the column figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 1840); position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-B5",
@@ -2278,15 +2278,15 @@
      "corps": "Advance guard of the army (Bagration)",
      "kind": "line",
      "battalionsOrSquadrons": 3,
-     "men": 1840,
+     "men": 2000,
      "guns": 0,
      "quality": "veteran of the retreat from Braunau; best led",
      "xM": 11200,
      "yM": 12800,
      "facing": "W",
      "arrives": "advances ~09:00-10:00",
-     "grade": "men C: apportioned from the column figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 1840); position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-B6",
@@ -2294,15 +2294,15 @@
      "corps": "Advance guard of the army (Bagration)",
      "kind": "lightCav",
      "battalionsOrSquadrons": 10,
-     "men": 900,
+     "men": 1000,
      "guns": 0,
      "quality": "good",
      "xM": 11400,
      "yM": 13200,
      "facing": "W",
      "arrives": "on field",
-     "grade": "men C: apportioned from the column figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 900); position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-B7",
@@ -2310,15 +2310,15 @@
      "corps": "Advance guard of the army (Bagration)",
      "kind": "lightCav",
      "battalionsOrSquadrons": 10,
-     "men": 900,
+     "men": 1000,
      "guns": 0,
      "quality": "good",
      "xM": 11000,
      "yM": 13700,
      "facing": "W",
      "arrives": "on field",
-     "grade": "men C: apportioned from the column figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 900); position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-B8",
@@ -2326,15 +2326,15 @@
      "corps": "Advance guard of the army (Bagration)",
      "kind": "heavyCav",
      "battalionsOrSquadrons": 5,
-     "men": 450,
+     "men": 500,
      "guns": 0,
      "quality": "good",
      "xM": 11500,
      "yM": 11700,
      "facing": "W",
      "arrives": "on field",
-     "grade": "men C: apportioned from the column figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 450); table places this regiment with the 5th Column, Mikhailovsky-Danilevsky and en.wikipedia with Bagration; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-B9",
@@ -2342,15 +2342,15 @@
      "corps": "Advance guard of the army (Bagration)",
      "kind": "heavyCav",
      "battalionsOrSquadrons": 5,
-     "men": 450,
+     "men": 500,
      "guns": 0,
      "quality": "good",
      "xM": 11500,
      "yM": 11900,
      "facing": "W",
      "arrives": "on field",
-     "grade": "men C: apportioned from the column figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 450); position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-B10",
@@ -2358,15 +2358,15 @@
      "corps": "Advance guard of the army (Bagration)",
      "kind": "heavyCav",
      "battalionsOrSquadrons": 5,
-     "men": 450,
+     "men": 500,
      "guns": 0,
      "quality": "good",
      "xM": 11700,
      "yM": 12000,
      "facing": "W",
      "arrives": "on field",
-     "grade": "men C: apportioned from the column figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 450); table places this regiment with the 5th Column, Mikhailovsky-Danilevsky with Bagration; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-B11",
@@ -2374,15 +2374,15 @@
      "corps": "Advance guard of the army (Bagration)",
      "kind": "irregularCav",
      "battalionsOrSquadrons": null,
-     "men": 450,
+     "men": 500,
      "guns": 0,
      "quality": "scouts; not for shock",
      "xM": 10900,
      "yM": 14200,
      "facing": "W",
      "arrives": "on field",
-     "grade": "men C: apportioned from the column figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 450); position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-B12",
@@ -2390,15 +2390,15 @@
      "corps": "Advance guard of the army (Bagration)",
      "kind": "irregularCav",
      "battalionsOrSquadrons": null,
-     "men": 450,
+     "men": 500,
      "guns": 0,
      "quality": "scouts; not for shock",
      "xM": 11100,
      "yM": 14300,
      "facing": "W",
      "arrives": "on field",
-     "grade": "men C: apportioned from the column figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 450); position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-B13",
@@ -2406,15 +2406,15 @@
      "corps": "Advance guard of the army (Bagration)",
      "kind": "irregularCav",
      "battalionsOrSquadrons": null,
-     "men": 450,
+     "men": 500,
      "guns": 0,
      "quality": "scouts; not for shock",
      "xM": 11300,
      "yM": 14400,
      "facing": "W",
      "arrives": "on field",
-     "grade": "men C: apportioned from the column figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 450); position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-BA1",
@@ -2466,9 +2466,9 @@
     },
     {
      "id": "A-BA4",
-     "name": "Austrian battery of Major Frierenberger",
+     "name": "Austrian batteries of Major Frierenberger (two of 12-pdr)",
      "corps": "Advance guard of the army (Bagration)",
-     "kind": "footGun",
+     "kind": "heavyGun",
      "battalionsOrSquadrons": null,
      "men": null,
      "guns": 12,
@@ -2478,7 +2478,7 @@
      "facing": "W",
      "arrives": "~14:30 from Olmutz by the highway; stops Lannes at the Rausnitz heights",
      "grade": "guns B; position: map estimate",
-     "source": "https://cs.wikipedia.org/wiki/Bitva_u_Slavkova"
+     "source": "https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-K1",
@@ -2493,8 +2493,8 @@
      "yM": 3250,
      "facing": "W",
      "arrives": "attacks Tellnitz ~07:00",
-     "grade": "men B; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://gutenberg.org/cache/epub/66641/pg66641-images.html"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://gutenberg.org/cache/epub/66641/pg66641-images.html ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-K2",
@@ -2509,8 +2509,8 @@
      "yM": 3000,
      "facing": "W",
      "arrives": "attacks Tellnitz ~07:00",
-     "grade": "men B; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://gutenberg.org/cache/epub/66641/pg66641-images.html"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://gutenberg.org/cache/epub/66641/pg66641-images.html ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-K3",
@@ -2525,8 +2525,8 @@
      "yM": 3450,
      "facing": "W",
      "arrives": "attacks Tellnitz ~07:00",
-     "grade": "men B; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://gutenberg.org/cache/epub/66641/pg66641-images.html"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://gutenberg.org/cache/epub/66641/pg66641-images.html ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-K4",
@@ -2557,8 +2557,8 @@
      "yM": 3700,
      "facing": "W",
      "arrives": "attacks Tellnitz ~07:00",
-     "grade": "men B; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://gutenberg.org/cache/epub/66641/pg66641-images.html"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://gutenberg.org/cache/epub/66641/pg66641-images.html ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-K6",
@@ -2573,8 +2573,8 @@
      "yM": 3850,
      "facing": "W",
      "arrives": "attacks Tellnitz ~07:00",
-     "grade": "men B; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://gutenberg.org/cache/epub/66641/pg66641-images.html"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://gutenberg.org/cache/epub/66641/pg66641-images.html ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-K7",
@@ -2589,8 +2589,8 @@
      "yM": 3950,
      "facing": "W",
      "arrives": "attacks Tellnitz ~07:00",
-     "grade": "men B; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://gutenberg.org/cache/epub/66641/pg66641-images.html"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://gutenberg.org/cache/epub/66641/pg66641-images.html ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-K8",
@@ -2598,15 +2598,15 @@
      "corps": "Advance guard of Buxhoeveden (Kienmayer)",
      "kind": "lightCav",
      "battalionsOrSquadrons": 6,
-     "men": 600,
+     "men": 300,
      "guns": 0,
      "quality": "excellent",
      "xM": 6200,
      "yM": 2850,
      "facing": "W",
      "arrives": "attacks Tellnitz ~07:00",
-     "grade": "men B; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://gutenberg.org/cache/epub/66641/pg66641-images.html"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 600); table: 8 squadrons, 300 men; en.wikipedia: 6 squadrons, 600. Unresolved; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://gutenberg.org/cache/epub/66641/pg66641-images.html ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-K9",
@@ -2614,15 +2614,15 @@
      "corps": "Advance guard of Buxhoeveden (Kienmayer)",
      "kind": "lightCav",
      "battalionsOrSquadrons": 8,
-     "men": 800,
+     "men": 600,
      "guns": 0,
      "quality": "excellent",
      "xM": 6250,
      "yM": 2700,
      "facing": "W",
      "arrives": "attacks Tellnitz ~07:00",
-     "grade": "men B; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://gutenberg.org/cache/epub/66641/pg66641-images.html"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 800); table: 6 squadrons, 600 men; en.wikipedia: 8 squadrons, 800. Unresolved; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://gutenberg.org/cache/epub/66641/pg66641-images.html ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-K10",
@@ -2637,8 +2637,8 @@
      "yM": 2800,
      "facing": "W",
      "arrives": "attacks Tellnitz ~07:00",
-     "grade": "men C: apportioned from the column figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://gutenberg.org/cache/epub/66641/pg66641-images.html"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://gutenberg.org/cache/epub/66641/pg66641-images.html ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-K11",
@@ -2649,12 +2649,12 @@
      "men": 500,
      "guns": 0,
      "quality": "scouts",
-     "xM": 5700,
-     "yM": 2650,
+     "xM": 5550,
+     "yM": 3050,
      "facing": "W",
      "arrives": "attacks Tellnitz ~07:00",
-     "grade": "men C: apportioned from the column figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://gutenberg.org/cache/epub/66641/pg66641-images.html"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://gutenberg.org/cache/epub/66641/pg66641-images.html ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-KA",
@@ -2678,15 +2678,15 @@
      "corps": "1st Column (Dokhturov)",
      "kind": "light",
      "battalionsOrSquadrons": 1,
-     "men": 633,
+     "men": 433,
      "guns": 0,
      "quality": "hardy, badly fed for days; fights in column with the bayonet",
      "xM": 7650,
      "yM": 5050,
      "facing": "SW",
      "arrives": "leaves heights ~07:00; before Tellnitz ~08:00-08:30",
-     "grade": "men C: apportioned from the column figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "grade": "men C: one third of the 1,300 the Austrian table gives the regiment; Russian papers give 1,925 to the two battalions with the 3rd Column alone, so the two sources clash; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-12",
@@ -2694,15 +2694,15 @@
      "corps": "1st Column (Dokhturov)",
      "kind": "line",
      "battalionsOrSquadrons": 3,
-     "men": 1891,
+     "men": 2000,
      "guns": 0,
      "quality": "hardy, badly fed for days; fights in column with the bayonet",
      "xM": 7800,
      "yM": 5200,
      "facing": "SW",
      "arrives": "leaves heights ~07:00; before Tellnitz ~08:00-08:30",
-     "grade": "men C: apportioned from the column figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 1891); position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-13",
@@ -2710,15 +2710,15 @@
      "corps": "1st Column (Dokhturov)",
      "kind": "line",
      "battalionsOrSquadrons": 2,
-     "men": 1261,
+     "men": 2000,
      "guns": 0,
      "quality": "hardy, badly fed for days; fights in column with the bayonet",
      "xM": 7800,
      "yM": 5400,
      "facing": "SW",
      "arrives": "leaves heights ~07:00; before Tellnitz ~08:00-08:30",
-     "grade": "men C: apportioned from the column figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 1261); position: map estimate. Table gives 3 battalions, en.wikipedia 2",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-14",
@@ -2726,15 +2726,15 @@
      "corps": "1st Column (Dokhturov)",
      "kind": "line",
      "battalionsOrSquadrons": 3,
-     "men": 1891,
+     "men": 2000,
      "guns": 0,
      "quality": "hardy, badly fed for days; fights in column with the bayonet",
      "xM": 8000,
      "yM": 5100,
      "facing": "SW",
      "arrives": "leaves heights ~07:00; before Tellnitz ~08:00-08:30",
-     "grade": "men C: apportioned from the column figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 1891); position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-15",
@@ -2742,15 +2742,15 @@
      "corps": "1st Column (Dokhturov)",
      "kind": "line",
      "battalionsOrSquadrons": 3,
-     "men": 1891,
+     "men": 2000,
      "guns": 0,
      "quality": "hardy, badly fed for days; fights in column with the bayonet",
      "xM": 8000,
      "yM": 5300,
      "facing": "SW",
      "arrives": "leaves heights ~07:00; before Tellnitz ~08:00-08:30",
-     "grade": "men C: apportioned from the column figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 1891); position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-16",
@@ -2758,15 +2758,15 @@
      "corps": "1st Column (Dokhturov)",
      "kind": "line",
      "battalionsOrSquadrons": 3,
-     "men": 1891,
+     "men": 2000,
      "guns": 0,
      "quality": "hardy, badly fed for days; fights in column with the bayonet",
      "xM": 8000,
      "yM": 5500,
      "facing": "SW",
      "arrives": "leaves heights ~07:00; before Tellnitz ~08:00-08:30",
-     "grade": "men C: apportioned from the column figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 1891); position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-17",
@@ -2774,15 +2774,15 @@
      "corps": "1st Column (Dokhturov)",
      "kind": "line",
      "battalionsOrSquadrons": 3,
-     "men": 1891,
+     "men": 1400,
      "guns": 0,
      "quality": "hardy, badly fed for days; fights in column with the bayonet",
      "xM": 8200,
      "yM": 5250,
      "facing": "SW",
      "arrives": "leaves heights ~07:00; before Tellnitz ~08:00-08:30",
-     "grade": "men C: apportioned from the column figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 1891); position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-18",
@@ -2790,15 +2790,15 @@
      "corps": "1st Column (Dokhturov)",
      "kind": "grenadier",
      "battalionsOrSquadrons": 3,
-     "men": 1891,
+     "men": 1000,
      "guns": 0,
      "quality": "hardy, badly fed for days; fights in column with the bayonet",
      "xM": 8200,
      "yM": 5450,
      "facing": "SW",
      "arrives": "leaves heights ~07:00; before Tellnitz ~08:00-08:30",
-     "grade": "men C: apportioned from the column figure (B); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 1891); position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-19",
@@ -2806,15 +2806,15 @@
      "corps": "1st Column (Dokhturov)",
      "kind": "irregularCav",
      "battalionsOrSquadrons": null,
-     "men": 250,
+     "men": 500,
      "guns": 0,
      "quality": "scouts",
      "xM": 7600,
      "yM": 4850,
      "facing": "SW",
      "arrives": "on field",
-     "grade": "men B; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 250); table places these Cossacks with the 3rd Column; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-1A1",
@@ -2853,16 +2853,16 @@
      "name": "8th Jager (Olsufiev)",
      "corps": "2nd Column (Langeron)",
      "kind": "light",
-     "battalionsOrSquadrons": 3,
-     "men": 1667,
+     "battalionsOrSquadrons": 2,
+     "men": 670,
      "guns": 0,
      "quality": "hardy, badly fed for days; fights in column with the bayonet",
      "xM": 8300,
      "yM": 6250,
      "facing": "SW",
      "arrives": "before Sokolnitz ~09:00",
-     "grade": "men C: Olsufiev ~7,000 (B) less Kursk, divided by three; placed here per Mikhailovsky-Danilevsky, in the 3rd Column per en.wikipedia; position: map estimate",
-     "source": "https://archive.org/details/relationdelacam00dangoog ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 1667); table: 2 battalions, 670 men here and a further entry of 1,300 under the 3rd Column; Mikhailovsky-Danilevsky puts the whole regiment here; position: map estimate",
+     "source": "https://archive.org/details/relationdelacam00dangoog ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-22",
@@ -2870,15 +2870,15 @@
      "corps": "2nd Column (Langeron)",
      "kind": "line",
      "battalionsOrSquadrons": 3,
-     "men": 1667,
+     "men": 2000,
      "guns": 0,
      "quality": "hardy, badly fed for days; fights in column with the bayonet",
      "xM": 8450,
      "yM": 6450,
      "facing": "SW",
      "arrives": "before Sokolnitz ~09:00",
-     "grade": "men C: as above; position: map estimate",
-     "source": "https://archive.org/details/relationdelacam00dangoog ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 1667); position: map estimate",
+     "source": "https://archive.org/details/relationdelacam00dangoog ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-23",
@@ -2886,15 +2886,15 @@
      "corps": "2nd Column (Langeron)",
      "kind": "line",
      "battalionsOrSquadrons": 3,
-     "men": 1666,
+     "men": 2000,
      "guns": 0,
      "quality": "hardy, badly fed for days; fights in column with the bayonet",
      "xM": 8450,
      "yM": 6250,
      "facing": "SW",
      "arrives": "before Sokolnitz ~09:00",
-     "grade": "men C: as above; position: map estimate",
-     "source": "https://archive.org/details/relationdelacam00dangoog ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 1666); position: map estimate",
+     "source": "https://archive.org/details/relationdelacam00dangoog ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-24",
@@ -2909,8 +2909,8 @@
      "yM": 6350,
      "facing": "SW",
      "arrives": "before Sokolnitz ~09:00; two battalions return to the Pratzeberg ~11:00 and are destroyed",
-     "grade": "men B; loss 1,600 A; position: map estimate",
-     "source": "https://archive.org/details/relationdelacam00dangoog ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure; position: map estimate",
+     "source": "https://archive.org/details/relationdelacam00dangoog ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-25",
@@ -2918,15 +2918,15 @@
      "corps": "2nd Column (Langeron)",
      "kind": "line",
      "battalionsOrSquadrons": 3,
-     "men": 2125,
+     "men": 2000,
      "guns": 0,
      "quality": "hardy, badly fed for days; fights in column with the bayonet",
      "xM": 8750,
      "yM": 6500,
      "facing": "SW",
      "arrives": "held up by cavalry; turns back to the Pratzeberg ~09:30-10:00",
-     "grade": "men C: column 11,250 (B) less Olsufiev; position: map estimate",
-     "source": "https://archive.org/details/relationdelacam00dangoog ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 2125); position: map estimate",
+     "source": "https://archive.org/details/relationdelacam00dangoog ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-26",
@@ -2934,15 +2934,15 @@
      "corps": "2nd Column (Langeron)",
      "kind": "grenadier",
      "battalionsOrSquadrons": 3,
-     "men": 2125,
+     "men": 2000,
      "guns": 0,
      "quality": "hardy, badly fed for days; fights in column with the bayonet",
      "xM": 8750,
      "yM": 6250,
      "facing": "SW",
      "arrives": "held up by cavalry; turns back to the Pratzeberg ~09:30-10:00",
-     "grade": "men C: column 11,250 (B) less Olsufiev; position: map estimate",
-     "source": "https://archive.org/details/relationdelacam00dangoog ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 2125); position: map estimate",
+     "source": "https://archive.org/details/relationdelacam00dangoog ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-27",
@@ -2989,7 +2989,7 @@
      "yM": 7950,
      "facing": "SW",
      "arrives": "before Sokolnitz castle ~09:00-09:30",
-     "grade": "men A: Russian returns; position: map estimate",
+     "grade": "men A: Russian returns; position: map estimate. Checked against Mikhailovsky-Danilevsky p. 269 (A)",
      "source": "https://archive.org/details/relationdelacam00dangoog"
     },
     {
@@ -3005,7 +3005,7 @@
      "yM": 8050,
      "facing": "SW",
      "arrives": "before Sokolnitz castle ~09:00-09:30",
-     "grade": "men A: Russian returns; position: map estimate",
+     "grade": "men A: Russian returns; position: map estimate. Checked against Mikhailovsky-Danilevsky p. 269 (A)",
      "source": "https://archive.org/details/relationdelacam00dangoog"
     },
     {
@@ -3021,7 +3021,7 @@
      "yM": 8250,
      "facing": "SW",
      "arrives": "before Sokolnitz castle ~09:00-09:30",
-     "grade": "men A: Russian returns; position: map estimate",
+     "grade": "men A: Russian returns; position: map estimate. Checked against Mikhailovsky-Danilevsky p. 269 (A)",
      "source": "https://archive.org/details/relationdelacam00dangoog"
     },
     {
@@ -3037,7 +3037,7 @@
      "yM": 8100,
      "facing": "SW",
      "arrives": "before Sokolnitz castle ~09:00-09:30",
-     "grade": "men A: Russian returns; position: map estimate",
+     "grade": "men A: Russian returns; position: map estimate. Checked against Mikhailovsky-Danilevsky p. 269 (A)",
      "source": "https://archive.org/details/relationdelacam00dangoog"
     },
     {
@@ -3053,7 +3053,7 @@
      "yM": 8300,
      "facing": "SW",
      "arrives": "before Sokolnitz castle ~09:00-09:30",
-     "grade": "men A: Russian returns; position: map estimate",
+     "grade": "men A: Russian returns; position: map estimate. Checked against Mikhailovsky-Danilevsky p. 269 (A)",
      "source": "https://archive.org/details/relationdelacam00dangoog"
     },
     {
@@ -3069,7 +3069,7 @@
      "yM": 8200,
      "facing": "SW",
      "arrives": "before Sokolnitz castle ~09:00-09:30",
-     "grade": "men A: Russian returns; position: map estimate",
+     "grade": "men A: Russian returns; position: map estimate. Checked against Mikhailovsky-Danilevsky p. 269 (A)",
      "source": "https://archive.org/details/relationdelacam00dangoog"
     },
     {
@@ -3094,15 +3094,15 @@
      "corps": "4th Column (Miloradovich, Kollowrath; Kutuzov present)",
      "kind": "line",
      "battalionsOrSquadrons": 3,
-     "men": 1115,
+     "men": 1833,
      "guns": 0,
      "quality": "tired by the long retreat",
      "xM": 9900,
      "yM": 7700,
      "facing": "W",
      "arrives": "at Pratzen ~09:00",
-     "grade": "men C: Russian share 4,460 (B, by subtraction) at ~372 a battalion; composition differs between sources; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://gutenberg.org/cache/epub/66641/pg66641-images.html"
+     "grade": "men C: two Novgorod battalions at 667 and one Apsheron at 500, from regimental totals of 2,000 and 1,500 in the Austrian table. Stutterheim says the 4th Column's Russian battalions had \"scarcely 400 men each\", which would make about 1,200; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://gutenberg.org/cache/epub/66641/pg66641-images.html ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-42",
@@ -3110,15 +3110,15 @@
      "corps": "4th Column (Miloradovich, Kollowrath; Kutuzov present)",
      "kind": "line",
      "battalionsOrSquadrons": 3,
-     "men": 1115,
+     "men": 1667,
      "guns": 0,
      "quality": "tired by the long retreat",
      "xM": 10500,
      "yM": 7900,
      "facing": "W",
      "arrives": "~09:00-09:30",
-     "grade": "men C: as above; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://gutenberg.org/cache/epub/66641/pg66641-images.html"
+     "grade": "men C: remainder of Novgorod (2,000) and Apsheron (1,500) in the Austrian table; see note on the 400-man battalions; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://gutenberg.org/cache/epub/66641/pg66641-images.html ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-43",
@@ -3126,15 +3126,15 @@
      "corps": "4th Column (Miloradovich, Kollowrath; Kutuzov present)",
      "kind": "grenadier",
      "battalionsOrSquadrons": 3,
-     "men": 1115,
+     "men": 1500,
      "guns": 0,
      "quality": "tired by the long retreat",
      "xM": 10500,
      "yM": 8100,
      "facing": "W",
      "arrives": "~09:00-09:30",
-     "grade": "men C: as above; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://gutenberg.org/cache/epub/66641/pg66641-images.html"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 1115); position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://gutenberg.org/cache/epub/66641/pg66641-images.html ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-44",
@@ -3142,15 +3142,15 @@
      "corps": "4th Column (Miloradovich, Kollowrath; Kutuzov present)",
      "kind": "line",
      "battalionsOrSquadrons": 3,
-     "men": 1115,
+     "men": 1500,
      "guns": 0,
      "quality": "tired by the long retreat",
      "xM": 10500,
      "yM": 8300,
      "facing": "W",
      "arrives": "~09:00-09:30",
-     "grade": "men C: as above; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://gutenberg.org/cache/epub/66641/pg66641-images.html"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 1115); position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://gutenberg.org/cache/epub/66641/pg66641-images.html ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-45",
@@ -3165,8 +3165,8 @@
      "yM": 8100,
      "facing": "W",
      "arrives": "~09:30-10:00",
-     "grade": "men B; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://gutenberg.org/cache/epub/66641/pg66641-images.html"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure; the printed 6000 is a misprint: the brigade sum 9,150 needs 3,000; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://gutenberg.org/cache/epub/66641/pg66641-images.html ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-46",
@@ -3181,8 +3181,8 @@
      "yM": 7850,
      "facing": "W",
      "arrives": "~09:30-10:00",
-     "grade": "men B; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://gutenberg.org/cache/epub/66641/pg66641-images.html"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://gutenberg.org/cache/epub/66641/pg66641-images.html ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-47",
@@ -3197,8 +3197,8 @@
      "yM": 8350,
      "facing": "W",
      "arrives": "~09:30-10:00",
-     "grade": "men B; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://gutenberg.org/cache/epub/66641/pg66641-images.html"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://gutenberg.org/cache/epub/66641/pg66641-images.html ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-48",
@@ -3213,8 +3213,8 @@
      "yM": 7900,
      "facing": "W",
      "arrives": "~10:00 on the Pratzeberg",
-     "grade": "men B; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://gutenberg.org/cache/epub/66641/pg66641-images.html"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure; the printed 100 is a misprint: the brigade sum 9,150 needs 1,000; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://gutenberg.org/cache/epub/66641/pg66641-images.html ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-49",
@@ -3229,8 +3229,8 @@
      "yM": 8100,
      "facing": "W",
      "arrives": "~10:00",
-     "grade": "men B; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://gutenberg.org/cache/epub/66641/pg66641-images.html"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://gutenberg.org/cache/epub/66641/pg66641-images.html ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-410",
@@ -3245,8 +3245,8 @@
      "yM": 8300,
      "facing": "W",
      "arrives": "~10:00",
-     "grade": "men B; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://gutenberg.org/cache/epub/66641/pg66641-images.html"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://gutenberg.org/cache/epub/66641/pg66641-images.html ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-411",
@@ -3261,8 +3261,8 @@
      "yM": 7900,
      "facing": "W",
      "arrives": "~10:00",
-     "grade": "men B; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://gutenberg.org/cache/epub/66641/pg66641-images.html"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://gutenberg.org/cache/epub/66641/pg66641-images.html ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-412",
@@ -3277,8 +3277,8 @@
      "yM": 8100,
      "facing": "W",
      "arrives": "~10:00",
-     "grade": "men B; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://gutenberg.org/cache/epub/66641/pg66641-images.html"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://gutenberg.org/cache/epub/66641/pg66641-images.html ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-413",
@@ -3293,8 +3293,8 @@
      "yM": 8300,
      "facing": "W",
      "arrives": "~10:00",
-     "grade": "men B; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://gutenberg.org/cache/epub/66641/pg66641-images.html"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://gutenberg.org/cache/epub/66641/pg66641-images.html ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-414",
@@ -3309,8 +3309,8 @@
      "yM": 8100,
      "facing": "W",
      "arrives": "~10:00",
-     "grade": "men B; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://gutenberg.org/cache/epub/66641/pg66641-images.html"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://gutenberg.org/cache/epub/66641/pg66641-images.html ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-415",
@@ -3325,8 +3325,8 @@
      "yM": 7650,
      "facing": "W",
      "arrives": "~10:00",
-     "grade": "men B; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://gutenberg.org/cache/epub/66641/pg66641-images.html"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure; table places these 2 companies with Kienmayer, en.wikipedia here; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://archive.org/details/relationdelacam00dangoog ; https://gutenberg.org/cache/epub/66641/pg66641-images.html ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-416",
@@ -3350,15 +3350,15 @@
      "corps": "4th Column (Miloradovich, Kollowrath; Kutuzov present)",
      "kind": "heavyCav",
      "battalionsOrSquadrons": 2,
-     "men": null,
+     "men": 125,
      "guns": 0,
      "quality": "good",
      "xM": 9800,
      "yM": 7600,
      "facing": "W",
      "arrives": "at Pratzen ~09:00",
-     "grade": "strength not found; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://warhistory.org/de/article/battle-of-austerlitz-2-december-1805-part-ii"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://warhistory.org/de/article/battle-of-austerlitz-2-december-1805-part-ii ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-4A1",
@@ -3421,8 +3421,8 @@
      "yM": 6750,
      "facing": "NW",
      "arrives": "camped in the wrong place; has to cross three columns to reach Blasowitz, ~08:30-09:30",
-     "grade": "men B; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-52",
@@ -3437,8 +3437,8 @@
      "yM": 6900,
      "facing": "NW",
      "arrives": "camped in the wrong place; has to cross three columns to reach Blasowitz, ~08:30-09:30",
-     "grade": "men B; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-53",
@@ -3453,8 +3453,8 @@
      "yM": 6800,
      "facing": "NW",
      "arrives": "camped in the wrong place; has to cross three columns to reach Blasowitz, ~08:30-09:30",
-     "grade": "men B; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-54",
@@ -3462,15 +3462,15 @@
      "corps": "5th Column, cavalry (J. Liechtenstein)",
      "kind": "lightCav",
      "battalionsOrSquadrons": 10,
-     "men": 1368,
+     "men": 1000,
      "guns": 0,
      "quality": "brave, new regiment; probably without lances (B)",
      "xM": 8300,
      "yM": 6950,
      "facing": "NW",
      "arrives": "camped in the wrong place; has to cross three columns to reach Blasowitz, ~08:30-09:30",
-     "grade": "men B (another page ~1,000); position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 1368); position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-55",
@@ -3478,15 +3478,15 @@
      "corps": "5th Column, cavalry (J. Liechtenstein)",
      "kind": "heavyCav",
      "battalionsOrSquadrons": 5,
-     "men": 550,
+     "men": 500,
      "guns": 0,
      "quality": "good",
      "xM": 8450,
      "yM": 6900,
      "facing": "NW",
-     "arrives": "camped in the wrong place; has to cross three columns to reach Blasowitz, ~08:30-09:30",
-     "grade": "men C: residue of the column figure; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "arrives": "camped in the wrong place; has to cross three columns to reach Blasowitz, ~08:30-09:30. Mikhailovsky-Danilevsky: already sent to Bagration's left under Uvarov on the evening of 1 December; cs.wikipedia agrees",
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 550); position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-56",
@@ -3494,15 +3494,15 @@
      "corps": "5th Column, cavalry (J. Liechtenstein)",
      "kind": "heavyCav",
      "battalionsOrSquadrons": 5,
-     "men": 550,
+     "men": 500,
      "guns": 0,
      "quality": "good",
      "xM": 8450,
      "yM": 7050,
      "facing": "NW",
-     "arrives": "camped in the wrong place; has to cross three columns to reach Blasowitz, ~08:30-09:30",
-     "grade": "men C: residue of the column figure; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "arrives": "camped in the wrong place; has to cross three columns to reach Blasowitz, ~08:30-09:30. Mikhailovsky-Danilevsky: already sent to Bagration's left under Uvarov on the evening of 1 December; cs.wikipedia agrees",
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 550); position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-57",
@@ -3510,31 +3510,31 @@
      "corps": "5th Column, cavalry (J. Liechtenstein)",
      "kind": "lightCav",
      "battalionsOrSquadrons": 10,
-     "men": 1100,
+     "men": 1000,
      "guns": 0,
      "quality": "good",
      "xM": 8600,
      "yM": 7000,
      "facing": "NW",
-     "arrives": "camped in the wrong place; has to cross three columns to reach Blasowitz, ~08:30-09:30",
-     "grade": "men C: residue of the column figure; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "arrives": "camped in the wrong place; has to cross three columns to reach Blasowitz, ~08:30-09:30. Mikhailovsky-Danilevsky: already sent to Bagration's left under Uvarov on the evening of 1 December; cs.wikipedia agrees",
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 1100); position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-58",
-     "name": "Gordeev and attached Cossacks",
+     "name": "Gordeev Cossacks",
      "corps": "5th Column, cavalry (J. Liechtenstein)",
      "kind": "irregularCav",
      "battalionsOrSquadrons": null,
-     "men": 707,
+     "men": 500,
      "guns": 0,
      "quality": "scouts",
      "xM": 8600,
      "yM": 7200,
      "facing": "NW",
      "arrives": "camped in the wrong place; has to cross three columns to reach Blasowitz, ~08:30-09:30",
-     "grade": "men C: residue of the column figure; position: map estimate",
-     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png"
+     "grade": "men A: Austrian order-of-battle table printed in Schonhals pp. 177-178, rounded paper figure (was 707); Gordeev only; position: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png ; https://archive.org/details/derkriegindeuts00schgoog"
     },
     {
      "id": "A-5A",
@@ -3574,19 +3574,19 @@
   },
   {
    "time": "~01:00-03:00",
-   "event": "Weyrother reads the plan to the column commanders. Written Russian copies reach them only towards morning.",
+   "event": "About midnight or after, Weyrother explains the plan to the column commanders. Written Russian copies are handed out at 05:00 (Mikhailovsky-Danilevsky); Bagration's came about 08:00 (cs.wikipedia).",
    "decidedBy": "Weyrother, approved by Alexander",
    "knowing": "Believed the French weak, leaning on ponds and ready to retreat. No outposts found the real line.",
    "grade": "A",
    "source": "https://archive.org/details/relationdelacam00dangoog ; https://gutenberg.org/cache/epub/66641/pg66641-images.html ; https://archive.org/details/derkriegindeuts00schgoog"
   },
   {
-   "time": "~05:00-06:00",
-   "event": "Davout leaves Raigern (05:00 or 06:00).",
+   "time": "~05:30-06:00",
+   "event": "Davout sends Friant off from Raigern between 05:30 and 06:00 (order: 05:00), first towards Turas, then Sokolnitz.",
    "decidedBy": "Davout, on order",
    "knowing": "Knows he is to reach Soult's right.",
    "grade": "A",
-   "source": "https://archive.org/details/correspondancede11napouoft ; https://archive.org/details/tudestactiquesp00unkngoog ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova"
+   "source": "https://archive.org/details/correspondanced03davogoog ; https://archive.org/details/correspondancede11napouoft ; https://archive.org/details/tudestactiquesp00unkngoog ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova"
   },
   {
    "time": "~07:00",
@@ -3629,16 +3629,16 @@
    "source": "https://archive.org/details/cu31924024324653 ; https://battlefieldanomalies.com/napoleonic-wars/the-battle-of-austerlitz/"
   },
   {
-   "time": "~09:00",
-   "event": "Heudelet (108th) and dragoons retake Tellnitz in fog; fired on by the 26th Light; charged by Hessen-Homburg hussars; lost again by ~10:00.",
-   "decidedBy": "Davout, at Legrand's call",
+   "time": "~08:00-10:00",
+   "event": "About 08:00 an officer of Margaron tells Davout that the 3rd Line is hard pressed at Tellnitz; he turns Friant there. Heudelet (108th) holds the village at 09:30; then fog, fire from the 26th Light in error, a charge by Hessen-Homburg hussars, and the village is lost again.",
+   "decidedBy": "Davout, on Margaron's message",
    "knowing": "Was marching on Sokolnitz; changed route on a messenger's word.",
    "grade": "A",
-   "source": "https://gutenberg.org/cache/epub/66641/pg66641-images.html ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://www.napoleon.org/en/history-of-the-two-empires/articles/napoleons-perfect-battle-an-interview-with-jacques-garnier/"
+   "source": "https://archive.org/details/correspondanced03davogoog ; https://gutenberg.org/cache/epub/66641/pg66641-images.html ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://www.napoleon.org/en/history-of-the-two-empires/articles/napoleons-perfect-battle-an-interview-with-jacques-garnier/"
   },
   {
    "time": "~09:00",
-   "event": "Alexander orders Kutuzov to march: 4th Column sets off.",
+   "event": "Alexander orders Kutuzov to march: 4th Column sets off. Both emperors arrive about 09:00.",
    "decidedBy": "Alexander over Kutuzov",
    "knowing": "Kutuzov wanted to keep the heights until the others were across.",
    "grade": "A",
@@ -3670,11 +3670,11 @@
   },
   {
    "time": "~10:00",
-   "event": "Friant counter-attacks Sokolnitz with the 48th, then others; village changes hands.",
+   "event": "Friant attacks Sokolnitz with the 48th, then Kister and the 111th. The 48th is left alone in the village for about three quarters of an hour. The village changes hands; the 36th Line from the plateau finally helps to clear it.",
    "decidedBy": "Davout / Friant",
    "knowing": "Knows he only has to hold.",
-   "grade": "B",
-   "source": "https://cs.wikipedia.org/wiki/Bitva_u_Slavkova"
+   "grade": "A (event), B (hour)",
+   "source": "https://archive.org/details/correspondanced03davogoog ; https://cs.wikipedia.org/wiki/Bitva_u_Slavkova"
   },
   {
    "time": "~10:00-12:00",
@@ -3720,17 +3720,17 @@
    "time": "~12:30-13:45",
    "event": "Kutuzov's order to retreat reaches Buxhoeveden; he begins to withdraw about 13:30.",
    "decidedBy": "Kutuzov; Buxhoeveden",
-   "knowing": "Buxhoeveden had ignored the firing behind him for two hours.",
-   "grade": "B",
-   "source": "https://cs.wikipedia.org/wiki/Bitva_u_Slavkova"
+   "knowing": "Did not know that the centre was lost; still hoped to turn the French right, and Kienmayer and Stutterheim agreed when asked (Mikhailovsky-Danilevsky).",
+   "grade": "B (hour), A (what he knew)",
+   "source": "https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://archive.org/details/relationdelacam00dangoog"
   },
   {
    "time": "~14:30",
-   "event": "Bagration, pushed back from Krug and Holubitz, is saved by an Austrian battery on the Rausnitz heights; Lannes halts ~15:00.",
+   "event": "Bagration, pushed back from Krug and Holubitz, is saved by Major Frierenberger with two Austrian 12-pounder batteries on the Rausnitz heights; Lannes halts ~15:00.",
    "decidedBy": "Bagration; Frierenberger; Lannes",
    "knowing": "Lannes had no news from the south.",
-   "grade": "B",
-   "source": "https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://www.napoleon.org/en/history-of-the-two-empires/articles/napoleons-perfect-battle-an-interview-with-jacques-garnier/"
+   "grade": "A (event), B (hour)",
+   "source": "https://cs.wikipedia.org/wiki/Bitva_u_Slavkova ; https://www.napoleon.org/en/history-of-the-two-empires/articles/napoleons-perfect-battle-an-interview-with-jacques-garnier/ ; https://archive.org/details/derkriegindeuts00schgoog"
   },
   {
    "time": "~15:00-15:30",
@@ -3770,8 +3770,8 @@
   },
   {
    "what": "FRENCH MEN",
-   "expected": "Side total 72,200 = the seven corps figures of en.wikipedia (after Duffy, Smith). Units add to 70000.",
-   "tolerance": "Difference 2200 is all in IV Corps: page gives 23,600; units give 21,400 because Legrand is set at Stutterheim's 6,000 and gunners, train and the 8th Hussars have no separate figure."
+   "expected": "Side total 72,200 = the seven corps figures of en.wikipedia (after Duffy, Smith). Units add to 69830.",
+   "tolerance": "Difference 2370: 2,200 in IV Corps (Legrand set at Stutterheim's 6,000; no separate figure for gunners, train, 8th Hussars) and 170 because Friant is set at Davout's own 3,300. Ambert says 65,000-70,000, Dumas 65,000. True figure uncertain by several thousand."
   },
   {
    "what": "FRENCH GUNS",
@@ -3780,8 +3780,8 @@
   },
   {
    "what": "ALLIED MEN",
-   "expected": "Side total 85,400 is the published headline. Units add to 82217.",
-   "tolerance": "Difference 3183: the page's own columns add to only 83,125 (-2,275); Guard cavalry listed regiments are 1,490 short of its 3,700; 3rd Column uses Russian returns, +582. Archduke John Dragoons and Guard Cossacks are null."
+   "expected": "Side total 82,575 = recapitulation of the Austrian order-of-battle table in Schonhals p. 178 (A); its eight column totals add up. Units here add to 82860.",
+   "tolerance": "Difference -285. The table has misprints: 1st Column 13,730 (page) or 12,730 (recapitulation) while its regiments add to 13,700; Guard 9,380 against 9,730. The 3rd Column here uses Russian papers. Pioneers and dragoons are counted after en.wikipedia. Other totals: 85,400 (en.wikipedia headline), 73,200-85,400 (Millar), 82,040 on the march from Olmutz (Stutterheim), 80,000-90,000 (Ambert)."
   },
   {
    "what": "ALLIED GUNS",
@@ -3791,12 +3791,12 @@
   {
    "what": "LOSSES ALLIED",
    "expected": "Killed/wounded upper 15,000 (Chandler), lower = ~27,000 total (Mikhailovsky-Danilevsky 21,000 Russians + Austrian 5,922) less Ambert's 19,600 prisoners. Prisoners 12,000 (Andreossy's count in Brunn) to 19,600.",
-   "tolerance": "Guns 176 (Songis: 142 + 34) to 197 (ru.wikipedia)."
+   "tolerance": "Guns 176 (Songis: 142 + 34) to 197 (ru.wikipedia).. Schonhals: Austrians 5,922 all told, Russians about 16,000 prisoners and 5,000-6,000 killed and wounded. Dumas via Ambert: 39,600 in all and 186 guns, too high. Bogdanov: 133 Russian guns."
   },
   {
    "what": "LOSSES FRENCH",
-   "expected": "Upper 8,245 = 1,305 killed + 6,940 wounded, 573 missing; lower 6,000 from Ambert.",
-   "tolerance": "Guns lost: not found, null. One eagle lost (4th Line)."
+   "expected": "Lower 6,000 from Ambert (2,000 killed, 4,000-5,000 wounded). Upper 8,528 = 1,537 killed + 6,991 wounded; older count 1,305 + 6,940 (both en.wikipedia, after Sokolov). Missing 573-760.",
+   "tolerance": "Mikhailovsky-Danilevsky: near 8,000, or 12,000 on Bernadotte's word. Davout: Friant about 1,400, Bourcier 76. Guns lost: not found, null. One eagle lost (4th Line)."
   },
   {
    "what": "Plan replay: allied left marches at 07:00, French attack the centre at 09:00",
@@ -3842,6 +3842,11 @@
    "what": "French reserve",
    "expected": "Guard foot and at least 6 grenadier battalions do not fire",
    "tolerance": "engaged reserve infantry not more than 4 battalions"
+  },
+  {
+   "what": "Independent check",
+   "expected": "Done against Davout's report, Schonhals's table and text, Stutterheim, Mikhailovsky-Danilevsky, Ambert, Thiebault and the Correspondance.",
+   "tolerance": "Not checked: French regimental strengths outside Friant, Guard and heavy cavalry squadrons, battery-by-battery guns."
   }
  ]
 }

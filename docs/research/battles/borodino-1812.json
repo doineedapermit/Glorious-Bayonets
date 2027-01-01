@@ -2,13 +2,13 @@
  "battle": "Borodino (La Moskowa)",
  "date": "1812-09-07 (26 August O.S.)",
  "start": "about 06:00 (French sources; Russian report 04:00)",
- "end": "about 19:30, cannon until dark",
+ "end": "firing dies about dusk, 18:40-19:15 local time",
  "weather": "Dry spell with light rain on the nights before; fog at dawn, then a fine, clear autumn day (Griois); cold night; cold rain and wind next day (Segur). Smoke hid the centre for much of the day.",
- "sunrise": "05:49 local solar time",
- "sunset": "19:22 local solar time",
+ "sunrise": "05:16 local mean time (05:53 UTC+3), calculated",
+ "sunset": "18:40 local mean time (19:16 UTC+3), calculated",
  "notes": {
   "origin": "South-west corner at about 55.4765 N, 35.755 E; x east, y north, metres.",
-  "men": "French: present under arms 2 Sept 1812 (Chambray, A), before the Shevardino losses of 4,000-5,000 and without 7,321 men due back from detachment (133,819 with them). Russian: 123,400 regulars and Cossacks (Mikaberidze) plus 7,000 Moscow militia in line (Kutuzov's report). Other militia, mostly used to carry wounded, are left out: totals given elsewhere run to 31,000.",
+  "men": "French: present under arms 2 Sept 1812 (Chambray, A), before the Shevardino losses of 4,000-5,000 and without 7,321 men due back from detachment (133,819 with them). Russian: 123,400 regulars and Cossacks (Mikaberidze) plus 7,000 Moscow militia in line (Kutuzov's report). Other militia, mostly used to carry wounded, are left out: totals given elsewhere run to 31,000. Lower Russian count: 103,800 regulars + 7,000 Cossacks + 10,000 militia, 640 guns (Bogdanovich II pp. 154-162, A); 92,000 regulars (Chambray, A). Higher: 154,000 with 31,000 militia (Russian Wikipedia, B).",
   "unitMen": "No regiment returns for the day were found. Regiment figures are corps totals shared out by battalions or squadrons and include gunners. They are estimates, never returns.",
   "battalions": "Listed battalions differ from the source's corps headers in IV Corps (22 listed, 23 in header), V Corps (22 v 21) and VIII Corps (35 v 32).",
   "positions": "Read from a Russian plan of the initial deployment, fitted to 16 known places (affine fit, median error 172 m, largest 479 m, then corrected locally). Expect 150-400 m error. Division identity on the French right is partly inferred because map lettering is hard to read. Regiments are spaced by rule within their division.",
@@ -22,7 +22,11 @@
    "ut_fl": 1900,
    "br_ra": 1050
   },
-  "sun": "Blog calculation from the NOAA calculator: https://obscurebattles.blogspot.com/2021/10/"
+  "sun": "Own calculation with the NOAA formula for 55.52 N, 35.82 E, 7 Sept 1812. The 05:49 / 19:22 on https://obscurebattles.blogspot.com/2021/10/ is modern Moscow time (UTC+3), not solar time.",
+  "arrives": "Every unit was on the field at dawn. The text says when it was committed, from the timeline; clock times are approximate and follow the grades given there.",
+  "vorontsov": "Combined grenadiers: 5,343 is the pro-rata share of the corps total for 11 battalions. Bogdanovich (A) counts 2,100 men in the 6 battalions that held the works and about 300 left after. The figure 4,000 credited earlier to Svechnikov was not found there. Use 2,100 in the works for play; the other battalions were thrown out as skirmish supports.",
+  "cavalryStrength": "II and III Cavalry Corps and both cuirassier divisions: 100 men a squadron is an assumption. Bogdanovich (A): II 3,500, III 3,700, 1st Cuirassiers 2,400, 2nd Cuirassiers 2,300. Not substituted because his whole count is on a lower base.",
+  "grenadiers2": "2nd Grenadier Division moved about 350 m NE on checking: the plan shows it behind Semenovskoe, east of the Semenovka ravine."
  },
  "field": {
   "widthM": 10500,
@@ -537,11 +541,11 @@
      null
     ],
     "guns": [
-     null,
-     null
+     13,
+     15
     ]
    },
-   "lossesNote": "Denniee: 6,547 killed, 21,453 wounded, 5 and 7 Sept (B, via Russian Wikipedia). Officer losses in Martinien point higher; modern estimates to 35,000-40,000 (B). Prisoners and guns lost: no sound figure found.",
+   "lossesNote": "Denniee: 6,547 killed, 21,453 wounded, 5 and 7 Sept (A, in Bogdanovich II). Larrey 22,000, Thiers 30,000 (same page); Bogdanovich thinks the loss no smaller than the Russian. Martinien's officer lists point above Denniee; modern estimates to 35,000-40,000 (B). Guns: 13-15 taken by each side in the fighting (Bogdanovich, sources not fully agreeing). Prisoners: only 1,176 missing in Denniee's count, second hand (B).",
    "units": [
     {
      "id": "F001",
@@ -555,7 +559,7 @@
      "xM": 2850,
      "yM": 4285,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -571,7 +575,7 @@
      "xM": 2990,
      "yM": 4285,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -587,7 +591,7 @@
      "xM": 2850,
      "yM": 4115,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -603,7 +607,7 @@
      "xM": 2850,
      "yM": 2585,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; engaged at Semenovskoe about 11:00",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -619,7 +623,7 @@
      "xM": 2990,
      "yM": 2585,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; engaged at Semenovskoe about 11:00",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -635,7 +639,7 @@
      "xM": 2850,
      "yM": 2415,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; engaged at Semenovskoe about 11:00",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -651,7 +655,7 @@
      "xM": 2990,
      "yM": 2415,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; engaged at Semenovskoe about 11:00",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -667,7 +671,7 @@
      "xM": 2450,
      "yM": 5315,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -683,7 +687,7 @@
      "xM": 2590,
      "yM": 5315,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -699,7 +703,7 @@
      "xM": 2450,
      "yM": 5145,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -715,7 +719,7 @@
      "xM": 2590,
      "yM": 5145,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -731,7 +735,7 @@
      "xM": 3950,
      "yM": 2150,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -747,7 +751,7 @@
      "xM": 4090,
      "yM": 2150,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -763,7 +767,7 @@
      "xM": 4000,
      "yM": 2985,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -779,7 +783,7 @@
      "xM": 4140,
      "yM": 2985,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -795,7 +799,7 @@
      "xM": 4000,
      "yM": 2815,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -811,7 +815,7 @@
      "xM": 4140,
      "yM": 2815,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -827,7 +831,7 @@
      "xM": 2420,
      "yM": 4065,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; engaged from about 08:00",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -843,7 +847,7 @@
      "xM": 2560,
      "yM": 4065,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; engaged from about 08:00",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -859,7 +863,7 @@
      "xM": 2420,
      "yM": 3895,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; engaged from about 08:00",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -875,7 +879,7 @@
      "xM": 2560,
      "yM": 3895,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; engaged from about 08:00",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -891,7 +895,7 @@
      "xM": 2540,
      "yM": 3475,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; engaged from about 08:00",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -907,7 +911,7 @@
      "xM": 2680,
      "yM": 3475,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; engaged from about 08:00",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -923,7 +927,7 @@
      "xM": 2540,
      "yM": 3305,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; engaged from about 08:00",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -939,7 +943,7 @@
      "xM": 2680,
      "yM": 3305,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; engaged from about 08:00",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -955,7 +959,7 @@
      "xM": 2660,
      "yM": 3140,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; engaged from about 08:00",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -971,7 +975,7 @@
      "xM": 2530,
      "yM": 6295,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -987,7 +991,7 @@
      "xM": 2670,
      "yM": 6295,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1003,7 +1007,7 @@
      "xM": 2530,
      "yM": 6125,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1019,7 +1023,7 @@
      "xM": 3670,
      "yM": 6410,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1035,7 +1039,7 @@
      "xM": 3810,
      "yM": 6410,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1051,7 +1055,7 @@
      "xM": 3670,
      "yM": 6240,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1067,7 +1071,7 @@
      "xM": 3810,
      "yM": 6240,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1083,7 +1087,7 @@
      "xM": 3670,
      "yM": 6070,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1099,7 +1103,7 @@
      "xM": 2550,
      "yM": 5950,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1115,7 +1119,7 @@
      "xM": 2690,
      "yM": 5950,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1131,7 +1135,7 @@
      "xM": 2550,
      "yM": 5780,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1147,7 +1151,7 @@
      "xM": 2690,
      "yM": 5780,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1163,7 +1167,7 @@
      "xM": 2550,
      "yM": 5610,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1179,7 +1183,7 @@
      "xM": 1350,
      "yM": 1115,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1195,7 +1199,7 @@
      "xM": 1490,
      "yM": 1115,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1211,7 +1215,7 @@
      "xM": 1350,
      "yM": 945,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1227,7 +1231,7 @@
      "xM": 1650,
      "yM": 955,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1243,7 +1247,7 @@
      "xM": 1790,
      "yM": 955,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1259,7 +1263,7 @@
      "xM": 1650,
      "yM": 785,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1275,7 +1279,7 @@
      "xM": 2120,
      "yM": 3740,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; sent into the gap toward the wood during the morning",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1291,7 +1295,7 @@
      "xM": 2260,
      "yM": 3740,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; sent into the gap toward the wood during the morning",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1307,7 +1311,7 @@
      "xM": 2120,
      "yM": 3570,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; sent into the gap toward the wood during the morning",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1323,7 +1327,7 @@
      "xM": 2260,
      "yM": 3570,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; sent into the gap toward the wood during the morning",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1339,7 +1343,7 @@
      "xM": 2120,
      "yM": 3400,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; sent into the gap toward the wood during the morning",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1355,7 +1359,7 @@
      "xM": 2120,
      "yM": 3355,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; sent into the gap toward the wood during the morning",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1371,7 +1375,7 @@
      "xM": 2260,
      "yM": 3355,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; sent into the gap toward the wood during the morning",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1387,7 +1391,7 @@
      "xM": 2120,
      "yM": 3185,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; sent into the gap toward the wood during the morning",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1403,7 +1407,7 @@
      "xM": 1800,
      "yM": 3815,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; reserve; not committed to an assault",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1419,7 +1423,7 @@
      "xM": 1940,
      "yM": 3815,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; reserve; not committed to an assault",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1435,7 +1439,7 @@
      "xM": 1800,
      "yM": 3645,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; reserve; not committed to an assault",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1451,7 +1455,7 @@
      "xM": 1940,
      "yM": 3645,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; reserve; not committed to an assault",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1467,7 +1471,7 @@
      "xM": 2020,
      "yM": 2940,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; reserve; not committed to an assault",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1483,7 +1487,7 @@
      "xM": 2160,
      "yM": 2940,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; reserve; not committed to an assault",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1499,7 +1503,7 @@
      "xM": 2200,
      "yM": 3195,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; reserve; not committed to an assault",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1515,7 +1519,7 @@
      "xM": 2340,
      "yM": 3195,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; reserve; not committed to an assault",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1531,7 +1535,7 @@
      "xM": 2200,
      "yM": 3025,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; reserve; not committed to an assault",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1547,7 +1551,7 @@
      "xM": 1680,
      "yM": 3520,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; reserve; not committed to an assault",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1563,7 +1567,7 @@
      "xM": 1820,
      "yM": 3520,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; reserve; not committed to an assault",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1579,7 +1583,7 @@
      "xM": 1680,
      "yM": 3350,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; reserve; not committed to an assault",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1595,7 +1599,7 @@
      "xM": 1820,
      "yM": 3350,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; reserve; not committed to an assault",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1611,7 +1615,7 @@
      "xM": 1680,
      "yM": 3180,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; reserve; not committed to an assault",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1627,7 +1631,7 @@
      "xM": 1820,
      "yM": 3180,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; reserve; not committed to an assault",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1643,7 +1647,7 @@
      "xM": 2110,
      "yM": 5920,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1659,7 +1663,7 @@
      "xM": 2250,
      "yM": 5920,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1675,7 +1679,7 @@
      "xM": 2900,
      "yM": 7305,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1691,7 +1695,7 @@
      "xM": 3040,
      "yM": 7305,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1707,7 +1711,7 @@
      "xM": 2900,
      "yM": 7135,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1723,7 +1727,7 @@
      "xM": 1270,
      "yM": 1425,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1739,7 +1743,7 @@
      "xM": 1410,
      "yM": 1425,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1755,7 +1759,7 @@
      "xM": 1270,
      "yM": 1255,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1771,7 +1775,7 @@
      "xM": 2090,
      "yM": 3810,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1787,7 +1791,7 @@
      "xM": 2230,
      "yM": 3810,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1803,7 +1807,7 @@
      "xM": 2450,
      "yM": 2180,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1819,7 +1823,7 @@
      "xM": 2590,
      "yM": 2180,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1835,7 +1839,7 @@
      "xM": 2430,
      "yM": 2280,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1851,7 +1855,7 @@
      "xM": 2570,
      "yM": 2280,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1867,7 +1871,7 @@
      "xM": 2430,
      "yM": 2290,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1883,7 +1887,7 @@
      "xM": 2570,
      "yM": 2290,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1899,7 +1903,7 @@
      "xM": 2430,
      "yM": 2120,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1915,7 +1919,7 @@
      "xM": 2570,
      "yM": 2120,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1931,7 +1935,7 @@
      "xM": 2430,
      "yM": 1950,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1947,7 +1951,7 @@
      "xM": 2470,
      "yM": 1890,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1963,7 +1967,7 @@
      "xM": 2610,
      "yM": 1890,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1979,7 +1983,7 @@
      "xM": 2500,
      "yM": 1720,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -1995,7 +1999,7 @@
      "xM": 2310,
      "yM": 2335,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2011,7 +2015,7 @@
      "xM": 2450,
      "yM": 2335,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2027,7 +2031,7 @@
      "xM": 2310,
      "yM": 2165,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2043,7 +2047,7 @@
      "xM": 2350,
      "yM": 2050,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; takes part in the assault on the central battery about 15:00",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2059,7 +2063,7 @@
      "xM": 2380,
      "yM": 1810,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2075,7 +2079,7 @@
      "xM": 1920,
      "yM": 5065,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2091,7 +2095,7 @@
      "xM": 2060,
      "yM": 5065,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2107,7 +2111,7 @@
      "xM": 1920,
      "yM": 4895,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2123,7 +2127,7 @@
      "xM": 2160,
      "yM": 4740,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2139,7 +2143,7 @@
      "xM": 2260,
      "yM": 2090,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2155,7 +2159,7 @@
      "xM": 2270,
      "yM": 1895,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2171,7 +2175,7 @@
      "xM": 2410,
      "yM": 1895,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2187,7 +2191,7 @@
      "xM": 2270,
      "yM": 1725,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2203,7 +2207,7 @@
      "xM": 2410,
      "yM": 1725,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total A (Chambray) shared pro rata by battalion/squadron (B); position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2219,7 +2223,7 @@
      "xM": 3120,
      "yM": 4280,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2235,7 +2239,7 @@
      "xM": 3120,
      "yM": 4120,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2251,7 +2255,7 @@
      "xM": 3120,
      "yM": 2580,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; engaged at Semenovskoe about 11:00",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2267,7 +2271,7 @@
      "xM": 3120,
      "yM": 2420,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; engaged at Semenovskoe about 11:00",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2283,7 +2287,7 @@
      "xM": 2720,
      "yM": 5310,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2299,7 +2303,7 @@
      "xM": 2720,
      "yM": 5150,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2315,7 +2319,7 @@
      "xM": 4220,
      "yM": 2230,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2331,7 +2335,7 @@
      "xM": 4220,
      "yM": 2070,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2347,7 +2351,7 @@
      "xM": 4270,
      "yM": 2980,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2363,7 +2367,7 @@
      "xM": 4270,
      "yM": 2820,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2379,7 +2383,7 @@
      "xM": 3900,
      "yM": 3330,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2395,7 +2399,7 @@
      "xM": 4070,
      "yM": 2750,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2411,7 +2415,7 @@
      "xM": 2670,
      "yM": 4050,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; engaged from about 08:00",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2427,7 +2431,7 @@
      "xM": 2670,
      "yM": 3910,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; engaged from about 08:00",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2443,7 +2447,7 @@
      "xM": 2790,
      "yM": 3460,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; engaged from about 08:00",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2459,7 +2463,7 @@
      "xM": 2790,
      "yM": 3320,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; engaged from about 08:00",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2475,7 +2479,7 @@
      "xM": 2910,
      "yM": 3210,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; engaged from about 08:00",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2491,7 +2495,7 @@
      "xM": 2910,
      "yM": 3070,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; engaged from about 08:00",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2507,7 +2511,7 @@
      "xM": 2850,
      "yM": 3240,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; engaged from about 08:00",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2523,7 +2527,7 @@
      "xM": 3920,
      "yM": 6310,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2539,7 +2543,7 @@
      "xM": 3920,
      "yM": 6170,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2555,7 +2559,7 @@
      "xM": 2800,
      "yM": 5850,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2571,7 +2575,7 @@
      "xM": 2800,
      "yM": 5710,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2587,7 +2591,7 @@
      "xM": 2780,
      "yM": 6280,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2603,7 +2607,7 @@
      "xM": 2780,
      "yM": 6140,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2619,7 +2623,7 @@
      "xM": 3180,
      "yM": 5730,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2635,7 +2639,7 @@
      "xM": 2920,
      "yM": 5980,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2651,7 +2655,7 @@
      "xM": 1530,
      "yM": 1100,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2667,7 +2671,7 @@
      "xM": 1830,
      "yM": 940,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2683,7 +2687,7 @@
      "xM": 1270,
      "yM": 1150,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2699,7 +2703,7 @@
      "xM": 1610,
      "yM": 980,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2715,7 +2719,7 @@
      "xM": 2290,
      "yM": 3570,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; sent into the gap toward the wood during the morning",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2731,7 +2735,7 @@
      "xM": 2290,
      "yM": 3290,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; sent into the gap toward the wood during the morning",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2747,7 +2751,7 @@
      "xM": 2260,
      "yM": 3800,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; sent into the gap toward the wood during the morning",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2763,7 +2767,7 @@
      "xM": 2280,
      "yM": 3440,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; sent into the gap toward the wood during the morning",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2779,7 +2783,7 @@
      "xM": 2130,
      "yM": 3230,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn; reserve; part of the Guard guns committed about midday",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2795,7 +2799,7 @@
      "xM": 2400,
      "yM": 3210,
      "facing": "E",
-     "arrives": "called forward in stages; large battery at Semenovskoe after midday",
+     "arrives": "on the field at dawn; reserve; part of the Guard guns committed about midday",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2811,7 +2815,7 @@
      "xM": 2600,
      "yM": 1920,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2827,7 +2831,7 @@
      "xM": 2460,
      "yM": 2100,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2843,7 +2847,7 @@
      "xM": 2320,
      "yM": 4840,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2859,7 +2863,7 @@
      "xM": 2390,
      "yM": 1900,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2875,7 +2879,7 @@
      "xM": 2560,
      "yM": 2220,
      "facing": "E",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns: corps total A (Chambray), split from battery list B; gunners are inside the corps men; position: map estimate",
      "source": "https://archive.org/details/histoiredelexpd03chamgoog ; http://napoleonistyka.atspace.com/French_Russian_order_of_battle_Borodino.htm ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     }
@@ -2900,7 +2904,7 @@
      21
     ]
    },
-   "lossesNote": "Range includes the missing, who cannot be separated across both armies. 39,300 archive returns, 53,000 Shvedov (B, Russian Wikipedia); Bogdanovich 44,000 (A). Guns: 13-15 (B) v 21 in the central battery (Chambray, A).",
+   "lossesNote": "Range includes the missing, who cannot be separated across both armies. 39,300 archive returns, 53,000 Shvedov (B, Russian Wikipedia); Bogdanovich 44,000 (A), excluding Shevardino and 8,000-10,000 stragglers who came back. 2nd Army left no return in his account. Prisoners: Segur 700-800, Bogdanovich under 1,000. Guns: 13-15 taken in the fighting plus some from the works, 17 later found at Kolotsky (Bogdanovich, A); about 20 broken pieces (Segur, A); 21 in the central battery alone (Chambray, A). The report under Kutuzov's name says up to 25,000; Harting over 30,000 men and 800 officers (A).",
    "units": [
     {
      "id": "R001",
@@ -2914,7 +2918,7 @@
      "xM": 7220,
      "yM": 7240,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; ordered left 08:00-09:00, in action mid-morning onward (march-time estimate)",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2930,7 +2934,7 @@
      "xM": 7360,
      "yM": 7240,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; ordered left 08:00-09:00, in action mid-morning onward (march-time estimate)",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2946,7 +2950,7 @@
      "xM": 7220,
      "yM": 7070,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; ordered left 08:00-09:00, in action mid-morning onward (march-time estimate)",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2962,7 +2966,7 @@
      "xM": 7360,
      "yM": 7070,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; ordered left 08:00-09:00, in action mid-morning onward (march-time estimate)",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2978,7 +2982,7 @@
      "xM": 7220,
      "yM": 6900,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; ordered left 08:00-09:00, in action mid-morning onward (march-time estimate)",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -2994,7 +2998,7 @@
      "xM": 7360,
      "yM": 6900,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; ordered left 08:00-09:00, in action mid-morning onward (march-time estimate)",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3010,7 +3014,7 @@
      "xM": 7120,
      "yM": 6580,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; ordered left 08:00-09:00, in action mid-morning onward (march-time estimate)",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3026,7 +3030,7 @@
      "xM": 7260,
      "yM": 6580,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; ordered left 08:00-09:00, in action mid-morning onward (march-time estimate)",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3042,7 +3046,7 @@
      "xM": 7120,
      "yM": 6410,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; ordered left 08:00-09:00, in action mid-morning onward (march-time estimate)",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3058,7 +3062,7 @@
      "xM": 7260,
      "yM": 6410,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; ordered left 08:00-09:00, in action mid-morning onward (march-time estimate)",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3074,7 +3078,7 @@
      "xM": 7120,
      "yM": 6240,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; ordered left 08:00-09:00, in action mid-morning onward (march-time estimate)",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3090,7 +3094,7 @@
      "xM": 7260,
      "yM": 6240,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; ordered left 08:00-09:00, in action mid-morning onward (march-time estimate)",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3106,7 +3110,7 @@
      "xM": 5980,
      "yM": 1520,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3122,7 +3126,7 @@
      "xM": 6120,
      "yM": 1520,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3138,7 +3142,7 @@
      "xM": 5980,
      "yM": 1350,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3154,7 +3158,7 @@
      "xM": 6120,
      "yM": 1350,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3170,7 +3174,7 @@
      "xM": 5980,
      "yM": 1180,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3186,7 +3190,7 @@
      "xM": 6120,
      "yM": 1180,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3202,7 +3206,7 @@
      "xM": 5540,
      "yM": 1855,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; called to the fleches during the morning",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3218,7 +3222,7 @@
      "xM": 5680,
      "yM": 1855,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; called to the fleches during the morning",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3234,7 +3238,7 @@
      "xM": 5540,
      "yM": 1685,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; called to the fleches during the morning",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3250,7 +3254,7 @@
      "xM": 5680,
      "yM": 1685,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; called to the fleches during the morning",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3266,7 +3270,7 @@
      "xM": 5540,
      "yM": 1515,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; called to the fleches during the morning",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3282,7 +3286,7 @@
      "xM": 5680,
      "yM": 1515,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; called to the fleches during the morning",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3298,7 +3302,7 @@
      "xM": 5540,
      "yM": 1345,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; called to the fleches during the morning",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3314,7 +3318,7 @@
      "xM": 6560,
      "yM": 6900,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; moved to the centre about 12:00",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3330,7 +3334,7 @@
      "xM": 6700,
      "yM": 6900,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; moved to the centre about 12:00",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3346,7 +3350,7 @@
      "xM": 6560,
      "yM": 6730,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; moved to the centre about 12:00",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3362,7 +3366,7 @@
      "xM": 6700,
      "yM": 6730,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; moved to the centre about 12:00",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3378,7 +3382,7 @@
      "xM": 6560,
      "yM": 6560,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; moved to the centre about 12:00",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3394,7 +3398,7 @@
      "xM": 6700,
      "yM": 6560,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; moved to the centre about 12:00",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3410,7 +3414,7 @@
      "xM": 6400,
      "yM": 6680,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; moved to the centre about 12:00",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3426,7 +3430,7 @@
      "xM": 6540,
      "yM": 6680,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; moved to the centre about 12:00",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3442,7 +3446,7 @@
      "xM": 6400,
      "yM": 6510,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; moved to the centre about 12:00",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3458,7 +3462,7 @@
      "xM": 6540,
      "yM": 6510,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; moved to the centre about 12:00",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3474,7 +3478,7 @@
      "xM": 6400,
      "yM": 6340,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; moved to the centre about 12:00",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3490,7 +3494,7 @@
      "xM": 6750,
      "yM": 5070,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3506,7 +3510,7 @@
      "xM": 6890,
      "yM": 5070,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3522,7 +3526,7 @@
      "xM": 6750,
      "yM": 4900,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; sent left 08:00-09:00, engaged at Semenovskoe 11:00-13:00",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3538,7 +3542,7 @@
      "xM": 6890,
      "yM": 4900,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; sent left 08:00-09:00, engaged at Semenovskoe 11:00-13:00",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3554,7 +3558,7 @@
      "xM": 6750,
      "yM": 4730,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; sent left 08:00-09:00, engaged at Semenovskoe 11:00-13:00",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3570,7 +3574,7 @@
      "xM": 4130,
      "yM": 5740,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg ; https://ru.wikisource.org/wiki/Донесение_М._И._Кутузова_Александру_I_о_сражении_при_Бородине_(Кутузов)"
     },
@@ -3586,7 +3590,7 @@
      "xM": 6730,
      "yM": 4470,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; sent to the fleches during the morning (Yermolov: Kantakuzen killed retaking a work there)",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3602,7 +3606,7 @@
      "xM": 6980,
      "yM": 5010,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; reserve, committed about 15:00-17:00",
      "grade": "men: estimate, 100 per squadron (Astrakhan Cuirassiers about 400 in 4 sqns, B, Russian Wikipedia); position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg ; https://ru.wikipedia.org/wiki/Бородинское_сражение"
     },
@@ -3618,7 +3622,7 @@
      "xM": 7120,
      "yM": 5010,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; reserve, committed about 15:00-17:00",
      "grade": "men: estimate, 100 per squadron (Astrakhan Cuirassiers about 400 in 4 sqns, B, Russian Wikipedia); position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg ; https://ru.wikipedia.org/wiki/Бородинское_сражение"
     },
@@ -3634,7 +3638,7 @@
      "xM": 6980,
      "yM": 4840,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; sent left 08:00-09:00",
      "grade": "men: estimate, 100 per squadron (Astrakhan Cuirassiers about 400 in 4 sqns, B, Russian Wikipedia); position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg ; https://ru.wikipedia.org/wiki/Бородинское_сражение"
     },
@@ -3650,7 +3654,7 @@
      "xM": 7120,
      "yM": 4840,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; sent left 08:00-09:00",
      "grade": "men: estimate, 100 per squadron (Astrakhan Cuirassiers about 400 in 4 sqns, B, Russian Wikipedia); position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg ; https://ru.wikipedia.org/wiki/Бородинское_сражение"
     },
@@ -3666,7 +3670,7 @@
      "xM": 6980,
      "yM": 4670,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; sent left 08:00-09:00",
      "grade": "men: estimate, 100 per squadron (Astrakhan Cuirassiers about 400 in 4 sqns, B, Russian Wikipedia); position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg ; https://ru.wikipedia.org/wiki/Бородинское_сражение"
     },
@@ -3682,7 +3686,7 @@
      "xM": 5330,
      "yM": 5680,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3698,7 +3702,7 @@
      "xM": 5470,
      "yM": 5680,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3714,7 +3718,7 @@
      "xM": 5330,
      "yM": 5510,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3730,7 +3734,7 @@
      "xM": 5470,
      "yM": 5510,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3746,7 +3750,7 @@
      "xM": 5330,
      "yM": 5340,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3762,7 +3766,7 @@
      "xM": 5470,
      "yM": 5340,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3778,7 +3782,7 @@
      "xM": 5010,
      "yM": 5260,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3794,7 +3798,7 @@
      "xM": 5150,
      "yM": 5260,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3810,7 +3814,7 @@
      "xM": 5010,
      "yM": 5090,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3826,7 +3830,7 @@
      "xM": 5150,
      "yM": 5090,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3842,7 +3846,7 @@
      "xM": 5010,
      "yM": 4920,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3858,7 +3862,7 @@
      "xM": 5150,
      "yM": 4920,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3874,7 +3878,7 @@
      "xM": 9460,
      "yM": 7100,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; over the Kolocha about 10:00, in action about 11:30-13:00",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3890,7 +3894,7 @@
      "xM": 9600,
      "yM": 7100,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; over the Kolocha about 10:00, in action about 11:30-13:00",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3906,7 +3910,7 @@
      "xM": 9460,
      "yM": 6930,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; over the Kolocha about 10:00, in action about 11:30-13:00",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3922,7 +3926,7 @@
      "xM": 9600,
      "yM": 6930,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; over the Kolocha about 10:00, in action about 11:30-13:00",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3938,7 +3942,7 @@
      "xM": 9460,
      "yM": 6760,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; over the Kolocha about 10:00, in action about 11:30-13:00",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3954,7 +3958,7 @@
      "xM": 9600,
      "yM": 6760,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; over the Kolocha about 10:00, in action about 11:30-13:00",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -3970,7 +3974,7 @@
      "xM": 6670,
      "yM": 6445,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; moved to the centre about midday, engaged 15:00-17:00",
      "grade": "men: estimate, 100 per squadron (Astrakhan Cuirassiers about 400 in 4 sqns, B, Russian Wikipedia); position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg ; https://ru.wikipedia.org/wiki/Бородинское_сражение"
     },
@@ -3986,7 +3990,7 @@
      "xM": 6810,
      "yM": 6445,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; moved to the centre about midday, engaged 15:00-17:00",
      "grade": "men: estimate, 100 per squadron (Astrakhan Cuirassiers about 400 in 4 sqns, B, Russian Wikipedia); position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg ; https://ru.wikipedia.org/wiki/Бородинское_сражение"
     },
@@ -4002,7 +4006,7 @@
      "xM": 6670,
      "yM": 6275,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; moved to the centre about midday, engaged 15:00-17:00",
      "grade": "men: estimate, 100 per squadron (Astrakhan Cuirassiers about 400 in 4 sqns, B, Russian Wikipedia); position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg ; https://ru.wikipedia.org/wiki/Бородинское_сражение"
     },
@@ -4018,7 +4022,7 @@
      "xM": 5420,
      "yM": 5235,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, 100 per squadron (Astrakhan Cuirassiers about 400 in 4 sqns, B, Russian Wikipedia); position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg ; https://ru.wikipedia.org/wiki/Бородинское_сражение"
     },
@@ -4034,7 +4038,7 @@
      "xM": 5560,
      "yM": 5235,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, 100 per squadron (Astrakhan Cuirassiers about 400 in 4 sqns, B, Russian Wikipedia); position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg ; https://ru.wikipedia.org/wiki/Бородинское_сражение"
     },
@@ -4050,7 +4054,7 @@
      "xM": 5420,
      "yM": 5065,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, 100 per squadron (Astrakhan Cuirassiers about 400 in 4 sqns, B, Russian Wikipedia); position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg ; https://ru.wikipedia.org/wiki/Бородинское_сражение"
     },
@@ -4066,7 +4070,7 @@
      "xM": 8620,
      "yM": 6120,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; over the Kolocha about 10:00, in action about 11:30-13:00",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4082,7 +4086,7 @@
      "xM": 4800,
      "yM": 4020,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4098,7 +4102,7 @@
      "xM": 4940,
      "yM": 4020,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4114,7 +4118,7 @@
      "xM": 4800,
      "yM": 3850,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4130,7 +4134,7 @@
      "xM": 4940,
      "yM": 3850,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4146,7 +4150,7 @@
      "xM": 4800,
      "yM": 3680,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4162,7 +4166,7 @@
      "xM": 4940,
      "yM": 3680,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4178,7 +4182,7 @@
      "xM": 4900,
      "yM": 4610,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4194,7 +4198,7 @@
      "xM": 5040,
      "yM": 4610,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4210,7 +4214,7 @@
      "xM": 4900,
      "yM": 4440,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4226,7 +4230,7 @@
      "xM": 5040,
      "yM": 4440,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4242,7 +4246,7 @@
      "xM": 4900,
      "yM": 4270,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4258,7 +4262,7 @@
      "xM": 5040,
      "yM": 4270,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4271,10 +4275,10 @@
      "men": 972,
      "guns": 0,
      "quality": "elite",
-     "xM": 5150,
-     "yM": 3330,
+     "xM": 5400,
+     "yM": 3740,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4287,10 +4291,10 @@
      "men": 972,
      "guns": 0,
      "quality": "elite",
-     "xM": 5290,
-     "yM": 3330,
+     "xM": 5540,
+     "yM": 3740,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4303,10 +4307,10 @@
      "men": 972,
      "guns": 0,
      "quality": "elite",
-     "xM": 5150,
-     "yM": 3160,
+     "xM": 5400,
+     "yM": 3570,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4319,10 +4323,10 @@
      "men": 972,
      "guns": 0,
      "quality": "elite",
-     "xM": 5290,
-     "yM": 3160,
+     "xM": 5540,
+     "yM": 3570,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4335,10 +4339,10 @@
      "men": 972,
      "guns": 0,
      "quality": "elite",
-     "xM": 5150,
-     "yM": 2990,
+     "xM": 5400,
+     "yM": 3400,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4351,10 +4355,10 @@
      "men": 971,
      "guns": 0,
      "quality": "elite",
-     "xM": 5290,
-     "yM": 2990,
+     "xM": 5540,
+     "yM": 3400,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4370,7 +4374,7 @@
      "xM": 4840,
      "yM": 3160,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4386,7 +4390,7 @@
      "xM": 4980,
      "yM": 3160,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4402,7 +4406,7 @@
      "xM": 4840,
      "yM": 2990,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4418,7 +4422,7 @@
      "xM": 4980,
      "yM": 2990,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4434,7 +4438,7 @@
      "xM": 4840,
      "yM": 2820,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4450,7 +4454,7 @@
      "xM": 4980,
      "yM": 2820,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4466,7 +4470,7 @@
      "xM": 4620,
      "yM": 3080,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4482,7 +4486,7 @@
      "xM": 6760,
      "yM": 3690,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; brought up to the fleches during the morning",
      "grade": "men: estimate, 100 per squadron (Astrakhan Cuirassiers about 400 in 4 sqns, B, Russian Wikipedia); position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg ; https://ru.wikipedia.org/wiki/Бородинское_сражение"
     },
@@ -4498,7 +4502,7 @@
      "xM": 6900,
      "yM": 3690,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; brought up to the fleches during the morning",
      "grade": "men: estimate, 100 per squadron (Astrakhan Cuirassiers about 400 in 4 sqns, B, Russian Wikipedia); position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg ; https://ru.wikipedia.org/wiki/Бородинское_сражение"
     },
@@ -4514,7 +4518,7 @@
      "xM": 6760,
      "yM": 3520,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; brought up to the fleches during the morning",
      "grade": "men: estimate, 100 per squadron (Astrakhan Cuirassiers about 400 in 4 sqns, B, Russian Wikipedia); position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg ; https://ru.wikipedia.org/wiki/Бородинское_сражение"
     },
@@ -4530,7 +4534,7 @@
      "xM": 6900,
      "yM": 3520,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; brought up to the fleches during the morning",
      "grade": "men: estimate, 100 per squadron (Astrakhan Cuirassiers about 400 in 4 sqns, B, Russian Wikipedia); position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg ; https://ru.wikipedia.org/wiki/Бородинское_сражение"
     },
@@ -4546,7 +4550,7 @@
      "xM": 6760,
      "yM": 3350,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; brought up to the fleches during the morning",
      "grade": "men: estimate, 100 per squadron (Astrakhan Cuirassiers about 400 in 4 sqns, B, Russian Wikipedia); position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg ; https://ru.wikipedia.org/wiki/Бородинское_сражение"
     },
@@ -4562,7 +4566,7 @@
      "xM": 5160,
      "yM": 4395,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4578,7 +4582,7 @@
      "xM": 5300,
      "yM": 4395,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4594,7 +4598,7 @@
      "xM": 5160,
      "yM": 4225,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4610,7 +4614,7 @@
      "xM": 5760,
      "yM": 560,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "men: estimate, corps total B/A (Mikaberidze) shared pro rata by battalion/squadron; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4626,7 +4630,7 @@
      "xM": 6840,
      "yM": 1860,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "A (report of Kutuzov: 7,000 of the Moscow militia behind Tuchkov); position: map estimate",
      "source": "https://ru.wikisource.org/wiki/Донесение_М._И._Кутузова_Александру_I_о_сражении_при_Бородине_(Кутузов) ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4642,7 +4646,7 @@
      "xM": 7850,
      "yM": 4430,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "balancing entry: army total minus the corps listed; not a formation",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html"
     },
@@ -4658,7 +4662,7 @@
      "xM": 7830,
      "yM": 4020,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "balancing entry: army total minus the corps listed; not a formation",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html"
     },
@@ -4674,7 +4678,7 @@
      "xM": 7110,
      "yM": 6920,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; ordered left 08:00-09:00, in action mid-morning onward (march-time estimate)",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4690,7 +4694,7 @@
      "xM": 7110,
      "yM": 7070,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; ordered left 08:00-09:00, in action mid-morning onward (march-time estimate)",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4706,7 +4710,7 @@
      "xM": 7110,
      "yM": 7220,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; ordered left 08:00-09:00, in action mid-morning onward (march-time estimate)",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4722,7 +4726,7 @@
      "xM": 7010,
      "yM": 6260,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; ordered left 08:00-09:00, in action mid-morning onward (march-time estimate)",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4738,7 +4742,7 @@
      "xM": 7010,
      "yM": 6410,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; ordered left 08:00-09:00, in action mid-morning onward (march-time estimate)",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4754,7 +4758,7 @@
      "xM": 7010,
      "yM": 6560,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; ordered left 08:00-09:00, in action mid-morning onward (march-time estimate)",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4770,7 +4774,7 @@
      "xM": 5330,
      "yM": 1535,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4786,7 +4790,7 @@
      "xM": 5330,
      "yM": 1685,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4802,7 +4806,7 @@
      "xM": 6360,
      "yM": 6405,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; moved to the centre about 12:00",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4818,7 +4822,7 @@
      "xM": 6360,
      "yM": 6555,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; moved to the centre about 12:00",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4834,7 +4838,7 @@
      "xM": 6360,
      "yM": 6705,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; moved to the centre about 12:00",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4850,7 +4854,7 @@
      "xM": 6360,
      "yM": 6855,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; moved to the centre about 12:00",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4866,7 +4870,7 @@
      "xM": 6600,
      "yM": 4555,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4882,7 +4886,7 @@
      "xM": 6600,
      "yM": 4705,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4898,7 +4902,7 @@
      "xM": 6600,
      "yM": 4855,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4914,7 +4918,7 @@
      "xM": 6600,
      "yM": 5005,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4930,7 +4934,7 @@
      "xM": 5220,
      "yM": 5360,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4946,7 +4950,7 @@
      "xM": 5220,
      "yM": 5510,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4962,7 +4966,7 @@
      "xM": 5220,
      "yM": 5660,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4978,7 +4982,7 @@
      "xM": 4900,
      "yM": 4940,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -4994,7 +4998,7 @@
      "xM": 4900,
      "yM": 5090,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -5010,7 +5014,7 @@
      "xM": 4900,
      "yM": 5240,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -5026,7 +5030,7 @@
      "xM": 9460,
      "yM": 6970,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; over the Kolocha about 10:00, in action about 11:30-13:00",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -5042,7 +5046,7 @@
      "xM": 6680,
      "yM": 6390,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; moved to the centre about midday, engaged 15:00-17:00",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -5058,7 +5062,7 @@
      "xM": 5420,
      "yM": 5200,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -5074,7 +5078,7 @@
      "xM": 8620,
      "yM": 6160,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn; over the Kolocha about 10:00, in action about 11:30-13:00",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -5090,7 +5094,7 @@
      "xM": 5160,
      "yM": 4310,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -5106,7 +5110,7 @@
      "xM": 7670,
      "yM": 4280,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -5122,7 +5126,7 @@
      "xM": 7670,
      "yM": 4430,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -5138,7 +5142,7 @@
      "xM": 7670,
      "yM": 4580,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -5154,7 +5158,7 @@
      "xM": 4562,
      "yM": 4719,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate; that this company manned the work is an inference from its division. The work held 18 guns (Yermolov, Toll)",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -5170,7 +5174,7 @@
      "xM": 4600,
      "yM": 4550,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -5186,7 +5190,7 @@
      "xM": 4646,
      "yM": 3227,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate; which company stood in which fleche is not established here. The works held 18+5 guns (Svechnikov)",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -5202,7 +5206,7 @@
      "xM": 4620,
      "yM": 2980,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate; which company stood in which fleche is not established here. The works held 18+5 guns (Svechnikov)",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -5218,7 +5222,7 @@
      "xM": 4706,
      "yM": 3113,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate; which company stood in which fleche is not established here. The works held 18+5 guns (Svechnikov)",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -5234,7 +5238,7 @@
      "xM": 5010,
      "yM": 3270,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate; which company stood in which fleche is not established here. The works held 18+5 guns (Svechnikov)",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -5250,7 +5254,7 @@
      "xM": 4760,
      "yM": 3670,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate; which company stood in which fleche is not established here. The works held 18+5 guns (Svechnikov)",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -5266,7 +5270,7 @@
      "xM": 4890,
      "yM": 2910,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate; which company stood in which fleche is not established here. The works held 18+5 guns (Svechnikov)",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -5282,7 +5286,7 @@
      "xM": 4740,
      "yM": 2740,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate; which company stood in which fleche is not established here. The works held 18+5 guns (Svechnikov)",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -5298,7 +5302,7 @@
      "xM": 7650,
      "yM": 3905,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     },
@@ -5314,7 +5318,7 @@
      "xM": 7650,
      "yM": 4055,
      "facing": "W",
-     "arrives": null,
+     "arrives": "on the field at dawn",
      "grade": "guns A/B (Mikaberidze); gunners are inside the corps or balance figure; position: map estimate",
      "source": "https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html ; https://commons.wikimedia.org/wiki/File:Plan_borodino_1812_0258.jpg"
     }
@@ -5334,17 +5338,17 @@
    "time": "6 Sept, day",
    "event": "Both sides reconnoitre. Davout asks to take five divisions with Poniatowski round the Russian left by night; refused.",
    "decidedBy": "Napoleon",
-   "knowing": "Saw the fleches and central battery, not the third fleche nor Tuchkov's corps; feared another Russian escape.",
+   "knowing": "Saw the fleches and central battery, not the third fleche. Judged the Old road must be held but could not verify it or its strength (Segur, Chambray); feared another Russian escape.",
    "grade": "A (Segur, a memoirist, for the talk)",
-   "source": "https://www.gutenberg.org/ebooks/19972"
+   "source": "https://www.gutenberg.org/ebooks/19972 ; https://archive.org/details/histoiredelexpd03chamgoog"
   },
   {
    "time": "6 Sept, evening",
-   "event": "Barclay proposes moving the army left; approved, not done. Bennigsen advances Tuchkov's hidden III Corps without informing Barclay.",
+   "event": "Barclay proposes moving the army left; approved, not done. Bennigsen advances Tuchkov's hidden III Corps without informing Kutuzov (Bogdanovich, from Shcherbinin and Bernhardi).",
    "decidedBy": "Kutuzov; Bennigsen",
-   "knowing": "Kutuzov feared for the New Smolensk road.",
+   "knowing": "Barclay: Kutuzov feared for the New Smolensk road. Kutuzov's later report claims he foresaw the blow on the left.",
    "grade": "A",
-   "source": "https://archive.org/details/barklajdetollimbizobrazhenievoennyhde41 ; https://archive.org/details/russkoevoennoistoricheskoeobschestvotr18"
+   "source": "https://archive.org/details/barklajdetollimbizobrazhenievoennyhde41 ; https://archive.org/details/kamunikat-18087-1.djvu"
   },
   {
    "time": "05:00-05:30",
@@ -5380,14 +5384,14 @@
   },
   {
    "time": "about 08:00",
-   "event": "Ney joins Davout; fleches taken, lost and retaken; Vorontsov's grenadiers destroyed.",
+   "event": "Ney joins Davout; fleches taken, lost and retaken; Vorontsov's grenadiers destroyed (2,100 in six battalions to about 300, Bogdanovich).",
    "decidedBy": "Napoleon orders Ney in",
    "knowing": "Belief that the left was nearly broken.",
    "grade": "A (event), B (time)",
-   "source": "https://archive.org/details/histoiredelexpd03chamgoog ; https://archive.org/details/svechnikovmsvojna1812godaborodinom56"
+   "source": "https://archive.org/details/histoiredelexpd03chamgoog ; https://archive.org/details/svechnikovmsvojna1812godaborodinom56 ; https://archive.org/details/kamunikat-18087-1.djvu"
   },
   {
-   "time": "about 08:00",
+   "time": "about 08:00-09:00",
    "event": "Poniatowski takes Utitsa, then is halted by the 1st Grenadiers and the battery on the mound.",
    "decidedBy": "Poniatowski; Tuchkov",
    "knowing": "Each surprised by the other's strength.",
@@ -5395,44 +5399,44 @@
    "source": "https://ru.wikisource.org/wiki/Донесение_М._И._Кутузова_Александру_I_о_сражении_при_Бородине_(Кутузов) ; https://archive.org/details/ermolovapzapiskialeksejapetrovichaermo98"
   },
   {
-   "time": "08:00-09:00",
+   "time": "order 07:00-10:00 (sources differ), most likely 08:00-09:00",
    "event": "Guard regiments (Izmailovsky, Lithuanian, then Finland), three cuirassier regiments and II Corps sent to the left.",
    "decidedBy": "Kutuzov and Barclay",
    "knowing": "Bagration's messages; the right was still not attacked. II Corps has about 5 km to march.",
-   "grade": "A",
+   "grade": "A (event), B (time): Chambray soon after 07:00, Bogdanovich about 09:00, Svechnikov about 10:00 for II Corps",
    "source": "https://archive.org/details/barklajdetollimbizobrazhenievoennyhde41 ; https://ru.wikisource.org/wiki/Донесение_М._И._Кутузова_Александру_I_о_сражении_при_Бородине_(Кутузов)"
   },
   {
-   "time": "about 09:00-10:00",
+   "time": "order about 08:00-09:00; crossing about 10:00 (Svechnikov) or after 11:00 (Bogdanovich)",
    "event": "Platov's finding of a ford reported; Uvarov and Platov ordered across the Kolocha.",
    "decidedBy": "Kutuzov, on Platov's proposal",
    "knowing": "The French left seemed thin.",
-   "grade": "A (TR, reports), B (time)",
-   "source": "https://archive.org/details/russkoevoennoistoricheskoeobschestvotr18 ; https://archive.org/details/svechnikovmsvojna1812godaborodinom56"
+   "grade": "A",
+   "source": "https://archive.org/details/russkoevoennoistoricheskoeobschestvotr18 ; https://archive.org/details/svechnikovmsvojna1812godaborodinom56 ; https://archive.org/details/kamunikat-18087-1.djvu"
   },
   {
-   "time": "about 10:00 (sources 09:00-11:00)",
+   "time": "between 10:00 and 12:00",
    "event": "Morand's 30e under Bonamy storms the central battery, whose guns are out of charges.",
    "decidedBy": "Eugene, pressed by Napoleon",
    "knowing": "Did not know the gorge was open to a counterstroke, nor that supports were late.",
-   "grade": "A",
-   "source": "https://www.gutenberg.org/ebooks/19972 ; https://archive.org/details/ermolovapzapiskialeksejapetrovichaermo98 ; https://archive.org/details/memoires1792182202griouoft"
+   "grade": "A (event); time disputed: Segur 10:00, Griois before 10:00, Svechnikov 11:00, Barclay and Bogdanovich near noon, Yermolov after noon, Harting 14:00",
+   "source": "https://www.gutenberg.org/ebooks/19972 ; https://archive.org/details/ermolovapzapiskialeksejapetrovichaermo98 ; https://archive.org/details/memoires1792182202griouoft ; https://archive.org/details/kamunikat-18087-1.djvu"
   },
   {
-   "time": "half an hour later",
+   "time": "15 to 30 minutes later",
    "event": "Yermolov, passing by, leads a battalion of Ufa and the 11th, 19th and 40th Jagers and retakes it with the bayonet. Bonamy captured; Kutaisov killed.",
    "decidedBy": "Yermolov, on his own judgement",
    "knowing": "Saw the height smoking and its infantry scattered.",
-   "grade": "A",
+   "grade": "A; the third Jager regiment is the 11th in Yermolov, the 18th in Kutuzov's report and Bogdanovich",
    "source": "https://archive.org/details/ermolovapzapiskialeksejapetrovichaermo98"
   },
   {
-   "time": "about 10:00-12:00",
+   "time": "final loss about 11:30-12:00",
    "event": "Fleches finally French; Bagration wounded; Konovnitsyn, then Dokhturov, rally the left behind the Semenovskoe ravine.",
    "decidedBy": "Ney, Davout, Murat; Konovnitsyn",
-   "knowing": "French officers date the fall about 10; Kutuzov and Yermolov near noon.",
-   "grade": "A for both versions",
-   "source": "https://archive.org/details/histoiredelexpd03chamgoog ; https://ru.wikisource.org/wiki/Донесение_М._И._Кутузова_Александру_I_о_сражении_при_Бородине_(Кутузов) ; https://archive.org/details/ermolovapzapiskialeksejapetrovichaermo98"
+   "knowing": "Chambray has Ney in them by 08:00, Segur midday; Bogdanovich and Svechnikov lost and regained about 10:00, final about 11:30; Barclay about 11:00; Yermolov and Harting about noon.",
+   "grade": "A (event); B (time)",
+   "source": "https://archive.org/details/histoiredelexpd03chamgoog ; https://ru.wikisource.org/wiki/Донесение_М._И._Кутузова_Александру_I_о_сражении_при_Бородине_(Кутузов) ; https://archive.org/details/ermolovapzapiskialeksejapetrovichaermo98 ; https://archive.org/details/kamunikat-18087-1.djvu"
   },
   {
    "time": "about 11:00-13:00",
@@ -5447,24 +5451,24 @@
    "event": "Napoleon starts the Young Guard, stops it, and releases Guard artillery instead: about 80 guns crown the heights.",
    "decidedBy": "Napoleon",
    "knowing": "\"Nothing was yet clear enough\"; fear for both flanks; another battle possible tomorrow.",
-   "grade": "A (Segur, Chambray)",
+   "grade": "A (event). Time disputed: Segur midday, Chambray puts the 80 guns after 15:00; which Guard infantry division started also differs.",
    "source": "https://www.gutenberg.org/ebooks/19972 ; https://archive.org/details/histoiredelexpd03chamgoog"
   },
   {
    "time": "about 11:30-13:00",
-   "event": "Uvarov charges at Bezzubovo; the 84e and others form square; Eugene recrosses to his left. Main attack waits about two hours.",
+   "event": "Uvarov charges at Bezzubovo; the 84e forms square, then withdraws behind the mill dam under horse-gun fire; Eugene recrosses to his left. Main attack waits about two hours.",
    "decidedBy": "Uvarov; Eugene",
    "knowing": "Eugene could not tell how large the force was.",
    "grade": "A (event), B (delay)",
    "source": "https://ru.wikisource.org/wiki/Донесение_М._И._Кутузова_Александру_I_о_сражении_при_Бородине_(Кутузов) ; https://archive.org/details/ermolovapzapiskialeksejapetrovichaermo98 ; https://archive.org/details/svechnikovmsvojna1812godaborodinom56"
   },
   {
-   "time": "about 12:00",
+   "time": "about 11:00-12:00",
    "event": "Mound of Utitsa taken by the Poles and retaken; Tuchkov mortally wounded; Baggovut takes command.",
    "decidedBy": "Poniatowski; Tuchkov",
-   "knowing": "",
+   "knowing": "not found",
    "grade": "A",
-   "source": "https://ru.wikisource.org/wiki/Донесение_М._И._Кутузова_Александру_I_о_сражении_при_Бородине_(Кутузов)"
+   "source": "https://ru.wikisource.org/wiki/Донесение_М._И._Кутузова_Александру_I_о_сражении_при_Бородине_(Кутузов) ; https://archive.org/details/russkoevoennoistoricheskoeobschestvotr18"
   },
   {
    "time": "12:00-15:00",
@@ -5479,7 +5483,7 @@
    "event": "Cuirassiers of Wathier, led by A. Caulaincourt (killed), Saxon and Polish cuirassiers, and Eugene's infantry take the central battery. Likhachev captured.",
    "decidedBy": "Murat and Eugene",
    "knowing": "The parapet had been levelled by guns (Griois).",
-   "grade": "A; Griois 14:00-15:00, Segur 16:00",
+   "grade": "A; Bogdanovich and Svechnikov from 14:00, Griois 14:00-15:00, Chambray 15:00, Segur and Harting 16:00",
    "source": "https://archive.org/details/memoires1792182202griouoft ; https://www.gutenberg.org/ebooks/19972 ; https://archive.org/details/barklajdetollimbizobrazhenievoennyhde41"
   },
   {
@@ -5499,7 +5503,7 @@
    "source": "https://ru.wikisource.org/wiki/Донесение_М._И._Кутузова_Александру_I_о_сражении_при_Бородине_(Кутузов) ; https://archive.org/details/svechnikovmsvojna1812godaborodinom56"
   },
   {
-   "time": "dusk, about 19:20",
+   "time": "dusk, about 18:40-19:15 local time",
    "event": "Firing dies. French leave the captured works for the night. Napoleon orders Mortier to hold the field and nothing more.",
    "decidedBy": "Napoleon",
    "knowing": "Old Guard infantry unused.",
@@ -5518,7 +5522,7 @@
    "time": "8 Sept, morning",
    "event": "Platov covers the retreat; no French seen until about 09:00; the pursuit is slow and soon checked at Mozhaisk.",
    "decidedBy": "Murat; Platov",
-   "knowing": "",
+   "knowing": "not found",
    "grade": "A",
    "source": "https://archive.org/details/barklajdetollimbizobrazhenievoennyhde41"
   }
@@ -5536,13 +5540,13 @@
   },
   {
    "what": "Duration of the fight for the fleches",
-   "expected": "Three to six hours, several changes of hands; falls 10:00-12:00",
+   "expected": "Three to six hours, several changes of hands; falls for good 11:00-12:30",
    "tolerance": "1 h"
   },
   {
    "what": "Vorontsov's combined grenadiers",
-   "expected": "About 4,000 reduced to some 300 with the colours by late morning",
-   "tolerance": "90-95 percent loss"
+   "expected": "About 2,100 in the works reduced to some 300 by late morning (Bogdanovich)",
+   "tolerance": "80-90 percent loss"
   },
   {
    "what": "March of II Corps from the right to the left",
@@ -5551,7 +5555,7 @@
   },
   {
    "what": "First capture of the central battery",
-   "expected": "One brigade takes it, unsupported, and loses it in about 30 minutes",
+   "expected": "Between 10:00 and 12:00 one brigade takes it, unsupported, and loses it in 15 to 30 minutes",
    "tolerance": "15 min"
   },
   {
@@ -5566,7 +5570,7 @@
   },
   {
    "what": "Russian losses",
-   "expected": "39,300 to 53,000 in all, killed, wounded and missing, incl. Shevardino in most counts",
+   "expected": "39,300 to 53,000 in all, killed, wounded and missing",
    "tolerance": "inside range"
   },
   {

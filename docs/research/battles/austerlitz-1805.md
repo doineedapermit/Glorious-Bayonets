@@ -4,7 +4,7 @@ Grades: **A** primary source or serious study, opened; **B** secondary page, ope
 
 ## 1. In one paragraph
 
-Two emperors at the head of about 85,000 Russians and Austrians marched four columns off a plateau, in fog, to turn a French right wing they believed weak. Napoleon, with about 72,000, let them go down, then sent two divisions onto the heights they were leaving. By 11:00 the allied army was cut in two; by 16:00 its left had been crushed against frozen ponds. The plan was not foolish in aim. It failed because it assumed that the enemy would stand still.
+Two emperors at the head of about 82,000 to 85,000 Russians and Austrians marched four columns off a plateau, in fog, to turn a French right wing they believed weak. Napoleon, with about 72,000, let them go down, then sent two divisions onto the heights they were leaving. By 11:00 the allied army was cut in two; by 16:00 its left had been crushed against frozen ponds. The plan was not foolish in aim. It failed because it assumed that the enemy would stand still.
 
 ## 2. Why here
 
@@ -23,8 +23,8 @@ The fighting covered about 11 km north to south and 8 km east to west. The JSON 
 | **West slope** | Puntowitz (221 m) to Stare Vinohrady: 72 m of climb in 3.2 km, mostly 1 to 3%. Kobelnitz (209 m) to the Pratzeberg: about 120 m in 2.6 km, the last 650 m about 9%. Gentle grazing slopes that favour artillery (A, AM). |
 | **South and east slopes** | Steeper. The southern spur drops about 100 m in 700 m to Aujezd. |
 | **Goldbach** | Small brook, two arms meeting at Puntowitz, then south through Kobelnitz, Sokolnitz and Tellnitz. Boggy banks. Infantry crosses almost anywhere, guns only at villages. Width not found. |
-| **Villages** | Solid houses, fences, ditches. Tellnitz: vineyards inside a deep ditch. Sokolnitz: castle and walled pheasantry to the north. |
-| **Ponds** | Satschan and Menitz close the south. Between them a causeway two men wide (A, ST). Frozen thinly. Gone today. |
+| **Villages** | Solid houses, fences, ditches. Tellnitz: vineyards inside a deep ditch. Sokolnitz: castle and pheasantry park to the north (no wall on the plateau side in 1805: B, CS). |
+| **Ponds** | Satschan and Menitz close the south. Between them a causeway two men wide (A, ST). Too weak for fugitives (A, ST); firm on the whole, breaking here and there (A, SC). Gone today. |
 | **North** | The paved Brunn-Olmutz highway. Beside it the **Santon**, 296 m: 80 m high on the west, only 15 m on the east (B, CS). North of it, sunken lanes and ravines. |
 | **Zuran, 286 m** | Napoleon's hill. Sees centre and left, not Tellnitz or Sokolnitz (B, GA). |
 
@@ -44,50 +44,51 @@ Sunrise 07:35, sunset 16:05 local time; usable light about 06:58 to 16:42 (my ca
 
 **Kutuzov, Alexander, Weyrother**
 
-- *Knew:* little. There was no outpost screen on the night of 1 December, and patrols did not find even their own neighbours (A, SC).
+- *Knew:* little. There was no outpost chain on the night of 1 December, and patrols did not find even their own neighbours (A, ST).
 - *Believed:* the French were under strength, leaned on the ponds near Kobelnitz and Sokolnitz, and might retreat. Torches in the French camp, lit for the coronation anniversary, were read as cover for a retreat (A, MD).
 - *Wrong about:* everything that mattered: French numbers, where the right wing stood, and whether the enemy would move.
-- Weyrother read his plan about 01:00. Translated copies reached generals towards morning, one reportedly about 08:00 (B, CS). Kutuzov was silent. Bagration on reading it: "Nous perdrons la bataille" (A, MD).
+- Weyrother explained his plan about midnight or after. Russian copies were handed out at 05:00 (A, MD); Bagration's came about 08:00 (B, CS). Kutuzov was silent. Bagration on reading it: "Nous perdrons la bataille" (A, MD).
 
 **At the key hours**
 
 | Hour | French | Allies |
 |---|---|---|
-| 08:30 | Napoleon sees columns leaving the plateau; the fog hides Soult from them. | Buxhoeveden holds Tellnitz, sees nobody to his right, waits. |
+| 08:30 to 09:00 | Napoleon sees columns leaving the plateau; the fog hides Soult from them. | Buxhoeveden holds Tellnitz, sees nobody to his right, waits. |
 | 10:00 | Davout knows he must only hold. Saint-Hilaire finds a whole column instead of outposts. | Kutuzov sees that the plan is dead. Langeron learns it from Kamensky's messenger. |
 | 13:00 | Napoleon, on Stare Vinohrady, sees the allied left still below. | Buxhoeveden has just received the order to retreat. |
 | 15:00 | Lannes halts: no news from the south (B, GA). | Przybyszewski has neither cartridges nor orders. |
 
 ## 6. The armies
 
-### French: about 72,000 men; guns 139 to 195
+### French: 65,000 to 73,000 men; guns 139 to 195
 
 | Corps | Men (B, OB) | Guns | Infantry and cavalry |
 |---|---|---|---|
 | Guard, Bessieres | 5,500 | 24 | Grenadiers, Chasseurs, Italian Guard; about 1,100 horse |
 | I, Bernadotte | 13,000 | 24 | Rivaud 8, 45, 54; Drouet 27 Lt, 94, 95 (3 battalions each); Kellermann's light horse |
-| III, Davout (part) | 4,300 | 12 | Friant 15 Lt, 33, 48, 108, 111; 1st Dragoons; Bourcier |
+| III, Davout (part) | 4,300 (Friant 3,300: A, DV) | 12 | Friant 15 Lt, 33, 48, 108, 111; 1st Dragoons; Bourcier without the 25th, left at Raigern |
 | IV, Soult | 23,600 | 35 | Saint-Hilaire 10 Lt, 14, 36, 43, 55; Vandamme 24 Lt, 4, 28, 46, 57; Legrand 26 Lt, 3, 18, 75, Po, Corsicans; Margaron |
 | V, Lannes | 12,700 | 20 | Caffarelli 13 Lt, 17, 30, 51, 61; Suchet 17 Lt, 34, 40, 64, 88; light horse |
 | Grenadiers, Oudinot/Duroc | 5,700 | - | 10 battalions |
 | Cavalry, Murat | 7,400 | 36 | Nansouty, d'Hautpoul, Walther, Beaumont, Milhaud |
 
-The corps figures add to 72,200 men and 151 guns; the same page's headline says 73,000 and 139. Ambert reckons 65,000 to 70,000 men, 98 battalions of 500 to 600, 123 squadrons of 100 to 120, and 195 guns by establishment, including 18 on the Santon (A). **I found no regiment-by-regiment return.** Most French regimental strengths in the JSON are corps figures divided out, marked C.
+The corps figures add to 72,200 men and 151 guns; the same page's headline says 73,000 and 139. Ambert reckons 65,000 to 70,000 men, 98 battalions of 500 to 600, 123 squadrons of 100 to 120, and 195 guns by establishment, including 18 on the Santon (A). Dumas gave 65,000 (A, SC). Ambert also says that the 16th and 22nd Chasseurs were absent and that Milhaud led the 13th and 21st: disputed. **I found no regiment-by-regiment return.** Most French regimental strengths in the JSON are corps figures divided out, marked C.
 
-### Allies: about 85,000 men; 278 guns (the lists add to 318)
+### Allies: about 82,600 men by the Austrian table; 278 guns (the lists add to 318)
 
-| Column | Foot | Horse | Guns | Task |
-|---|---|---|---|---|
-| Kienmayer (Austrian) | 3,440 | 3,440 | 12 | Open Tellnitz |
-| 1st, Dokhturov | 13,240 | 250 | 64 | Tellnitz, then wheel north |
-| 2nd, Langeron | 11,250 | 300 | 30 | Between Tellnitz and Sokolnitz |
-| 3rd, Przybyszewski | 7,700 | - | 30 | Sokolnitz castle |
-| 4th, Miloradovich and Kollowrath | 13,900 | few | 76 | Kobelnitz |
-| 5th, Liechtenstein | - | 5,375 | 24 | Link between plateau and Bagration |
-| Bagration | 9,200 | 4,500 | 42 | Hold, later attack the Santon |
-| Guard, Constantine | 6,730 | 3,700 | 40 | Reserve |
+| Column | Men (A, SC) | of whom horse | Men (B, OB) | Guns (B, OB) | Task |
+|---|---|---|---|---|---|
+| Kienmayer (Austrian, with Cossacks) | 6,340 | 2,940 | 6,880 | 12 | Open Tellnitz |
+| 1st, Dokhturov | 12,730 or 13,730 | - | 13,490 | 64 | Tellnitz, then wheel north |
+| 2nd, Langeron | 10,840 | - | 11,550 | 30 | Between Tellnitz and Sokolnitz |
+| 3rd, Przybyszewski | 8,570 | 500 | 7,700 | 30 | Sokolnitz castle |
+| 4th, Miloradovich and Kollowrath | 16,115 | 125 | 13,900 | 76 | Kobelnitz |
+| 5th, Liechtenstein | 5,600 | 5,600 | 5,375 | 24 | Link between plateau and Bagration |
+| Bagration | 13,000 | 4,500 | 13,700 | 42 | Hold, later attack the Santon |
+| Guard, Constantine | 9,380 | 2,900 | 10,530 | 40 | Reserve |
+| **Total** | **82,575** | **16,565** (columns add to this only with 2,940 for Kienmayer) | 83,125 (headline 85,400) | 318 | |
 
-(B, OB.) Three figures do not agree. Stutterheim says "above 80,000" (A). One page gives 25,000 Austrians, but its own unit list and Castle's count give about 17,000 (B, AN). Przybyszewski's own returns give 7,563 men, though the regiments listed add to 8,282 (A, MD).
+The Austrian table gives round paper strengths by regiment and has misprints: Salzburg 6,000 for 3,000, Kaiser 100 for 1,000, Guard 9,380 where its units add to 9,730. Its grand total uses 12,730 for the 1st Column, whose regiments add to 13,700. Other totals: 82,040 for the march from Olmutz (A, ST), 80,000 to 90,000 (A, AM), 73,200 to 85,400 (B, Millar, Napoleon Series). Przybyszewski's own papers give 7,563 men, though the regiments listed add to 8,282 (A, MD). Stutterheim says that the 4th Column's Russian battalions had scarcely 400 men and that the whole centre had 12,000, well below the table. Austrians: about 17,000 by the unit lists, not 25,000.
 
 **Quality.** French: two years together at Boulogne, skirmishers and columns in mixed order. Russians: brave, hungry, trained for the bayonet. Austrian infantry of the 4th Column: largely raw depot battalions (B, WH). Austrian hussars, Grenzer and gunners: very good.
 
@@ -100,9 +101,9 @@ The corps figures add to 72,200 men and 151 guns; the same page's headline says 
 
 ## 8. Hour by hour
 
-**00:00 to 07:00.** Austrian light horse enters Tellnitz and is thrown out. Legrand sends the 3rd Line there. Davout leaves Raigern at 05:00 or 06:00. He has come 112 km in 44 hours (B, GA).
+**00:00 to 07:00.** Austrian light horse enters Tellnitz and is thrown out. Legrand sends the 3rd Line there. Davout leaves Raigern between 05:30 and 06:00 (A, DV). He has come 112 km in 44 hours (B, GA); half of Friant's men are still on the road (A, DV).
 
-**07:00, Tellnitz.** Kienmayer attacks with five battalions. French skirmishers on the knoll and in the vineyard ditch throw him back twice; the Szekler Grenzer lose over half their men (A, ST). He needs more than an hour because Buxhoeveden's infantry is late.
+**07:00, Tellnitz.** Kienmayer attacks with five battalions. French skirmishers on the knoll and in the vineyard ditch throw him back twice; the first Szekler battalion loses about half its men, the Szekler in the end about two thirds (A, ST and SC). He needs more than an hour because Buxhoeveden's infantry is late.
 
 **07:30 to 09:00, the traffic jam.** Liechtenstein's squadrons cut across three infantry columns to reach their place. The 4th Column and Kamensky's brigade are held back. This accident leaves troops on the plateau when Soult arrives.
 
@@ -112,23 +113,23 @@ The corps figures add to 72,200 men and 151 guns; the same page's headline says 
 
 **09:00, the two emperors' quarrel.** Alexander finds the 4th Column with arms stacked. "Général, pourquoi n'avancez-vous pas?" Kutuzov is waiting for all his troops. This is not a parade ground, says the Tsar. "C'est justement parce que nous ne sommes pas sur la place d'exercice que je ne commence point... D'ailleurs, ordonnez!" (A, MD, from a witness.) The column moves, without scouts.
 
-**09:00 to 10:00, Tellnitz again.** Davout, called by a messenger, diverts the 108th and dragoons. They retake the village in fog, are shot at by the 26th Light in error, and are ridden down by two squadrons of Hessen-Homburg hussars (A, ST). The allies hold Tellnitz but get no further.
+**09:00 to 10:00, Tellnitz again.** About 08:00 an officer of Margaron finds Davout on the march to Sokolnitz. He turns Friant to Tellnitz. The 108th holds the village at 09:30 (A, DV). Then the 26th Light fires on it in the fog by mistake (A, DV), two squadrons of Hessen-Homburg hussars ride into it (A, ST), and the village is lost again. Some Austrian cavalry crosses the brook, but the allies get no further.
 
-**09:00 to 13:00, Sokolnitz.** Langeron and Przybyszewski take village and castle from the 26th Light after a cannonade. Two columns jam into one village. Friant counter-attacks with the 48th, then the rest. It changes hands repeatedly. On this wing about 10,000 French tie down about 35,000 men (C, my sum of the columns).
+**09:00 to 13:00, Sokolnitz.** Langeron and Przybyszewski take village and castle from the 26th Light after a cannonade. Two columns jam into one village. Friant counter-attacks with the 48th, then the rest. The 48th fights alone in the houses for about three quarters of an hour. The village changes hands until the 36th Line, coming from the plateau, helps to clear it (A, DV). On this wing about 10,000 French tie down about 34,000 men (C, my sum of the columns).
 
 **09:15 to 11:00, the Pratzeberg.** Thiebault sends one battalion at Pratzen without skirmishers, because it is "empty". Monakhtin's three battalions rise from a ravine and break it. Thiebault deploys and routs them (A, TH). On the summit he meets three enemies: Kamensky, who has turned back on his own initiative; Jurczik's Austrians from the east; and later Langeron with the Kursk Regiment. The Austrians are first taken for Bavarians. Nine guns, loaded with double shot, open at 30 to 40 m. Saint-Hilaire considers retreat. Colonel Pouzet: "Nous n'avons qu'un moyen de sortir d'ici avec honneur, c'est de foncer tête baissée" (A, TH). The bayonet charge carries the crest by about 11:00. Kursk, arriving too late and alone, loses 1,600 men (A, MD). Kutuzov, hit in the cheek, points to the fleeing troops: that is the mortal wound (A, MD).
 
-**09:30 to 11:00, Stare Vinohrady.** Vandamme beats Miloradovich's battalions, then Rottermund's Austrians, by turning their flank with the 24th Light. The allied gunners fire too late, unsure who is coming.
+**09:30 to 11:00, Stare Vinohrady.** Vandamme beats Miloradovich's battalions, then Rottermund's Austrians, by turning their flank with the 24th Light. The Austrian gunners take the French for Russians and stop firing when it matters most (A, SC). Boyer's dragoons support Saint-Hilaire's left (A, SC).
 
 **10:00 to 12:00, the north.** The Constantine Uhlans charge Kellermann without waiting for support, chase him through the gaps of Caffarelli's infantry and are shot down: about 400 lost (A, ST). Walther, then Nansouty's cuirassiers, wear Liechtenstein out. The 13th Light and 51st take Blasowitz from the Guard Jager. The Arkhangelgorod Regiment loses over 1,600 men in an hour (A, MD).
 
-**11:30 to 13:30, the Guards.** Constantine, who supposes that Liechtenstein covers him, finds French infantry. His foot guards charge, break one line and are stopped by the next. Then the Horse Guards destroy the 1st battalion of the 4th Line and take its eagle, the allies' only trophy. Napoleon, now on the hill, sends Bessieres and Rapp with about 1,100 Guard horse. Drouet's infantry gives them something to rally behind. The Chevalier Guards lose about 200 men in a quarter of an hour.
+**11:30 to 13:30, the Guards.** (Stutterheim puts the first charge of Bessieres before that of the Horse Guards.) Constantine, who supposes that Liechtenstein covers him, finds French infantry. His foot guards charge, break one line and are stopped by the next. Then the Horse Guards destroy the 1st battalion of the 4th Line and take its eagle, the allies' only trophy. Napoleon, now on the hill, sends Bessieres and Rapp with about 1,100 Guard horse. Drouet's infantry gives them something to rally behind. The Chevalier Guards lose about 200 men in a quarter of an hour.
 
 **13:00, the turn south.** I Corps holds the plateau. Soult, Guard and four grenadier battalions wheel right.
 
-**13:30 to 15:30.** Buxhoeveden obeys Kutuzov's order to retreat an hour late. Saint-Hilaire and Legrand close on Sokolnitz; Przybyszewski, out of cartridges, surrenders near Kobelnitz. Vandamme takes Aujezd and shuts the eastern road. Men and guns go onto the ice under 24 Guard guns. Dokhturov makes a stand on the hill by Tellnitz with O'Reilly's and the Szekler horse, and brings several thousand out over the causeway: the best allied performance of the day.
+**13:30 to 15:30.** Buxhoeveden obeys Kutuzov's order to retreat an hour late. He did not know that the centre was lost and still hoped to turn the French right; Kienmayer and Stutterheim agreed (A, MD). Saint-Hilaire and Legrand close on Sokolnitz; Przybyszewski, out of cartridges, surrenders near Kobelnitz. Vandamme takes Aujezd and shuts the eastern road. Men and guns go onto the ice under 24 Guard guns. Dokhturov makes a stand on the hill by Tellnitz with O'Reilly's and the Szekler horse, and brings several thousand out over the causeway: the best allied performance of the day.
 
-**Afternoon, north.** Lannes takes Krug and Holubitz. Bagration falls back in order to the Rausnitz heights, where an Austrian battery just arrived from Olmutz stops the French. About 16:30 the firing ends.
+**Afternoon, north.** Lannes takes Krug and Holubitz. Bagration falls back in order to the Rausnitz heights, where Major Frierenberger's two 12-pounder batteries, just arrived from Olmutz, stop the French (A, SC). Bagration is said to have lost some 5,000 men and 27 guns (A, SC). About 16:30 the firing ends.
 
 ## 9. Reserves
 
@@ -155,12 +156,12 @@ The Olmutz road, with the baggage, was lost. The army went by night south-east t
 
 | | Low | High | Notes |
 |---|---|---|---|
-| French killed and wounded | 6,000 (A, AM) | 8,245 (B, EN) | 1,305 killed, 6,940 wounded; 573 missing; one eagle |
-| Allied, all causes | about 27,000 (A) | 35,000 (B, RU, top of range) | Russians 21,000 (MD); Austrians 5,922 (ÖMZ 1822) |
-| of whom prisoners | 12,000 counted in Brunn | 19,600 (AM) | Stutterheim: 15,000 |
-| Allied guns | 176 (142 Russian, 34 Austrian) | 197 | |
+| French killed and wounded | 6,000 (A, AM) | 8,528 (B, EN) | Older count 1,305 and 6,940; newer 1,537 and 6,991 (EN, after Sokolov). Missing 573 to 760; one eagle. Near 8,000, or 12,000 on Bernadotte's word (MD) |
+| Allied, all causes | about 27,000 (A, MD; SC agrees) | 35,000 (B, RU) | Russians 21,000 (MD) or 21,000 to 22,000 (SC); Austrians 5,922 (MD, SC). Dumas's 39,600 (in AM) is not credible |
+| of whom prisoners | 12,000 counted in Brunn (AM) | 19,600 (Dumas, in AM) | Stutterheim: 15,000 Russians; SC: 16,000 Russians |
+| Allied guns | 176 (142 Russian, 34 Austrian: Songis, in AM) | 197 (B, RU) | Bogdanov: 133 Russian (MD); Dumas: 186 |
 
-The bulletin first admitted 800 French dead and 1,600 wounded (A, NC): propaganda. By unit: 4th Column Austrians 2,388; 3rd Column 5,280; Saint-Hilaire about 1,800.
+The bulletin first admitted 800 French dead and 1,600 wounded (A, NC): propaganda. By unit: 4th Column Austrians 2,388; 3rd Column 5,280; Friant about 1,400 of 3,300 and Bourcier 76 (A, DV). Saint-Hilaire about 1,800: source not found again, so C.
 
 ## 14. Realistic alternatives
 
@@ -188,25 +189,28 @@ The bulletin first admitted 800 French dead and 1,600 wounded (A, NC): propagand
 
 ## 16. Legends
 
-- **Thousands drowned.** The bulletin: "20,000 hommes se jetant dans l'eau et se noyant dans les lacs!" (A as a quotation, false as a fact.) When Satschan pond was drained in December, two or a few bodies, about 180 horses and 18 guns were found (B, CS, from estate reports). Others still give 200 to 2,000.
+- **Thousands drowned.** The bulletin: "20,000 hommes se jetant dans l'eau et se noyant dans les lacs!" (A as a quotation, false as a fact.) When Satschan pond was drained in December, two bodies, 180 horses and 18 guns were found (B, CS, from an estate report). The priest of Tellnitz put the dead at 60 to 100 at most (A, SC). Stutterheim says "many", and Davout saw Russians go under (A). Others still give up to 2,000.
 - **Perfect foresight.** He misjudged the allied target and met a column he had not expected.
-- **Loopholes for guns in the Sokolnitz park wall.** A later tale (B, CS).
+- **Loopholes for guns in the Sokolnitz park wall.** A later tale; that side had no wall in 1805 (B, CS).
 - **Sun of Austerlitz.** True enough: "Le soleil se leva radieux" (A, NC), above the fog.
 
 ## 17. Disputed or unknown
 
-- Hour of Soult's attack: 08:00 to 09:00. Hour the columns set off: 07:00 (ST), 08:00 (MD).
+- Hour of Soult's attack: 08:00 (CS) to 09:00 (SC). Hour the columns set off: 07:00 by order, 07:30 (SC), 08:00 (MD).
 - Who took Blasowitz: V Corps (CS, AM) or Bernadotte (ST).
 - Vandamme's brigades: OB and Ambert pair the 4th, 28th, 46th and 57th differently.
-- 8th Jager: 2nd Column (MD) or 3rd (OB). St Petersburg Dragoons appear twice in OB.
+- 8th Jager: 2nd Column (MD) or 3rd (OB). St Petersburg Dragoons: with Bagration (MD) or the 5th Column (SC); twice in OB. The same split for the Empress Cuirassiers. Uvarov's three regiments may already have been near Bagration at dawn (MD, CS).
+- Levasseur: unused (GA), or decisive on Saint-Hilaire's flank (SC; French note in ST). At dawn west of Kobelnitz pond (Slovak) or east of the brook (order).
+- Hessen-Homburg Hussars 300 and Szekler Hussars 600 (SC), or 600 and 800 (OB).
 - Battalion and squadron strengths of most French regiments; Guard Cossacks; brook width and depth; temperature; ammunition used: **not found**.
-- Not reached: Davout's report, the tables of Goetz and Bowden, Russian and Austrian archive returns in the original.
+- Not reached: the tables of Goetz and Bowden, Nafziger's lists (site refused), Russian and Austrian archive returns in the original.
 
 ## 18. Sources
 
 - [ST] Stutterheim, Austrian general, present: https://gutenberg.org/cache/epub/66641/pg66641-images.html
 - [MD] Mikhailovsky-Danilevsky, Russian official history (French edition, 1846): https://archive.org/details/relationdelacam00dangoog
-- [SC] Schonhals, from Austrian archives (1873): https://archive.org/details/derkriegindeuts00schgoog
+- [DV] Davout's reports of 6 and 26 December 1805, nos 126 and 127, Correspondance I, pp. 199 to 207: https://archive.org/details/correspondanced03davogoog
+- [SC] Schonhals, Austrian account (1873-74), text pp. 160 to 170, strength table pp. 177 to 178: https://archive.org/details/derkriegindeuts00schgoog
 - [AM] Ambert, from French War Depot papers (1865): https://archive.org/details/tudestactiquesp00unkngoog
 - [NC] Correspondance de Napoleon, XI, nos 9533 to 9541: https://archive.org/details/correspondancede11napouoft
 - [TH] Thiebault, Memoires III (vivid, self-serving): https://archive.org/details/mmoires03thieuoft
@@ -218,3 +222,29 @@ The bulletin first admitted 800 French dead and 1,600 wounded (A, NC): propagand
 - [GA] Interview with Jacques Garnier: https://www.napoleon.org/en/history-of-the-two-empires/articles/napoleons-perfect-battle-an-interview-with-jacques-garnier/
 - Maps viewed: Slovak's two deployment maps, https://commons.wikimedia.org/wiki/File:Na_bojisti_Slavkovskem_Slovak_Mapa1_pretisk.png and Mapa2; Weimar 1806 plan "after Russian reports" (Polona ZZK 825), crude on terrain; West Point atlas plate 22.
 - Terrain: OpenStreetMap; SRTM tile N49E016.
+
+## 19. Checked
+
+A second reader tried to prove this account wrong, working mainly from Davout's own reports and the Austrian strength table, which the first version had not used.
+
+**Verified in the source itself**
+
+- All quotations: Napoleon's order, proclamation and bulletin (NC), Kutuzov and Alexander, Kutuzov's wound, Bagration (MD), Pouzet (TH). The spelling was read through scanning errors.
+- Dawn light and moon by calculation. Village heights against the elevation model: within 5 m. Summits within 10 m of the named heights. Puntowitz to Stare Vinohrady 3.2 km, Kobelnitz to Pratzeberg 2.6 km, summit to summit 2.8 km.
+- What the commanders knew: the French camp fires read as a retreat (MD); no allied outpost chain (ST); Saint-Hilaire's belief that only outposts held Pratzen (TH); Buxhoeveden's ignorance (MD).
+- Losses of Friant, the 3rd Column, the Kursk and Arkhangelgorod regiments, the Austrians, the Uhlans and the Chevalier Guards.
+
+**Changed**
+
+- Allied total from 85,400 to 82,575, and about 50 allied regiments reset from equal shares to the Austrian table.
+- Friant from 3,470 to Davout's own 3,300. The 25th Dragoons taken off the field: they stayed at Raigern.
+- Davout's march and the fight for Tellnitz retimed: start 05:30 to 06:00, village in French hands at 09:30.
+- Levasseur's two regiments had been placed in Kobelnitz pond and a Cossack regiment at the edge of Satschan pond; moved. Bernadotte moved 750 m east, to the ground named in the order.
+- Szekler losses raised; hour of the written orders; two batteries, not one, saved Bagration; no wall in front of the pheasantry; loss ranges and drowning figures.
+
+**Unchecked or not opened**
+
+- Strengths of French regiments outside Friant's division, still corps figures divided out. Ambert's battalions of 500 to 600 would make Soult's regiments much smaller than shown. Milhaud's two regiments may not have been there.
+- Unit positions: estimates within about 500 m, except where the sources themselves differ by more: about 3.5 km for Bernadotte, about 1 km for Levasseur.
+- Guns by battery. The story of Soult's twenty minutes, which remains an anecdote. Saint-Hilaire's 1,800.
+- Not opened: Slovak's book, Goetz, Bowden, Duffy, Castle, Nafziger, Russian archive returns, Langeron's memoirs.

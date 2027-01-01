@@ -64,22 +64,22 @@
    {
     "name": "Pontoon bridge above the town",
     "type": "bridge",
-    "xM": null,
-    "yM": null,
-    "wM": null,
-    "hM": null,
+    "xM": 5220,
+    "yM": 3525,
+    "wM": 20,
+    "hM": 90,
     "heightM": null,
-    "note": "Site not fixed in any source opened. Petre: three pontoon bridges, one above and two below; Dumas and Mikhailovsky: two in all"
+    "note": "Two pontoon bridges in all: Plotho (eyewitness), Hoepfner, Dumas, Mikhailovsky; three in Wilson and Petre. Site = my reading of an unlabelled crossing mark on the Lettow-Vorbeck plan, just above the town bridge, +/-50 m. Covered by a right-bank battery at the powder house (Pulverhaus), Plotho/Hoepfner"
    },
    {
-    "name": "Pontoon bridge(s) below the town",
+    "name": "Pontoon bridge below the town",
     "type": "bridge",
-    "xM": null,
-    "yM": null,
-    "wM": null,
-    "hM": null,
+    "xM": 5465,
+    "yM": 4245,
+    "wM": 30,
+    "hM": 90,
     "heightM": null,
-    "note": "See previous note"
+    "note": "Same basis: unlabelled crossing mark on the plan at the N end of the town, +/-50 m. Covered by the battery at the Kloschenen windmill. Still standing when Gorchakov's men arrived, then burnt by misunderstanding (Hoepfner p. 667)"
    },
    {
     "name": "Kloschenen ford",
@@ -89,7 +89,7 @@
     "wM": null,
     "hM": null,
     "heightM": null,
-    "note": "Left bank opposite Kloschenen, about (5300,5200) at a guess from the texts; breast-deep, ruined the ammunition; shown by local knowledge (Yermolov: Col. Begunov; Mikhailovsky: Chernyshev)"
+    "note": "Not the only ford: Hoepfner has a cattle-watering ford at Kloschenen and other shallow places near Sortlack; Plotho puts a crossing by the brickworks (Ziegelei, here 4990,5470); the Bulletin says several fords. Site at Kloschenen about (5300,5200) is a guess. Breast-deep, ruined the ammunition. Found by local knowledge (Yermolov: Col. Begunov; Mikhailovsky: Chernyshev, then others)"
    },
    {
     "name": "Posthenen",
@@ -299,7 +299,7 @@
     "wM": 526,
     "hM": 292,
     "heightM": null,
-    "note": "map estimate, Lettow-Vorbeck plan; flows from (4256,36) to (4782,328); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
+    "note": "map estimate, Lettow-Vorbeck plan; flows from (4256,36) to (4782,328); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable by the Russians, but fords existed near Kloschenen and Sortlack; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
    },
    {
     "name": "River Alle, reach 02",
@@ -309,7 +309,7 @@
     "wM": 74,
     "hM": 438,
     "heightM": null,
-    "note": "map estimate, Lettow-Vorbeck plan; flows from (4782,328) to (4708,766); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
+    "note": "map estimate, Lettow-Vorbeck plan; flows from (4782,328) to (4708,766); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable by the Russians, but fords existed near Kloschenen and Sortlack; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
    },
    {
     "name": "River Alle, reach 03",
@@ -319,7 +319,7 @@
     "wM": 387,
     "hM": 366,
     "heightM": null,
-    "note": "map estimate, Lettow-Vorbeck plan; flows from (4708,766) to (5095,1132); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
+    "note": "map estimate, Lettow-Vorbeck plan; flows from (4708,766) to (5095,1132); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable by the Russians, but fords existed near Kloschenen and Sortlack; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
    },
    {
     "name": "River Alle, reach 04",
@@ -329,7 +329,7 @@
     "wM": 125,
     "hM": 292,
     "heightM": null,
-    "note": "map estimate, Lettow-Vorbeck plan; flows from (5095,1132) to (5220,1424); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
+    "note": "map estimate, Lettow-Vorbeck plan; flows from (5095,1132) to (5220,1424); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable by the Russians, but fords existed near Kloschenen and Sortlack; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
    },
    {
     "name": "River Alle, reach 05",
@@ -339,7 +339,7 @@
     "wM": 234,
     "hM": 277,
     "heightM": null,
-    "note": "map estimate, Lettow-Vorbeck plan; flows from (5220,1424) to (4986,1701); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
+    "note": "map estimate, Lettow-Vorbeck plan; flows from (5220,1424) to (4986,1701); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable by the Russians, but fords existed near Kloschenen and Sortlack; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
    },
    {
     "name": "River Alle, reach 06",
@@ -349,7 +349,7 @@
     "wM": 402,
     "hM": 161,
     "heightM": null,
-    "note": "map estimate, Lettow-Vorbeck plan; flows from (4986,1701) to (4584,1862); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
+    "note": "map estimate, Lettow-Vorbeck plan; flows from (4986,1701) to (4584,1862); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable by the Russians, but fords existed near Kloschenen and Sortlack; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
    },
    {
     "name": "River Alle, reach 07",
@@ -359,7 +359,7 @@
     "wM": 60,
     "hM": 277,
     "heightM": null,
-    "note": "map estimate, Lettow-Vorbeck plan; flows from (4584,1862) to (4562,2139); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
+    "note": "map estimate, Lettow-Vorbeck plan; flows from (4584,1862) to (4562,2139); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable by the Russians, but fords existed near Kloschenen and Sortlack; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
    },
    {
     "name": "River Alle, reach 08",
@@ -369,7 +369,7 @@
     "wM": 424,
     "hM": 146,
     "heightM": null,
-    "note": "map estimate, Lettow-Vorbeck plan; flows from (4562,2139) to (4986,2285); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
+    "note": "map estimate, Lettow-Vorbeck plan; flows from (4562,2139) to (4986,2285); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable by the Russians, but fords existed near Kloschenen and Sortlack; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
    },
    {
     "name": "River Alle, reach 09",
@@ -379,7 +379,7 @@
     "wM": 496,
     "hM": 60,
     "heightM": null,
-    "note": "map estimate, Lettow-Vorbeck plan; flows from (4986,2285) to (5482,2263); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
+    "note": "map estimate, Lettow-Vorbeck plan; flows from (4986,2285) to (5482,2263); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable by the Russians, but fords existed near Kloschenen and Sortlack; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
    },
    {
     "name": "River Alle, reach 10",
@@ -389,7 +389,7 @@
     "wM": 110,
     "hM": 255,
     "heightM": null,
-    "note": "map estimate, Lettow-Vorbeck plan; flows from (5482,2263) to (5592,2518); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
+    "note": "map estimate, Lettow-Vorbeck plan; flows from (5482,2263) to (5592,2518); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable by the Russians, but fords existed near Kloschenen and Sortlack; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
    },
    {
     "name": "River Alle, reach 11",
@@ -399,7 +399,7 @@
     "wM": 460,
     "hM": 278,
     "heightM": null,
-    "note": "map estimate, Lettow-Vorbeck plan; flows from (5592,2518) to (5132,2796); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
+    "note": "map estimate, Lettow-Vorbeck plan; flows from (5592,2518) to (5132,2796); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable by the Russians, but fords existed near Kloschenen and Sortlack; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
    },
    {
     "name": "River Alle, reach 12",
@@ -409,7 +409,7 @@
     "wM": 511,
     "hM": 168,
     "heightM": null,
-    "note": "map estimate, Lettow-Vorbeck plan; flows from (5132,2796) to (4621,2628); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
+    "note": "map estimate, Lettow-Vorbeck plan; flows from (5132,2796) to (4621,2628); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable by the Russians, but fords existed near Kloschenen and Sortlack; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
    },
    {
     "name": "River Alle, reach 13",
@@ -419,7 +419,7 @@
     "wM": 402,
     "hM": 110,
     "heightM": null,
-    "note": "map estimate, Lettow-Vorbeck plan; flows from (4621,2628) to (4219,2738); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
+    "note": "map estimate, Lettow-Vorbeck plan; flows from (4621,2628) to (4219,2738); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable by the Russians, but fords existed near Kloschenen and Sortlack; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
    },
    {
     "name": "River Alle, reach 14",
@@ -429,7 +429,7 @@
     "wM": 211,
     "hM": 255,
     "heightM": null,
-    "note": "map estimate, Lettow-Vorbeck plan; flows from (4219,2738) to (4008,2993); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
+    "note": "map estimate, Lettow-Vorbeck plan; flows from (4219,2738) to (4008,2993); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable by the Russians, but fords existed near Kloschenen and Sortlack; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
    },
    {
     "name": "River Alle, reach 15",
@@ -439,7 +439,7 @@
     "wM": 102,
     "hM": 343,
     "heightM": null,
-    "note": "map estimate, Lettow-Vorbeck plan; flows from (4008,2993) to (4110,3336); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
+    "note": "map estimate, Lettow-Vorbeck plan; flows from (4008,2993) to (4110,3336); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable by the Russians, but fords existed near Kloschenen and Sortlack; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
    },
    {
     "name": "River Alle, reach 16",
@@ -449,7 +449,7 @@
     "wM": 365,
     "hM": 88,
     "heightM": null,
-    "note": "map estimate, Lettow-Vorbeck plan; flows from (4110,3336) to (4475,3424); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
+    "note": "map estimate, Lettow-Vorbeck plan; flows from (4110,3336) to (4475,3424); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable by the Russians, but fords existed near Kloschenen and Sortlack; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
    },
    {
     "name": "River Alle, reach 17",
@@ -459,7 +459,7 @@
     "wM": 730,
     "hM": 116,
     "heightM": null,
-    "note": "map estimate, Lettow-Vorbeck plan; flows from (4475,3424) to (5205,3540); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
+    "note": "map estimate, Lettow-Vorbeck plan; flows from (4475,3424) to (5205,3540); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable by the Russians, but fords existed near Kloschenen and Sortlack; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
    },
    {
     "name": "River Alle, reach 18",
@@ -469,7 +469,7 @@
     "wM": 438,
     "hM": 146,
     "heightM": null,
-    "note": "map estimate, Lettow-Vorbeck plan; flows from (5205,3540) to (5643,3686); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
+    "note": "map estimate, Lettow-Vorbeck plan; flows from (5205,3540) to (5643,3686); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable by the Russians, but fords existed near Kloschenen and Sortlack; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
    },
    {
     "name": "River Alle, reach 19",
@@ -479,7 +479,7 @@
     "wM": 73,
     "hM": 183,
     "heightM": null,
-    "note": "map estimate, Lettow-Vorbeck plan; flows from (5643,3686) to (5716,3869); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
+    "note": "map estimate, Lettow-Vorbeck plan; flows from (5643,3686) to (5716,3869); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable by the Russians, but fords existed near Kloschenen and Sortlack; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
    },
    {
     "name": "River Alle, reach 20",
@@ -489,7 +489,7 @@
     "wM": 292,
     "hM": 329,
     "heightM": null,
-    "note": "map estimate, Lettow-Vorbeck plan; flows from (5716,3869) to (5424,4198); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
+    "note": "map estimate, Lettow-Vorbeck plan; flows from (5716,3869) to (5424,4198); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable by the Russians, but fords existed near Kloschenen and Sortlack; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
    },
    {
     "name": "River Alle, reach 21",
@@ -499,7 +499,7 @@
     "wM": 60,
     "hM": 292,
     "heightM": null,
-    "note": "map estimate, Lettow-Vorbeck plan; flows from (5424,4198) to (5424,4490); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
+    "note": "map estimate, Lettow-Vorbeck plan; flows from (5424,4198) to (5424,4490); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable by the Russians, but fords existed near Kloschenen and Sortlack; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
    },
    {
     "name": "River Alle, reach 22",
@@ -509,7 +509,7 @@
     "wM": 110,
     "hM": 364,
     "heightM": null,
-    "note": "map estimate, Lettow-Vorbeck plan; flows from (5424,4490) to (5314,4854); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
+    "note": "map estimate, Lettow-Vorbeck plan; flows from (5424,4490) to (5314,4854); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable by the Russians, but fords existed near Kloschenen and Sortlack; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
    },
    {
     "name": "River Alle, reach 23",
@@ -519,7 +519,7 @@
     "wM": 60,
     "hM": 366,
     "heightM": null,
-    "note": "map estimate, Lettow-Vorbeck plan; flows from (5314,4854) to (5292,5220); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
+    "note": "map estimate, Lettow-Vorbeck plan; flows from (5314,4854) to (5292,5220); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable by the Russians, but fords existed near Kloschenen and Sortlack; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
    },
    {
     "name": "River Alle, reach 24",
@@ -529,7 +529,7 @@
     "wM": 102,
     "hM": 364,
     "heightM": null,
-    "note": "map estimate, Lettow-Vorbeck plan; flows from (5292,5220) to (5190,5584); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
+    "note": "map estimate, Lettow-Vorbeck plan; flows from (5292,5220) to (5190,5584); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable by the Russians, but fords existed near Kloschenen and Sortlack; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
    },
    {
     "name": "River Alle, reach 25",
@@ -539,7 +539,7 @@
     "wM": 102,
     "hM": 402,
     "heightM": null,
-    "note": "map estimate, Lettow-Vorbeck plan; flows from (5190,5584) to (5292,5986); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
+    "note": "map estimate, Lettow-Vorbeck plan; flows from (5190,5584) to (5292,5986); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable by the Russians, but fords existed near Kloschenen and Sortlack; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
    },
    {
     "name": "River Alle, reach 26",
@@ -549,7 +549,7 @@
     "wM": 351,
     "hM": 219,
     "heightM": null,
-    "note": "map estimate, Lettow-Vorbeck plan; flows from (5292,5986) to (5643,6205); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
+    "note": "map estimate, Lettow-Vorbeck plan; flows from (5292,5986) to (5643,6205); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable by the Russians, but fords existed near Kloschenen and Sortlack; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
    },
    {
     "name": "River Alle, reach 27",
@@ -559,7 +559,7 @@
     "wM": 109,
     "hM": 438,
     "heightM": null,
-    "note": "map estimate, Lettow-Vorbeck plan; flows from (5643,6205) to (5752,6643); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
+    "note": "map estimate, Lettow-Vorbeck plan; flows from (5643,6205) to (5752,6643); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable by the Russians, but fords existed near Kloschenen and Sortlack; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
    },
    {
     "name": "River Alle, reach 28",
@@ -569,7 +569,7 @@
     "wM": 475,
     "hM": 60,
     "heightM": null,
-    "note": "map estimate, Lettow-Vorbeck plan; flows from (5752,6643) to (6227,6694); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
+    "note": "map estimate, Lettow-Vorbeck plan; flows from (5752,6643) to (6227,6694); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable by the Russians, but fords existed near Kloschenen and Sortlack; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
    },
    {
     "name": "River Alle, reach 29",
@@ -579,7 +579,7 @@
     "wM": 292,
     "hM": 277,
     "heightM": null,
-    "note": "map estimate, Lettow-Vorbeck plan; flows from (6227,6694) to (6519,6417); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
+    "note": "map estimate, Lettow-Vorbeck plan; flows from (6227,6694) to (6519,6417); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable by the Russians, but fords existed near Kloschenen and Sortlack; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
    },
    {
     "name": "River Alle, reach 30",
@@ -589,7 +589,7 @@
     "wM": 292,
     "hM": 263,
     "heightM": null,
-    "note": "map estimate, Lettow-Vorbeck plan; flows from (6519,6417) to (6811,6680); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
+    "note": "map estimate, Lettow-Vorbeck plan; flows from (6519,6417) to (6811,6680); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable by the Russians, but fords existed near Kloschenen and Sortlack; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
    },
    {
     "name": "River Alle, reach 31",
@@ -599,7 +599,7 @@
     "wM": 1022,
     "hM": 60,
     "heightM": null,
-    "note": "map estimate, Lettow-Vorbeck plan; flows from (6811,6680) to (7833,6709); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
+    "note": "map estimate, Lettow-Vorbeck plan; flows from (6811,6680) to (7833,6709); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable by the Russians, but fords existed near Kloschenen and Sortlack; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
    },
    {
     "name": "River Alle, reach 32",
@@ -609,7 +609,7 @@
     "wM": 204,
     "hM": 555,
     "heightM": null,
-    "note": "map estimate, Lettow-Vorbeck plan; flows from (7833,6709) to (8037,7264); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
+    "note": "map estimate, Lettow-Vorbeck plan; flows from (7833,6709) to (8037,7264); reaches run upstream to downstream, join them as a line. Channel about 60-90 m on the plan. Believed unfordable by the Russians, but fords existed near Kloschenen and Sortlack; banks about 14 m high and steep, water roughly 14 m above sea level N of the town"
    }
   ]
  },
@@ -622,16 +622,17 @@
    "losses": {
     "killedWounded": [
      7000,
-     10400
+     11671
     ],
     "prisoners": [
-     null,
-     400
+     400,
+     433
     ],
     "guns": [
      null,
      null
-    ]
+    ],
+    "note": "Top figure: 1,620 killed + 10,051 wounded + 433 missing = 12,104, from Depot de la guerre lists printed by Derode, via Hoepfner vol. 3 p. 670 (https://archive.org/details/10594714bsb), A for Hoepfner, Derode not opened. 400 prisoners: Wilson (https://archive.org/stream/10526383bsb/10526383bsb_djvu.txt), A. Low figures left out: Bulletin 3,500, Dumas 5,500"
    },
    "units": [
     {
@@ -1539,7 +1540,7 @@
    "guns": 360,
    "losses": {
     "killedWounded": [
-     10000,
+     8000,
      20000
     ],
     "prisoners": [
@@ -1549,7 +1550,8 @@
     "guns": [
      5,
      80
-    ]
+    ],
+    "note": "8,000: lowest Russian figure quoted by Hoepfner; 10,000 Bennigsen; 12,500 Wilson (500 officers + 12,000 men) and under 500 prisoners; 18,000-20,000 Plotho. Guns 5 (Bennigsen), 10 (artillery dept), 13 (Yermolov), 16 (Plotho, Hoepfner), 17 (Wilson), at most 20 (Ney's report), 80 (Bulletin). Sources https://archive.org/details/10594714bsb ; https://archive.org/details/10408057bsb ; https://archive.org/stream/10526383bsb/10526383bsb_djvu.txt"
    },
    "units": [
     {
@@ -1565,7 +1567,7 @@
      "yM": 2300,
      "facing": "W",
      "arrives": "dawn to 05:00",
-     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate",
+     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -1581,7 +1583,7 @@
      "yM": 1490,
      "facing": "W",
      "arrives": "dawn to 05:00; in the wood",
-     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate",
+     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -1597,7 +1599,7 @@
      "yM": 1290,
      "facing": "W",
      "arrives": "dawn to 05:00; in the wood",
-     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate",
+     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -1613,7 +1615,7 @@
      "yM": 1700,
      "facing": "W",
      "arrives": "night 13-14 June",
-     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate",
+     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -1629,7 +1631,7 @@
      "yM": 1600,
      "facing": "W",
      "arrives": "night 13-14 June",
-     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate",
+     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate; sent back to hold the bridges before 17:00 (Hoepfner, Plotho). Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -1645,7 +1647,7 @@
      "yM": 2130,
      "facing": "W",
      "arrives": "morning",
-     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate",
+     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -1661,7 +1663,7 @@
      "yM": 2030,
      "facing": "W",
      "arrives": "morning",
-     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate",
+     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -1677,7 +1679,7 @@
      "yM": 2450,
      "facing": "W",
      "arrives": "dawn",
-     "grade": "OOB B, paper guns; position map estimate",
+     "grade": "OOB B, paper guns; position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70 ; https://archive.org/details/zapiskialeksejapetrovichaermolovach141"
     },
     {
@@ -1693,7 +1695,7 @@
      "yM": 2500,
      "facing": "W",
      "arrives": "morning",
-     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate",
+     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -1709,7 +1711,7 @@
      "yM": 2450,
      "facing": "W",
      "arrives": "morning",
-     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate",
+     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -1725,7 +1727,7 @@
      "yM": 4570,
      "facing": "W",
      "arrives": "by 09:00",
-     "grade": "men B; Nafziger puts it under Bagration, but Petre, Lettow and Dumas under Gorchakov, followed here for position; map estimate",
+     "grade": "men B; Nafziger puts it under Bagration, but Petre, Lettow and Dumas under Gorchakov, followed here for position; map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -1741,7 +1743,7 @@
      "yM": 4770,
      "facing": "W",
      "arrives": "by 09:00",
-     "grade": "men B; Nafziger puts it under Bagration, but Petre, Lettow and Dumas under Gorchakov, followed here for position; map estimate",
+     "grade": "men B; Nafziger puts it under Bagration, but Petre, Lettow and Dumas under Gorchakov, followed here for position; map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -1757,7 +1759,7 @@
      "yM": 4670,
      "facing": "W",
      "arrives": "by 09:00",
-     "grade": "B, paper guns; position map estimate",
+     "grade": "B, paper guns; position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -1773,7 +1775,7 @@
      "yM": 3160,
      "facing": "W",
      "arrives": "by 09:00",
-     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate",
+     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -1789,7 +1791,7 @@
      "yM": 2810,
      "facing": "W",
      "arrives": "by 09:00",
-     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate",
+     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -1805,7 +1807,7 @@
      "yM": 2980,
      "facing": "W",
      "arrives": "by 09:00",
-     "grade": "B, paper guns; position map estimate",
+     "grade": "B, paper guns; position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -1821,7 +1823,7 @@
      "yM": 2130,
      "facing": "W",
      "arrives": "13 June to morning",
-     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate",
+     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -1837,7 +1839,7 @@
      "yM": 2030,
      "facing": "W",
      "arrives": "13 June to morning",
-     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate",
+     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -1853,7 +1855,7 @@
      "yM": 2080,
      "facing": "W",
      "arrives": "13 June to morning",
-     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate",
+     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -1869,7 +1871,7 @@
      "yM": 2150,
      "facing": "W",
      "arrives": "morning",
-     "grade": "B, paper guns; position map estimate",
+     "grade": "B, paper guns; position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -1885,7 +1887,7 @@
      "yM": 4340,
      "facing": "W",
      "arrives": "by 09:00; in reserve",
-     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate",
+     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -1917,7 +1919,7 @@
      "yM": 5010,
      "facing": "W",
      "arrives": "by 09:00",
-     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate",
+     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -1933,7 +1935,7 @@
      "yM": 5210,
      "facing": "W",
      "arrives": "by 09:00",
-     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate",
+     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -1949,7 +1951,7 @@
      "yM": 5110,
      "facing": "W",
      "arrives": "by 09:00",
-     "grade": "B, paper guns; position map estimate",
+     "grade": "B, paper guns; position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -1965,7 +1967,7 @@
      "yM": 4190,
      "facing": "W",
      "arrives": "by 09:00",
-     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate",
+     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -1981,7 +1983,7 @@
      "yM": 4090,
      "facing": "W",
      "arrives": "by 09:00",
-     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate",
+     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -1997,7 +1999,7 @@
      "yM": 3990,
      "facing": "W",
      "arrives": "by 09:00",
-     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate",
+     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -2013,7 +2015,7 @@
      "yM": 4090,
      "facing": "W",
      "arrives": "by 09:00",
-     "grade": "B, paper guns; position map estimate",
+     "grade": "B, paper guns; position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -2029,7 +2031,7 @@
      "yM": 5630,
      "facing": "W",
      "arrives": "morning",
-     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate",
+     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -2045,7 +2047,7 @@
      "yM": 5530,
      "facing": "W",
      "arrives": "morning",
-     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate",
+     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -2061,7 +2063,7 @@
      "yM": 6500,
      "facing": "W",
      "arrives": "morning",
-     "grade": "strength not given; position B from Petre, map estimate",
+     "grade": "strength not given; position B from Petre, map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/stream/napoleonscampaig00petruoft/napoleonscampaig00petruoft_djvu.txt"
     },
     {
@@ -2077,7 +2079,7 @@
      "yM": 5580,
      "facing": "W",
      "arrives": "morning",
-     "grade": "B, paper guns; position map estimate",
+     "grade": "B, paper guns; position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -2093,7 +2095,7 @@
      "yM": 4620,
      "facing": "W",
      "arrives": "evening 13 June",
-     "grade": "men B, divided by squadron; brigade placed on right by Nafziger, its exact place doubtful; map estimate",
+     "grade": "men B, divided by squadron; brigade placed on right by Nafziger, its exact place doubtful; map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -2109,7 +2111,7 @@
      "yM": 4520,
      "facing": "W",
      "arrives": "evening 13 June",
-     "grade": "men B, divided by squadron; brigade placed on right by Nafziger, its exact place doubtful; map estimate",
+     "grade": "men B, divided by squadron; brigade placed on right by Nafziger, its exact place doubtful; map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -2125,7 +2127,7 @@
      "yM": 4420,
      "facing": "W",
      "arrives": "evening 13 June",
-     "grade": "men B, divided by squadron; brigade placed on right by Nafziger, its exact place doubtful; map estimate",
+     "grade": "men B, divided by squadron; brigade placed on right by Nafziger, its exact place doubtful; map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -2141,7 +2143,7 @@
      "yM": 4560,
      "facing": "W",
      "arrives": "morning",
-     "grade": "12 guns listed, but the printed wing total of 192 only works without them: left null",
+     "grade": "12 guns listed, but the printed wing total of 192 only works without them: left null. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf"
     },
     {
@@ -2157,7 +2159,7 @@
      "yM": 6120,
      "facing": "W",
      "arrives": "13 June to morning",
-     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate",
+     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -2173,7 +2175,7 @@
      "yM": 6020,
      "facing": "W",
      "arrives": "13 June to morning",
-     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate",
+     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -2189,8 +2191,8 @@
      "yM": 5920,
      "facing": "W",
      "arrives": "13 June to morning",
-     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate",
-     "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
+     "grade": "C, VERY DOUBTFUL PRESENCE: listed by Nafziger (B), but Yermolov says the Izyum Hussars were left behind in quarters, and Mikhailovsky and Hoepfner (p. 656) send the Olviopol Hussars to Allenburg/Wohnsdorf that morning. Leave out for an exact rebuild (side 52,320; left bank 46,770). men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
+     "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70 ; https://archive.org/details/zapiskialeksejapetrovichaermolovach141 ; https://archive.org/details/opisanievtorojvojnyimperatoraaleksandras10 ; https://archive.org/details/10594714bsb"
     },
     {
      "id": "R-Goh",
@@ -2205,7 +2207,7 @@
      "yM": 6020,
      "facing": "W",
      "arrives": "morning",
-     "grade": "B, paper guns; position map estimate",
+     "grade": "B, paper guns; position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -2221,7 +2223,7 @@
      "yM": 3530,
      "facing": "W",
      "arrives": "23:00 13 June to dawn",
-     "grade": "men B as printed; position map estimate",
+     "grade": "men B as printed; position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70 ; https://archive.org/details/istorijalejbgvardiiizmajlovskogopolka162"
     },
     {
@@ -2237,7 +2239,7 @@
      "yM": 3530,
      "facing": "W",
      "arrives": "23:00 13 June to dawn",
-     "grade": "men B as printed; position map estimate",
+     "grade": "men B as printed; position map estimate; part sent back over the river before 17:00 (Hoepfner p. 662, Plotho), against Khrapovitsky who has his battalion engaged at 19:00. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70 ; https://archive.org/details/istorijalejbgvardiiizmajlovskogopolka162"
     },
     {
@@ -2253,7 +2255,7 @@
      "yM": 3530,
      "facing": "W",
      "arrives": "23:00 13 June to dawn",
-     "grade": "men B as printed; position map estimate",
+     "grade": "men B as printed; position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70 ; https://archive.org/details/istorijalejbgvardiiizmajlovskogopolka162"
     },
     {
@@ -2269,7 +2271,7 @@
      "yM": 3430,
      "facing": "W",
      "arrives": "23:00 13 June to dawn",
-     "grade": "men B as printed; position map estimate",
+     "grade": "men B as printed; position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70 ; https://archive.org/details/istorijalejbgvardiiizmajlovskogopolka162"
     },
     {
@@ -2285,7 +2287,7 @@
      "yM": 3430,
      "facing": "W",
      "arrives": "23:00 13 June to dawn",
-     "grade": "men B as printed; position map estimate",
+     "grade": "men B as printed; position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70 ; https://archive.org/details/istorijalejbgvardiiizmajlovskogopolka162"
     },
     {
@@ -2301,7 +2303,7 @@
      "yM": 3430,
      "facing": "W",
      "arrives": "23:00 13 June to dawn",
-     "grade": "men B as printed; position map estimate",
+     "grade": "men B as printed; position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70 ; https://archive.org/details/istorijalejbgvardiiizmajlovskogopolka162"
     },
     {
@@ -2317,7 +2319,7 @@
      "yM": 3860,
      "facing": "W",
      "arrives": "morning; never crossed in force",
-     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate",
+     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -2333,7 +2335,7 @@
      "yM": 3760,
      "facing": "W",
      "arrives": "morning; never crossed in force",
-     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate",
+     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -2349,7 +2351,7 @@
      "yM": 3660,
      "facing": "W",
      "arrives": "morning; never crossed in force",
-     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate",
+     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     },
     {
@@ -2365,12 +2367,12 @@
      "yM": 3130,
      "facing": "SW",
      "arrives": "morning",
-     "grade": "B, paper guns; position is the right-bank battery S of the bridge on Johnston's map, attribution to this division is mine",
+     "grade": "B, paper guns; position is the right-bank battery S of the bridge on Johnston's map, attribution to this division is mine. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/dr_battle-of-friedland-14-june-1807-ak-johnston-frgs-william-blackwood-13200058"
     },
     {
      "id": "R-Klo",
-     "name": "Battery at Kloschenen, right bank",
+     "name": "Battery at the Kloschenen windmill, right bank",
      "corps": "unattributed",
      "kind": "heavyGun",
      "battalionsOrSquadrons": null,
@@ -2381,8 +2383,8 @@
      "yM": 4800,
      "facing": "W",
      "arrives": "morning",
-     "grade": "existence A (Petre, Lettow); gun number and owner unknown, so null and not in the total",
-     "source": "https://archive.org/stream/napoleonscampaig00petruoft/napoleonscampaig00petruoft_djvu.txt ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
+     "grade": "existence A (Petre, Lettow); gun number and owner unknown, so null and not in the total. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
+     "source": "https://archive.org/stream/napoleonscampaig00petruoft/napoleonscampaig00petruoft_djvu.txt ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70 ; https://archive.org/details/10594714bsb ; https://archive.org/details/10408057bsb"
     },
     {
      "id": "R-Dol",
@@ -2397,7 +2399,7 @@
      "yM": 3950,
      "facing": "W",
      "arrives": "morning",
-     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate",
+     "grade": "men: formation total B, divided evenly by battalion or squadron (my arithmetic); position map estimate. Lettow calls the Russian positions on his plan only approximate: allow +/-300 m",
      "source": "https://www.napoleon-series.org/nafzigger/807FAD.pdf ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
     }
    ]
@@ -2416,7 +2418,7 @@
    "time": "13 June 20:00",
    "event": "Bennigsen reaches Friedland, ill, lodges in the town, orders crossings",
    "decidedBy": "Bennigsen",
-   "knowing": "Believes Lannes alone is there and the French army is bound for Koenigsberg",
+   "knowing": "Prisoners speak of Oudinot at Posthenen; by 23:00 others say that Lannes has joined him. Believes the French army bound for Koenigsberg",
    "grade": "A",
    "source": "https://archive.org/details/opisanievtorojvojnyimperatoraaleksandras10 ; https://archive.org/details/zapiskialeksejapetrovichaermolovach141"
   },
@@ -2430,19 +2432,19 @@
   },
   {
    "time": "13 June 23:00",
-   "event": "Guard infantry arrives and begins to cross; pontoon bridges laid in the night",
+   "event": "Guard infantry arrives and begins to cross; two pontoon bridges laid in the night, one above and one below the town (three in Wilson, Petre)",
    "decidedBy": "Bennigsen",
    "knowing": "as above",
    "grade": "A",
-   "source": "https://archive.org/details/opisanievtorojvojnyimperatoraaleksandras10 ; https://archive.org/stream/napoleonscampaig00petruoft/napoleonscampaig00petruoft_djvu.txt"
+   "source": "https://archive.org/details/opisanievtorojvojnyimperatoraaleksandras10 ; https://archive.org/stream/napoleonscampaig00petruoft/napoleonscampaig00petruoft_djvu.txt ; https://archive.org/details/10594714bsb ; https://archive.org/details/10408057bsb"
   },
   {
    "time": "01:00-03:00",
-   "event": "Oudinot deploys before Posthenen and in the Sortlack wood; Grouchy arrives: 9,000 foot, 3,000 horse",
+   "event": "Oudinot deploys before Posthenen and in the Sortlack wood; Grouchy arrives: 9,000 foot, 3,000 (Petre) to 3,600 horse (Hoepfner)",
    "decidedBy": "Lannes",
    "knowing": "Knows the Emperor is coming with the rest",
    "grade": "A",
-   "source": "https://archive.org/stream/napoleonscampaig00petruoft/napoleonscampaig00petruoft_djvu.txt"
+   "source": "https://archive.org/stream/napoleonscampaig00petruoft/napoleonscampaig00petruoft_djvu.txt ; https://archive.org/details/10594714bsb"
   },
   {
    "time": "02:00-06:00",
@@ -2462,19 +2464,19 @@
   },
   {
    "time": "09:00",
-   "event": "46,000 Russians are over; the line goes forward about 1,000 paces and stops 500-600 paces short of Heinrichsdorf. French 9,000 foot, 8,000 horse. Dupas arrives",
+   "event": "46,000 Russians are over; the line goes forward about 1,000 paces and stops 500-600 paces short of Heinrichsdorf. French 9,000 foot, 8,000 horse (Hoepfner gives this strength for 08:00). Dupas arrives",
    "decidedBy": "Bennigsen",
    "knowing": "Still thinks he faces Lannes alone; dense skirmishers, crops and shifting columns hide how few they are",
    "grade": "A",
-   "source": "https://archive.org/stream/napoleonscampaig00petruoft/napoleonscampaig00petruoft_djvu.txt ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
+   "source": "https://archive.org/stream/napoleonscampaig00petruoft/napoleonscampaig00petruoft_djvu.txt ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70 ; https://archive.org/details/10594714bsb"
   },
   {
    "time": "about 09:30-11:00",
-   "event": "Column of the 15e de ligne broken by canister and cavalry, loses its eagle; Cossacks turned back behind Heinrichsdorf; Guard Jaegers enter and lose the wood",
+   "event": "Column of the 15e de ligne broken by canister and cavalry, loses its eagle (time disputed: Wilson morning, Hoepfner probably the last cavalry attack); Cossacks turned back behind Heinrichsdorf; Guard Jaegers enter and lose the wood",
    "decidedBy": "local commanders",
    "knowing": "-",
    "grade": "A",
-   "source": "https://archive.org/stream/10526383bsb/10526383bsb_djvu.txt ; https://archive.org/stream/napoleonscampaig00petruoft/napoleonscampaig00petruoft_djvu.txt ; https://archive.org/details/opisanievtorojvojnyimperatoraaleksandras10"
+   "source": "https://archive.org/stream/10526383bsb/10526383bsb_djvu.txt ; https://archive.org/stream/napoleonscampaig00petruoft/napoleonscampaig00petruoft_djvu.txt ; https://archive.org/details/opisanievtorojvojnyimperatoraaleksandras10 ; https://archive.org/details/10594714bsb"
   },
   {
    "time": "10:00",
@@ -2494,11 +2496,11 @@
   },
   {
    "time": "about 12:00",
-   "event": "Napoleon reaches Posthenen (11:00 Marbot, 13:00 Jomini, 15:00 Bennigsen, 18:00 Yermolov)",
+   "event": "Napoleon reaches Posthenen shortly before noon (Hoepfner); others: 08:00 Plotho, 11:00 Marbot, 13:00 Jomini, 15:00 Bennigsen, 18:00 Yermolov",
    "decidedBy": "Napoleon",
    "knowing": "Oudinot tells him 80,000 stand before him; sends Savary, who finds the Russians still crossing",
    "grade": "A",
-   "source": "https://archive.org/stream/napoleonscampaig00petruoft/napoleonscampaig00petruoft_djvu.txt ; https://archive.org/details/mmoiresduducde02roviuoft"
+   "source": "https://archive.org/stream/napoleonscampaig00petruoft/napoleonscampaig00petruoft_djvu.txt ; https://archive.org/details/mmoiresduducde02roviuoft ; https://archive.org/details/10594714bsb ; https://archive.org/details/10408057bsb"
   },
   {
    "time": "12:00-17:00",
@@ -2509,12 +2511,12 @@
    "source": "https://archive.org/stream/napoleonscampaig00petruoft/napoleonscampaig00petruoft_djvu.txt ; https://archive.org/details/istorijalejbgvardiipavlovskogopolka179035"
   },
   {
-   "time": "14:00",
+   "time": "about 14:00 (disputed)",
    "event": "Battle order: right attacks, left pivots and \"will never advance\", Ney begins on signal",
    "decidedBy": "Napoleon",
    "knowing": "Has seen that the mill stream splits the Russians and that all bridges lie behind their left",
-   "grade": "A",
-   "source": "https://archive.org/details/correspondancede15napouoft (no. 12756) ; https://archive.org/details/precisevenem19duma"
+   "grade": "A for the text; hour B: the Correspondance prints none, Petre and Hoepfner say 14:00, Lettow puts the order after the 15:00 letter",
+   "source": "https://archive.org/details/correspondancede15napouoft (no. 12756) ; https://archive.org/details/precisevenem19duma ; https://archive.org/details/10594714bsb ; https://archive.org/details/istorijavojny1806i1807ggt4prejsishe70"
   },
   {
    "time": "15:00",
@@ -2534,19 +2536,19 @@
   },
   {
    "time": "16:00-17:00",
-   "event": "Church-tower officers and Bagration report columns massing; retreat ordered, then overtaken. Gorchakov prefers to hold to dusk",
+   "event": "Church-tower officers and Bagration report columns massing; retreat ordered just before 17:00, then overtaken. Gorchakov refuses to go before dusk",
    "decidedBy": "Bennigsen",
    "knowing": "At last knows the whole French army may be there",
    "grade": "A",
-   "source": "https://archive.org/details/opisanievtorojvojnyimperatoraaleksandras10 ; https://archive.org/stream/10526383bsb/10526383bsb_djvu.txt"
+   "source": "https://archive.org/details/opisanievtorojvojnyimperatoraaleksandras10 ; https://archive.org/stream/10526383bsb/10526383bsb_djvu.txt ; https://archive.org/details/10594714bsb"
   },
   {
    "time": "17:00",
-   "event": "Three salvoes of 20 guns; Ney attacks out of the wood (17:30 Bulletin, Wilson)",
+   "event": "Three salvoes of 20 guns; Ney attacks out of the wood (17:00 Ravy, Petre, Hoepfner, Lettow, Mikhailovsky; 17:30 Bulletin, Wilson; 18:00 or later Bennigsen, Plotho). Steinheil and Essen I stunned by one shot now (Mikhailovsky) or in the morning (Yermolov)",
    "decidedBy": "Napoleon",
    "knowing": "-",
    "grade": "A",
-   "source": "https://archive.org/stream/napoleonscampaig00petruoft/napoleonscampaig00petruoft_djvu.txt ; https://archive.org/details/correspondancede15napouoft ; https://archive.org/stream/10526383bsb/10526383bsb_djvu.txt"
+   "source": "https://archive.org/stream/napoleonscampaig00petruoft/napoleonscampaig00petruoft_djvu.txt ; https://archive.org/details/correspondancede15napouoft ; https://archive.org/stream/10526383bsb/10526383bsb_djvu.txt ; https://archive.org/details/histoiredunregim00pier ; https://archive.org/details/10594714bsb ; https://archive.org/details/10408057bsb ; https://archive.org/details/opisanievtorojvojnyimperatoraaleksandras10"
   },
   {
    "time": "about 18:00",
@@ -2566,11 +2568,11 @@
   },
   {
    "time": "18:00-18:30",
-   "event": "Dupont attacks the flank of the counter-attack (on Victor's order per the corps journal; on his own per Savary)",
-   "decidedBy": "Victor or Dupont",
+   "event": "Dupont attacks the flank of the counter-attack (Victor's order: corps journal; Napoleon's: Ravy, Hoepfner; his own: Savary)",
+   "decidedBy": "Victor, Napoleon or Dupont",
    "knowing": "Sees Ney's left give way",
    "grade": "A",
-   "source": "https://archive.org/details/bub_gb_H4VWAAAAMAAJ ; https://archive.org/details/mmoiresduducde02roviuoft"
+   "source": "https://archive.org/details/bub_gb_H4VWAAAAMAAJ ; https://archive.org/details/mmoiresduducde02roviuoft ; https://archive.org/details/histoiredunregim00pier ; https://archive.org/details/10594714bsb"
   },
   {
    "time": "18:00-19:30",
@@ -2582,35 +2584,35 @@
   },
   {
    "time": "about 19:00",
-   "event": "Bagration's line goes; a battalion of the Izmailovsky loses 400 of 520; Guard regiments and Pavlovsk Grenadiers cover the retreat",
+   "event": "Bagration's line goes; an Izmailovsky battalion loses 400 of 520 by its commander's own account only, in conflict with Hoepfner and Plotho; Guard regiments and Pavlovsk Grenadiers cover the retreat",
    "decidedBy": "Bagration",
    "knowing": "-",
    "grade": "A",
-   "source": "https://archive.org/details/opisanievtorojvojnyimperatoraaleksandras10 ; https://archive.org/details/istorijalejbgvardiiizmajlovskogopolka162 ; https://archive.org/details/istorijalejbgvardiipavlovskogopolka179035"
+   "source": "https://archive.org/details/opisanievtorojvojnyimperatoraaleksandras10 ; https://archive.org/details/istorijalejbgvardiiizmajlovskogopolka162 ; https://archive.org/details/istorijalejbgvardiipavlovskogopolka179035 ; https://archive.org/details/10594714bsb ; https://archive.org/details/10408057bsb"
   },
   {
    "time": "about 20:00",
-   "event": "Ney and Dupont in Friedland; town and bridges burning (bridges fired too early by a mistaken order)",
+   "event": "Ney and Dupont in Friedland; town and bridges burning. Causes differ: lit early without orders (Yermolov, Mikhailovsky), or flames from bread barns fired on purpose about 19:30 reached bridges prepared for burning (Hoepfner)",
    "decidedBy": "unknown staff officer",
    "knowing": "-",
    "grade": "A",
-   "source": "https://archive.org/stream/napoleonscampaig00petruoft/napoleonscampaig00petruoft_djvu.txt ; https://archive.org/details/opisanievtorojvojnyimperatoraaleksandras10 ; https://archive.org/details/zapiskialeksejapetrovichaermolovach141"
+   "source": "https://archive.org/stream/napoleonscampaig00petruoft/napoleonscampaig00petruoft_djvu.txt ; https://archive.org/details/opisanievtorojvojnyimperatoraaleksandras10 ; https://archive.org/details/zapiskialeksejapetrovichaermolovach141 ; https://archive.org/details/10594714bsb"
   },
   {
    "time": "20:00-21:00",
-   "event": "Gorchakov's two divisions storm back into the town, find no bridge; Lannes and Mortier now press",
+   "event": "Gorchakov's two divisions storm back into the town; the last bridge is burnt as they arrive; Lannes and Mortier now press, Guard horse and foot sent in support (Hoepfner)",
    "decidedBy": "Gorchakov",
-   "knowing": "Learns late that the left is beaten",
+   "knowing": "Had refused earlier orders to retreat",
    "grade": "A",
-   "source": "https://archive.org/stream/napoleonscampaig00petruoft/napoleonscampaig00petruoft_djvu.txt ; https://archive.org/details/opisanievtorojvojnyimperatoraaleksandras10"
+   "source": "https://archive.org/stream/napoleonscampaig00petruoft/napoleonscampaig00petruoft_djvu.txt ; https://archive.org/details/opisanievtorojvojnyimperatoraaleksandras10 ; https://archive.org/details/10594714bsb"
   },
   {
    "time": "21:00-23:00",
-   "event": "Right wing crosses by a ford near Kloschenen; Lambert takes 29 heavy guns down the left bank to Allenburg. French left cavalry stands idle",
+   "event": "Right wing crosses by fords near Kloschenen; Lambert takes 29 heavy guns down the left bank to Allenburg. French left cavalry mostly idle",
    "decidedBy": "Gorchakov, Lambert; Grouchy",
    "knowing": "Ford found through local knowledge",
    "grade": "A",
-   "source": "https://archive.org/details/opisanievtorojvojnyimperatoraaleksandras10 ; https://archive.org/details/zapiskialeksejapetrovichaermolovach141 ; https://archive.org/details/mmoiresduducde02roviuoft"
+   "source": "https://archive.org/details/opisanievtorojvojnyimperatoraaleksandras10 ; https://archive.org/details/zapiskialeksejapetrovichaermolovach141 ; https://archive.org/details/mmoiresduducde02roviuoft ; https://archive.org/details/10594714bsb ; https://archive.org/details/10408057bsb"
   },
   {
    "time": "15 June",
@@ -2625,12 +2627,12 @@
   {
    "what": "Unit sums, French",
    "expected": "82203 men and 173 guns; side totals equal the unit sums",
-   "tolerance": "exact. Historians: about 80,000 (Petre), little over 87,500 available (Lettow), 82,185 men and 155 guns (Millar). The sum is high by several thousand because the Saxons (3,888) and Dupas (6,857) are paper figures"
+   "tolerance": "exact. Historians: about 80,000 (Petre), little over 87,500 available (Lettow), 82,185 men and 155 guns (Millar). The sum is high by several thousand because the Saxons (3,888) and Dupas (6,857) are paper figures. Hoepfner: about 85,000"
   },
   {
    "what": "Unit sums, Russian",
    "expected": "53800 men and 360 guns; side totals equal the unit sums",
-   "tolerance": "exact. Nafziger prints 55,000: his own wing totals exceed his unit lines by 100 foot and 1,100 horse (Cossacks not itemised). Gunners are not counted. Left bank only: about 48,250 here, 46,000 in Petre. Others: 61,000 (Dumas), up to 84,000 (Pigeard, second-hand)"
+   "tolerance": "exact. Nafziger prints 55,000: his own wing totals exceed his unit lines by 100 foot and 1,100 horse (Cossacks not itemised). Gunners are not counted. Left bank only: about 48,250 here, 46,770 without the doubtful Dorokhov brigade, 46,000 in Hoepfner and Petre. Others: 61,000 (Dumas, Plotho), up to 84,000 (Pigeard, second-hand)"
   },
   {
    "what": "Russian guns",
@@ -2644,12 +2646,12 @@
   },
   {
    "what": "Loss ranges",
-   "expected": "Russian 10,000 (Bennigsen) to 20,000 (Plotho) killed and wounded; prisoners \"few\" (Petre) to 5,000 (Savary); guns 5 (Bennigsen), 10 (artillery department), 13 (Yermolov), 17 (Wilson), 80 (French). French 7,000-8,000 (Petre), 8,500 (Lettow), 10,400 (Millar); the Bulletin's 3,500 is left out as propaganda",
-   "tolerance": "upper French prisoner figure of 400 is grade C"
+   "expected": "Russian killed and wounded 8,000-10,000 (Russian figures), 12,500 (Wilson), 18,000-20,000 (Plotho); prisoners under 500 (Wilson) to 5,000 (Savary); guns 5 to 20, against 80 in the Bulletin. French killed and wounded 7,000-8,000 (Petre), 8,500 (Lettow), 10,400 (Millar), 11,671 plus 433 missing (Derode via Hoepfner)",
+   "tolerance": "Bulletin's 3,500 and Dumas's 5,500 left out as too low"
   },
   {
    "what": "Strength curve",
-   "expected": "French on the field: 12,000 at 03:00, 17,000 at 09:00, about 40,000 at 10:00, about 80,000 at 16:00-17:00; Russians 46,000 on the left bank from 09:00",
+   "expected": "French on the field: 12,000 at 03:00, 17,000 at 08:00-09:00, about 40,000 at 10:00, about 80,000 at 16:00-17:00; Russians 46,000 on the left bank from 09:00",
    "tolerance": "+/- 10 per cent, +/- 1 h"
   },
   {
@@ -2670,7 +2672,7 @@
   {
    "what": "Battalion under that fire",
    "expected": "400 of 520 lost in about a quarter of an hour (Khrapovitsky, his own battalion)",
-   "tolerance": "worst case, not an average"
+   "tolerance": "single source, disputed; do not calibrate on it. Worst case, not an average"
   },
   {
    "what": "Dupont division loss",

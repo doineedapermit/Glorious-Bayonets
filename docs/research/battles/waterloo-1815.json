@@ -3,7 +3,7 @@
  "date": "1815-06-18",
  "start": "11:30 (sources 11:00-11:50)",
  "end": "about 21:15; pursuit through the night",
- "weather": "Heavy rain 17 June afternoon and night, clearing in the morning; overcast, some sun toward evening; soaked clay; dense powder smoke hanging low. Temperature and wind: not found in an opened source.",
+ "weather": "Heavy rain 17 June afternoon and night, easing in the morning; by about 09:00-10:00 clearing with sun and a rather brisk drying wind (Houssaye); soaked clay and wet standing rye; dense powder smoke hanging low later; sun visible at the end of the day (Cotton). Temperature and wind direction: not found.",
  "sunrise": "03:46 local mean time (computed)",
  "sunset": "20:14 local mean time (computed)",
  "field": {
@@ -52,14 +52,14 @@
     "note": "Inn at 134 m, summit just south 137 m. French front line."
    },
    {
-    "name": "Saddle on the Brussels road",
-    "type": "hill",
-    "xM": 4040,
-    "yM": 3250,
-    "wM": 250,
-    "hM": 500,
-    "heightM": 129,
-    "note": "The road runs along a low saddle, higher than the hollows on each side."
+    "name": "Dip on the Brussels road, south of La Haye Sainte",
+    "type": "ravine",
+    "xM": 4010,
+    "yM": 3580,
+    "wM": 300,
+    "hM": 250,
+    "heightM": 118,
+    "note": "Corrected by re-measurement: the road falls from 134 m at La Belle Alliance to 118 m here, beside the orchard, and climbs to 128-129 m at the crossroads. The earlier figure of a 129 m saddle was wrong."
    },
    {
     "name": "Western ridge (Foy, Reille)",
@@ -82,14 +82,14 @@
     "note": "Intermediate rise about 250-500 m ahead of the French line; guns about 600-900 m from the allied crest."
    },
    {
-    "name": "Valley west of La Haye Sainte",
-    "type": "ravine",
-    "xM": 3600,
-    "yM": 3450,
-    "wM": 900,
-    "hM": 300,
-    "heightM": 126,
-    "note": "Shallow; cavalry and later the Guard crossed here. Modern surface."
+    "name": "Low swell between the Hougoumont and La Haye Sainte hollows",
+    "type": "hill",
+    "xM": 3550,
+    "yM": 3250,
+    "wM": 400,
+    "hM": 800,
+    "heightM": 127,
+    "note": "The ground west of the road is two shallow hollows (about 120 m at (3100,3200) and 119-123 m beside the La Haye Sainte orchard) divided by this swell at 125-130 m. Cavalry and Guard crossed here. Modern surface, close to the ground dug for the Lion mound, so 1815 heights are uncertain."
    },
    {
     "name": "Smohain valley head",
@@ -99,7 +99,7 @@
     "wM": 1700,
     "hM": 250,
     "heightM": 107,
-    "note": "Deepens eastward to 106 m at Smohain."
+    "note": "Deepens eastward to 106 m at Smohain. Opposite Kempt and Pack the floor is about 112-117 m, 10-15 m below the crest."
    },
    {
     "name": "Hougoumont chateau and farm",
@@ -339,7 +339,7 @@
     "wM": 850,
     "hM": 1500,
     "heightM": 123,
-    "note": "Hides the Prussian deployment; west edge about 2,000 m from Plancenoit church."
+    "note": "Hides the Prussian deployment. West edge here about 2,700 m from Plancenoit church; Houssaye gives 3,500 yards (3,200 m) to the village. Edge estimated from Craan's plan."
    },
    {
     "name": "Viree and Hubermont woods",
@@ -381,7 +381,8 @@
     "heightM": null,
     "note": "Man-high at dawn, trampled by afternoon. Soaked clay under it."
    }
-  ]
+  ],
+  "heightSource": "Modern surface, EU-DEM 25 m with SRTM 30 m as a check, via api.opentopodata.org; the two differ by 0-5 m. The ridge near the Lion mound was dug away after 1815."
  },
  "sides": [
   {
@@ -391,7 +392,7 @@
    "guns": 156,
    "losses": {
     "killedWounded": [
-     13000,
+     12000,
      15094
     ],
     "prisoners": [
@@ -401,7 +402,9 @@
     "guns": [
      null,
      null
-    ]
+    ],
+    "note": "Recomputed. Siborne without the Dutch-Belgians: 10,728 other ranks and 706 officers, of whom 1,070 missing. Netherlands official returns for Waterloo: 3,213 of all ranks (de Bas). Together 14,647 killed, wounded and missing. Siborne's 'about 4,000' Dutch-Belgians fits the three days 15-18 June (4,272), not the 18th alone. 15,094 = Charras, 3,178 of them Dutch-Belgians. Low figure: 14,647 less all possible missing. Missing: 1,056 other ranks without the Dutch-Belgians; 3,300 with them (Clodfelter and Adkin, secondary pages only).",
+    "source": "https://archive.org/stream/waterloocampaign00sibouoft/waterloocampaign00sibouoft_djvu.txt ; https://archive.org/stream/histoiredelacamp00char/histoiredelacamp00char_djvu.txt ; https://en.wikipedia.org/wiki/Battle_of_Waterloo ; https://archive.org/stream/bub_gb_0ZsLAQAAIAAJ/bub_gb_0ZsLAQAAIAAJ_djvu.txt"
    },
    "units": [
     {
@@ -1434,20 +1437,22 @@
    "name": "French Army of the North (main body)",
    "commander": "Napoleon",
    "men": 73300,
-   "guns": 254,
+   "guns": 246,
    "losses": {
     "killedWounded": [
-     18500,
+     18600,
      27000
     ],
     "prisoners": [
-     5000,
+     7000,
      10000
     ],
     "guns": [
-     122,
+     150,
      250
-    ]
+    ],
+    "note": "Low: Napoleon's 25,600 including 7,000 prisoners, quoted by Charras. High: Houssaye, 25,000-27,000 plus 8,000-10,000 prisoners. Charras himself: 31,000-32,000 in all in his footnote (his main text says 8,000-9,000 above 25,600). Guns: Wellington's dispatch about 150 in his hands on the 19th plus 60 reported by Bluecher; Houssaye more than 200; Charras under 50 of 248 saved; the Prussian report's 300 exceeds the number present. Tens of thousands more were dispersed for some days.",
+    "source": "https://archive.org/stream/histoiredelacamp00char/histoiredelacamp00char_djvu.txt ; https://archive.org/stream/1815waterloo00housuoft/1815waterloo00housuoft_djvu.txt ; https://en.wikisource.org/wiki/Wellington%27s_Waterloo_dispatch_to_Lord_Bathurst,_19_June_1815 ; https://www.gutenberg.org/cache/epub/69670/pg69670.txt"
    },
    "units": [
     {
@@ -1612,7 +1617,7 @@
     },
     {
      "id": "F-husson",
-     "name": "5th Div (Bachelu): Husson",
+     "name": "5th Div (Bachelu): Husson, 2e leger and 61e",
      "corps": "II Corps (Reille)",
      "kind": "line",
      "battalionsOrSquadrons": null,
@@ -1751,7 +1756,7 @@
      "yM": 2280,
      "facing": "N",
      "arrives": "on field",
-     "grade": "B, scaled to Lettow-Vorbeck's morning strength (derived); position map estimate",
+     "grade": "B, scaled to Lettow-Vorbeck's morning strength (derived); position estimated from texts (Houssaye, Siborne), not from Craan: see notes",
      "source": "https://archive.org/stream/napoleonsunterg00lettgoog/napoleonsunterg00lettgoog_djvu.txt ; https://en.wikipedia.org/wiki/Waterloo_campaign_order_of_battle ; https://archive.org/details/planduchampdebat00craa",
      "positions": [
       {
@@ -1775,7 +1780,7 @@
      "yM": 2200,
      "facing": "N",
      "arrives": "on field",
-     "grade": "B, scaled to Lettow-Vorbeck's morning strength (derived); position map estimate",
+     "grade": "B, scaled to Lettow-Vorbeck's morning strength (derived); position estimated from texts (Houssaye, Siborne), not from Craan: see notes",
      "source": "https://archive.org/stream/napoleonsunterg00lettgoog/napoleonsunterg00lettgoog_djvu.txt ; https://en.wikipedia.org/wiki/Waterloo_campaign_order_of_battle ; https://archive.org/details/planduchampdebat00craa",
      "positions": [
       {
@@ -1799,7 +1804,7 @@
      "yM": 2020,
      "facing": "N",
      "arrives": "on field",
-     "grade": "B, scaled to Lettow-Vorbeck's morning strength (derived); position map estimate",
+     "grade": "B, scaled to Lettow-Vorbeck's morning strength (derived); position estimated from texts (Houssaye, Siborne), not from Craan: see notes",
      "source": "https://archive.org/stream/napoleonsunterg00lettgoog/napoleonsunterg00lettgoog_djvu.txt ; https://en.wikipedia.org/wiki/Waterloo_campaign_order_of_battle ; https://archive.org/details/planduchampdebat00craa",
      "positions": [
       {
@@ -1823,7 +1828,7 @@
      "yM": 1950,
      "facing": "N",
      "arrives": "on field",
-     "grade": "B, scaled to Lettow-Vorbeck's morning strength (derived); position map estimate",
+     "grade": "B, scaled to Lettow-Vorbeck's morning strength (derived); position estimated from texts (Houssaye, Siborne), not from Craan: see notes",
      "source": "https://archive.org/stream/napoleonsunterg00lettgoog/napoleonsunterg00lettgoog_djvu.txt ; https://en.wikipedia.org/wiki/Waterloo_campaign_order_of_battle ; https://archive.org/details/planduchampdebat00craa",
      "positions": [
       {
@@ -1847,7 +1852,7 @@
      "yM": 1500,
      "facing": "N",
      "arrives": "on field",
-     "grade": "B, scaled to Lettow-Vorbeck's morning strength (derived); position map estimate",
+     "grade": "B, scaled to Lettow-Vorbeck's morning strength (derived); position estimated from texts (Houssaye, Siborne), not from Craan: see notes",
      "source": "https://archive.org/stream/napoleonsunterg00lettgoog/napoleonsunterg00lettgoog_djvu.txt ; https://en.wikipedia.org/wiki/Waterloo_campaign_order_of_battle ; https://archive.org/details/planduchampdebat00craa"
     },
     {
@@ -1863,7 +1868,7 @@
      "yM": 1480,
      "facing": "N",
      "arrives": "on field",
-     "grade": "B, scaled to Lettow-Vorbeck's morning strength (derived); position map estimate",
+     "grade": "B, scaled to Lettow-Vorbeck's morning strength (derived); position estimated from texts (Houssaye, Siborne), not from Craan: see notes",
      "source": "https://archive.org/stream/napoleonsunterg00lettgoog/napoleonsunterg00lettgoog_djvu.txt ; https://en.wikipedia.org/wiki/Waterloo_campaign_order_of_battle ; https://archive.org/details/planduchampdebat00craa"
     },
     {
@@ -1879,7 +1884,7 @@
      "yM": 1600,
      "facing": "N",
      "arrives": "on field",
-     "grade": "B, scaled to Lettow-Vorbeck's morning strength (derived); position map estimate",
+     "grade": "B, scaled to Lettow-Vorbeck's morning strength (derived); position estimated from texts (Houssaye, Siborne), not from Craan: see notes",
      "source": "https://archive.org/stream/napoleonsunterg00lettgoog/napoleonsunterg00lettgoog_djvu.txt ; https://en.wikipedia.org/wiki/Waterloo_campaign_order_of_battle ; https://archive.org/details/planduchampdebat00craa",
      "positions": [
       {
@@ -1903,7 +1908,7 @@
      "yM": 1600,
      "facing": "N",
      "arrives": "on field",
-     "grade": "B, scaled to Lettow-Vorbeck's morning strength (derived); position map estimate",
+     "grade": "B, scaled to Lettow-Vorbeck's morning strength (derived); position estimated from texts (Houssaye, Siborne), not from Craan: see notes",
      "source": "https://archive.org/stream/napoleonsunterg00lettgoog/napoleonsunterg00lettgoog_djvu.txt ; https://en.wikipedia.org/wiki/Waterloo_campaign_order_of_battle ; https://archive.org/details/planduchampdebat00craa",
      "positions": [
       {
@@ -1927,7 +1932,7 @@
      "yM": 1500,
      "facing": "N",
      "arrives": "on field",
-     "grade": "B, scaled to Lettow-Vorbeck's morning strength (derived); position map estimate",
+     "grade": "B, scaled to Lettow-Vorbeck's morning strength (derived); position estimated from texts (Houssaye, Siborne), not from Craan: see notes",
      "source": "https://archive.org/stream/napoleonsunterg00lettgoog/napoleonsunterg00lettgoog_djvu.txt ; https://en.wikipedia.org/wiki/Waterloo_campaign_order_of_battle ; https://archive.org/details/planduchampdebat00craa"
     },
     {
@@ -1943,7 +1948,7 @@
      "yM": 1480,
      "facing": "N",
      "arrives": "on field",
-     "grade": "B, scaled to Lettow-Vorbeck's morning strength (derived); position map estimate",
+     "grade": "B, scaled to Lettow-Vorbeck's morning strength (derived); position estimated from texts (Houssaye, Siborne), not from Craan: see notes",
      "source": "https://archive.org/stream/napoleonsunterg00lettgoog/napoleonsunterg00lettgoog_djvu.txt ; https://en.wikipedia.org/wiki/Waterloo_campaign_order_of_battle ; https://archive.org/details/planduchampdebat00craa"
     },
     {
@@ -1959,7 +1964,7 @@
      "yM": 1560,
      "facing": "N",
      "arrives": "on field",
-     "grade": "B, scaled to Lettow-Vorbeck's morning strength (derived); position map estimate",
+     "grade": "B, scaled to Lettow-Vorbeck's morning strength (derived); position estimated from texts (Houssaye, Siborne), not from Craan: see notes",
      "source": "https://archive.org/stream/napoleonsunterg00lettgoog/napoleonsunterg00lettgoog_djvu.txt ; https://en.wikipedia.org/wiki/Waterloo_campaign_order_of_battle ; https://archive.org/details/planduchampdebat00craa",
      "positions": [
       {
@@ -1983,7 +1988,7 @@
      "yM": 1630,
      "facing": "N",
      "arrives": "on field",
-     "grade": "B, scaled to Lettow-Vorbeck's morning strength (derived); position map estimate",
+     "grade": "B, scaled to Lettow-Vorbeck's morning strength (derived); position estimated from texts (Houssaye, Siborne), not from Craan: see notes",
      "source": "https://archive.org/stream/napoleonsunterg00lettgoog/napoleonsunterg00lettgoog_djvu.txt ; https://en.wikipedia.org/wiki/Waterloo_campaign_order_of_battle ; https://archive.org/details/planduchampdebat00craa",
      "positions": [
       {
@@ -2007,7 +2012,7 @@
      "yM": 1720,
      "facing": "N",
      "arrives": "on field",
-     "grade": "B, scaled to Lettow-Vorbeck's morning strength (derived); position map estimate",
+     "grade": "B, scaled to Lettow-Vorbeck's morning strength (derived); position estimated from texts (Houssaye, Siborne), not from Craan: see notes",
      "source": "https://archive.org/stream/napoleonsunterg00lettgoog/napoleonsunterg00lettgoog_djvu.txt ; https://en.wikipedia.org/wiki/Waterloo_campaign_order_of_battle ; https://archive.org/details/planduchampdebat00craa",
      "positions": [
       {
@@ -2031,7 +2036,7 @@
      "yM": 1720,
      "facing": "N",
      "arrives": "on field",
-     "grade": "B, scaled to Lettow-Vorbeck's morning strength (derived); position map estimate",
+     "grade": "B, scaled to Lettow-Vorbeck's morning strength (derived); position estimated from texts (Houssaye, Siborne), not from Craan: see notes",
      "source": "https://archive.org/stream/napoleonsunterg00lettgoog/napoleonsunterg00lettgoog_djvu.txt ; https://en.wikipedia.org/wiki/Waterloo_campaign_order_of_battle ; https://archive.org/details/planduchampdebat00craa",
      "positions": [
       {
@@ -2535,7 +2540,7 @@
      "yM": 2100,
      "facing": "N",
      "arrives": "on field",
-     "grade": "B (guns); men shared out per gun from the national or army total (derived); position map estimate",
+     "grade": "B (guns); men shared out per gun from the national or army total (derived); position estimated from texts (Houssaye, Siborne), not from Craan: see notes",
      "source": "https://en.wikipedia.org/wiki/Waterloo_campaign_order_of_battle ; position https://archive.org/details/planduchampdebat00craa"
     },
     {
@@ -2551,7 +2556,7 @@
      "yM": 1880,
      "facing": "N",
      "arrives": "on field",
-     "grade": "B (guns); men shared out per gun from the national or army total (derived); position map estimate",
+     "grade": "B (guns); men shared out per gun from the national or army total (derived); position estimated from texts (Houssaye, Siborne), not from Craan: see notes",
      "source": "https://en.wikipedia.org/wiki/Waterloo_campaign_order_of_battle ; position https://archive.org/details/planduchampdebat00craa"
     },
     {
@@ -2567,24 +2572,24 @@
      "yM": 3260,
      "facing": "N",
      "arrives": "on field",
-     "grade": "B (guns); men shared out per gun from the national or army total (derived); position map estimate",
+     "grade": "B (guns); men shared out per gun from the national or army total (derived); position estimated from texts (Houssaye, Siborne), not from Craan: see notes",
      "source": "https://en.wikipedia.org/wiki/Waterloo_campaign_order_of_battle ; position https://archive.org/details/planduchampdebat00craa"
     },
     {
      "id": "F-b-VIx",
-     "name": "VI Corps, remaining guns in Lettow's figure (38 guns; batteries not identified)",
+     "name": "VI Corps horse battery",
      "corps": "VI Corps (Lobau)",
-     "kind": "footGun",
-     "battalionsOrSquadrons": 2,
+     "kind": "horseGun",
+     "battalionsOrSquadrons": 1,
      "men": 391,
-     "guns": 14,
+     "guns": 6,
      "quality": "unknown",
      "xM": 3930,
      "yM": 1820,
      "facing": "N",
      "arrives": "on field",
-     "grade": "B (guns); men shared out per gun from the national or army total (derived); position map estimate",
-     "source": "https://en.wikipedia.org/wiki/Waterloo_campaign_order_of_battle ; position https://archive.org/details/planduchampdebat00craa"
+     "grade": "A (gun count: 38 in Siborne for the whole corps, less 8 with Teste); men are the rest of the army artillery total, more than one battery would have; position estimated from texts (Houssaye, Siborne), not from Craan: see notes",
+     "source": "https://en.wikipedia.org/wiki/Waterloo_campaign_order_of_battle ; position https://archive.org/details/planduchampdebat00craa ; https://www.gutenberg.org/cache/epub/58268/pg58268.txt"
     },
     {
      "id": "F-b-dom",
@@ -2679,7 +2684,7 @@
      "yM": 1800,
      "facing": "N",
      "arrives": "on field",
-     "grade": "B (guns); men shared out per gun from the national or army total (derived); position map estimate",
+     "grade": "B (guns); men shared out per gun from the national or army total (derived); position estimated from texts (Houssaye, Siborne), not from Craan: see notes",
      "source": "https://en.wikipedia.org/wiki/Waterloo_campaign_order_of_battle ; position https://archive.org/details/planduchampdebat00craa"
     },
     {
@@ -2717,7 +2722,9 @@
     "guns": [
      null,
      null
-    ]
+    ],
+    "note": "Siborne's return: 6,775 other ranks killed, wounded and missing, nearly all IV Corps; 6,999 with officers (Charras after Wagner and Damitz). About 1,200 killed, 4,300 wounded, 1,300-1,400 missing. Buelow's corps alone: 1,143 of the 1,347 missing other ranks (Siborne).",
+    "source": "https://archive.org/stream/waterloocampaign00sibouoft/waterloocampaign00sibouoft_djvu.txt ; https://archive.org/stream/histoiredelacamp00char/histoiredelacamp00char_djvu.txt"
    },
    "units": [
     {
@@ -3294,7 +3301,7 @@
    "decidedBy": "Bluecher and Gneisenau",
    "knowing": "Wellington will stand if supported. The corps are still collecting; some lack ammunition.",
    "grade": "A",
-   "source": "https://archive.org/stream/waterloocampaign00sibouoft/waterloocampaign00sibouoft_djvu.txt"
+   "source": "https://archive.org/stream/waterloocampaign00sibouoft/waterloocampaign00sibouoft_djvu.txt ; https://www.gutenberg.org/cache/epub/69670/pg69670.txt"
   },
   {
    "time": "02:00",
@@ -3362,7 +3369,7 @@
   },
   {
    "time": "13:30",
-   "event": "Grand battery (78-80 guns) fires for about half an hour.",
+   "event": "Grand battery (78-80 guns) opens a general fire before the attack: about half an hour (Houssaye); Ropes has it firing for an hour and a half before 13:30.",
    "decidedBy": "Napoleon, Ney",
    "knowing": "Targets mostly behind the crest; wet ground smothers ricochet.",
    "grade": "A",
@@ -3370,7 +3377,7 @@
   },
   {
    "time": "14:00",
-   "event": "I Corps advances in echelon from the left. Three divisions in massive deployed-battalion columns; Durutte refuses the formation.",
+   "event": "I Corps advances in echelon from the left. Three divisions in massive deployed-battalion columns; Durutte refuses the formation. Other times: 13:30 (Ropes), 13:30-13:45 (Siborne).",
    "decidedBy": "Ney and d'Erlon",
    "knowing": "They expect to meet and break a thin line; formation cannot form square.",
    "grade": "A",
@@ -3393,7 +3400,7 @@
    "source": "https://archive.org/stream/1815waterloo00housuoft/1815waterloo00housuoft_djvu.txt ; https://archive.org/stream/waterloocampaign00sibouoft/waterloocampaign00sibouoft_djvu.txt"
   },
   {
-   "time": "15:00",
+   "time": "15:30",
    "event": "Ney's second attack on La Haye Sainte fails. Grouchy's 11:30 letter from Walhain shows he cannot come in time.",
    "decidedBy": "Ney; Napoleon",
    "knowing": "Napoleon now knows Grouchy is far off and Buelow near.",
@@ -3406,15 +3413,15 @@
    "decidedBy": "Ney",
    "knowing": "He takes wounded, prisoners and wagons going back for a retreat. Squares are out of sight behind the crest.",
    "grade": "A",
-   "source": "https://archive.org/stream/1815waterloo00housuoft/1815waterloo00housuoft_djvu.txt"
+   "source": "https://archive.org/stream/1815waterloo00housuoft/1815waterloo00housuoft_djvu.txt ; https://www.gutenberg.org/cache/epub/69670/pg69670.txt"
   },
   {
    "time": "16:30",
-   "event": "Losthin and Hiller leave the Bois de Paris against Lobau.",
+   "event": "Losthin and Hiller leave the Bois de Paris against Lobau. The Prussian report gives the same hour.",
    "decidedBy": "Bluecher and Buelow",
    "knowing": "Two brigades only are up, but Wellington looks hard pressed.",
    "grade": "A",
-   "source": "https://archive.org/stream/waterloocampaign00sibouoft/waterloocampaign00sibouoft_djvu.txt ; https://archive.org/stream/1815waterloo00housuoft/1815waterloo00housuoft_djvu.txt"
+   "source": "https://archive.org/stream/waterloocampaign00sibouoft/waterloocampaign00sibouoft_djvu.txt ; https://archive.org/stream/1815waterloo00housuoft/1815waterloo00housuoft_djvu.txt ; https://www.gutenberg.org/cache/epub/69670/pg69670.txt"
   },
   {
    "time": "17:15",
@@ -3442,15 +3449,15 @@
   },
   {
    "time": "18:15",
-   "event": "La Haye Sainte falls: the garrison has no cartridges.",
+   "event": "La Haye Sainte falls: the garrison has no cartridges. Times given in 1815-31 run from 14:00 to after 18:00 (list in Charras).",
    "decidedBy": "Ney; Baring",
    "knowing": "Baring asked several times for rifle ammunition and got none.",
    "grade": "A",
-   "source": "https://archive.org/stream/1815waterloo00housuoft/1815waterloo00housuoft_djvu.txt ; https://archive.org/stream/waterloocampaign00sibouoft/waterloocampaign00sibouoft_djvu.txt"
+   "source": "https://archive.org/stream/1815waterloo00housuoft/1815waterloo00housuoft_djvu.txt ; https://archive.org/stream/waterloocampaign00sibouoft/waterloocampaign00sibouoft_djvu.txt ; https://en.wikisource.org/wiki/Wellington%27s_Waterloo_dispatch_to_Lord_Bathurst,_19_June_1815"
   },
   {
    "time": "18:30",
-   "event": "Ney asks for infantry to finish the centre; refused.",
+   "event": "Ney asks for infantry to finish the centre; refused. Siborne puts the exchange at about 18:00.",
    "decidedBy": "Napoleon",
    "knowing": "Plancenoit is being lost; he has 14 Guard battalions left.",
    "grade": "A",
@@ -3474,7 +3481,7 @@
   },
   {
    "time": "19:30",
-   "event": "Middle Guard attacks between Hougoumont and La Haye Sainte. False news of Grouchy is spread.",
+   "event": "Middle Guard attacks between Hougoumont and La Haye Sainte. False news of Grouchy is spread. Five battalions in first line (Houssaye); Ropes argues for six, at most eight.",
    "decidedBy": "Napoleon",
    "knowing": "A deserter has warned Wellington. Napoleon sees one last chance before dark.",
    "grade": "A",
@@ -3490,11 +3497,11 @@
   },
   {
    "time": "20:00",
-   "event": "Zieten breaks in at Papelotte; cry of treason; I Corps dissolves.",
+   "event": "Zieten breaks in at Papelotte; cry of treason; I Corps dissolves. The Austrian commissioner Vincent has Zieten's head at La Haye about 19:00 (quoted by Charras).",
    "decidedBy": "Zieten",
    "knowing": "French on that wing had been told these were Grouchy's men.",
    "grade": "A",
-   "source": "https://archive.org/stream/1815waterloo00housuoft/1815waterloo00housuoft_djvu.txt ; https://archive.org/stream/waterloocampaign00sibouoft/waterloocampaign00sibouoft_djvu.txt"
+   "source": "https://archive.org/stream/1815waterloo00housuoft/1815waterloo00housuoft_djvu.txt ; https://archive.org/stream/waterloocampaign00sibouoft/waterloocampaign00sibouoft_djvu.txt ; https://www.gutenberg.org/cache/epub/69670/pg69670.txt"
   },
   {
    "time": "20:10",
@@ -3502,7 +3509,7 @@
    "decidedBy": "Wellington",
    "knowing": "Guard beaten, Prussians visibly engaged on both flanks of the French right.",
    "grade": "A",
-   "source": "https://archive.org/stream/1815waterloo00housuoft/1815waterloo00housuoft_djvu.txt ; https://archive.org/stream/waterloocampaign00sibouoft/waterloocampaign00sibouoft_djvu.txt"
+   "source": "https://archive.org/stream/1815waterloo00housuoft/1815waterloo00housuoft_djvu.txt ; https://archive.org/stream/waterloocampaign00sibouoft/waterloocampaign00sibouoft_djvu.txt ; https://www.gutenberg.org/cache/epub/69670/pg69670.txt ; https://en.wikisource.org/wiki/Wellington%27s_Waterloo_dispatch_to_Lord_Bathurst,_19_June_1815"
   },
   {
    "time": "20:45-21:00",
@@ -3518,7 +3525,7 @@
    "decidedBy": "Wellington and Bluecher",
    "knowing": "British troops are spent.",
    "grade": "A",
-   "source": "https://archive.org/stream/1815waterloo00housuoft/1815waterloo00housuoft_djvu.txt"
+   "source": "https://archive.org/stream/1815waterloo00housuoft/1815waterloo00housuoft_djvu.txt ; https://www.gutenberg.org/cache/epub/69670/pg69670.txt ; https://en.wikisource.org/wiki/Wellington%27s_Waterloo_dispatch_to_Lord_Bathurst,_19_June_1815"
   },
   {
    "time": "23:00",
@@ -3526,7 +3533,7 @@
    "decidedBy": "Gneisenau",
    "knowing": "Drums and noise are enough to keep a broken army moving.",
    "grade": "A",
-   "source": "https://archive.org/stream/1815waterloo00housuoft/1815waterloo00housuoft_djvu.txt ; https://archive.org/stream/waterloocampaign00sibouoft/waterloocampaign00sibouoft_djvu.txt"
+   "source": "https://archive.org/stream/1815waterloo00housuoft/1815waterloo00housuoft_djvu.txt ; https://archive.org/stream/waterloocampaign00sibouoft/waterloocampaign00sibouoft_djvu.txt ; https://www.gutenberg.org/cache/epub/69670/pg69670.txt ; https://en.wikisource.org/wiki/Wellington%27s_Waterloo_dispatch_to_Lord_Bathurst,_19_June_1815"
   }
  ],
  "checks": [
@@ -3536,8 +3543,8 @@
    "tolerance": "in at least 80% of runs with historical orders"
   },
   {
-   "what": "Allied killed and wounded",
-   "expected": 15000,
+   "what": "Allied killed, wounded and missing",
+   "expected": 14650,
    "tolerance": "+/-15%"
   },
   {
@@ -3607,8 +3614,14 @@
   "French men: Lettow-Vorbeck's formation totals (A); brigades are June returns scaled inside each formation, so unequal losses at Ligny and Quatre Bras are not shown.",
   "Prussian side total is the sum of its units: IV Corps 30,873 men and 88 guns (A) plus own estimates for the parts of II and I Corps on the field by about 20:00. Lettow-Vorbeck reckons about 40,000 engaged and 64 IV Corps guns in action.",
   "I Corps order follows Craan and Houssaye (Quiot on the left). Siborne and Ropes put Donzelot on the left at the start.",
-  "Missing men are entered under prisoners for the Allies and Prussians. Many were stragglers, not captives. No source opened gives allied or Prussian guns lost for good: null.",
   "The main field for D'Aubreme and Braine-l'Alleud touches the west edge. Chapelle-St-Lambert lies just off the east edge, about (9060,4620).",
-  "Times follow Houssaye and differ by up to an hour in other accounts. Clock times of 1815 were not synchronised."
- ]
+  "Times follow Houssaye and differ by up to an hour in other accounts. Clock times of 1815 were not synchronised.",
+  "Missing men are entered under prisoners for the Allies and Prussians. Many were stragglers, not captives. No opened source gives allied or Prussian guns lost for good: null.",
+  "Strength alternatives: French 68,900 men and 246 guns (Siborne), 72,447 and 240 (Charras, by corps; 248 guns on the morning of the 18th), 74,000 and 246 (Houssaye), 73,300 and 254 (Lettow-Vorbeck; his men used here, his guns corrected to 246). Allies 67,661 and 156 (Siborne, used here), 67,700 and 184 (Houssaye).",
+  "French guns corrected from 254 to 246. Lettow-Vorbeck gives Lobau 38 guns without Teste, but 38 is the whole corps (Siborne's list), and Teste's 8 were with Grouchy. Check: 350 in the army, less 96 with Grouchy and 8 with Girard, leaves 246.",
+  "Craan's plan shows VI Corps east of the high road behind Rossomme, and the Guard grenadiers and chasseurs west of the road near Rossomme. The unit list follows the texts instead: Lobau in second line beside the road (Houssaye), the Guard at Rossomme. The two do not agree.",
+  "The 30,873 of IV Corps is Lettow-Vorbeck's total without officers and musicians at the start of the campaign. Charras takes off about 2,000 men and 2 guns detached on the 18th, so the number on the field was probably nearer 29,000.",
+  "Netherlands strength at Waterloo: 17,784 (Siborne, used in the unit list) against 16,583 from official returns (de Bas). The allied total would then be about 66,500."
+ ],
+ "moon": "About 3 days before full (computed); moonlit pursuit confirmed by the Prussian official report."
 }
