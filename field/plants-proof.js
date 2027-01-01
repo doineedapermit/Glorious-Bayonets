@@ -1,0 +1,2 @@
+// For the vegetation builder's test pictures only: with &woodcam=1 a camera may be given by its numbers, --cam x_y_h_x2_y2_h2_fov (several in a list, so that one turn at the renderer gives several pictures).
+(() => { const F = FIELD, was = F.demo; F.demo = (...a) => { const d = was(...a); d.cams = new Proxy(d.cams, { get: (t, k) => { if (t[k] || typeof k !== 'string' || !/^-?[\d.]+_/.test(k)) return t[k]; const n = k.split('_').map(Number); return { eye: n.slice(0, 3), at: n.slice(3, 6), fov: n[6] || 45 }; } }); return d; }; })();
