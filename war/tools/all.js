@@ -9,7 +9,7 @@ const run = (job, WAR) => {
   const d = WAR.prepare(job.battle, { plans, control }), battle = WAR.open(d, { seed: job.seed, control, quiet: true }), w = WAR.watch(battle), t = bench.work();
   try { WAR.run(battle, Infinity, w.look); } catch (e) { return { ...job, crash: `${clock(battle.now)} ${e.message} ${(/at .*?\(?([^/()]+:\d+):\d+/.exec(e.stack) || [])[1]}` }; }
   return { ...job, ...bench.sum(battle), rows: w.compare(), took: bench.work() - t, units: battle.units.length, names: d.sides.map(s => s.name), refused: (battle.mind.refused || []).length, log: [...w.log].map(([id, l]) => [id, l.map(e => [e.t, e.side])]),
-    hurt: battle.sides.map((s, i) => bench.tally(battle)[i]).map(t => ({ kw: t.killed + t.wounded, taken: t.taken, strayed: t.strayed, guns: t.gunsLost })) };
+    hurt: bench.tally(battle).map((t, i) => ({ kw: t.killed + t.wounded, taken: t.taken, strayed: t.strayed, guns: battle.units.reduce((n, u) => n + (u.side === i && !d.units[u.index].light ? u.gunsLost : 0), 0) })) };      // light battalion guns apart, as in the records
 };
 module.exports = { run };
 

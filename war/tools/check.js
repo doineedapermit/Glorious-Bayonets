@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // What must be true in every step of every battle, whatever anybody orders: node war/tools/check.js [battle=austerlitz [hours=3] [whole]] [seeds=3] [seconds=55]
 // Plays hand-made armies, the ruinous ideas and every battle there is, with both sides commanded by a dice-throwing madman or by their plans.
+// check.js lists [battle=...]: every unit whose grade differs from most others of its arm, type and nation in the same corps, to be looked at by eye: a star in a pattern may have caught the wrong one.
 // Each broken rule is printed with the first game, unit and time, so that its owner can repeat it: repeat=<game as printed>.
 const bench = require('./bench.js'), fool = require('./fool.js');
 const TASKS = ['go', 'attack', 'hold', 'support', 'screen', 'pursue', 'withdraw', 'rally'], STATES = ['away', 'steady', 'shaken', 'routing', 'rallying', 'gone', 'left'],
@@ -53,7 +54,7 @@ const watch = (WAR, battle, job) => {
       for (const k of ['x', 'y', 'facing', 'fx', 'fy', 'nerve', 'disorder', 'fatigue', 'wind', 'rounds', 'speed', 'gone', 'front', 'depth', 'mix', 'screen']) if (!Number.isFinite(u[k])) fail('numbers stay numbers', `${is}: ${k} ${u[k]}`);
       for (const k of ['disorder', 'fatigue', 'wind', 'mix', 'screen']) if (u[k] < -1e-9 || u[k] > 1 + 1e-9) fail(`${k} stays between 0 and 1`, `${is}: ${u[k]}`);
       if (u.nerve > 1 + 1e-9) fail('nerve never above 1', `${is}: ${u.nerve}`);
-      if (u.rounds < -0.5 || u.rounds > start[i] + 1e-6) fail('rounds between none and a full pouch', `${is}: ${u.rounds} of ${start[i]}`);
+      if (u.rounds < -0.5 || u.rounds > Math.max(start[i], u.arm === 'guns' ? WAR.values.gun.rounds : WAR.values.musket.rounds) + 1e-6) fail('rounds between none and a full pouch', `${is}: ${u.rounds} of ${start[i]}`);
       if (!STATES.includes(u.state)) fail('a state that exists', is); if (!FORMS.includes(u.form)) fail('a form that exists', is);
       if (Math.abs(u.fx * u.fx + u.fy * u.fy - 1) > 1e-5) fail('facing has length 1', is);
       if ((o.state === 'gone' || o.state === 'left') && u.state !== o.state) fail('who is gone stays gone', `${is} was ${o.state}`);
@@ -96,10 +97,10 @@ const watch = (WAR, battle, job) => {
 const play = (WAR, job, { watched = false, quiet = true, level, looking = false } = {}) => {
   const control = job.mad ? { A: 'human', B: 'human' } : undefined, d = data(WAR, job), battle = WAR.open(d, { seed: job.seed, control, quiet, level }), mad = job.mad && madman(WAR, battle, job.seed);
   job = { ...job, sent: new Map() }; const w = watched ? watch(WAR, battle, job) : null, trouble = [];
-  WAR.run(battle, battle.start); let acted = 0;
+  WAR.run(battle, battle.start); let acted = 0, refused = 0;
   const give = () => { if (!mad || battle.tick % 72) return; for (const side of [0, 1]) { const o = mad(side); if (!o) continue;
     const chief = WAR.chief(battle, side), place = { x: chief.x, y: chief.y };
-    const sent = WAR.command(battle, side, o); acted++; if (sent && sent.id) job.sent.set(sent.id, place); } };
+    let sent = null; try { sent = WAR.command(battle, side, o); } catch (e) { if (!e.refused && !/^order|beyond the field|not one of ours/.test(e.message)) throw e; refused++; continue; } acted++; if (sent && sent.id) job.sent.set(sent.id, place); } };
   give(); WAR.run(battle, Infinity, () => { if (w) w.step(); if (looking) { WAR.show(battle, { side: 0, level: 'reports' }); WAR.show(battle, { side: 1, level: 'eye' }); battle.mods.know.view(battle, 0, 'eye'); } give(); return false; });
   if (w) w.end();
   return { battle, w, orders: acted, data: d };
@@ -107,15 +108,29 @@ const play = (WAR, job, { watched = false, quiet = true, level, looking = false 
 const run = (job, WAR) => {
   const t = bench.work(), one = play(WAR, job, { watched: true }), took = bench.work() - t, first = bench.digest(one.battle), { w } = one;
   // once more with pictures, events and eyes open: looking must not change anything
-  if (!job.once) { const two = play(WAR, job, { quiet: false, level: 'eye', looking: job.seed % 2 === 1 }); if (bench.digest(two.battle) !== first) w.fail('same seed and orders, same battle, looked at or not', `${first} and ${bench.digest(two.battle)}`); }
+  if (!job.once) { const two = play(WAR, job, { quiet: false, level: 'eye', looking: job.seed % 2 === 1 }); const p = WAR.digests(one.battle), q = WAR.digests(two.battle), parts = Object.keys(p).filter(k => p[k] !== q[k]); if (parts.length || bench.digest(two.battle) !== first) w.fail('same seed and orders, same battle, looked at or not', `differs in ${parts.join(' ')}`); }
+  // put away in the middle and taken up again in a fresh engine: the same battle to the last bit
+  if (!job.once && !job.mad) { const tick = Math.floor(one.battle.tick * (0.2 + 0.1 * (job.seed % 6))), at = WAR.open(one.data, { seed: job.seed, quiet: true }); WAR.run(at, Infinity, () => at.tick >= tick);
+    const back = bench.engine().load(JSON.parse(JSON.stringify(WAR.save(at)))); WAR.run(back); if (WAR.digest(back) !== WAR.digest(one.battle)) w.fail('a saved battle goes on as if nothing had happened', `saved at step ${tick}`); }
   if (job.fresh) { const three = play(bench.engine(), job); if (bench.digest(three.battle) !== first) w.fail('same battle in a fresh engine', job.kind); }
   if (job.mad && !job.once) { const back = WAR.replay(data(WAR, job), { seed: job.seed, control: { A: 'human', B: 'human' }, quiet: true }, JSON.parse(JSON.stringify(one.battle.inputs))); if (bench.digest(back) !== first) w.fail('the record of orders gives the same battle', job.kind); }
   return { broken: [...w.broken], counts: w.counts, digest: first, orders: one.orders, took, units: one.battle.units.length, steps: one.battle.tick };
 };
+// ---------- the army lists ----------
+const lists = (WAR, names) => {
+  let odd = 0;
+  for (const name of names) {
+    const d = WAR.prepare(name), man = new Map(d.commanders.map(c => [c.id, c])), groups = new Map();
+    for (const u of d.units) { let c = man.get(u.commander); while (c.boss && man.get(c.boss).boss) c = man.get(c.boss); const k = `${c.name}, ${u.nation} ${u.type} ${u.arm}`; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(u); }
+    for (const [k, all] of groups) { const n = {}; for (const u of all) n[u.grade] = (n[u.grade] || 0) + 1; const grades = Object.keys(n).sort((a, b) => n[b] - n[a]); if (grades.length < 2) continue;
+      for (const g of grades.slice(1)) { odd += n[g]; console.log(`${name}: ${k}: ${n[grades[0]]} ${grades[0]}, but ${g}: ${[...new Set(all.filter(u => u.grade === g).map(u => `${u.mark} ${u.regiment}`))].join('; ')}`); } }
+  }
+  console.log(`${odd} units in ${names.length} battles stand out; each should be one the record names.`);
+};
 module.exports = { run };
 
 if (require.main === module) (async () => {
-  const { args } = bench, WAR = bench.engine(), scenes = Object.keys(WAR.scenes || {}).filter(s => !args.battle || s === args.battle); bench.header(WAR);
+  const { args } = bench, WAR = bench.engine(), scenes = Object.keys(WAR.scenes || {}).filter(s => !args.battle || s === args.battle); if (args.lists) { lists(WAR, scenes); return; } bench.header(WAR);
   let jobs = []; const seeds = +args.seeds || 3;
   if (args.repeat) jobs = [JSON.parse(args.repeat)];
   else { for (const name of scenes) for (const mad of [false, true]) jobs.push({ kind: 'scene', name, seed: 1, mad, hours: +args.hours || (mad ? 1.5 : 3) });

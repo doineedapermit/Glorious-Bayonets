@@ -2,7 +2,7 @@
 // Node: const WAR = require('.../war/load.js')({ only: ['fire'] }). Each call gives a fresh, independent engine; battle files are read when first asked for.
 // WAR.battles lists every battle there is: { key, name, year, file }. The first three are those the values were fitted on.
 (() => {
-const FILES = ['core.js', 'values.js', 'show.js', 'drive.js', 'standin.js',
+const FILES = ['core.js', 'save.js', 'values.js', 'show.js', 'drive.js', 'standin.js',
   'ground.js', 'move.js', 'fire.js', 'horse.js', 'morale.js', 'know.js', 'orders.js',
   'profiles.js', 'colonel.js', 'general.js', 'armies.js', 'battle.js'];
 const BATTLES = [['austerlitz', 'Austerlitz', 1805], ['salamanca', 'Salamanca', 1812], ['borodino', 'Borodino', 1812],

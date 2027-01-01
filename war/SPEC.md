@@ -113,6 +113,17 @@ Write only in your files. If someone else's must change, work round it and name 
 
 **contact** (what a side believes about an enemy body): `{ id, x, y, arm, men, state, facing, sure, at, from }`. Any of them may be wrong, old or null ("something, 1,500 m, in dust"). The id says nothing about which unit it is.
 
+### Added since (all optional; files stay as listed above)
+
+- **save.js**: `WAR.save(battle)` -> JSON of the whole state at any step, `WAR.load(json)` -> battle that goes on bit for bit, `WAR.digest`, `WAR.digests`.
+- **Two devices**: `WAR.schedule(battle, side, order, tick)` puts an order in for a step; same step: side 0 first, then each side's own count. `WAR.link(battle, { side, send })` speaks the wire.
+- **Data**: `units.battalionGuns`; `sides[].knows` (what he believed the evening before, places as x, y, times as seconds); in a battle file `walls: { id: 1 | 2 | 3 }` by village id (1 houses and hedges, 2 a walled farm, 3 the wall of a town). `arrives` of one corps are spaced by its length on the road.
+- **Tasks**: besides the table `report` (how do you stand?), `back` (a battery or battalion returns to its general), `fortify`, `loophole` (a village: walls + 1), `break` (a bridge), `look`, `signal`. Fields: `hold` with `behind: true` (behind the crest, up when foot is 300 m off), `form: 'squares'` against horse, `till` (until when a detached unit stays). Condition `{ kind: 'help', who }`. Order state `refused`; a refused order throws an Error with `refused: true` and one sentence as text.
+- **Reports**: `rank` (what stops the clock), `answers` (ready answers, given with `WAR.answer`), kind `sheet` with `of` = bundled reports.
+- **Ground**: `ground.villages`, `ground.strong(x, y)` -> the village or null, `ground.behind(x, y, fromX, fromY, within)` -> nearest hidden place, `ground.ready()` builds the road net. `battle.mind.walls` = who holds each walled place, men, breach, open.
+- **Duties**: `garrison`, `squares`, `down`, `back`, `prey`. **Unit memory**: `mind.morale.heart` (-1..1, mood from what happens around it), `mind.morale.housed` and `bare` (how well it is settled in houses), `mind.fire.over` (a battery overrun: guns stand abandoned, can be retaken, spiked or carried off).
+- **The end** also comes by leaving: `withdrawing` when 70% of the army has been 1,500 m behind the ground it held for 30 min with no enemy near, whoever ordered it; `left the field` when half of it is off at dusk and the other is not; `left in the night` when the will is under 0.3 at dusk and the other's 0.3 higher (values `core.yield*`, `core.dusk*`, `core.night*`).
+
 ## 5. Calls of the core
 
 `WAR.hit(unit, n, { flank: 0..1, gun, close })` men hit, fractions add up · `WAR.take(unit, n)` prisoners · `WAR.stray(unit, n)` leave the ranks, negative = come back · `WAR.loseGuns(unit, n)` · `WAR.shock(unit, force)` a blow to the nerve without loss, 1 breaks an unhurt ordinary unit. All fall together at the end of the fighting part of the step; morale then finds them in `unit.blow { hit flank gun close shock }` (`flank` = hits weighted by it). For `take`, `stray` and `loseGuns` called by morale itself the men go in the next step.

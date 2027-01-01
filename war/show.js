@@ -16,9 +16,9 @@ const form = (unit, kind) => {
   if (kind === 'square') out.ranks = ranks;
   return out;
 };
-const unitOf = u => {
+const unitOf = (u, side) => {
   const o = {
-    id: u.id, side: u.sideId, nation: u.nation, type: u.type, arm: u.arm, name: u.name, regiment: u.regiment, men: u.men, start: u.start,
+    id: u.id, side, nation: u.nation, type: u.type, arm: u.arm, name: u.name, regiment: u.regiment, men: u.men, start: u.start,
     x: u.x, y: u.y, facing: u.facing, form: form(u, u.form), act: u.act, since: u.since, gone: u.gone,
     disorder: M.clamp(u.disorder), volley: u.volley || false,
   };
@@ -35,7 +35,7 @@ WAR.show = (battle, { side = null, level = battle.level } = {}) => {
     else for (const u of battle.live) if (u.side === side) { seen.add(u.id); for (const e of u.sees) seen.add(e.id); }
   }
   const units = [];
-  for (const u of battle.live) if (!seen || seen.has(u.id)) { u.sideId = battle.sides[u.side].id; units.push(unitOf(u)); }
+  for (const u of battle.live) if (!seen || seen.has(u.id)) units.push(unitOf(u, battle.sides[u.side].id));
   return {
     now: battle.now, day: battle.day, weather: { ...battle.weather, wind: battle.weather.wind.slice() },
     units, events: battle.events.slice(), fallen: battle.fallen.map(f => ({ ...f })), fires: battle.fires.map(f => ({ ...f })),

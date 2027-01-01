@@ -127,7 +127,7 @@ const shock = (battle, e, list) => {
   if (e.arm === 'guns') {                                                                     // with foot near the crews run there and come back; else the guns are lost
     const safe = sheltered(battle, e), fire = battle.mods.fire;
     WAR.hit(e, e.men * (safe ? 0.05 : 0.2), { close: true, flank: 1 }); mess(e, 0.6);
-    if (!safe) { WAR.loseGuns(e, e.guns); WAR.shock(e, ROUT); } else if (fire.overrun) fire.overrun(battle, e, first);
+    if (!safe && lonely(battle, e) || !fire.overrun) { WAR.loseGuns(e, e.guns); WAR.shock(e, ROUT); } else fire.overrun(battle, e, first);   // nobody near: the drivers are turned about at sword point, blind/10 5.6, blind/11
     for (const u of list) { mess(u, H.won); enter(battle, u, 'guns', safe ? H.onGuns : 2 * H.onGuns); memory(u).on = e.id; hold(u); }
     return;
   }
@@ -167,7 +167,7 @@ const sabre = (battle, u, e) => {
   const H = V.horse, m = memory(u), minutes = battle.dt / 60, hands = max(0, u.men - m.guard) * (1 - 0.5 * u.disorder) * M.lerp(0.4, 1, clamp(u.wind * 2)),
     c = battle.ground.cover(e.x, e.y), hard = c === 'open' || c === 'crops' || c === 'road' ? 1 : 0.5, slow = e.arm === 'horse' ? M.lerp(1, 0.2, e.wind) : 1, alone = m.alone ? H.alone : 1;      // fresh horses get away, blown ones do not
   const cut = min(hands * H.sabre, e.men * H.sabreMost) * minutes * hard * slow, took = min(hands * H.taken, e.men * H.takenMost) * alone * minutes * hard * slow;
-  WAR.hit(e, cut, { flank: 1, close: true }); WAR.take(e, took); m.guard += took / H.guard; e.meleeAt = u.meleeAt = battle.now;
+  WAR.hit(e, cut, { flank: 1, close: true }); WAR.take(e, took); if (e.arm === 'guns') WAR.loseGuns(e, e.gunsStart * H.takeGuns * minutes * alone); m.guard += took / H.guard; e.meleeAt = u.meleeAt = battle.now;
 };
 // is there something formed ahead that ends the chase, or another weak target the rush carries on to?
 const look = (battle, u) => {
@@ -184,7 +184,7 @@ const look = (battle, u) => {
 };
 
 // no formed friend within reach: nowhere to run, so they give themselves up
-const lonely = (battle, e) => { for (const f of battle.near(e.x, e.y, V.horse.aloneFar, e.side, around)) if (f !== e && formed(f)) return false; return true; };
+const lonely = (battle, e) => { for (const f of battle.near(e.x, e.y, V.horse.aloneFar, e.side, around)) if (f !== e && f.arm !== 'guns' && formed(f)) return false; return true; };
 const pursue = (battle, u) => {
   const H = V.horse, m = memory(u), now = battle.now; let e = battle.byId.get(m.on);
   if (now >= m.next || WAR.isOut(e) || e.state === 'rallying') {

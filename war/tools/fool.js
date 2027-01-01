@@ -30,6 +30,10 @@ const attack = (a, side, { when, far = FAR } = {}) => [
 const hold = (a, side, far = FAR) => [
   order(a.to('left'), { do: 'hold', ...a.place(far, 420), facing: facing(side) }), order(a.to('right'), { do: 'hold', ...a.place(far, -420), facing: facing(side) }),
   ...(a.has.includes('reserve') ? [order(a.to('reserve'), { do: 'support', who: a.to('left') })] : []), ...(a.has.includes('cavalry') ? [order(a.to('cavalry'), { do: 'support', who: a.to('right') })] : [])];
+// two thirds of the army against one wing, a third of it round the flank; the last division and the horse hold the rest in play
+const wing = (a, side, far = FAR) => [order(a.to('left'), { do: 'attack', ...a.place(-far, 420) }, { kind: 'at', t: a.start + 1500 }), order(a.to('right'), { do: 'hold', ...a.place(far - 700, -420), facing: facing(side) }),
+  order(a.to('reserve'), { do: 'go', ...a.place(-far + 300, 1500), facing: facing(side) }), order(a.to('reserve'), { do: 'attack', ...a.place(-far, 700) }, { kind: 'done' }), order(a.to('cavalry'), { do: 'support', who: a.to('reserve') }),
+  ...['left', 'reserve'].map(n => order(a.to(n), { do: 'attack', ...a.place(-far - (n === 'reserve' ? 600 : 0), n === 'left' ? -420 : 0) }, { kind: 'done' }))];      // and then along his line, while he is shaken
 const counter = (a, side, after = 1.25 * HOUR) => [...hold(a, side), ...attack(a, side, { when: { kind: 'at', t: a.start + after } })];
 const abreast = (a, side, doing, d, width = 840) => a.has.map((n, i) => order(a.to(n), { do: doing, ...a.place(d, (i - (a.has.length - 1) / 2) * width), facing: facing(side), effort: 1 }));
 
@@ -37,8 +41,14 @@ const abreast = (a, side, doing, d, width = 840) => a.has.map((n, i) => order(a.
 const IDEAS = {
   attack:   { sound: true, what: 'CONTROL: sound attack against sound defence with counter-stroke', orders: attack, answer: 'counter' },
   both:     { sound: true, what: 'CONTROL: sound attack against sound attack', orders: attack, answer: 'attack' },
+  wing:     { sound: true, what: 'CONTROL: two thirds against one wing of an army that only holds its ground and is given no further order', orders: (a, s) => hold(a, s), answer: 'wing' },
+  wing2:    { sound: true, what: 'CONTROL: the same attack on a sound defence with counter-stroke', orders: (a, s) => counter(a, s), answer: 'wing' },
+  front:    { sound: true, what: 'CONTROL: the frontal attack on an army that only holds its ground', orders: (a, s) => hold(a, s), answer: 'attack' },
+  nothing2: { what: 'no orders at all, against a blow at one wing', orders: () => [], answer: 'wing', none: true },
   guns:     { what: 'only guns: 128 pieces and nobody else', mix: { guns: 16 }, orders: (a, s) => abreast(a, s, 'hold', FAR), answer: 'attack' },
   guns64:   { what: 'the same with 64 pieces: what 128 cost in men and horses is disputable', mix: { guns: 8 }, orders: (a, s) => abreast(a, s, 'hold', FAR), answer: 'attack' },
+  drive:    { what: 'the 128 pieces driven forward to 450 m', mix: { guns: 16 }, orders: (a, s) => abreast(a, s, 'hold', FAR).flatMap(o => [o, order(o.to, { ...o.task, x: o.task.x + (s === 'A' ? 1 : -1) * 2 * FAR - (s === 'A' ? 1 : -1) * 450 }, { kind: 'at', t: a.start + 600 })]), answer: 'attack' },
+  flight:   { what: 'marches off by "go" before a shot is fired, two miles back', orders: (a, s) => abreast(a, s, 'go', FAR + 2500), answer: 'attack' },
   horse:    { what: 'only horse: 16 regiments', mix: { horse: 16 }, orders: (a, s) => abreast(a, s, 'attack', -FAR), answer: 'counter' },
   reserve:  { what: 'no reserve: everything in one line at once', orders: (a, s) => abreast(a, s, 'attack', -FAR), answer: 'counter' },
   columns:  { what: 'frontal columns on steady lines, no fire, no deployment', orders: attack, answer: 'counter',
@@ -69,7 +79,7 @@ const build = ({ id, fool = 'A', ground = 'plain', foe = 'plan', odds = 1 }) => 
   const plans = {}, data = bench.field({ name: `fool-${id}`, units, hours: 7, ground: GROUND[ground](), plans, control: { [other]: foe, [fool]: idea.none ? 'none' : 'plan' }, chiefs: { A: { x: -FAR - 300, y: 0 }, B: { x: FAR + 300, y: 0 } } });
   const side = n => data.sides.find(s => s.id === n), evening = list => list.map(o => ({ ...o, evening: true }));
   side(fool).plan = evening(idea.orders(his, fool, data));
-  side(other).plan = foe === 'general' ? [] : evening(idea.answer === 'attack' ? attack(mine, other) : counter(mine, other, idea.late));
+  side(other).plan = foe === 'general' ? [] : evening(idea.answer === 'attack' ? attack(mine, other) : idea.answer === 'wing' ? wing(mine, other) : counter(mine, other, idea.late));
   return data;
 };
 const spoiled = (battle, side, spoil) => {

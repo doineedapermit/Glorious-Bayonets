@@ -94,7 +94,7 @@ const share = (u, d) => {
 const chooseFoot = (battle, u, m, reach) => {
   let n = 0; const ds = chooseFoot.ds;
   for (const e of u.sees) {
-    if (WAR.isOut(e)) continue;
+    if (WAR.isOut(e) || e.arm === 'guns' && e.state === 'rallying') continue;
     const dx = e.x - u.x, dy = e.y - u.y, far = reach + (e.front + e.depth) / 2; if (dx * dx + dy * dy > far * far) continue;
     aimAxis(u, e); look(u.x, u.y, axis[0], axis[1], e);
     if (g.d > reach || share(u, g.d) < 0.05) continue;
@@ -109,7 +109,7 @@ const chooseFoot = (battle, u, m, reach) => {
   m.n = n;
   for (let i = 0; i < n; i++) {
     const e = m.at[i]; aimAxis(u, e); look(u.x, u.y, axis[0], axis[1], e);
-    m.shelter[i] = battle.ground.shelter(e.x, e.y, false, u.x, u.y);
+    m.shelter[i] = homely(battle, e, battle.ground.shelter(e.x, e.y, false, u.x, u.y));
     m.clear[i] = clearOf(battle, u, axis[0], axis[1], u.front / 2, g.d);
     m.smoke[i] = smoke(battle, u.x, u.y, e.x, e.y);
   }
@@ -185,6 +185,11 @@ const stepFoot = (battle, u, m, dt) => {
 
 // ---------- guns ----------
 const heavy = u => u.pounder >= 11, light = u => u.pounder <= 4;
+// walls shelter those who have made them ready (morale.js, housed); who has just come in from the field stands in lanes and gardens
+const homely = (battle, e, s) => {
+  const q = e.mind.morale; if (!q || q.housed === null || q.housed >= V.assault.housedIn || battle.ground.cover(e.x, e.y) !== 'village') return s;
+  return max(s, V.shelter.villageNew + (s - V.shelter.villageNew) * q.housed / V.assault.housedIn);
+};
 const canisterOf = u => heavy(u) ? V.gun.canisterHeavy : light(u) ? V.gun.canisterLight : V.gun.canister;
 const calibre = (u, d) => {
   const G = V.gun; if (light(u)) return table(G.light, d);
@@ -212,7 +217,7 @@ const chooseGuns = (battle, u, m, reach) => {
   const G = V.gun, old = m.n ? m.at[0] : null, canister = canisterOf(u), tried = chooseGuns.tried; tried.length = 0;
   const short = u.rounds < V.gun.rounds * G.spare;
   for (const e of u.sees) {
-    if (WAR.isOut(e)) continue;
+    if (WAR.isOut(e) || e.arm === 'guns' && e.state === 'rallying') continue;
     const dx = e.x - u.x, dy = e.y - u.y, q = M.len(dx, dy); if (q > reach + 150 || (dx * u.fx + dy * u.fy) < G.arc * q) continue;
     aimAxis(u, e); look(u.x, u.y, axis[0], axis[1], e); const d = g.d; if (d > reach || short && d > 600) continue;
     let v = table(G.hits, g.along) * bodyGun(e, d, d < canister) * battle.ground.shelter(e.x, e.y, true, u.x, u.y);
@@ -224,7 +229,7 @@ const chooseGuns = (battle, u, m, reach) => {
     aimAxis(u, e); look(u.x, u.y, axis[0], axis[1], e); const d = g.d, ax = axis[0], ay = axis[1], tail = g.along + g.deep / 2;
     const clear = clearOf(battle, u, ax, ay, u.front / 2, d); if (clear < 0.3) continue;
     if (e !== old) m.laid = 0;
-    m.n = 1; m.at[0] = e; m.seen = battle.now; m.clear[0] = clear; m.shelter[0] = battle.ground.shelter(e.x, e.y, true, u.x, u.y);
+    m.n = 1; m.at[0] = e; m.seen = battle.now; m.clear[0] = clear; m.shelter[0] = homely(battle, e, battle.ground.shelter(e.x, e.y, true, u.x, u.y));
     m.smoke[0] = smoke(battle, u.x, u.y, e.x, e.y); m.ground = groundFor(battle, u, e, d, d < canister);
     m.back = null;
     if (d >= canister) {                                  // whoever stands behind him in the path of the balls
@@ -252,7 +257,7 @@ const stepGuns = (battle, u, m, dt) => {
     }
   }
   if (m.over) { guarded(battle, u, m, dt); return false; }
-  if (u.form !== 'battery' || u.was || u.rounds <= 0 || !WAR.isSteady(u) || u.want.act === 'rest' || now - u.meleeAt < dt * 1.5
+  if (m.silent > now || u.form !== 'battery' || u.was || u.rounds <= 0 || !WAR.isSteady(u) || u.want.act === 'rest' || now - u.meleeAt < dt * 1.5
     || !u.sees.length && !m.n) { m.n = 0; return false; }
   const reach = heavy(u) ? G.reachHeavy : light(u) ? G.reachLight : G.reach;
   if (WAR.due(battle, u.index, LOOK) || m.n && WAR.isOut(m.at[0])) chooseGuns(battle, u, m, reach);
@@ -264,7 +269,7 @@ const stepGuns = (battle, u, m, dt) => {
   if (WAR.due(battle, u.index, LOOK)) { m.pressed = now - u.hitAt < 60; if (!m.pressed) for (const o of u.sees) if (WAR.isSteady(o) && o.arm !== 'guns' && M.dist(o, u) < G.pressedFrom) { m.pressed = true; break; } }
   const pieces = max(0, u.guns - floor(m.broken)), manned = min(1, u.men / max(1, u.start * u.guns / max(1, u.gunsStart) * G.crew));
   const tempo = table(G.tire, m.hot) * (d > G.far ? G.farRate : 1) * manned * m.clear[0] * (u.state === 'shaken' ? V.musket.shaken : 1);
-  const able = (m.pressed ? G.pressed : 1) * V.grade[u.grade].fire * m.luck * (0.3 + 0.7 * battle.light) * (1 - V.musket.fatigue * u.fatigue)
+  const able = (m.pressed ? G.pressed : table(G.field, m.hot)) * V.grade[u.grade].fire * m.luck * (0.3 + 0.7 * battle.light) * (1 - V.musket.fatigue * u.fatigue)
     * (canister ? 1 - G.smokeCanister * m.smoke[0] : table(G.laying, m.laid) * (1 - G.smoke * m.smoke[0]));
   const how = min(1, u.howitzers / max(1, u.gunsStart)), shell = canister ? m.shelter[0] : max(m.shelter[0], V.shelter.shell);
   const mid = g.along;                                    // the hits fall on the whole depth of the body, not on its first rank
@@ -298,19 +303,28 @@ const picture = (battle, u, e, m, d, canister) => {
 };
 
 // ---------- guns whose crews have run to shelter ----------
+// The pieces stand where they stood, silent, and nobody serves them; the unit is neither target nor obstacle. What becomes of them depends on who is there afterwards:
+// foot that stays spikes them, and with more time drags them away; if the enemy goes and friends are at hand the crews come back; left behind they are lost.
 const overrun = (battle, u, by = null) => {
   const m = u.mind.fire || fresh(u); if (u.arm !== 'guns' || m.over) return;
-  m.over = { since: battle.now, left: battle.now, spiked: 0, by: by && by.id }; m.n = 0;
+  m.over = { since: battle.now, left: battle.now, spiked: 0, held: 0, by: by && by.id }; m.n = 0; u.screen = 0; u.lying = false;
+  WAR.setState(battle, u, 'rallying'); WAR.setForm(u, 'crowd'); u.was = null;
 };
 const guarded = (battle, u, m, dt) => {
-  let foot = false, horse = false;
-  for (const e of battle.near(u.x, u.y, 250, 1 - u.side, around)) {
-    if (!WAR.isSteady(e) || e.arm === 'guns') continue;
-    if (M.dist(e, u) < 60 + e.front / 2) { m.over.left = battle.now; if (e.arm === 'foot') foot = true; else horse = true; }
+  const G = V.gun, o = m.over; let foot = false, horse = false, near = 1e9, ours = 1e9;
+  if (!WAR.due(battle, u.index, 15)) return; dt = 15;
+  for (const e of battle.near(u.x, u.y, G.crewFar, -1, around)) {
+    if (e === u || !WAR.isSteady(e) || e.arm === 'guns') continue;
+    const d = M.dist(e, u) - e.front / 2; if (e.side === u.side) { if (d < ours) ours = d; continue; }
+    if (d < near) near = d; if (d < 60) { if (e.arm === 'foot') foot = true; else horse = true; }
   }
-  if (foot) m.over.spiked += dt / V.gun.spikeFoot; else if (horse) m.over.spiked += dt / V.gun.spikeHorse;
-  if (m.over.spiked >= 1) { WAR.loseGuns(u, u.guns); return; }
-  if (battle.now - m.over.left >= V.gun.shelter) { m.over = null; m.hot = 0; }
+  if (foot || horse) { o.left = battle.now; o.spiked += dt / (foot ? G.spikeFoot : G.spikeHorse); if (ours > 150) o.held += dt / (foot ? G.carryFoot : G.carryHorse); }
+  else if (near < ours && near < G.crewFar / 2 || ours >= G.crewFar) { if (battle.sides[u.side].state !== 'fighting' || near < 1e9) o.held += dt / G.carryLeft; }       // beyond the enemy's line, or left behind
+  if (o.held >= 1) { WAR.loseGuns(u, u.guns); return; }
+  if (battle.now - o.left < G.shelter || ours >= G.crewFar || near < G.crewBack) return;
+  m.silent = o.spiked >= 1 ? battle.now + G.unspike : 0; m.over = null; m.hot = 0; u.disorder = 0.4;
+  if (u.mind.morale) u.mind.morale.fright = max(u.mind.morale.fright, 0.3); u.nerve = 0.5;
+  WAR.setState(battle, u, 'shaken'); WAR.setForm(u, 'battery');
 };
 const teams = u => u.mind.fire ? u.mind.fire.horses : 1;
 

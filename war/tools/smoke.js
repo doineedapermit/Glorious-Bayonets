@@ -36,8 +36,8 @@ for (let a = -7; a < 7; a += 0.013) worst = Math.max(worst, Math.abs(M.sin(a) - 
   Math.abs(M.atan2(Math.sin(a), Math.cos(a)) - Math.atan2(Math.sin(a), Math.cos(a))), Math.abs(M.exp(a) - Math.exp(a)) / Math.exp(a));
 check('own maths', worst < 1e-6, `worst error ${worst.toExponential(1)}`);
 
-// 40 seeds of two equal armies, both attacking
-const SEEDS = 40, hurt = [0, 0];
+// 120 seeds of two equal armies, both attacking
+const SEEDS = 120, hurt = [0, 0], gaps = [];
 const seen = new Set(), wins = { A: 0, B: 0, none: 0 }; let fired = 0, broke = 0, reports = 0, marched = 0, sane = true, longest = 0,
   counted = true;
 for (let seed = 1; seed <= SEEDS; seed++) {
@@ -48,17 +48,18 @@ for (let seed = 1; seed <= SEEDS; seed++) {
   b.units.forEach((u, i) => { if (u.firedAt > 0) fired++; if (u.routs) broke++;
     if (Math.hypot(u.x - at[i][0], u.y - at[i][1]) > 300) marched++; if (u.men + u.killed + u.wounded + u.taken
       + u.strayed !== u.start) counted = false; });
-  WAR.tally(b).forEach((t, i) => { hurt[i] += t.killed + t.wounded; });
+  const lost = WAR.tally(b).map(t => t.killed + t.wounded); lost.forEach((n, i) => { hurt[i] += n; }); gaps.push(lost[0] - lost[1]);
   reports += b.sides[0].reports.length + b.sides[1].reports.length;
 }
 check('numbers stay numbers', sane);
 check('no man is lost from the books', counted);
 check('armies march, fire, break and report', marched && fired && broke && reports,
   `in ${SEEDS} games: ${marched} marched, ${fired} fired, ${broke} broke, ${reports} reports`);
-// equal armies, mirrored: neither side may gain from its place in the list. 3 standard deviations on the wins, 5% on the losses
-const decided = wins.A + wins.B, tilt = Math.abs(wins.A - wins.B) / Math.sqrt(decided || 1), gap = Math.abs(hurt[0] - hurt[1]) / (hurt[0]
-  + hurt[1]) * 2;
-check('neither side is favoured', tilt < 3 && gap < 0.05, `killed and wounded a game: A ${Math.round(hurt[0] / SEEDS)}, B ${Math.round(hurt[1] / SEEDS)}`);
+// equal armies, mirrored: neither side may gain from its place in the list. 3 standard errors on the wins and on the losses
+// (a fixed 5% on the losses stood here; the standard error of 40 games is 5.6%, so it failed fair builds by chance: 520 other seeds gave 12 +-9 men of 620)
+const decided = wins.A + wins.B, tilt = Math.abs(wins.A - wins.B) / Math.sqrt(decided || 1), mean = (hurt[0] - hurt[1]) / SEEDS,
+  error = Math.sqrt(gaps.reduce((s, g) => s + (g - mean) ** 2, 0) / (SEEDS - 1) / SEEDS);
+check('neither side is favoured', tilt < 3 && Math.abs(mean) < 3 * error, `killed and wounded a game: A ${Math.round(hurt[0] / SEEDS)}, B ${Math.round(hurt[1] / SEEDS)}, apart ${mean.toFixed(0)} +-${error.toFixed(0)}`);
 console.log(`     ${SEEDS} seeds, ${seen.size} distinct games, wins A ${wins.A} B ${wins.B} undecided ${wins.none}, longest ${Math.round(longest / 60)} min`);
 
 // twice the foot should win, whichever side has it
@@ -89,6 +90,32 @@ for (let i = 0; i < 20000 && !two.over && two.now < one.now; i++) {
 check('clock and turns give the same battle', WAR.digest(one) === WAR.digest(two) && one.now === two.now);
 check('replay gives the same battle', WAR.digest(WAR.replay(data, human, one.inputs, one.now)) === WAR.digest(one));
 
+// put away in the middle, through text, and taken up in another engine: everything is there, and the rest of the battle is the same
+const whole = b => JSON.stringify(WAR.save(b).nodes), first = WAR.open(data, human); WAR.command(first, 0, order(1)); WAR.run(first, first.start + 2400);
+const text = JSON.stringify(WAR.save(first)), later = load({ only: WAR.only }).load(JSON.parse(text)), same = whole(first) === whole(later);
+WAR.run(first, first.start + 5400); WAR.run(later, first.now);
+check('a battle saved and loaded goes on the same', same && whole(first) === whole(later) && WAR.digest(first) === WAR.digest(later), `${Math.round(text.length / 1000)} KB`);
+
+// two devices, both commanders human: orders in the same step, heard in a different sequence, and a slow wire
+const both = { seed: 5, control: { A: 'human', B: 'human' } }, wires = [[], []], war = [0, 1].map(() => WAR.open(data, both)),
+  links = [0, 1].map(side => WAR.link(war[side], { side, send: m => wires[1 - side].push(JSON.parse(JSON.stringify(m))) })), clocks = [0, 1].map(side => WAR.clock(war[side], { side, speed: 60, link: links[side] }));
+links.forEach(l => { l.hello(); l.promise(); }); const meant = [[0, 1, 0], [0, 2, 0], [300, 1, 1], [300, 2, 1], [900, 1, 0]];
+for (let i = 0; i < 3000 && (war[0].tick < 720 || war[1].tick < 720); i++) for (const side of [0, 1]) {
+  if (i % (side ? 3 : 2) === 0) for (const m of wires[side].splice(0)) links[side].take(m);
+  while (meant.length && war[side].tick * 5 >= meant[0][0] && war[1 - side].tick * 5 >= meant[0][0]) { const [, h, d] = meant.shift();      // both press at the same moment
+    for (const s of side ? [1, 0] : [0, 1]) links[s].order({ to: `${'AB'[s]}-div${h}`, task: { do: d ? 'attack' : 'go', x: s ? -300 : 300, y: h === 1 ? 450 : -450 } }); }
+  if (war[side].tick < 720) { clocks[side].paused = false; clocks[side].advance(1 / 12); }
+}
+check('two devices play the same battle', war.every(b => b.tick === 720) && WAR.digest(war[0]) === WAR.digest(war[1]) && whole(war[0]).length > 1000 && links.every(l => l.parted === null && !l.strange)
+  && war[0].inputs.filter(i => i.human).length === 10, `at step ${war.map(b => b.tick)}, ${war[0].inputs.filter(i => i.human).length} orders, parted ${links.map(l => l.parted)}`);
+WAR.command(war[1], 1, { to: 'B-div1', task: { do: 'go', x: 500, y: 0 } }); check('the check number sees an order at once', WAR.digest(war[0]) !== WAR.digest(war[1]));
+
+// orders: copied, and nonsense refused before it can do harm
+const mine = order(1); mine.when = { kind: 'at', t: two.now + 600 }; const t9 = WAR.open(data, human), got = WAR.command(t9, 0, mine); mine.when.t = 5; mine.task.x = 1e9; const held = got.when.t !== 5 && t9.inputs[0].order.when.t !== 5; let no = 0;
+const silly = [{ x: Infinity, y: 0 }, { x: 1e300, y: 0 }, { x: NaN, y: 0 }, { x: '5', y: 0 }, { x: 0, y: 0, effort: NaN }, { x: 0, y: 0, facing: 1e300 }]; for (const task of silly) try { WAR.command(t9, 0, { to: 'A-div1', task: { do: 'go', ...task } }); } catch (e) { no++; }
+WAR.run(t9, t9.start + 600); const late = WAR.command(t9, 0, { to: 'A-div2', evening: true, state: 'done', id: 77, task: { do: 'go', x: 0, y: 0, effort: 9 } });
+check('orders are copied and judged', held && no === silly.length && t9.inputs.filter(i => i.human).length === 2 && !late.evening && late.id !== 77 && late.task.effort === 1, `${no} of ${silly.length} refused`);
+
 // the picture has what the battlefield asks for
 const KINDS = ['line', 'column', 'mass', 'march', 'square', 'open', 'crowd', 'battery', 'limbered'],
   ACTS = ['stand', 'march', 'quick', 'run', 'charge', 'present', 'fire', 'melee', 'rout', 'walk', 'trot', 'gallop', 'limber', 'unlimber'];
@@ -97,10 +124,15 @@ const lacking = middle.units.filter(u => !u.id || !u.side || !KINDS.includes(u.f
 check('the state fits the field contract', film.frames.length > 1 && !lacking.length && middle.weather.wind.length === 2,
   `${middle.units.length} units, ${middle.events.length} events, ${middle.fallen.length} fallen; ${JSON.stringify(lacking[0] || '')}`);
 
-// speed: about 200 units, 10 hours, one army holding
-const big = WAR.sample({ battalions: 84, squadrons: 12, hours: 10, attack: 'B' }), start = process.hrtime.bigint(),
-  long = WAR.open(big, { quiet: true });
-big.sides.forEach(s => s.plan); while (long.tick < 7200) { long.over = null; WAR.step(long); }
-const s = Number(process.hrtime.bigint() - start) / 1e9;
-check('10 hours with 200 units under 10 s', s < 10, `${long.units.length} units, ${long.tick} steps in ${s.toFixed(1)} s`);
+// speed: about 200 units, 10 hours, one army holding; and a real battle where one is at hand. Seconds of work of this process, for the machine is shared
+const work = () => { const c = process.cpuUsage(); return (c.user + c.system) / 1e6; };
+const yard = () => { const t = work(); let h = 0, f = 0; const a = new Float64Array(4096); for (let i = 0; i < 3e7; i++) { h = Math.imul(h ^ i, 16777619); f += a[h & 4095] = Math.sqrt(f + i); } return work() - t; };      // the same sum every time: tells how busy the machine is
+const big = WAR.sample({ battalions: 84, squadrons: 12, hours: 10, attack: 'B' }), long = WAR.open(big, { quiet: true }), t0 = work();
+while (long.tick < 7200) { long.over = null; WAR.step(long); }
+const s = work() - t0; check('10 hours with 200 units under 10 s', s < 10, `${long.units.length} units, ${long.tick} steps in ${s.toFixed(1)} s of work; the yardstick took ${yard().toFixed(2)} s`);
+if (!standins && WAR.scenes && WAR.scenes.salamanca) {
+  const b = WAR.open(WAR.prepare('salamanca'), { quiet: true }), t = work(); let worst = 0; while (!b.over && b.tick < 2880) { const q = work(); WAR.step(b); if (b.tick < 120) worst = Math.max(worst, work() - q); }
+  const n = work() - t, scaled = n / b.tick * 7200 * 200 / b.units.length; check('a real battle as fast', scaled < 10, `Salamanca, ${b.units.length} units, ${b.tick} steps in ${n.toFixed(1)} s, for 200 units and 10 hours ${scaled.toFixed(1)} s`);
+  check('no pause in the first ten minutes', worst < 0.12, `longest step ${Math.round(worst * 1000)} ms`);
+}
 process.exit(bad ? 1 : 0);

@@ -53,7 +53,7 @@ const reform = (battle, u, form) => {
   }
   WAR.setForm(u, form);
 };
-const foeNear = (u, far) => { for (const e of u.sees) if (!WAR.isOut(e) && e.state !== 'routing' && M.dist(u, e) < far) return true; return false; };
+const foeNear = (u, far) => { for (const e of u.sees) if (!WAR.isOut(e) && e.state !== 'routing' && M.dist(u, e) < (e.arm === 'horse' && u.arm === 'foot' ? max(far, WAR.values.colonel.roadHorse) : far)) return true; return false; };
 // the form he should be in now: what his colonel wants, but guns travel limbered, and a long way far from the enemy is made by fours on the road
 const wished = (battle, u, m, way) => {
   const V = WAR.values, w = u.want.form;
@@ -132,22 +132,24 @@ const go = (battle, u, columns) => {
       let k = 1;
       if (abs(a) > 2.3 && !loose && u.form !== 'square') { m.about += dt; k = 0; if (m.about >= V.form.about) { facing += M.PI; m.about = 0; } }
       else { const most = swing(u) * dt; facing += M.clamp(a, -most, most); m.about = 0;
-        if (!loose && skew > 0.6) k = far ? (skew > 1.2 ? 0 : 0.5) : P.shuffle; }
+        if (!loose && u.form !== 'square' && skew > 0.6) k = far ? (skew > 1.2 ? 0 : 0.5) : P.shuffle; }
       // pace
       pace = gait(battle, u, w, x, y, dx, dy);
       let f = land.pace(x, y, u.arm, u.form, dx, dy); const inside = f === 0; if (inside) f = 0.2;      // he stands where nobody can: let him out
       let speed = P[u.arm === 'horse' || u.arm === 'guns' ? u.arm : 'foot'][pace] / 60 * k * (1 - P.limp * u.fatigue) * (u.was ? P.change : 1) * (u.disorder > 0.6 && !run ? 0.8 : 1);
-      let step = min(d, speed * f * dt);
+      let step = min(d, speed * f * dt), tried = step;
       if (step > 0) {
         let f2 = land.pace(x + dx * step, y + dy * step, u.arm, u.form, dx, dy);
         if (f2 === 0 && !inside) {                               // something he cannot pass: feel for a way beside it
           m.stuck += dt; let found = false;
-          for (const [c, s] of [[0.7, 0.714], [0.7, -0.714], [0, 1], [0, -1]]) { const ex = dx * c - dy * s, ey = dy * c + dx * s; if (land.pace(x + ex * step, y + ey * step, u.arm, u.form, ex, ey) > 0) { dx = ex; dy = ey; found = true; break; } }
-          step = found ? step * 0.7 : 0;
+          for (const [c, s] of [[0.7, 0.714], [0.7, -0.714], [0, 1], [0, -1]]) { const ex = dx * c - dy * s, ey = dy * c + dx * s; if (land.pace(x + ex * step * 0.7, y + ey * step * 0.7, u.arm, u.form, ex, ey) > 0) { dx = ex; dy = ey; found = true; break; } }
+          step = found ? step * 0.7 : 0;     // tried where he will really stand
+          tried = step;
         } else if (step > 12) step = min(d, speed * (f + max(f2, 0.05)) / 2 * dt);
       }
       if (step > 0 && m.cross) for (const e of scan(battle, m.cross.x, m.cross.y, 130, u.side)) {   // one body at a time on a bridge, the nearest first
         const q = e.mind.move; if (e !== u && q && q.cross === m.cross && (q.near < m.near || q.near === m.near && e.index < u.index)) { step = 0; break; } }
+      if (step > 0 && !run && u.arm !== 'guns' && battle.mind.walls) { const v = shut(battle, u, x, y, x + dx * step, y + dy * step); if (v) { step = 0; m.walled = now; } }
       if (step > 0 && !run) step = crowd(battle, u, m, dx, dy, step, columns, w, goal, way);
       if (step < 0) { step = -step; through = true; }
       if (step > 0) {
@@ -157,6 +159,7 @@ const go = (battle, u, columns) => {
           else if (!run) { m.over = work; m.hold = u.arm === 'horse' ? G.workHorse : G.workFoot; u.disorder += G.workOrder * (u.arm === 'horse' ? 2 : 1) / drill; step = 0; }
         } else if (!work && m.over && way > 0 && !land.bank(x - dx * 30, y - dy * 30, x, y)) m.over = null;
       }
+      if (step > 0 && step !== tried && !inside && land.pace(x + dx * step, y + dy * step, u.arm, u.form, dx, dy) === 0) step = 0;      // others held him back: not in the middle of the water
       if (step > 0) { x += dx * step; y += dy * step; moved = step; up = max(0, land.slope(x, y, dx, dy)); }
     }
   } else if (!stay && !(u.form === 'square' && w.act === 'square') && !(u.form === 'battery' && u.was)) {
@@ -171,11 +174,12 @@ const go = (battle, u, columns) => {
     for (const e of scan(battle, u.x, u.y, 260, u.side)) if (e !== u && e.state !== 'routing' && e.form !== 'crowd' && overlap(u, e, -2)) {
       const beside = e.fx * u.fx + e.fy * u.fy > 0.5 && !long(e);                // on the same way, or both at the halt: they draw apart
       if (moved ? !beside : e.speed > 0.05 && !beside) { if (!moved) m.mixed++; continue; }
-      if (fixed && u.form !== 'battery' || u.form === 'square') continue;
+      if (fixed && u.form !== 'battery' || u.form === 'square' || u.duty && u.duty.garrison && way < 30) continue;
+      if (!moved && (e.form === 'battery') !== (u.form === 'battery')) continue;      // guns stand in the intervals of the foot, and the foot behind its guns
       let s = (u.x - e.x) * u.fy - (u.y - e.y) * u.fx; if (abs(s) < 0.5) s = u.index - e.index; s = s > 0 ? 1 : -1;
       m.px += u.fy * s; m.py -= u.fx * s;
     }
-    const l = M.len(m.px, m.py); if (l > 0) { const q = P.shuffle * P.foot.march / 60 / l * (u.form === 'battery' ? 0.3 : 1); m.px *= q; m.py *= q; }
+    const l = M.len(m.px, m.py); if (l > 0) { const q = P.shuffle * P.foot.march / 60 / l * (u.form === 'battery' ? 0.3 : 1); m.px *= q; m.py *= q; if (way < 100) m.crowded = now; }
   }
   if (long(u)) m.px = m.py = 0;
   else if ((m.px || m.py) && land.pace(x + m.px * dt, y + m.py * dt, u.arm, u.form, 1, 0) > 0) { x += m.px * dt; y += m.py * dt; }
@@ -207,6 +211,24 @@ const go = (battle, u, columns) => {
   if (x !== u.x || y !== u.y || facing !== u.facing) u.to = { x, y, facing };
 };
 
+// walls with men behind them: nobody gets in while there are enough to man them and no breach is made. Battle.mind.walls holds what is known of each place, looked at once a minute
+const walls = battle => {
+  const G = WAR.values.ground, list = battle.ground.villages, old = battle.mind.walls; if (old !== undefined && !WAR.due(battle, 0, 30)) return;
+  // made anew each time: houses can be made ready for defence during the battle
+  const now = list ? list.filter(v => v.walls > 1).map(v => { const w = old && old.find(o => o.v.id === v.id); if (w) { w.v = v; return w; } return { v, side: -1, men: 0, breach: 0, open: true }; }) : [];
+  battle.mind.walls = now.length ? now : null; if (!now.length) return;
+  for (const w of battle.mind.walls) {
+    const { v } = w, men = [0, 0]; for (const u of battle.live) if (u.arm === 'foot' && WAR.isSteady(u) && M.len(u.x - v.x, u.y - v.y) <= v.r) men[u.side] += u.men;
+    w.side = men[0] === men[1] ? -1 : men[0] > men[1] ? 0 : 1; w.men = max(men[0], men[1]);
+    if (v.walls < 3 && w.side >= 0) for (const g of battle.live) { const f = g.mind.fire; if (g.arm !== 'guns' || g.side === w.side || battle.now - g.firedAt > 30 || !f || !f.n || !f.at[0]) continue;
+      const e = f.at[0]; if (M.len(e.x - v.x, e.y - v.y) <= v.r && M.dist(g, v) < G.breachFrom) w.breach += g.guns * g.pounder / 12 / 2; }
+    w.open = w.side < 0 || w.men < 2 * M.PI * v.r * G.wallMen || w.breach > G.breach;
+  }
+};
+const shut = (battle, u, ax, ay, bx, by) => {
+  for (const w of battle.mind.walls) { if (w.open || w.side === u.side) continue; const v = w.v; if (M.len(bx - v.x, by - v.y) <= v.r && M.len(ax - v.x, ay - v.y) > v.r) return v; }
+  return null;
+};
 // how far he gets before he meets others: less than `step` behind friends on the same way, 0 when he must wait or stands before an enemy,
 // a negative number when he files through friends (that far, and slower)
 const crowd = (battle, u, m, dx, dy, step, columns, w, goal, way) => {
@@ -255,6 +277,7 @@ WAR.module('move', {
   init(battle) { for (const k of Object.keys(PLAIN)) if (!battle.ground[k]) battle.ground[k] = PLAIN[k]; },
   step(battle) {
     battle.live.forEach((u, i) => { X[i] = u.x; Y[i] = u.y; });
+    walls(battle);
     for (const u of battle.live) begin(battle, u);
     const columns = battle.live.filter(u => long(u) && u.trail && u.state !== 'routing');
     for (const u of battle.live) go(battle, u, columns);

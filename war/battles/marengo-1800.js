@@ -33,6 +33,7 @@ const SPEC = () => ({
       ['vogelsang', 'division', 'ott', 'General Vogelsang', 'A-O11 A-O12']],
     units: {
       absent: [['sent towards Acqui about 09:00 and idle all day', 'A-Z3 A-Z4']],
+      battalionGuns: [[100, 3, '*', 'md: another hundred or so light battalion guns, Herrmann\'s estimate; 3-pounders an estimate']],
       // all came over two bridges and out of one exit. The order and the hours are those of the json (arrives), less the march from the gate
       arrives: { ...COME('08:20', 'A-V1 A-V2 A-V3 A-V5 A-V6 A-V4 A-Ga'), ...COME('08:50', 'A-R1 A-R2 A-R3 A-R4 A-R5 A-R6 A-R7 A-R8'), ...COME('09:10', 'A-H1 A-H2 A-H3 A-H4 A-H5 A-Gb'), ...COME('10:10', 'A-K1 A-K2 A-K3 A-Gc'),
         ...COME('10:35', 'A-O1 A-O2 A-O3 A-O4 A-O5 A-O6 A-O7 A-O8 A-O9 A-O10 A-O11 A-O12'), ...COME('11:20', 'A-Z1 A-Z2'), ...COME('11:45', 'A-M1 A-M3 A-Gd A-M2') } },

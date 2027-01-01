@@ -79,7 +79,8 @@ const SPEC = () => ({
         ORhe: { x: -4000, y: -3200 }, OFer: { x: -4150, y: -3400 }, OPut: { x: -4300, y: -3600 }, ARie: { x: -4400, y: -3800 }, 'CLKü': { x: -4100, y: -3800 }, 'OMöl': { x: -4500, y: -4000 }, OWar: { x: -4650, y: -4200 }, ALeh: { x: -4750, y: -4400 }, CLKa: { x: -4500, y: -4400 }, AWill: { x: -4600, y: -4550 }, 'CBlü': { x: -5200, y: -3300 },
         KRab: { x: -5300, y: -3900 }, KAug: { x: -5450, y: -4050 }, 'KKön': { x: -5600, y: -4200 }, AAlk: { x: -5500, y: -3800 }, CGen: { x: -5700, y: -3900 }, CBee: { x: -4900, y: -3000 }, CGdC: { x: -5100, y: -3100 }, ASchol: { x: -5750, y: -4050 },
         ASchl: { x: -5200, y: -2700 }, AZen: { x: -5350, y: -2850 }, 'AHül': { x: -5500, y: -3000 }, APir: { x: -5650, y: -3150 }, AArn: { x: -5800, y: -3300 }, AOst: { x: -5950, y: -3450 }, AGau: { x: -6100, y: -3600 }, ABych: { x: -5650, y: -2850 }, AHey: { x: -5950, y: -3150 } },
-      gunnersInside: [] },
+      gunnersInside: [],
+      battalionGuns: [[94, 3, '*', 'md: 94 light regimental pieces, after Lettow-Vorbeck; about two to a battalion of the line; 3-pounders an estimate']] },
     plans: { historical: { name: 'As they did it', text: 'One division after another from Auerstedt against Hassenhausen, the horse first, the reserve on the Eckartsberg.', orders: [
       { to: 'koenigin', task: { do: 'attack', x: 900, y: 450 }, why: '06:45-07:30 the dragoons and Graumann\'s battery run on Gudin in the fog' },
       { to: 'schmettau', task: { do: 'go', x: -50, y: 900, facing: 0 }, why: 'deploys north of the road, about 08:00' },

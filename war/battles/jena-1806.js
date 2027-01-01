@@ -83,6 +83,7 @@ const SPEC = () => ({
       nation: [['sx', 'P-S-* P-T-7 P-T-8 P-T-9 P-T-10 P-T-A2 P-H-4'], ['pr', 'P-S-6']],
       shift: [[-2900, 0, 'P-G-1 P-G-2 P-G-3 P-G-4 P-G-5 P-G-6 P-G-A1 P-G-A2 P-G-A3 P-G-C1 P-G-C2 P-G-C3 P-G-C4 P-G-C5 P-S-1'], [-1600, 200, 'P-S-8 P-S-9 P-S-10 P-S-A4']],   // in their camps by Kapellendorf and Klein-Romstedt at 06:00, they came into line 09:00-10:30 (json); spots estimate
       fatigue: [[0.1, '*', 'hungry and cold in camp; estimate']],
+      battalionGuns: [[71, 3, '*', 'md: Petre counts 71 light battalion guns; the pounder an estimate']],
       arrives: Object.fromEntries('P-R-8 P-R-9 P-R-3 P-R-A4 P-R-1 P-R-A3 P-R-2 P-R-7 P-R-5 P-R-A2 P-R-6 P-R-4 P-R-A1'.split(' ').map((id, i) => [id, { t: `13:${String(i * 4).padStart(2, '0')}`, ...WEIMAR }])) },      // reaches Kapellendorf about 14:00
     plans: { historical: { name: 'As they did it', text: 'Tauentzien holds the edge, Grawert comes up to Vierzehnheiligen and stands, Rüchel arrives when all is lost.', orders: [
       { to: 'tauentzien', task: { do: 'hold', place: 'dornberg', facing: 290 }, why: 'holds the evening line' }, { to: 'cerrini', task: { do: 'support', who: 'tauentzien' }, why: 'second line' },

@@ -214,7 +214,7 @@ man('wellington', 'Arthur Wellesley, Wellington', '1803-1815', 'wellington', [6,
   ['converging columns at the one road', s => superior(s) * s.strong, { turn: 0.8 }, 9],
   ['wants a firm promise from the ally', s => s.help * weak(s), { retreat: 0.4, join: 0.6 }, 11],
   ['measured help to a hole in the line', s => s.need, { send: 0.9 }, 14],
-]);
+], { behind: true, reverse: true });                                        // stands behind the crest, generals/wellington rule 2; blind/06
 // ---------- Spain, Poland, Ottoman Empire ----------
 man('castanos', 'Francisco Javier Castanos', '1808', 'spain-poland', [3, 8, 3, 9, 2, 4, 0.45], [
   ['shows in front, goes round behind', s => s.strong, { turn: 0.8, guns: 0.5 }, 1],

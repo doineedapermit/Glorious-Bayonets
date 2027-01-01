@@ -16,6 +16,17 @@ WAR.values = {
     unitLeast: 30,             // men, same purpose; estimate
     pursuit: 3600,             // s the battle goes on after an army has broken, for prisoners; estimate
     bothSpent: 120,            // s; two armies that give way within this time have both lost; estimate
+    yieldBack: 1500,           // m behind the best ground he held: out of cannon shot of it, blind/10; estimate
+    yieldAside: 3500,          // m to the side of where he came in: more than a turning march; estimate
+    yieldNear: 1000,           // m, an enemy so near is still being fought; estimate
+    yieldShare: 0.7,           // share of an army that must be off its ground; estimate
+    yieldLead: 0.3,            // more than the same share of the enemy, or both have parted; estimate
+    yieldFor: 1800,            // s before it counts; estimate
+    yieldWait: 7200,           // s, who is to come so soon is waited for; same as morale.expect
+    duskOff: 0.5,              // at the end of the day: the share off the field of him who has lost it; estimate
+    duskOn: 0.3,               // and of him who keeps it; estimate
+    nightWill: 0.3,            // will at which the staff calls for breaking off (army.lost): such an army is gone in the morning; estimate
+    nightLead: 0.3,            // and the other must have so much more, or nobody can say who goes; estimate
     twilight: 2100,            // s of useful light before sunrise and after sunset; blind/15 2
     eventsKept: 900,           // s an event stays in the list; gb-field CONTRACT 3
     fallenPatch: 30,           // m a unit may shift before a new patch of fallen begins; estimate
@@ -33,6 +44,16 @@ WAR.values = {
     squadronGap: 12,           // m between squadrons; blind/11 2
     marchFiles: 4,             // men abreast on a road; estimate after blind/13 2 (column of fours)
     gunRoad: 20,               // m of road per gun with its wagons; estimate
+  },
+  // Light guns that marched with the battalions, where a battle gives their number (units.battalionGuns)
+  battalionGuns: {
+    crew: 8,                   // men of the battalion at each piece; estimate
+    most: 8,                   // battalions whose pieces are kept as one body; estimate, to spare units
+    rounds: 120,               // rounds a piece; estimate
+    before: 45,                // m in front of the foot, 60 paces; docs/research/battles/kagul-1770.md (a marching order, not a battle order)
+  },
+  watch: {
+    atFirst: 900,              // s from the start in which entering a place counts as standing there already, not as taking it; a battalion marches 900 m in it; estimate
   },
   // Training and temper by grade. The only source of difference between equal units of two nations.
   grade: {                     // drill, fire, nerve: factors on speed of evolution, hits and firmness; rally: chance per minute
@@ -93,6 +114,11 @@ WAR.values = {
     villageSight: 80,          // m one sees among houses; estimate
     treeHigh: 12,              // m a wood stands above the ground; estimate
     houseHigh: 6,              // m the same for a village; estimate
+    wallMusket: 0.33,          // share of what houses let through that still tells behind loopholed walls (walls 2 and 3): a tenth of the hits in all, the low end of blind in PLAN 4
+    wallGun: 0.7,              // the same for round shot; estimate
+    wallMen: 0.5,              // men inside for each metre of wall below which it can be climbed somewhere; estimate (Hougoumont: about 700 m of wall, 1,000-2,000 men)
+    breachFrom: 700,           // m from which field guns can open a farm wall; estimate
+    breach: 480,               // minutes times 12-pounders that takes, a 6-pounder counting half: a battery of eight one hour; estimate. The wall of a town resists them, battles/novi-1799
     offRoad: 1.12,             // what a way across country counts against a road when choosing a route; estimate
   },
   order: {                     // disorder gained per second of marching by a trained unit (1 = a mob)
@@ -238,6 +264,8 @@ WAR.values = {
     far: 900,                  // m beyond which a battery fires slowly; aware/10 5
     farRate: 0.5,              // share of the rate there; estimate
     laying: [[0, 0.7], [180, 1.1]],  // s on the same target beyond canister range, share of hits; aware/10 2 (right after 3-4 shots); mean 1 over the 5 min of the table
+    field: [[180, 1], [900, 0.5]],   // s of fire without a pause, share of the hits for a battery nobody troubles: the trials of the table last minutes, in a battle 10-50% is left (blind/10 5)
+                               // by smoke before the muzzles, foul barrels and hurry; times estimate
     pressed: 0.35,             // hits of a battery that is under fire or has the enemy near; blind/10 5: trial hits come down to 10-50% by fear, smoke and ground; 0.1-0.5 a round over a battle
     pressedFrom: 250,          // m, formed foot or horse so near; estimate
     spare: 0.25,               // share of the rounds below which nothing is fired beyond 600 m; estimate after aware/10 5
@@ -264,12 +292,19 @@ WAR.values = {
     dismount: 0.015,           // guns silenced for each gunner hit by artillery; estimate
     caisson: 0.002,            // chance that a wagon blows up for each such man; estimate
     caissonHits: 10,           // men hit by it; estimate
+    carryFoot: 900,            // s until guns are drawn away by foot that stays with them and nobody near to hinder it; aware/11 6 (three steps)
+    carryHorse: 1800,          // s, by horse; estimate, blind/11 (needs teams and drivers)
+    carryLeft: 2400,           // s until guns left beyond the enemy's line are his; estimate
+    crewFar: 700,              // m within which friends in order must stand for the crews to come back; estimate after blind/10 5.8 (Waterloo: from the squares)
+    crewBack: 200,             // m, no enemy on foot or horse nearer; estimate
+    unspike: 1800,             // s a spiked battery stays silent after it is retaken; aware/11 6 (30 minutes)
     spikeFoot: 300,            // s formed foot needs in a battery to spike or turn the guns; aware/10 5 (1 turn)
     spikeHorse: 1800,          // s, horse; estimate after blind/10 5.8 (Waterloo: overrun often, never spiked)
     shelter: 120,              // s after the enemy has gone until the crews are back; estimate after blind/10 5.8
   },
   shelter: {                   // share of hits that still tell
     villageMusket: 0.3,        // PLAN: open, start at 30%
+    villageNew: 0.8,           // the same, and for balls, for men who have only just got in among the houses; estimate
     villageGun: 0.5,           // estimate
     works: 0.3,                // estimate after blind/15 1
     wood: 0.5,                 // estimate
@@ -347,6 +382,7 @@ WAR.values = {
     aloneFar: 400,             // m; estimate
     guard: 10,                 // prisoners one rider guards; aware/11 5.5
     won: 0.35,                 // disorder after a won charge; blind/11 1 (almost as much as after a lost one)
+    takeGuns: 0.15,            // of a running battery a minute, by horse among it; estimate
     shelter: 150,              // m, gunners run to foot within this distance; aware/11 5.6
     onGuns: 45,                // s horse stays among guns whose crews shelter, twice that where nobody defends them; estimate
     // breath, 1 .. 0
@@ -390,6 +426,7 @@ WAR.values = {
     support: 400,              // m, a formed friend behind within this counts; aware/14 5 (2 tiles)
     behind: 0.3,               // gain in limit by support behind; aware/14 5 (+0.08 of 0.28)
     beside: 0.1,               // both flanks covered by neighbours; estimate
+    besideFar: 200,            // m, a neighbour no farther off, to the side or in depth, covers the flank: his muskets reach across the gap; blind/09 2.6, estimate
     upper: 0.3,                // the enemy in front shaken or running; aware/14 5 (+0.08 of 0.28)
     leader: 0.18,              // his general within leaderNear; aware/14 5 (+0.05 of 0.28)
     leaderNear: 200,           // m; estimate
@@ -405,20 +442,44 @@ WAR.values = {
     wornAfter: 3600,           // s; same
     tired: 0.3,                // loss of limit at fatigue 1; estimate
     disorder: 0.3,             // loss of limit at disorder 1; estimate
-    panic: 0.15,               // fright when a neighbour runs; aware/14 5 (-0.06 of 0.28), less: it lasts here
+    heartFar: 700,             // m within which men see how it goes with the others; estimate
+    heartFree: 0.2,           // share of those about them that may run without spoiling the heart of the rest: a battalion of a division; estimate
+    heartRun: 2,               // weight of a greater share; estimate. With heartShare this makes the turn: below about a quarter the line carries it, above it runs on
+    heartSees: 300,            // s a battalion that ran is a sight that frightens, if it has come to a stand by then; estimate
+    heartHome: 0.5,            // formed enemy between them and the way home, as many as they are; estimate after blind/14 6 (Waterloo, Austerlitz), blind/14 3 (Clausewitz's signs)
+    heartWorn: 0.1,            // when all about them, themselves too, have run or are burnt out and nobody fresh stands by: the last reserve, blind/14 3; estimate
+    wornFree: 0.33,            // such a share is carried by the rest; estimate
+    heartArmy: 0.1,            // when the army is at its end: such news runs along the whole line, blind/14 6 (Waterloo: 4 km in less than an hour); estimate
+    heartRan: -0.3,            // what a battalion that has run brings back into the line; estimate
+    heartShare: 0.85,          // how far they take over the mood of those beside them; estimate, below 1 so that it fades by itself
+    heartFall: 300,            // s in which bad news works; estimate after blind/14 6 (Waterloo: an army in less than an hour, over 4 km)
+    heartRise: 300,            // s in which good news works; estimate
+    heartLow: 0.75,            // share of the limit lost when all seems lost; estimate after blind/14 2b ("under 10%" against 15-35%)
+    heartHigh: 0.5,            // gained when they are winning; blind/14 2b (good troops hold to 50% and more), aware/14 1 ("the best stood past 50% while they were winning")
+    alone: 0.4,                // guns with nobody to guard them and the enemy near; blind/10 5.6 and 5.7; figure estimate
+    aloneFar: 300,             // m, foot or horse of ours within this guards a battery; estimate
+    bareFoe: 120,              // m, formed enemy so near a battery without guard, and its crews may leave it at any moment; estimate after blind/10 5.6
+    bareGo: 0.5,               // chance a minute that they do, trained; estimate: a battalion needs about two minutes for these metres
+    aloneFoe: 600,             // m, and an enemy nearer than this is felt; estimate
+    panic: 0.3,                // most fright when those beside them run, in proportion to their share; aware/14 5 (-0.06 of 0.28 for one of several)
     panicFar: 200,             // m; estimate (about one neighbour)
     panicMost: 0.3,            // most of it within ten minutes; aware/14 5 (twice at most)
     press: 300,                // m, an enemy on foot this near keeps them running; estimate after blind/14 4 (behind troops, out of fire)
     pressHorse: 600,           // m, same for horse; estimate
+    behindFar: 500,            // m, friends behind whom they run must have the enemy no nearer than this; estimate after blind/14 4 (behind formed troops, out of fire)
+    behindBy: 200,             // m behind them; estimate
+    quiet: 90,                 // s without a hit before a running unit can be formed; same
     runLeast: [120, 420],      // s a rout lasts at least, with and without formed friends to run to; blind/14 1 ("re-form in minutes")
     rallyBehind: 4,            // times the grade's chance a minute when formed friends are near; blind/14 1 (Clausewitz: "easily"); figure estimate
     rallyLeader: 2,            // times, with a general there; estimate after aware/14 1 (Talavera, Percy at Eylau)
     rallyFor: 480,             // s until a rallied unit stands in ranks again; aware/14 5 (10 min, defend and shoot)
-    rallied: 0.5,              // share of its limit a rallied unit still has, for new losses; estimate
+    rallied: 0.6,              // share of its limit a unit keeps with each rally, for new losses; estimate
+    ralliedLeast: 0.25,        // estimate
+    burnt: 0.5,                // share lost after which nobody forms it again that day; estimate after blind/14 1 (cinders), aware/14 4
     rest: 1800,                // s after which it may attack again; aware/14 5 (30 min)
-    panicLoss: 0.1,            // a unit that ran after smaller loss may rally a second time; estimate
     strayed: 0.01,             // share of men who leave a running unit a minute; estimate after aware/14 1 (10,000 dispersed, Salamanca)
     back: 0.03,                // share of the strayed who find their unit again a minute once it stands; estimate
+    handsFull: 60,             // s after a hit in which a unit takes nobody prisoner; estimate
     caughtFoot: 0.015,         // share of a running unit taken a minute by foot at its heels; aware/14 5 (5% in 5 min)
     trapped: 0.12,             // share that surrenders a minute when its road is closed; estimate after aware/14 5 (2 turns)
     spent: 0.25,               // share lost at which a unit is fit to hold only; estimate after aware/14 4 (30-40%), 5 (20%)
@@ -444,9 +505,12 @@ WAR.values = {
     disorder: 0.55,            // of the winner, who must re-form before he can do it again; blind/09 1.6, figure estimate
     loose: 0.8,                // will lost in full disorder; estimate after blind/09 1.6, 6 (the last formed reserve usually wins)
     street: [0.012, 0.009],    // share lost a minute hand to hand in a village by attacker and defender; aware/09 2 (15% and 17-20% in 10-20 min)
+    housed: 1.5,               // what the attacker loses more against a village made ready; estimate so that the first assault costs him twice the defender's loss, blind/09 6 (Fuentes 652:259), aware/09 3 (the third or fourth succeeds)
+    housedIn: 1800,            // s to make it ready, and of fighting until nothing is left of it; estimate
     enough: 0.4,               // nerve at which an attacker gives up an assault and goes back; estimate
     streetFar: 70,             // m between the middles at which they are among the houses; estimate
     lasts: 1200,               // s one assault on a village lasts at most; aware/09 3 (10-20 min)
+    gunners: 0.1,              // share of a crew hit when foot runs over the battery, the rest get away; estimate after blind/10 5.8
     quarter: 0.05,             // share of the loser taken on the spot; estimate (in a village more: morale.trapped)
   },
   army: {                      // W = (broken + half x spent + quarter x shaken - half x fresh) / army + road + chief; will = 1 - W / breakAt
@@ -461,6 +525,7 @@ WAR.values = {
     road: 0.15,                // retreat road closed by the enemy; aware/14 5 (0.10), raised: estimate
     roadNear: 700,             // m from the road at which formed enemies threaten it; estimate
     roadShare: 0.15,           // enemy there as a share of the army that closes it wholly; estimate
+    heart: 0.15,               // weight of the mood of those who stand, for the better as for the worse; estimate: as much as a closed road
     chief: 0.05,               // chief hit, fading in an hour; aware/14 5
     dissolve: 0.75,            // limit of units in a broken army; estimate: Ferey at Salamanca and the Old Guard still held for an hour, battles/
   },
@@ -492,7 +557,7 @@ WAR.values = {
     chiefEvery: 15,            // s between two looks of the army's general; estimate
     scopeEvery: 120,           // s between two looks of a corps commander through his telescope; estimate
     vedettes: 700,             // m a screen of horse pushes its vedettes forward; estimate after blind/11 (sentries far ahead)
-    error: [0, 0, 0.35, 0.25, 0.15, 0.1],   // wrong strength, 1 +- this, by what is seen: nothing, mass, arm, form, coat, regiment; blind/12 2.4 (10-25%)
+    error: [0, 0.5, 0.35, 0.25, 0.15, 0.1],   // wrong strength, 1 +- this, by what is seen: nothing, mass, arm, form, coat, regiment; blind/12 2.4 (10-25%; half to double of a bare mass)
     fear: 1.35,                // factor on the strength told by men under fire; estimate after blind/12 2.4 (half to double in contact)
     wrongArm: 0.04,            // chance that foot is taken for horse at the far limit; estimate
     stranger: 5400,            // s after his coming on the field in which a distant body may be friend or enemy; estimate after blind/12 3 (Waterloo)
@@ -504,6 +569,18 @@ WAR.values = {
     routine: 900,              // s between his reports when nothing is new; aware/12 5.1
     alarm: 2500,               // men never heard of before that stop the clock; estimate
     forget: 7200,              // s after which a contact is dropped; estimate
+    nightNear: 2500,           // m to which outposts told the evening before where a division lay, if they looked at it; estimate after blind/12 (officer with a glass, patrols)
+    nightFar: 6000,            // m to which its camp fires and its march by daylight showed that it was there; estimate after battles/austerlitz-1805 5 (Napoleon watched them pass)
+    nightTold: 9000,           // m to which deserters, peasants and patrols told of it at all; estimate
+    nightError: [0.2, 0.35, 0.5],   // wrong strength of such news, 1 +- this: watched, seen by its fires, only told; blind/12 2.4
+    nightPlace: [150, 350, 700],    // m, wrong place, in the same order; estimate
+    nightAbout: 1500,          // m round such a place within which a body seen in the morning counts as part of it; estimate
+    again: 1800,               // s before he is stopped again for troops nobody can name; estimate
+    nightKept: 10800,          // s after the beginning for which such news is believed if nobody has looked; estimate
+    nightLate: 7200,           // s after sunrise; battles that begin later still start with what was seen an hour before; estimate
+    plenty: 0.66,              // share of the first issue of cartridges that a general calls enough
+    half: 0.33,                // and below this few; both estimates
+    tired: [0.3, 0.6],         // fatigue from which he calls his men tired, and worn out; estimate
   },
   sound: {
     guns: 15000,               // m at which a cannonade is heard on a dry still day; estimate after battles/waterloo (heard at Walhain)
@@ -526,10 +603,15 @@ WAR.values = {
     danger: 300,               // m from formed enemy horse at which that counts; 100 m from foot; estimate
     dark: 0.55,                // share of the pace at night or in thick fog; blind/12 2.2 (4-7 against 8-12 km/h)
     near: 250,                 // m within which a general simply speaks to a man; estimate
+    farthest: 30000,           // m from the middle of the field: no order names a place beyond; a day's march
+    widest: 8000,              // m, widest front an order may give; estimate (front of an army)
     pool: 12,                  // officers an army's general can have on the road; blind/12 2.3 (12 orderly officers, 1813)
     relay: 180,                // s a report from a division spends at its corps; estimate
     again: 900,                // s in which the same man does not send the same news twice; estimate
-    plead: 2700,               // s before the same general stops the clock again with a request; estimate
+    plead: 2700,               // s before the same general sends the same cry again, unless it has become worse; estimate
+    worse: 0.15,               // share of his command more lost or wavering that makes it worse; estimate
+    stays: 180,                // s a place must stay in one hand before anybody writes that it is taken or lost; estimate
+    sheet: 600,                // s for which dispatches are gathered after one that stopped the clock; estimate, PLAN 3 uses turns of 5-10 min
     chief: 220,                // m a minute, the general himself riding; estimate after blind/11 2 (trot)
     talk: 600,                 // s to question prisoners; estimate after blind/12 3 (minutes to hours)
   },
@@ -543,6 +625,22 @@ WAR.values = {
     help: 0.4,                 // share of his command wavering or running at which he calls for help; estimate
     spent: 0.2,                // share of his men lost at which he calls for help while engaged; estimate after PLAN (battalion breaks at 25%)
     ammo: 15,                  // rounds left at which he asks for relief; estimate, 10 minutes of fire
+    ally: 0.6,                 // share of another nation in a wing that makes its chief an ally with a will of his own; estimate
+    allyMen: 4000,             // men of his on the field before such a chief begins anything by himself; estimate (one brigade of Bluecher's)
+    allyEnemy: 3500,           // m to which he goes for an enemy he knows of by his own judgment; estimate after battles/waterloo-1815
+  },
+  labour: {                    // work that changes the ground
+    earth: 14400,              // s for a division to throw up musket cover; estimate, blind/15 (thin cover in a night, a strong redoubt in days)
+    bank: 0.8,                 // m high it then is; estimate, below the 1.2 that stops a ball
+    nightBank: 1,              // m, if the evening before was used for it; blind/15 (thin musket cover in a night)
+    bankWide: 300,             // m of front it covers; estimate
+    walls: 3600,               // s to bar the doors of a village and knock loopholes in the walls; estimate
+    bridge: 2700,              // s to break up a wooden bridge; estimate
+    hands: 400,                // men at work for these times; fewer take longer, more do not help; estimate
+    enemy: 500,                // m, a formed enemy so near stops the work; estimate
+    there: 300,                // m from the place within which a battalion can work at it; estimate
+    crest: 400,                // m he looks back for a place out of sight behind the crest; estimate after blind/06
+    watch: 700,                // m before the crest, where the enemy's guns would stand; blind/10 2
   },
   // ===== end know and orders =====
 
@@ -585,10 +683,21 @@ WAR.values = {
     massTo: 150,               // m; both estimates, same case
     massShare: 0.7,            // horse of their own against that of the enemy which sets them free of it; estimate
     massOwn: 600,              // m, unless horse of their own stands so near; estimate after blind/11 (horse behind the intervals)
+    squareSees: 1800,          // m, formed horse so near keeps a battalion in square that was ordered to march in squares; estimate after battles/rymnik-1789
+    squareHalt: 120,           // m, and so near it halts even if they only stand there; estimate
     squareKeep: 60,            // s he stays in square after the horse is gone; estimate
     squareHaste: 0.5,          // he tries if at least this share of the usual time is left: a half-made square is worth more than a line; estimate
     liesDown: 1.15,            // drill from which men are made to lie down under guns and get up again in order: veterans; blind/06 (Wellington's practice, not usual elsewhere)
+    liesToo: 1,                // drill from which men lie down when their general has them do so in reserve: trained; estimate after blind/06
+    roadHorse: 2000,           // m, formed enemy horse nearer than this and foot does not march by fours; battles/rymnik-1789, figure estimate
+    gunsAlone: [400, 700, 2500],   // m: no foot or horse of ours within the first, enemy foot or horse within the second: back to the nearest foot within the third; estimates after blind/10 (Boudet's guns at Wagram)
+    gunsHome: 150,             // m from that foot where he unlimbers again; estimate
+    gunsStay: 1200,            // s he stays there before he listens to his old order again; estimate
     gunsAfter: 30,             // s of fire at the gunners before he runs at them; estimate: canister kills most at this range, nobody stands there by choice
+    looseDrill: 0.8,           // drill a battalion needs to go at guns in open order: not recruits of weeks; estimate
+    looseFoot: 800,            // m, no formed enemy foot nearer than this while it does so; estimate (ten minutes of their march)
+    looseHorse: 1200,          // m, and no horse: a loose battalion on a plain is lost to it; estimate after blind/11 2
+    gunsRush: 130,             // m from which he runs at them without a halt; estimate: two rounds of canister, a halt costs ten
     gunsFirst: 0.8,            // a battery in front counts as so much nearer when foot chooses whom to fight; estimate
     openGuns: 900,             // m, range at which a battery on its own judgment opens fire; PLAN, blind/10 2
     attackGuns: 600,           // m, to which guns go up in an attack; blind/10 2 (effect doubles from 900 to 600)
@@ -605,6 +714,7 @@ WAR.values = {
     screenLight: 0.3,          // the same of light troops; estimate
     chargeAfter: 480,          // s of close fire before he charges men who do not waver, if he is the stronger; estimate after blind/09 1
     stormAfter: 180,           // s of the same before houses or works, where fire does little; estimate
+    chargeLeast: 0.5,          // share of the joint will, judged by eye, without which he goes on firing all the same: men who stand unshaken throw a charge back; blind/09 1, figure estimate
     chargeOdds: 1.3,           // foot beside him against foot before him needed for that; estimate
     chargeFor: 120,            // s a charge may last before he halts it; estimate (100 m take 65 s)
     chargeAgain: 300,          // s before he tries again; estimate
@@ -641,10 +751,31 @@ WAR.values = {
     pressIf: 1.5,              // times as strong as what he sees, by men and quality; a bold man less; estimate after blind/16
     joins: 300,                // s of close fight of the division before him after which a supporting division goes in with it; estimate after blind/09 4
     joinNext: 900,             // s until the next one does; estimate: one reserve after another
+    room: 25,                  // m2 of a village for each man of a garrison; estimate (Hougoumont with garden about 1,500 men)
+    clear: 300,                // m from where the head of a column comes on the field that it forms up, so that the rest can follow; estimate
+    gather: 1800,              // s he waits at most for battalions still on the road before an attack; estimate
+    up: 0.6,                   // share of his men with which he begins; estimate
+    apart: 900,                // m at most between two divisions sent to the same spot, side by side; estimate
+    together: 1600,            // m between the goals of two attacks that are made as one; estimate
+    waits: 1500,               // s a division ready to attack waits for its neighbour; estimate (two attacks within 20 minutes help each other, blind/16)
+    hideAfter: 3,              // minutes under round shot after which reserves are moved; estimate
+    hideBack: 200,             // m they go back where the ground hides nobody; estimate
+    hidFor: 900,               // s until they are moved again; estimate
+    safe: 1000,                // m from the nearest enemy to which beaten men go to rest and fill their pouches, or `back` metres; estimate after blind/10 2
+    guardFrom: 1000,           // m, enemy foot or horse so near to guns without foot beside them: they get a battalion; estimate
+    squaresSee: 2500,          // m within which a general counts the enemy's horse; estimate
+    squaresIf: 1,              // riders for each man of his foot from which he marches in squares, without horse of his own; battles/rymnik-1789, pyramids-1798; figure estimate
+    crestFrom: [500, 800, 1100],   // m before him where he supposes the guns from which the crest shall hide him; estimate
+    crestBack: 250,            // m behind the named line at most; estimate after blind/06
+    crestStep: 1,              // share of the way to the crest the line then comes up; estimate
+    crestUp: 300,              // m from the crest: enemy foot so near brings the line up; estimate (four minutes of their march, two of ours)
     settle: 600,               // s before he changes anything in a new disposition; estimate
     prepare: 1500,             // s his guns work before the foot goes in, times temper; blind/02 2 (30 min at Waterloo and Wagram)
     prepareFrom: 1000,         // m from the enemy at which the foot waits for that, behind its own guns and nearly out of reach of his; estimate after blind/10 2
     formFrom: 600,             // m from the enemy at which an attacking division forms its lines; estimate after blind/09 4 (out of canister)
+    formFar: 900,              // m, the same before guns that are far the stronger: beyond good round shot; estimate after blind/10 2
+    outgunned: 1.5,            // their weight of metal against his from which he does not wait for a cannonade; estimate (Suvorov: under the shot, not before it)
+    outLeast: 90,              // pounds of shot: fewer pieces than about two batteries do not change his plan; estimate
     formLeast: 350,            // m, nearer than this there is no time for it; estimate
     formFor: 720,              // s it waits for stragglers at most; estimate after blind/09 2.5 (1-3 min to form, the rest to come up)
     formed: 0.75,              // share of the first line in place that is enough; estimate
@@ -656,6 +787,7 @@ WAR.values = {
     beside: 600,               // m between two divisions that support the same one, side by side; estimate (front of a division of 8 battalions, two in depth)
     back: 350,                 // m a relieved battalion goes back; estimate
     rideTo: 1100,              // m at which a general of horse sees a chance for his regiments; estimate (4-5 min at the trot)
+    rideGuns: 1800,            // m, the same when the mark is a battery without guard: horse's best prey, blind/10 5.6, blind/11; figure estimate (8 min at the trot)
     rideSaved: 350,            // m, the same while he marches to his place or has an order to attack still to come; estimate
     rideIf: 0.4,               // chance times nearness he wants; estimate
     rideFor: 600,              // s such a ride may take before he calls them back; estimate
@@ -692,7 +824,39 @@ WAR.values = {
     between: 1500,             // s between two bodies sent from the reserve; estimate
     rear: 1200,                // s the rearguard stands while the others leave; estimate
     same: 300,                 // m: an order that differs by less is not sent; estimate
+    tied: 800,                 // m from a formed enemy a body is no longer free to be sent elsewhere; estimate after blind/12 (engaged troops can rarely be recalled)
+    own: 1600,                 // m in front of it to which such a body may still be sent forward; estimate
+    alarm: 0.5,                // danger from which he drops a plan that has gone wrong; estimate
+    ruined: 0.34,              // share of the bodies of his plan broken or hard pressed that means the same; estimate
+    scratch: 0.12,             // no plan has failed while hardly anybody is lost: twice the share of the army (so 6 in 100); estimate
+    loose: 0.3,                // share for which horse in his rear counts in cutting his road: it rides about and does not stand there; estimate after blind/07
+    lostPlace: 0.1,            // danger that one named place lost adds, twice that for one he was to keep; estimate
+    cut: 0.5,                  // danger if the whole army had the enemy between itself and its road; estimate
+    spent: [0.3, 0.85],        // what a broken and a hard pressed body of his own count for, in share of their men; he sees that of the enemy less well, so not too little; estimate
+    march: 5000,               // m, longest way a body is sent to strike a flank; estimate (80 minutes)
+    clear: 700,                // m such a march keeps from formed enemies: nobody files past their muskets; blind/10 2 (canister)
+    daylight: 5400,            // s of light that must be left when it arrives; estimate
+    tried: 0.35,               // worth lost by each blow at the same place that has failed; estimate
+    rash: 0.8,                 // worth lost by a blow when his own line is giving way: first the house, then the enemy's; estimate after blind/14
+    whole: 0.85,               // a body with more of its men than this, and not hard pressed, counts as unused; estimate
+    fresh: 0.3,                // share of the army unused above which he neither leaves nor shrinks from a blow, fully so at twice this; estimate after blind/14 (armies were given up with a fifth to a quarter down and no reserve left)
+    helpFar: 3500,             // m from which a body is sent to help; farther, it comes too late; estimate (an hour with the rider)
+    helpLast: 2500,            // m, the same for the last one in hand; estimate
+    largest: 0.35,             // share of the army above which he gives orders to the parts of a body, not to it; estimate
+    follow: 0.9,               // worth of following an army that leaves; estimate after PLAN 2
+    left: 0.5,                 // share of it gone from before him that makes him think so; estimate
+    step: 2500,                // m the foot goes forward at a time when it follows; estimate
+    across: 1500,              // m to which he strikes a column that shows him its flank; estimate
+    acrossIf: 0.9,             // strongest such column, in times the men of the body sent against it, a bold man more; estimate
   },  // share of the army kept in hand if the profile says nothing; generals/ (15-35%)
   // ===== end commanders =====
+
+  // ===== test map ===== (play.js: when the clock stops for news; nothing here changes the battle)
+  table: {
+    gap: 600,                  // s between two stops when somebody asks; what comes sooner waits for the next; estimate after PLAN 3, turns of 5-10 min
+    calm: 1200,                // s, the same when the news asks nothing; estimate
+    hour: 3600,                // s after which "until something happens" stops all the same; estimate
+  },
+  // ===== end test map =====
 };
 })();

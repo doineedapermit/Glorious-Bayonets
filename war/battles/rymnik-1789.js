@@ -51,7 +51,7 @@ const SPEC = () => ({
       absent: [], nation: [['at', 'A-*']], gunnersInside: ['R-G* R-J* R-LT R-ROS R-SMO R-BG', 'A-*'],
       set: { 'A-ARN': { ...P(9500, 15000) }, 'A-SCF': { ...P(9900, 14300) }, 'R-BG': { pounder: 3, howitzers: 0 }, 'A-BG1': { pounder: 3, howitzers: 0 }, 'A-BG2': { pounder: 3, howitzers: 0 }, 'A-BG3': { pounder: 3, howitzers: 0 } },      // places estimate
       grade: [['veteran', '*', 'the Russian corps: years of war with the Turks, Kinburn and Focsani; blind/01 2'], ['elite', 'R-G* R-J*', 'grenadiers and jaegers of the same'], ['trained', 'R-LT R-KI R-KG', 'an improvised battalion; Cossacks'], ['young', 'R-ARN A-ARN', 'irregular horse'],
-        ['trained', 'A-* -A-ARN', 'Austrian regulars, second campaign of the war'], ['veteran', 'A-BA* A-KH* A-SZH', 'hussars, long service at the outposts']],
+        ['trained', 'A-* -A-ARN', 'Austrian regulars, second campaign of the war'], ['veteran', 'A-BA* A-KH1 A-KH2 A-SZH', 'hussars, long service at the outposts']],
       fatigue: [[0.2, '*', 'marched since seven in the evening; the Russians 80 versts in 58 hours before: md 14; estimate']] },
     plans: {
       historical: { name: 'As Suvorov did it', text: 'The Russians take the small camp while Coburg holds the plain. Then both turn east, round Bogza, and the horse goes over the unfinished works first.', orders: [

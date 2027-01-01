@@ -1,6 +1,9 @@
 // Morale and the bayonet: what losses, fear, neighbours and leaders do to a unit, and what broken units do to an army.
 // A unit has two stocks (blind/14 1): men, which only fall, and heart, which can go in a minute and come back in ten.
 // nerve = 1 - loss / limit - fright. The limit is no fixed number: training, support behind, flanks, cover, hunger for cartridges move it.
+// And so does heart: what the men believe of the day, from what they see within some hundred metres, ours running or theirs, the enemy on the way home, and from
+// the mood of those beside them. It spreads from battalion to battalion. While the line stands it carries every one of its units, and one that broke comes back
+// into it (blind/14 1, Clausewitz: "easily"); once too many run it turns, and then battalions go that have lost little. So armies hold long and fall fast.
 (() => {
 const V = WAR.values, M = WAR.math, { min, max, abs, sqrt, floor } = Math, { clamp } = M;
 const P = V.morale, A = V.assault, R = V.army;
@@ -13,7 +16,10 @@ const fresh = day => ({
   from: 0, share: 1,         // loss already paid for by a rally; share of the limit left since
   fright: 0, fast: 0, scare: 0,                              // fear; loss of the last minutes; fear caught from neighbours lately
   help: 1, why: null, limit: P.breakAt, near: 1e9, foe: null,           // circumstances and the worst of them, limit, nearest formed enemy
+  heart: 0,                  // -1 all is lost .. 0 the morning .. 1 we are winning
   fought: 0, spent: false, until: 0, orderly: false,         // s in close fight; fit to hold only; not to attack before; left in good order
+  bare: false,               // guns with nobody to guard them
+  housed: null,              // s of work put into the houses he holds
   safe: false, charge: null, again: 0,
 });
 
@@ -29,7 +35,7 @@ const circumstances = (battle, u, m) => {
       if (!formed(o)) continue;
       mine += o.men;
       if (ahead < -15 && ahead > -P.support && abs(aside) < half + o.front / 2 + 60) behind = max(behind, o.nerve);
-      else if (abs(ahead) <= 120 && abs(aside) - half - o.front / 2 < 120) { if (aside > 0) right = 1; else left = 1; }
+      else if (abs(ahead) <= P.besideFar && abs(aside) - half - o.front / 2 < P.besideFar) { if (aside > 0) right = 1; else left = 1; }
       continue;
     }
     if (o.state === 'routing') { if (d < 300 && ahead > 0) upper = 1; continue; }
@@ -54,6 +60,8 @@ const circumstances = (battle, u, m) => {
   if (c.state === 'ready' && M.dist(c, u) < P.leaderNear || chief && chief.state === 'ready' && M.dist(chief, u) < P.leaderNear) help += P.leader;
   const cover = battle.ground.cover(u.x, u.y);
   help += cover === 'village' || cover === 'works' ? P.cover : cover === 'wood' ? P.wood : 0;
+  // loopholes, barred doors, men told off to each house: work of half an hour, done the evening before, and undone in the same time of fighting for it
+  if (cover !== 'village') m.housed = 0; else if (battle.now - battle.start < 2 * P.lookEvery) m.housed = A.housedIn; else if (m.near > 250) m.housed = min(A.housedIn, m.housed + P.lookEvery);
   if (m.near < 250) {
     if (u.arm === 'foot' && (u.form === 'march' || u.was && u.form !== 'square' && m.near < 120)) bad('caught');
     if (u.arm === 'foot' && u.rounds < P.dry[0]) { const v = P.dry[1] * (1 - u.rounds / P.dry[0]); if (v > worst) { others += worst; worst = v; why = 'dry'; } else others += v; };
@@ -62,10 +70,34 @@ const circumstances = (battle, u, m) => {
   // going back with the enemy behind him, in order or not
   if (m.foe && m.near < 300 && u.want.act === 'go' && u.speed > 0.1
     && (u.want.x - u.x) * (m.foe.x - u.x) + (u.want.y - u.y) * (m.foe.y - u.y) < 0) bad('retreating');
+  if (u.arm === 'guns' && m.near < P.aloneFoe) {                                             // nobody to guard the guns and the enemy close: the crews look behind them
+    let alone = true; for (const o of near) if (o.side === u.side && o.arm !== 'guns' && formed(o) && M.dist(o, u) < P.aloneFar + o.front / 2) { alone = false; break; }
+    if (alone) bad('alone'); m.bare = alone;
+  } else m.bare = false;
   m.why = why;
-  m.help = clamp(help - worst - others / 2, 0.2, 2);
+  // the source adds and takes away fixed shares of the morning's men, the same for guard and recruit (aware/14 5): so good troops feel each trouble less, raw ones more
+  m.help = clamp(1 + (help - 1 - worst - others / 2) / V.grade[u.grade].nerve, 0.2, 2);
 };
-const limitOf = (battle, u, m) => P.breakAt * V.grade[u.grade].nerve * m.day * m.share * m.help * (1 - P.tired * u.fatigue)
+// what he sees of the day, once a minute
+const crowdOf = [];
+const used = (u, m) => m.spent || u.routs > 0;
+const heart = (battle, u, m) => {
+  const base = battle.sides[u.side].base, bx = base.x - u.x, by = base.y - u.y, b = M.len(bx, by) || 1;
+  let stand = u.men, mood = u.men * m.heart, run = 0, his = 0, hisRun = 0, home = 0, worn = used(u, m) ? u.men : 0;
+  for (const o of battle.near(u.x, u.y, P.heartFar, -1, crowdOf)) {
+    if (o === u || o.state === 'rallying') continue;
+    const n = o.arm === 'guns' ? o.men * 2 : o.men;                              // a battery counts for more than its crew
+    if (o.side === u.side) { if (o.state === 'routing') { if (battle.now - o.stateSince < P.heartSees || o.speed > 1) run += n / max(1, o.routs); } else { const q = mindOf(o); stand += n; mood += n * q.heart; if (used(o, q)) worn += n; } continue; }
+    if (o.state === 'routing') { hisRun += n; continue; }
+    his += n; if (o.arm !== 'guns' && b > P.heartFar && ((o.x - u.x) * bx + (o.y - u.y) * by) / b > 0.5 * M.dist(o, u)) home += n;      // he stands between us and the way home
+  }
+  const sees = (ran, stay) => ran ? max(0, ran / (ran + stay) - P.heartFree) * P.heartRun : 0;      // the same eye for friend and enemy
+  const saw = sees(run, stand) + clamp(home / stand) * P.heartHome + max(0, worn / stand - P.wornFree) / (1 - P.wornFree) * P.heartWorn + (1 - battle.sides[u.side].will) * P.heartArmy, won = sees(hisRun, his);
+  const to = clamp(mood / stand * P.heartShare + won - saw / V.grade[u.grade].nerve, -1, 1);
+  m.heart += (to - m.heart) * min(1, 60 / (to < m.heart ? P.heartFall : P.heartRise));
+};
+const moodOf = m => m.heart < 0 ? 1 + P.heartLow * m.heart : 1 + P.heartHigh * m.heart;
+const limitOf = (battle, u, m) => P.breakAt * V.grade[u.grade].nerve * m.day * m.share * m.help * moodOf(m) * (1 - P.tired * u.fatigue)
   * (1 - P.disorder * u.disorder) * (battle.sides[u.side].state === 'broken' ? R.dissolve : 1);
 
 // ---------- where a broken unit runs: behind the nearest friends who stand, away from the enemy; else off the field ----------
@@ -78,8 +110,8 @@ const refuge = (battle, u, m) => {
   for (const o of battle.near(u.x, u.y, best, u.side, look)) {
     if (o === u || !formed(o) || o.nerve < P.shaken) continue;
     const dx = o.x - u.x, dy = o.y - u.y, d = M.len(dx, dy);
-    if (d < 120 || d >= best || (dx * ax + dy * ay) / d < 0.3 || mindOf(o).near < P.press) continue;
-    best = d; to = { x: o.x + ax * 120, y: o.y + ay * 120 };
+    if (d < 120 || d >= best || (dx * ax + dy * ay) / d < 0.3 || o.arm === 'guns' || mindOf(o).near < P.behindFar) continue;
+    best = d; to = { x: o.x + ax * P.behindBy, y: o.y + ay * P.behindBy };
   }
   m.safe = !!to;
   return to || { x: base.x, y: base.y };
@@ -89,46 +121,53 @@ const breaks = (battle, u, m) => {
   const near = m.near;
   WAR.setState(battle, u, 'routing'); WAR.setForm(u, 'crowd');
   u.routs++; u.disorder = 1; u.nerve = 0; m.charge = null; u.flee = refuge(battle, u, m);
-  if (u.arm === 'guns' && near < 150) WAR.loseGuns(u, u.guns);                  // no time to limber
-  for (const o of battle.near(u.x, u.y, P.panicFar, u.side, look)) if (o !== u && WAR.isSteady(o)) battle.mind.morale.scared.push(o);
+  if (u.arm === 'guns' && near < 150) abandon(battle, u, m.foe);                // no time to limber: the crews run, the pieces stand
+  // those beside him take fright, the more the larger the part of them that runs: one battalion in a crowd of friends is soon forgotten
+  const close = battle.near(u.x, u.y, P.panicFar, u.side, look); let men = 0; for (const o of close) if (WAR.isSteady(o)) men += o.men;
+  for (const o of close) if (o !== u && WAR.isSteady(o)) battle.mind.morale.scared.push([o, P.panic * min(1, 2 * u.men / max(1, men))]);
   const c = battle.commanders.get(u.commander), b = battle.mind.morale.groups[c.index];
   if (!b.told) tell(battle, u, 'broken', `${u.name} has broken and is going back.`);
 };
+// the pieces stand, the crews are in shelter or gone: fire.js sees what becomes of them
+const abandon = (battle, u, by) => { const f = battle.mods.fire; if (f.overrun) f.overrun(battle, u, by); else WAR.loseGuns(u, u.guns); };
 // may a running unit be stopped here?
 const canRally = (battle, u, m) => {
   const s = battle.sides[u.side];
-  if (s.state === 'broken' || u.routs > (lossOf(u) < P.panicLoss ? 2 : 1)) return 0;
-  const ran = battle.now - u.stateSince; if (ran < P.runLeast[0]) return 0;
-  let friends = false;
+  if (s.state === 'broken' || lossOf(u) > P.burnt) return 0;
+  const ran = battle.now - u.stateSince; if (ran < P.runLeast[0] || battle.now - u.hitAt < P.quiet) return 0;       // not while the balls still strike among them
+  let friends = 0, horse = false;
   for (const o of battle.near(u.x, u.y, P.pressHorse, -1, look)) {
     if (!formed(o)) continue;
     const d = M.dist(o, u);
-    if (o.side !== u.side) { if (o.arm === 'horse' || o.arm === 'foot' && d < P.press) return 0; }
-    else if (d < 400 && o.nerve >= P.shaken) friends = true;
+    if (o.side !== u.side) { if (o.arm === 'foot' && d < P.press || o.arm === 'horse' && d < P.press) return 0; if (o.arm === 'horse') horse = true; }
+    else if (d < 400 && o.nerve >= P.shaken && o.arm !== 'guns') friends += o.men;
   }
-  if (!friends && ran < P.runLeast[1]) return 0;
+  if (horse && friends < u.men || !friends && ran < P.runLeast[1]) return 0;
   const c = battle.commanders.get(u.commander), chief = WAR.chief(battle, u.side);
   const led = c.state === 'ready' && M.dist(c, u) < P.leaderNear || chief && chief.state === 'ready' && M.dist(chief, u) < P.leaderNear;
-  return V.grade[u.grade].rally * (friends ? P.rallyBehind : 1) * (led ? P.rallyLeader : 1);
+  return V.grade[u.grade].rally * (friends ? P.rallyBehind : 1) * (led ? P.rallyLeader : 1) * max(0, 1 + 1.5 * min(0, m.heart)) / u.routs;
 };
 // men who cannot get away give themselves up
 const caught = (battle, u, m) => {
   const way = M.len(u.flee.x - u.x, u.flee.y - u.y) || 1, hx = (u.flee.x - u.x) / way, hy = (u.flee.y - u.y) / way;
   let heels = 0, shut = 0;
-  for (const o of battle.near(u.x, u.y, 250, 1 - u.side, look)) {
-    if (!formed(o) || o.arm === 'guns') continue;
+  for (const o of battle.near(u.x, u.y, 250, -1, look)) {
+    if (o === u || !formed(o) || o.arm === 'guns') continue;
+    if (o.side === u.side) { shut -= o.men; if (o.arm === 'foot' && M.dist(o, u) < 150) heels = -1; continue; }      // friends in order about them: they get through, and nobody stops to take them
+    if (battle.now - o.hitAt < P.handsFull) continue;                            // who is being shot at himself has no hands for prisoners
     const dx = o.x - u.x, dy = o.y - u.y, d = M.len(dx, dy) || 1;
-    if (o.arm === 'foot' && d < 80) heels = 1;
+    if (o.arm === 'foot' && d < 80 && !heels) heels = 1;
     if ((dx * hx + dy * hy) / d > 0.6) shut += o.men;
   }
   const closed = clamp(shut / max(1, u.men));
-  return heels * P.caughtFoot + closed * P.trapped;
+  return max(0, heels) * P.caughtFoot + closed * P.trapped;
 };
 
 const unitStep = (battle, u) => {
   const m = mindOf(u), b = u.blow, dt = battle.dt, minute = dt / 60, dice = battle.dice.morale;
   const touched = b.hit > 0 || b.shock > 0;
-  if (!touched && !u.sees.length && m.fright === 0 && u.state === 'steady' && battle.now - u.hitAt > 300 && u.nerve >= 1 - lossOf(u)) return;
+  if (WAR.due(battle, u.index, 60) && u.state !== 'routing' && u.state !== 'rallying') heart(battle, u, m);
+  if (!touched && !u.sees.length && m.fright === 0 && m.heart >= 0 && u.state === 'steady' && battle.now - u.hitAt > 300 && u.nerve >= 1 - lossOf(u)) return;
   if (WAR.due(battle, u.index, P.lookEvery) || b.shock > 0) circumstances(battle, u, m);
   const limit = m.limit = max(0.01, limitOf(battle, u, m)), calm = battle.now - u.hitAt > 60;
   if (m.near < 250 && (battle.now - u.firedAt < 60 || !calm)) m.fought += dt; else if (calm) m.fought = max(0, m.fought - dt / 2);
@@ -151,12 +190,13 @@ const unitStep = (battle, u) => {
     return;
   }
   if (u.state === 'rallying') {
+    if (u.mind.fire && u.mind.fire.over) { u.nerve = 0.3; return; }              // his guns stand in the enemy's hands or between the lines
     WAR.stray(u, -u.strayed * P.back * minute);
     if (m.near < P.press && !calm || b.shock > 0.2) { breaks(battle, u, m); return; }
     u.nerve = 0.3;
     if (battle.now - u.stateSince < P.rallyFor / V.grade[u.grade].drill) return;
     WAR.setState(battle, u, 'shaken'); WAR.setForm(u, u.arm === 'guns' ? 'limbered' : u.arm === 'horse' ? 'line' : 'column');
-    u.disorder = 0.3; m.from = loss; m.share = P.rallied; m.fright = 0.45; m.fast = 0; m.until = battle.now + P.rest;
+    u.disorder = 0.3; m.from = loss; m.share = max(P.ralliedLeast, m.share * P.rallied); m.fright = 0.45; m.fast = 0; m.heart = min(m.heart, P.heartRan); m.until = battle.now + P.rest;
     const e = m.foe || WAR.enemy(battle, u.side).base;
     u.duty = { do: 'hold', x: u.x, y: u.y, facing: M.atan2(e.y - u.y, e.x - u.x), line: 3, role: 'reserve' };
     tell(battle, u, 'rallied', `${u.name} is in order again, about ${max(50, Math.round(u.men / 50) * 50)} men.`);
@@ -166,6 +206,8 @@ const unitStep = (battle, u) => {
   u.nerve = clamp(1 - (loss - m.from) / limit - m.fright - P.fast * max(0, m.fast - P.fastFree) / limit);
   m.spent = loss > P.spent || m.fought > P.wornAfter || battle.now < m.until || u.routs > 1;
   const threat = !calm || m.near < 250;
+  // gunners have no bayonets: with nobody to guard them they do not wait for formed men at their muzzles
+  if (m.bare && m.near < P.bareFoe && dice.chance(WAR.perStep(min(0.95, P.bareGo / V.grade[u.grade].nerve)))) { m.goes = true; return; }
   if (u.nerve <= 0 || threat && u.nerve < P.wavering && dice.chance(WAR.perStep(P.go * (1 - u.nerve / P.wavering)))) { m.goes = true; return; }
   WAR.setState(battle, u, u.nerve < P.shaken ? 'shaken' : 'steady');
 };
@@ -199,23 +241,24 @@ const luck = p => { let a = 0, b = 12; for (let i = 0; i < 40; i++) { const q = 
 // ---------- the army ----------
 // Weighs each unit by its men of the morning. W as in values.js; the parts are kept so that the general's panel can say why.
 WAR.armyParts = (battle, s) => {
-  const p = { broken: 0, spent: 0, shaken: 0, fresh: 0, road: 0, chief: 0, W: 0 }, own = { x: 0, y: 0, men: 0 };
+  const p = { broken: 0, spent: 0, shaken: 0, fresh: 0, road: 0, chief: 0, W: 0 }, own = { x: 0, y: 0, men: 0 }; let hearts = 0;
   for (const u of battle.units) {
     if (u.side !== s.index) continue;
     const m = mindOf(u), w = u.start / s.start;
     if (u.state === 'away') { if (u.arrives.t - battle.now < R.expect) p.fresh += w; continue; }
     if (u.state === 'left' && m.orderly) continue;
     if (WAR.isOut(u) || u.state === 'routing') { p.broken += w; continue; }
-    own.x += u.x * u.men; own.y += u.y * u.men; own.men += u.men;
+    own.x += u.x * u.men; own.y += u.y * u.men; own.men += u.men; hearts += m.heart * u.men;
     if (u.state === 'rallying') p.broken += w * R.rallying;
-    else if (m.spent) p.spent += w;
+    else if (used(u, m)) p.spent += w * max(m.spent ? R.spent : 0, 1 - m.share);                                   // who has run once stands in the ranks, but nobody builds on him any more
     else if (u.state === 'shaken') p.shaken += w;
     else if (lossOf(u) < R.freshLoss && m.fought < 300) p.fresh += w;
   }
   if (own.men) p.road = roadClosed(battle, s, own.x / own.men, own.y / own.men, own.men);
   const hit = battle.mind.morale.armies[s.index].chiefHit;
   p.chief = hit === null ? 0 : clamp(1 - (battle.now - hit) / 3600);
-  p.W = p.broken + R.spent * p.spent + R.shaken * p.shaken - R.fresh * p.fresh + R.road * p.road + R.chief * p.chief;
+  p.heart = own.men ? hearts / own.men : 0;                                      // what those who stand believe
+  p.W = p.broken + p.spent + R.shaken * p.shaken - R.fresh * p.fresh + R.road * p.road + R.chief * p.chief - R.heart * p.heart;
   return p;
 };
 // formed enemies on the way from the middle of the army to where its road leaves the field, 0 none .. 1 closed
@@ -283,8 +326,8 @@ WAR.module('morale', {
       const m = mindOf(u); if (!m.goes) continue;
       m.goes = false; breaks(battle, u, m);
     }
-    for (const u of mind.scared) {
-      const m = mindOf(u), add = min(P.panic, P.panicMost - m.scare); if (add <= 0) continue;
+    for (const [u, fear] of mind.scared) {
+      const m = mindOf(u), add = min(fear, P.panicMost - m.scare); if (add <= 0) continue;
       m.scare += add; WAR.shock(u, add);
     }
     mind.scared.length = 0;
@@ -328,7 +371,8 @@ const judge = (battle, u, acts) => {
   const d = M.dist(u, foe); if (d > A.from) { m.charge = null; return; }
   if (!m.charge || m.charge.at !== foe.id) m.charge = { at: foe.id, since: battle.now, where: M.lerp(A.decides[0], A.decides[1], dice()) };
   if (foe.arm === 'guns') {                                                      // gunners serve to the last, then run
-    if (d <= A.contact + 10) acts.push(() => { touch(battle, u, foe); WAR.loseGuns(foe, foe.guns); wins(foe, u); m.charge = null; });
+    if (d <= A.contact + 10) acts.push(() => { touch(battle, u, foe); m.charge = null; if (foe.state === 'rallying') return;      // another was there before him
+      WAR.hit(foe, foe.men * A.gunners, { close: true }); abandon(battle, foe, u); u.disorder = clamp(u.disorder + A.disorder / 2); });
     return;
   }
   const cover = battle.ground.cover(foe.x, foe.y), village = cover === 'village' || cover === 'works';
@@ -337,10 +381,11 @@ const judge = (battle, u, acts) => {
   if (village && foe.arm === 'foot') {                                           // house by house until one side has had enough
     if (d > A.streetFar) return;
     const k = battle.dt / 60, a = min(foe.men, u.men * 1.5) * k * dice.spread(0.5), b = min(u.men, foe.men * 1.5) * k * dice.spread(0.5);
-    const even = (A.street[0] + A.street[1]) / 2;
+    const even = (A.street[0] + A.street[1]) / 2, q = mindOf(foe), more = A.housed * (q.housed - m.housed) / A.housedIn, doors = 1 + max(0, more), his = 1 + max(0, -more);      // the first who come pay most
+    acts.push(() => { q.housed = max(0, q.housed - battle.dt); });
     acts.push(() => {
       touch(battle, u, foe);
-      WAR.hit(u, a * (meets ? even : A.street[0]), { close: true }); WAR.hit(foe, b * (meets ? even : A.street[1]), { close: true });
+      WAR.hit(u, a * (meets ? even : A.street[0]) * doors, { close: true }); WAR.hit(foe, b * (meets ? even : A.street[1]) * his, { close: true });
       if (battle.now - m.charge.since > A.lasts || u.nerve < A.enough) {
         stop(battle, u, m, A.again[0]);                                          // back to where they formed up
         u.want.x = u.x + (u.x - foe.x) / (d || 1) * 150; u.want.y = u.y + (u.y - foe.y) / (d || 1) * 150;

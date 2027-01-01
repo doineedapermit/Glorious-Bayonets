@@ -50,7 +50,13 @@ WAR.module('ground', { make(data = {}, battle = null) {
     const i = floor(u), j = floor(v), p = u - i, q = v - j, k = j * n + i;
     return (a[k] * (1 - p) + a[k + 1] * p) * (1 - q) + (a[k + n] * (1 - p) + a[k + n + 1] * p) * q;
   };
-  const height = (x, y) => !z ? level : far && (abs(x) > half || abs(y) > half) ? read(far.z, far.n, far.size, x, y) : read(z, n, size, x, y);
+  const fit = (n - 1) / size, top = n - 1.0001;
+  const height = (x, y) => {
+    if (!z) return level; if (far && (x > half || x < -half || y > half || y < -half)) return read(far.z, far.n, far.size, x, y);
+    let u = (x + half) * fit, v = (y + half) * fit; u = u < 0 ? 0 : u > top ? top : u; v = v < 0 ? 0 : v > top ? top : v;
+    const i = u | 0, j = v | 0, p = u - i, q = v - j, k = j * n + i;
+    return (z[k] * (1 - p) + z[k + 1] * p) * (1 - q) + (z[k + n] * (1 - p) + z[k + n + 1] * p) * q;
+  };
   const slope = (x, y, dx, dy) => z ? (height(x + dx * 25, y + dy * 25) - height(x - dx * 25, y - dy * 25)) / 50 : 0;
   // factor on pace from the slope, uphill as in the table, downhill half of it
   const incline = (a, s) => s === 0 ? 1 : M.table(a === 0 ? C.foot : a === 1 ? C.horse : C.guns, s > 0 ? s : -s / 2);
@@ -75,11 +81,14 @@ WAR.module('ground', { make(data = {}, battle = null) {
   for (const a of data_('woods')) area(a.poly, i => { what[i] = WOOD; thick[i] = round(100 * min(1, (a.density ?? 1) / G.thick)); });
   const villages = data_('villages').map(v => ({ ...v, id: v.id ?? v.name, r: v.r || 150 }));
   for (const v of villages) box(v.x - v.r, v.y - v.r, v.x + v.r, v.y + v.r, (i, x, y) => { if (M.len(x - v.x, y - v.y) <= v.r) { what[i] = VILLAGE; thick[i] = 100; } });
+  // the houses round (x, y), or null: { id, x, y, r, walls }. walls 1 = houses and hedges, 2 = a walled farm or stone building with loopholes, 3 = the wall of a town
+  const strong = (x, y) => { for (const v of villages) if (M.len(x - v.x, y - v.y) <= v.r) return v; return null; };
+  for (const v of villages) v.walls = v.walls ?? 1;
 
   // ---------- lines that hinder ----------
   const bars = [], bins = new Map(), bin = (x, y) => floor(y / BIN) * 4096 + floor(x / BIN);
-  const bar = (ax, ay, bx, by, kind, work) => {
-    const b = { ax, ay, bx, by, kind, work, seen: 0 }; bars.push(b);
+  const bar = (ax, ay, bx, by, kind, work, water = null) => {
+    const b = { ax, ay, bx, by, kind, work, water, seen: 0 }; bars.push(b);
     for (let j = floor(min(ay, by) / BIN); j <= floor(max(ay, by) / BIN); j++) for (let i = floor(min(ax, bx) / BIN); i <= floor(max(ax, bx) / BIN); i++) {
       const k = j * 4096 + i; if (bins.has(k)) bins.get(k).push(b); else bins.set(k, [b]); }
   };
@@ -88,19 +97,20 @@ WAR.module('ground', { make(data = {}, battle = null) {
   for (const { w, kind, line } of waters) {
     if (w.poly) area(w.poly, i => { wet[i] = max(wet[i], kind); });
     along(line, w.poly ? G.bank : max((w.width || 4) / 2 + 4, G.bank), i => { if (!w.poly) wet[i] = wet[i] === DEEP ? DEEP : kind; });
-    for (let k = 1; k < line.length; k++) bar(line[k - 1][0], line[k - 1][1], line[k][0], line[k][1], kind, null);
+    for (let k = 1; k < line.length; k++) bar(line[k - 1][0], line[k - 1][1], line[k][0], line[k][1], kind, null, w);
     if (Array.isArray(w.ford)) for (const f of w.ford) crossings.push({ x: f.x ?? f[0], y: f.y ?? f[1], ford: true });
   }
   const broken = data_('bridges').filter(b => b.broken);
   for (const b of data_('bridges')) if (!b.broken) crossings.push({ id: b.id, name: b.name, x: b.x ?? b[0], y: b.y ?? b[1], ford: false });
-  const close = (x, y, r) => crossings.find(c => M.len(c.x - x, c.y - y) < r);
+  const close = (x, y, r, water) => crossings.find(c => M.len(c.x - x, c.y - y) < r && (!water || c.over.includes(water)));
   for (const r of data_('roads')) for (let k = 1; k < r.pts.length; k++) for (const b of bars) {   // a road that crosses water has a bridge there
     const [ax, ay] = r.pts[k - 1], [cx, cy] = r.pts[k], t = meet(ax, ay, cx, cy, b.ax, b.ay, b.bx, b.by); if (t < 0 || b.kind === DRY) continue;
     const x = ax + (cx - ax) * t, y = ay + (cy - ay) * t; if (broken.some(q => M.len(q.x - x, q.y - y) < 80)) continue;
-    if (!close(x, y, 40)) crossings.push({ x, y, ford: false });
+    const old = close(x, y, 40); if (old) (old.over ||= []).push(b.water); else crossings.push({ x, y, ford: false, over: [b.water] });
   }
   for (const c of crossings) {
     let near = null, d = 120; for (const b of bars) { const q = apart(b.ax, b.ay, b.bx, b.by, c.x, c.y); if (q < d) { d = q; near = b; } }
+    c.over = c.over || []; if (near && !c.over.includes(near.water)) c.over.push(near.water);       // which waters one gets over here: not the pond beside the bridge
     const l = near ? M.len(near.bx - near.ax, near.by - near.ay) || 1 : 1; c.dx = near ? -(near.by - near.ay) / l : 1; c.dy = near ? (near.bx - near.ax) / l : 0;
     box(c.x - 42, c.y - 42, c.x + 42, c.y + 42, (i, x, y) => { if (M.len(x - c.x, y - c.y) <= 42) { if (c.ford) { if (wet[i]) wet[i] = FORD; } else bridged[i] = 1; } });
   }
@@ -130,8 +140,8 @@ WAR.module('ground', { make(data = {}, battle = null) {
     const a = armOf(arm), i = cellOf(x, y), thin = narrow(form), on = i >= 0 && thin && (road[i] || bridged[i]);
     let f = on ? (form === 'march' ? P.road : 1) : 1;
     if (i >= 0) {
-      if (bridged[i] && wet[i]) f *= thin ? 1 : G.bridge;
-      else if (wet[i] && !(on && road[i])) { f *= wetPace(wet[i], a); if (f === 0) return 0; }
+      if ((bridged[i] || road[i]) && wet[i]) f *= thin ? 1 : G.bridge;            // a road through water lies on a dam
+      else if (wet[i]) { f *= wetPace(wet[i], a); if (f === 0) return 0; }
       else if (!on) f *= coverPace(i, a, form === 'open');
     }
     if (air.wet) f *= 1 - air.wet * (1 - (on ? G.mudRoad : a === 1 ? G.mudHorse : a === 2 ? G.mudGuns : G.mud));
@@ -156,14 +166,19 @@ WAR.module('ground', { make(data = {}, battle = null) {
   };
 
   // ---------- crossing a line ----------
-  let stamp = 0;
+  let stamp = 0, dense = null;
+  const lay = () => {                                             // the bins as a plain list, once all lines are in
+    let x0 = FAR, y0 = FAR, x1 = -FAR, y1 = -FAR; for (const b of bars) { x0 = min(x0, b.ax, b.bx); x1 = max(x1, b.ax, b.bx); y0 = min(y0, b.ay, b.by); y1 = max(y1, b.ay, b.by); }
+    x0 = floor(x0 / BIN); x1 = floor(x1 / BIN); y0 = floor(y0 / BIN); y1 = floor(y1 / BIN); const wide = x1 - x0 + 1, at = new Array(wide * (y1 - y0 + 1)).fill(null);
+    for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) at[(j - y0) * wide + i - x0] = bins.get(j * 4096 + i) || null; dense = { x0, y0, x1, y1, wide, at };
+  };
   const each = (ax, ay, bx, by, fn) => {                          // every hindering line crossed on the way, once; fn(line, share of the way)
     if (!bars.length) return;
-    stamp++; const parts = max(1, ceil(M.len(bx - ax, by - ay) / BIN)), ux = (bx - ax) / parts, uy = (by - ay) / parts;
+    if (!dense) lay(); stamp++; const parts = max(1, ceil(M.len(bx - ax, by - ay) / BIN)), ux = (bx - ax) / parts, uy = (by - ay) / parts;
     for (let p = 0; p < parts; p++) {
       const x0 = ax + ux * p, y0 = ay + uy * p, x1 = x0 + ux, y1 = y0 + uy;
       const i0 = floor(min(x0, x1) / BIN), i1 = floor(max(x0, x1) / BIN), j0 = floor(min(y0, y1) / BIN), j1 = floor(max(y0, y1) / BIN);
-      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const list = bins.get(j * 4096 + i); if (list) for (const b of list) if (b.seen !== stamp) {
+      for (let j = max(j0, dense.y0); j <= j1 && j <= dense.y1; j++) for (let i = max(i0, dense.x0); i <= i1 && i <= dense.x1; i++) { const list = dense.at[(j - dense.y0) * dense.wide + i - dense.x0]; if (list) for (const b of list) if (b.seen !== stamp) {
         const t = meet(ax, ay, bx, by, b.ax, b.ay, b.bx, b.by); if (t >= 0) { b.seen = stamp; fn(b, t); } } }
     }
   };
@@ -171,7 +186,7 @@ WAR.module('ground', { make(data = {}, battle = null) {
   const toll = (b, a) => b.work ? (a === 0 ? 60 : a === 1 && (b.work.height || 0) < G.workHigh ? 80 : FAR)
     : b.kind === DRY ? 20 : b.kind === FORD ? 40 : b.kind === WADE ? (a === 2 ? FAR : 80) : b.kind === RIDE ? (a === 1 ? 80 : FAR) : FAR;
   const tolls = (ax, ay, bx, by, a) => {
-    let sum = 0; each(ax, ay, bx, by, (b, t) => { if (!b.work && b.kind !== DRY && close(ax + (bx - ax) * t, ay + (by - ay) * t, 24)) return; sum += toll(b, a); });
+    let sum = 0; each(ax, ay, bx, by, (b, t) => { if (!b.work && b.kind !== DRY && close(ax + (bx - ax) * t, ay + (by - ay) * t, 24, b.water)) return; sum += toll(b, a); });
     return min(sum, FAR);
   };
   // the bridge within 80 m, or null
@@ -183,9 +198,10 @@ WAR.module('ground', { make(data = {}, battle = null) {
   };
 
   // ---------- shelter: share of hits that still tell ----------
+  const houses = (x, y, gun) => { const S = V.shelter, v = strong(x, y), w = v && v.walls > 1 ? gun ? G.wallGun : G.wallMusket : 1; return (gun ? S.villageGun : S.villageMusket) * w; };
   const shelter = (x, y, gun, fromX, fromY) => {
     const S = V.shelter, i = cellOf(x, y); if (i < 0) return 1;
-    let s = what[i] === VILLAGE ? (gun ? S.villageGun : S.villageMusket) : what[i] === WOOD ? 1 - (1 - S.wood) * thick[i] / 100 : 1;
+    let s = what[i] === VILLAGE ? houses(x, y, gun) : what[i] === WOOD ? 1 - (1 - S.wood) * thick[i] / 100 : 1;
     if (banks[i] && fromX !== undefined) {                        // only a bank between him and the shot helps; through the open side nothing does
       const d = M.len(fromX - x, fromY - y) || 1, k = min(1, 60 / d), bx = x - (fromX - x) / d * 3, by = y - (fromY - y) / d * 3;
       each(bx, by, x + (fromX - x) * k, y + (fromY - y) * k, b => { if (b.work) s = min(s, 1 - (1 - S.works) * M.clamp((b.work.height ?? 2) / 1.2)); });   // 0.9-1.2 m of earth stops a ball from a musket, blind/15 2
@@ -201,8 +217,8 @@ WAR.module('ground', { make(data = {}, battle = null) {
     for (let q = 1; q < k; q++) {
       const f = q / k, x = ax + dx * f, y = ay + dy * f, h = height(x, y), ray = a + (b - a) * f;
       if (h > ray) return false;
-      if (shut) { const i = cellOf(x, y); if (i >= 0 && thick[i]) { const c = what[i];
-        if (ray < h + (c === WOOD ? G.treeHigh : c === VILLAGE ? G.houseHigh : 2.2)) { veil += step * thick[i] / 100 / (c === VILLAGE ? G.villageSight : G.woodSight); if (veil >= 1) return false; } } }
+      if (shut) { const i = floor((x + half) / FINE), j = floor((y + half) / FINE); if (i >= 0 && j >= 0 && i < m && j < m) { const o = j * m + i, t = thick[o]; if (t) { const c = what[o];
+        if (ray < h + (c === WOOD ? G.treeHigh : c === VILLAGE ? G.houseHigh : 2.2)) { veil += step * t / 100 / (c === VILLAGE ? G.villageSight : G.woodSight); if (veil >= 1) return false; } } } }
     }
     return true;
   };
@@ -221,7 +237,7 @@ WAR.module('ground', { make(data = {}, battle = null) {
   const leg = (ax, ay, bx, by, a) => {
     const dx = bx - ax, dy = by - ay, d = sqrt(dx * dx + dy * dy); if (d === 0) return 0;
     const t = tolls(ax, ay, bx, by, a); if (t >= FAR) return FAR;
-    const k = ceil(d / 50), ux = dx / d, uy = dy / d; let sum = 0;
+    const k = min(2000, ceil(d / 50)), ux = dx / d, uy = dy / d; let sum = 0;
     for (let q = 0; q < k; q++) { const f = (q + 0.5) / k, x = ax + dx * f, y = ay + dy * f; sum += fine(cellOf(x, y), a) / max(0.02, z ? incline(a, slope(x, y, ux, uy)) : 1); }
     return min(FAR, sum * d / k + t);
   };
@@ -254,42 +270,49 @@ WAR.module('ground', { make(data = {}, battle = null) {
       last = p; run = 0; }); }
     for (const c of crossings) { const a = add(c.x + c.dx * 42, c.y + c.dy * 42, false), b = add(c.x - c.dx * 42, c.y - c.dy * 42, false); tie(a); tie(b); link(a, b, c.ford ? [150, 150, 170] : [95, 95, 95]); }
     const all = cells + net.x.length; net.g = new Float64Array(all); net.from = new Int32Array(all); net.mark = new Int32Array(all); net.end = new Float64Array(all); net.ends = new Int32Array(all); net.run = 0;
-    net.heap = []; net.extra = (x, y) => { const l = []; for (let i = 0; i < net.x.length; i++) if (abs(net.x[i] - x) < 160 && abs(net.y[i] - y) < 160) l.push(cells + i); return l; };
+    net.px = new Float64Array(all); net.py = new Float64Array(all); for (let p = 0; p < all; p++) { net.px[p] = p < cells ? wx(p) : net.x[p - cells]; net.py[p] = p < cells ? wy(p) : net.y[p - cells]; }
+    net.step = [0, 1, 2].map(() => new Float64Array(cells * 9).fill(-1));      // cost from a cell to its neighbour, worked out when first asked for
+    net.hf = new Float64Array(4096); net.hp = new Int32Array(4096); net.hd = new Float64Array(4096);      // the heap: cost with the rest of the way, number of the point, cost so far
+    net.extra = (x, y) => { const l = []; for (let p = cells; p < all; p++) { const dx = net.px[p] - x, dy = net.py[p] - y; if (dx < 160 && dx > -160 && dy < 160 && dy > -160) l.push(p); } return l; };
   };
   const around = (x, y) => {                                      // the four cells round a point, and the next ring where something is in the way
     const i = M.clamp(floor((x + half) / WAY - 0.5), 0, g - 2), j = M.clamp(floor((y + half) / WAY - 0.5), 0, g - 2), l = [j * g + i, j * g + i + 1, (j + 1) * g + i, (j + 1) * g + i + 1];
     if (net.near[l[0]] || net.near[l[3]] || net.near[l[1]] || net.near[l[2]]) for (let v = max(0, j - 1); v <= min(g - 1, j + 2); v++) for (let u = max(0, i - 1); u <= min(g - 1, i + 2); u++) if (v < j || v > j + 1 || u < i || u > i + 1) l.push(v * g + u);
     return l;
   };
-  const px = p => p < cells ? wx(p) : net.x[p - cells], py = p => p < cells ? wy(p) : net.y[p - cells];
   const search = (ax, ay, bx, by, a) => {                         // A*; equal costs are decided by the number of the point, so every machine finds the same way
     if (!net) build();
-    const N = net, cost = N.cost[a], heap = N.heap, run = ++N.run; heap.length = 0;
-    const less = (p, q) => p[0] < q[0] || p[0] === q[0] && p[1] < q[1];
+    const N = net, cost = N.cost[a], run = ++N.run, { px, py, mark, g: G, from: F } = N, step = N.step[a]; let hf = N.hf, hp = N.hp, hd = N.hd, size = 0;
     const push = (p, d, from) => {
-      if (N.mark[p] === run && N.g[p] <= d) return; N.mark[p] = run; N.g[p] = d; N.from[p] = from;
-      const e = [d + M.len(bx - px(p), by - py(p)), p, d]; let i = heap.push(e) - 1;
-      while (i) { const u = (i - 1) >> 1; if (!less(e, heap[u])) break; heap[i] = heap[u]; i = u; } heap[i] = e;
+      if (mark[p] === run && G[p] <= d) return; mark[p] = run; G[p] = d; F[p] = from;
+      if (size === hf.length) { const more = (Kind, old) => { const q = new Kind(old.length * 2); q.set(old); return q; }; hf = N.hf = more(Float64Array, hf); hp = N.hp = more(Int32Array, hp); hd = N.hd = more(Float64Array, hd); }
+      const X = bx - px[p], Y = by - py[p], f = d + sqrt(X * X + Y * Y); let i = size++;
+      while (i) { const u = (i - 1) >> 1; if (!(f < hf[u] || f === hf[u] && p < hp[u])) break; hf[i] = hf[u]; hp[i] = hp[u]; hd[i] = hd[u]; i = u; } hf[i] = f; hp[i] = p; hd[i] = d;
     };
-    const pop = () => { const top = heap[0], e = heap.pop(); if (heap.length) { let i = 0; for (;;) { let c = 2 * i + 1; if (c >= heap.length) break; if (c + 1 < heap.length && less(heap[c + 1], heap[c])) c++; if (!less(heap[c], e)) break; heap[i] = heap[c]; i = c; } heap[i] = e; } return top; };
-    for (const q of around(bx, by).concat(N.extra(bx, by))) { const c = leg(px(q), py(q), bx, by, a); if (c < FAR) { N.end[q] = c; N.ends[q] = run; } }
-    for (const q of around(ax, ay).concat(N.extra(ax, ay))) { const c = leg(ax, ay, px(q), py(q), a); if (c < FAR) push(q, c, -1); }
+    const drop = () => {                                            // takes the first away
+      const f = hf[--size], p = hp[size], d = hd[size]; if (!size) return; let i = 0;
+      for (;;) { let c = 2 * i + 1; if (c >= size) break; if (c + 1 < size && (hf[c + 1] < hf[c] || hf[c + 1] === hf[c] && hp[c + 1] < hp[c])) c++; if (!(hf[c] < f || hf[c] === f && hp[c] < p)) break; hf[i] = hf[c]; hp[i] = hp[c]; hd[i] = hd[c]; i = c; }
+      hf[i] = f; hp[i] = p; hd[i] = d;
+    };
+    for (const q of around(bx, by).concat(N.extra(bx, by))) { const c = leg(px[q], py[q], bx, by, a); if (c < FAR) { N.end[q] = c; N.ends[q] = run; } }
+    for (const q of around(ax, ay).concat(N.extra(ax, ay))) { const c = leg(ax, ay, px[q], py[q], a); if (c < FAR) push(q, c, -1); }
     let best = FAR, last = -1, close = FAR, closest = -1;
-    while (heap.length) {
-      const [f, p, d] = pop(); if (f >= best) break; if (d > N.g[p]) continue;
+    while (size) {
+      const f = hf[0], p = hp[0], d = hd[0]; drop(); if (f >= best) break; if (d > G[p]) continue;
       if (N.ends[p] === run && d + N.end[p] < best) { best = d + N.end[p]; last = p; }
       const left = f - d; if (left < close) { close = left; closest = p; }
       if (p < cells) {
         const x = p % g, y = floor(p / g);
         for (let v = -1; v < 2; v++) for (let u = -1; u < 2; u++) { const X = x + u, Y = y + v; if (!u && !v || X < 0 || Y < 0 || X >= g || Y >= g) continue;
-          const q = Y * g + X, w = u && v ? 141.4213562373095 : 100, s = (N.h[q] - N.h[p]) / w; let c = (cost[p] + cost[q]) / 2 * w / (s > 0.02 || s < -0.02 ? max(0.02, incline(a, s)) : 1);
-          if (N.near[p] && N.near[q]) { c += tolls(wx(p), wy(p), wx(q), wy(q), a); if (c >= FAR) continue; }
-          push(q, d + c, p); }
+          const q = Y * g + X, k = p * 9 + v * 3 + u + 4; let c = step[k];
+          if (c < 0) { const w = u && v ? 141.4213562373095 : 100, s = (N.h[q] - N.h[p]) / w; c = (cost[p] + cost[q]) / 2 * w / (s > 0.02 || s < -0.02 ? max(0.02, incline(a, s)) : 1);
+            if (N.near[p] && N.near[q]) { c += tolls(px[p], py[p], px[q], py[q], a); if (c >= FAR) c = FAR; } step[k] = c; }
+          if (c < FAR) push(q, d + c, p); }
         const l = N.at.get(p); if (l) for (const [q, c] of l) if (c[a] < FAR) push(q, d + c[a], p);
       } else for (const [q, c] of N.links[p - cells]) if (c[a] < FAR) push(q, d + c[a], p);
     }
     const short = last < 0; if (short) { last = closest; best = FAR; } if (last < 0) return { cost: FAR, pts: null };
-    const list = []; for (let p = last; p >= 0; p = N.from[p]) list.push(p); list.reverse();
+    const list = []; for (let p = last; p >= 0; p = F[p]) list.push(p); list.reverse();
     return { cost: best, list, g: list.map(p => N.g[p]), short };
   };
   // points of the way, the last one the goal. way.road = share of it on roads; way.short = the goal cannot be reached, this is as near as he gets
@@ -297,7 +320,7 @@ WAR.module('ground', { make(data = {}, battle = null) {
     const a = armOf(arm), d = M.len(bx - ax, by - ay), direct = leg(ax, ay, bx, by, a), plain = [[bx, by]]; plain.road = 0;
     if (direct < FAR && (d < 150 || direct <= d * 1.3 && (d < V.way.march || !roads.length))) return plain;
     const found = search(ax, ay, bx, by, a); if (!found.list || !found.short && found.cost > direct * 0.97) return plain;
-    const X = [ax, ...found.list.map(px)], Y = [ay, ...found.list.map(py)], D = [0, ...found.g], on = found.list.map(p => p >= cells && net.road[p - cells]), out = [];
+    const X = [ax, ...found.list.map(p => net.px[p])], Y = [ay, ...found.list.map(p => net.py[p])], D = [0, ...found.g], on = found.list.map(p => p >= cells && net.road[p - cells]), out = [];
     if (!found.short) { X.push(bx); Y.push(by); D.push(found.cost); }
     let length = 0, onRoad = 0; for (let i = 1; i < X.length; i++) { const w = M.len(X[i] - X[i - 1], Y[i] - Y[i - 1]); length += w; if (i > 1 && on[i - 1] && on[i - 2]) onRoad += w; }
     for (let i = 0; i < X.length - 1;) {                          // leave out points that only follow the grid
@@ -313,7 +336,7 @@ WAR.module('ground', { make(data = {}, battle = null) {
   works.forEach((w, k) => { const id = w.id ?? w.name ?? `work${k + 1}`; if (places.some(p => p.id === id)) return;
     let x = 0, y = 0; for (const p of w.pts) { x += p[0] / w.pts.length; y += p[1] / w.pts.length; } places.push({ id, name: w.name || id, x, y, r: 80 }); });
   crossings.forEach((c, k) => { if (c.id === undefined) c.id = `${c.ford ? 'ford' : 'bridge'}${k + 1}`; if (!places.some(p => p.id === c.id)) places.push({ id: c.id, name: c.name || (c.ford ? 'the ford' : 'the bridge'), x: c.x, y: c.y, r: 60 }); });
-  return { size, places, crossings, height, slope, cover, pace, rough, gallop, shelter, sees, behind, bank, bridge, route, cost: (ax, ay, bx, by, arm) => leg(ax, ay, bx, by, armOf(arm)),
+  return { size, places, crossings, ready: () => { if (!net) build(); }, villages, strong, height, slope, cover, pace, rough, gallop, shelter, sees, behind, bank, bridge, route, cost: (ax, ay, bx, by, arm) => leg(ax, ay, bx, by, armOf(arm)),
     place: id => places.find(p => p.id === id) || null, onRoad: (x, y) => { const i = cellOf(x, y); return i >= 0 && road[i] > 0; } };
 } });
 })();

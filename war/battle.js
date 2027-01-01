@@ -106,6 +106,25 @@ const bodies = (spec, u, fix, arm, row) => {          // -> [{ name, share, ...o
   const base = u.name.replace(/\s*\(.*$/, '').replace(/,\s*\d bns? .*$/, ''), word = arm === 'guns' ? 'battery' : arm === 'horse' ? 'wing' : (u.bodies || n) > n ? 'part' : 'battalion';
   return n === 1 ? [{ name: base, share: 1 }] : Array.from({ length: n }, (_, i) => ({ name: `${base}, ${nth(i + 1)} ${word}`, share: 1 }));
 };
+// seconds a body takes to come in by road, head to tail: blind/13 2, as WAR.arrivals reckons
+const passing = u => { const V = WAR.values, P = V.pace[u.arm === 'horse' ? 'horse' : u.arm === 'guns' ? 'guns' : 'foot'].march * V.pace.road / 60; return round((WAR.shape(u, 'march').depth * V.way.stretch + V.way.gap) / P); };
+// The light guns that marched with the battalions, where the record gives only their number: battalionGuns: [[94, 3, 'ids of the foot', source]] = how many, what pounder.
+// Light foot had none (estimate). They stand with their division in bodies of about eight battalions' guns, and their crews come out of the battalions. No brigade ever fought them as one battery:
+// that is the coarse part. Few sources count them among the guns lost, so WAR.watch does not either (light: true).
+const battalionGuns = (side, rules, out) => {
+  for (const [n, pounder, ids] of rules.battalionGuns || []) {
+    const foot = out.filter(u => u.side === side.id && u.arm === 'foot' && u.type !== 'light' && matches(ids, u.mark)), groups = [];
+    for (const boss of new Set(foot.map(u => u.commander))) { const own = foot.filter(u => u.commander === boss), parts = ceil(own.length / WAR.values.battalionGuns.most); for (let i = 0; i < parts; i++) groups.push(own.filter((_, k) => floor(k * parts / own.length) === i)); }
+    share(n, groups.map(g => g.length)).forEach((guns, i) => {
+      const g = groups[i]; if (!guns) return; const crew = share(guns * WAR.values.battalionGuns.crew, g.map(u => u.men)), mid = g[g.length >> 1]; g.forEach((u, k) => { u.men -= crew[k]; });
+      const x = round(g.reduce((a, u) => a + u.x, 0) / g.length + M.cos(mid.facing) * WAR.values.battalionGuns.before), y = round(g.reduce((a, u) => a + u.y, 0) / g.length + M.sin(mid.facing) * WAR.values.battalionGuns.before);
+      const unit = { id: `${mid.commander}-bg${i + 1}`, side: side.id, commander: mid.commander, nation: mid.nation, name: `Battalion guns with the ${mid.regiment}`, regiment: 'Battalion guns', arm: 'guns', type: 'foot', grade: mid.grade === 'raw' || mid.grade === 'young' ? mid.grade : 'trained', men: guns * WAR.values.battalionGuns.crew, x, y, facing: mid.facing, form: 'limbered',
+        guns, pounder, howitzers: 0, rounds: WAR.values.battalionGuns.rounds, fatigue: mid.fatigue, mark: `bg-${mid.commander}`, light: true };
+      const come = g.filter(u => u.arrives); if (come.length) { const last = come[come.length >> 1]; unit.arrives = { ...last.arrives, t: last.arrives.t + passing(last) }; unit.x = unit.arrives.x; unit.y = unit.arrives.y; }
+      out.push(unit);
+    });
+  }
+};
 const unitsOf = (spec, side, index, out) => {
   const rec = read(spec.record.sides[index].units, spec.record.origin), rules = side.units || {}, left = [], year = spec.year;
   const merged = new Map((rules.merge || []).flatMap(([into, from]) => from.split(' ').map(id => [id, into])));
@@ -130,6 +149,7 @@ const unitsOf = (spec, side, index, out) => {
     const leader = id => { let c = side.commanders.filter(c => c[4] && c[4].split(/\s+/).includes(id)); if (!c.length) c = side.commanders.filter(c => c[4] && matches(c[4], u.id));   // named himself, or with his regiment
       if (c.length !== 1) throw Error(`${id} ${u.name} has ${c.length} commanders`); return c[0][0]; };
     const grade = lookUp(rules.grade, u.id), tired = lookUp(rules.fatigue, u.id), come = (rules.arrives || {})[u.id], row = u.row;
+    let road = 0;                                                // s behind the head of his column
     const wide = u.arm === 'guns' ? 90 : u.arm === 'horse' ? 75 : 62, deep = 90, across = parts.length > 3 ? ceil(parts.length / 2) : parts.length;
     parts.forEach((p, i) => {
       const off = (i % across - (across - 1) / 2) * wide, back = floor(i / across) * deep, px = p.x ?? u.x, py = p.y ?? u.y, x = px === null ? null : p.x !== undefined ? px : px + M.sin(f) * off - M.cos(f) * back, y = py === null ? null : p.x !== undefined ? py : py - M.cos(f) * off - M.sin(f) * back;
@@ -138,12 +158,13 @@ const unitsOf = (spec, side, index, out) => {
       if (u.arm === 'foot') { unit.ranks = p.ranks || u.ranks || row.ranks; unit.rifles = p.rifles ?? u.rifles ?? row.rifles; } else if (u.arm === 'horse') unit.ranks = row.ranks;
       else Object.assign(unit, { guns: guns[i], pounder: u.pounder || row.pounder, howitzers: min(guns[i], u.howitzers ?? round(row.howitzers * guns[i] / row.guns)), rounds: u.rounds || row.rounds });
       unit.fatigue = p.fatigue ?? (tired ? tired[0] : 0);
-      if (come) { const t = clock(come.t) + i * 120; unit.arrives = { t, x: round(come.x ?? x), y: round(come.y ?? y), facing: degrees(come.facing ?? u.facing ?? 0) }; unit.x = unit.arrives.x; unit.y = unit.arrives.y; }
+      if (come) { const t = clock(come.t) + road; road += passing(unit); unit.arrives = { t, x: round(come.x ?? x), y: round(come.y ?? y), facing: degrees(come.facing ?? u.facing ?? 0) }; unit.x = unit.arrives.x; unit.y = unit.arrives.y; }
       if (!(unit.men > 0)) throw Error(`${unit.id} has no men`);
       if (unit.x === null) throw Error(`${unit.id} has no place`);
       unit.mark = u.id; out.push(unit);
     });
   }
+  battalionGuns(side, rules, out);
   return left;
 };
 
@@ -158,8 +179,9 @@ const makeOrder = (data, side, o) => {
   for (const a of [t, w]) if (a.place) { const p = know(a.place); if (!p) fail(`no place ${a.place}`); a.x = a.x ?? p.x; a.y = a.y ?? p.y; if (a === w) a.r = a.r ?? p.r; }
   for (const id of [t.who, w.who, w.near]) if (id && !who(id)) fail(`no ${id}`);
   if (w.t) w.t = clock(w.t); if (w.till) { w.till = clock(w.till); w.else = w.else || 'drop'; }
-  if (t.facing !== undefined) t.facing = degrees(t.facing);
+  if (t.facing !== undefined) t.facing = degrees(t.facing); if (t.till !== undefined) t.till = clock(t.till);
   if (t.x === undefined && !t.who && t.do !== 'withdraw') fail('no place to go to');
+  if (order.then) order.then = [].concat(order.then).map(n => { const q = makeOrder(data, side, { to: o.to, task: n.task || n, when: n.when || { kind: 'done' } }); return n.task || n.when ? { task: q.task, when: q.when } : q.task; });      // what follows is read in the same way
   order.evening = true; return order;
 };
 
@@ -167,7 +189,7 @@ const makeOrder = (data, side, o) => {
 WAR.build = (source, options = {}) => {
   const spec = { detail: 'battalion', ...source, ...(options.detail ? { detail: options.detail } : {}) }, ground = { ...spec.ground };
   for (const k of ['bridges', 'marsh', 'works', 'water', 'woods', 'hills']) ground[k] = (ground[k] || []).concat((spec.also || {})[k] || []);
-  const villages = spec.villages || {}; ground.villages = (ground.villages || []).map(v => ({ id: villages[v.name] || v.name.toLowerCase().replace(/[^a-z]+/g, '-'), walls: 1, ...v }));
+  const villages = spec.villages || {}; ground.villages = (ground.villages || []).map(v => ({ id: villages[v.name] || v.name.toLowerCase().replace(/[^a-z]+/g, '-'), walls: (spec.walls || {})[villages[v.name]] || 1, ...v }));   // spec.walls: { id: 2 } a walled farm, 3 the wall of a town
   const extra = (spec.places || []).map(([id, name, x, y, r]) => ({ id, name, x, y, r }));
   ground.places = extra.concat(ground.villages.filter(v => !extra.some(p => p.id === v.id)).map(({ id, name, x, y, r }) => ({ id, name, x, y, r })));
   const data = { key: spec.key, name: spec.name, year: spec.year, day: spec.day, start: clock(options.start || spec.start), end: clock(spec.end), sun: { rise: clock(spec.sun[0]), set: clock(spec.sun[1]) },
@@ -191,7 +213,7 @@ WAR.build = (source, options = {}) => {
   const bad = data.moved.find(m => m.bad); if (bad) throw Error(`${bad.id} stands in a ${bad.bad}`);
   spec.sides.forEach((s, i) => {
     const side = { id: s.id, name: s.name, nation: s.nation, chief: s.commanders[0][0], control: (options.control || {})[s.id] || s.control || 'general', profile: s.commanders[0][5] && s.commanders[0][5].profile || null,
-      base: s.base, roads: s.roads || [], aim: s.aim || null, plan: [], record: { men: spec.record.sides[i].men, guns: spec.record.sides[i].guns } };
+      base: s.base, roads: s.roads || [], aim: s.aim || null, plan: [], knows: (s.knows || []).map(k => { const p = k.place && ground.places.find(q => q.id === k.place); if (k.place && !p) throw Error(`${s.name} knows of no place ${k.place}`); return { ...(p ? { x: p.x, y: p.y } : {}), ...k, ...(k.at === undefined ? {} : { at: clock(k.at) }) }; }), record: { men: spec.record.sides[i].men, guns: spec.record.sides[i].guns } };
     const choice = (options.plans || {})[s.id] ?? 'historical', plans = s.plans || {};
     const plan = Array.isArray(choice) ? choice : choice === 'none' ? [] : plans[choice] && (plans[choice].orders || plans[choice].change(plans.historical.orders)); if (!plan) { if (choice !== 'historical') throw Error(`${s.name} has no plan ${choice}`); }
     side.planName = Array.isArray(choice) ? 'own' : choice; side.plan = (plan || []).map(o => makeOrder(data, side, o));
@@ -214,9 +236,9 @@ WAR.watch = battle => {
   const holder = id => { const p = reach(id), has = [0, 0]; if (!p) return null; for (const u of battle.near(p.x, p.y, max(150, p.r), -1, near_)) if (WAR.isSteady(u) && u.arm !== 'guns') has[u.side] += u.men; return has[0] && !has[1] ? 0 : has[1] && !has[0] ? 1 : null; };
   const note = () => { for (const id of ids) { const h = holder(id), l = log.get(id); if (h !== null && (!l.length || l[l.length - 1].side !== h)) l.push({ t: battle.now, side: h }); } };
   note();
-  const index = id => battle.sides.findIndex(s => s.id === id), lost = (who, side) => {
+  const data_ = battle.data.units, index = id => battle.sides.findIndex(s => s.id === id), lost = (who, side) => {
     const c = who && battle.commanders.get(who), all = c ? WAR.under(battle, c) : battle.units.filter(u => u.side === side), sum = { start: 0, killedWounded: 0, prisoners: 0, strayed: 0, guns: 0 };
-    for (const u of all) { sum.start += u.start; sum.killedWounded += u.killed + u.wounded; sum.prisoners += u.taken; sum.strayed += u.strayed; sum.guns += u.gunsLost; } return sum; };
+    for (const u of all) { sum.start += u.start; sum.killedWounded += u.killed + u.wounded; sum.prisoners += u.taken; sum.strayed += u.strayed; if (!data_[u.index].light) sum.guns += u.gunsLost; } return sum; };
   return {
     log, look: () => { if (battle.tick % 12 === 0) note(); return false; },
     compare() {
@@ -227,7 +249,8 @@ WAR.watch = battle => {
       for (const m of moments) {
         if (m.kind === 'loses') { const l = lost(m.who), v = (l.killedWounded + (m.all ? l.prisoners + l.strayed : 0)) / l.start; row(m.what, m.share.map(s => round(s * 100) + '%').join('-'), round(v * 100) + '%', within(v, m.share), m.source); continue; }
         const l = log.get(m.place), side = index(m.side);
-        if (m.kind === 'takes') { const e = l.find((q, i) => q.side === side && (i || q.t > battle.start)); row(m.what, m.between.map(t => hhmm(clock(t))).join('-'), hhmm(e && e.t), !!e && within(e.t, m.between.map(clock)), m.source); }
+        // taken = the enemy had it before, or nobody had and he came to it later than the first minutes: who happens to stand near a place at the start has not taken it
+        if (m.kind === 'takes') { const e = l.find((q, i) => q.side === side && (i || q.t > battle.start + WAR.values.watch.atFirst)); row(m.what, m.between.map(t => hhmm(clock(t))).join('-'), hhmm(e && e.t), !!e && within(e.t, m.between.map(clock)), m.source); }
         if (m.kind === 'keeps') { const e = l.find(q => q.side !== side), till = clock(m.till); row(m.what, `to ${hhmm(till)}`, e ? `lost ${hhmm(e.t)}` : 'kept', !e || e.t >= till, m.source); }
       }
       return rows;
