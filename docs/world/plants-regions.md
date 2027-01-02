@@ -56,6 +56,21 @@ Height of palms (4-16 m) and of vines on trees (fork 2.4-3.1 m, trees 6 m apart)
 - At the lowest level far trees have 64-point pictures; palms there are drawn with fewer fronds.
 - Egypt, Andalusia, Piedmont, Moldavia and East Prussia were seen only on the bench and on the plain: they have no places yet.
 
+- Draws at medium are over the plants' proportional share of 60: 76 with Piedmont's plants on the plain, 69 before this work.
+- From 400-600 m the vine rows read as joined lines; single garlands show only through a glass.
+
+## Figures (plants only, shadows included)
+
+| | draws | triangles |
+|---|---|---|
+| Waterloo, hill, high | 81 (before 81) | 460 000 (before 460 000) |
+| Aspern, far, high | 62 (before 60) | 360 000 (before 337 000) |
+| Plain as Piedmont, high, worst view | 90 | 713 000 |
+| Plain as Piedmont, medium | 76 | 315 000 |
+| Plain as Piedmont, low | 28-36 | 160 000 |
+
+Textures were not measured for plants alone. Reckoned from sizes, a country with 14 tree forms takes some 65 MB at high, a little over the share of 60, as before.
+
 ## Bench
 
 `--scene parade --woodcam fields --region NAME --day N --sights "x,y,h|x,y,h|fov;..."`, or `--scene plain --woodcam trees --region NAME` for a whole country.
