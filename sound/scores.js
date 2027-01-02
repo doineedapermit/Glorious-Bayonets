@@ -76,7 +76,14 @@ const S = E.scores = {
 };
 for (const k in S) S[k].key = k;
 // who plays what: the nation's own, then that of his friends, then anybody's
-const KIN = { pt: 'uk', gb: 'uk', bw: 'uk', hn: 'uk', nl: 'uk', pl: 'fr', it: 'fr', wf: 'fr', bv: 'fr', sx: 'fr', wr: 'fr', ot: 'tr', ba: 'pr', br: 'uk' };
+const KIN = { pt: 'uk', gb: 'uk', bw: 'uk', hn: 'uk', nl: 'uk', ns: 'uk', br: 'uk', pl: 'fr', it: 'fr', wf: 'fr', bv: 'fr', sx: 'fr', wb: 'fr', wr: 'fr', bd: 'fr', hr: 'fr', ot: 'tr', ba: 'pr' };
 E.kin = n => KIN[n] || n;
-E.score = (nation, what) => { const n = E.kin(nation); for (const k of [`${n}_${what}`, `xx_${what}`]) if (S[k]) return k; return what === 'quick' ? E.score(nation, 'march') : n !== 'fr' && !S[`${n}_march`] && /march|charge/.test(what) ? `fr_${what}` : null; };
+E.score = (nation, what) => { const n = E.kin(nation); for (const k of [`${n}_${what}`, ...(n === 'tr' ? [] : [`xx_${what}`])]) if (S[k]) return k; return what === 'quick' ? E.score(nation, 'march') : n !== 'fr' && !S[`${n}_march`] && /march|charge/.test(what) ? `fr_${what}` : null; };
+// what this unit has to sound it with, or null. Cavalry has trumpets, but cossacks and Ottoman horse obey no trumpet call of ours; horns belong to light infantry; British, Portuguese and Austrian riflemen have horns and no drums; guns have neither
+E.signal = (u, what) => {
+  if (u.arm === 'horse') return u.type === 'cossack' || E.kin(u.nation) === 'tr' ? null : E.score(u.nation, what); if (u.arm !== 'foot') return null;
+  const light = u.type === 'light'; if (what === 'skirmish' || what === 'fire') return light || E.kin(u.nation) === 'fr' && u.type === 'line' ? E.score(u.nation, what) : null;      // voltigeurs are companies of the line
+  const key = light && /^(uk|pt|bw|hn|at)$/.test(u.nation) ? null : E.score(u.nation, what); return key === 'fr_charge' && u.nation === 'fr' && u.type === 'guard' ? 'fr_charge2' : key; };
+// who has fifes beside the drums: the French line of these years is heard with drums alone, its Guard with fifes; the small states that marched by British or French rule get the drums without the foreign tune; raw militia has drums
+E.fifes = u => u.type !== 'militia' && (/^(uk|pt|at|pr|ru|es)$/.test(u.nation) || u.nation === 'fr' && u.type === 'guard');
 })();
