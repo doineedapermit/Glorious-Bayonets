@@ -24,7 +24,7 @@ STUDY.add('bailen-1808', {
   hours: [
     { see: 'B', day: -1, t: '18:30', who: ['dupont', 'teulet', 'daugier'], text: 'Dupont leaves Andújar by night. He fears Castaños behind him, so his best foot marches last, behind some 5 km of wagons. The column is nearly 11 km long.', src: ['ti'] },
     { see: 'all', t: '02:45', who: ['teulet', 'venegas'], places: ['rumblar', 'saddle'], text: 'The French head crosses the unguarded Rumblar bridge and runs into Spanish outposts. Venegas is up early and delays it.', src: ['ti', 'ar'] },
-    { see: 'all', t: '03:45', who: ['coupigny'], places: ['haza'], text: 'Night fight on the Haza Walona. A voice calls that they are friends, and then the grape comes. A small Spanish party stays on the hill.', src: ['ar'] },
+    { see: 'all', t: '03:45', who: ['coupigny'], places: ['haza'], text: 'Night fight on the Haza Walona. A voice calls that they are friends, and then the grape comes.', src: ['ar'] },
     { t: '04:30', who: ['dupre', 'horse', 'dupont'], places: ['battery'], text: 'At first light Dupré\'s chasseurs ride into the centre battery and take four guns. No foot is near, and they ride back. Now Dupont sees a whole army.', src: ['ti', 'ar'] },
     { t: '06:00', who: ['dupont', 'chabert', 'guns', 'centre'], places: ['battery', 'saddle'], text: 'First full attack with about 3,300 men. Canister stops the columns, one battalion at about 300 m from the guns. The French guns are smashed as they come into action.', src: ['ti', 'ar'] },
     { t: '06:45', who: ['venegas', 'dupre'], places: ['zumacar', 'valentin'], text: 'Spaniards start for the Zumacar Grande to get round the French left. Dupré charges them with a few hundred sabres, and the move stops.', src: ['ti', 'ar'] },
@@ -64,7 +64,7 @@ STUDY.add('bailen-1808', {
       knew: ['All that had come up was tired.', 'The horse had won on both wings, but could hold nothing.', 'No word had come from Vedel.'], notKnew: ['That Reding felt safe enough to send guns to his rear.'],
       chose: 'He attacks the centre again and tells the men that Vedel is coming.', why: 'The road is there, and hope must carry tired men.',
       guess: true, options: [
-        { what: 'One thick column against the Spanish right, with all the horse beside it.', for: 'It is the way to Vedel, and the heavy guns are fewer.', against: 'The guns and wagons must be left.' },
+        { what: 'One thick column against the Spanish right, with all the horse beside it.', for: 'It is the way to Vedel, and it goes past the guns of the centre.', against: 'The guns and wagons must be left.' },
         { what: 'Form a square camp in the trees and wait.', for: 'The men have shade.', against: 'There is no water.' },
         { what: 'The centre again.', for: 'It opens the road for everybody.', against: 'It has failed twice.' }],
       lesson: 'False good news carries men a few hundred metres and no further.', src: ['ti', 'ar', 'cl'] },
@@ -85,7 +85,7 @@ STUDY.add('bailen-1808', {
         { what: 'Go out with two regiments.', for: 'The hill is held for good.', against: 'Recruits in the open against dragoons.' }],
       lesson: 'Jaén was broken and its colonel killed. The militia beside the guns stood.', src: ['ti', 'ar'] },
     { side: 'A', who: 'reding', t: '09:00', title: 'You are the stronger. Attack?',
-      knew: ['He saw that the French were few and tired.', 'Vedel might still come into his back.', 'Most of his men were recruits.'], notKnew: ['That Vedel was halted some two leagues away.'],
+      knew: ['He saw that the French were few and tired.', 'Vedel might still come into his back.', 'Most of his men were recruits.'], notKnew: ['Where Vedel was, and that he was in no hurry.'],
       chose: 'He sends his right over the Zumacar to squeeze the French, but keeps his line and his rearguard.', why: 'He trusts his men more when they stand than when they move.',
       options: [
         { what: 'Advance with the whole line.', for: 'The French have no reserve.', against: 'In the plain the French horse is at its best.' },

@@ -79,7 +79,7 @@ STUDY.add('aspern-1809', {
         { what: 'Stand.', for: 'The field is won.', against: 'The enemy goes home in peace.' }],
       lesson: 'He had won without knowing how much. Valentini, who was there, thought that a rush would have cost more than it gained.', src: ['an', 'va'] },
     { see: 'B', side: 'B', who: 'napoleon', t: '03:00', title: 'Attack with the river behind you?',
-      knew: ['About 50,000 foot were over, and Davout was to follow.', 'The bridge was mended, but the river was rising.', 'The Austrian centre looked thin.'], notKnew: ['That boats and rafts were already coming down the river.', 'That the Austrians had about 100,000 men.'],
+      knew: ['About 50,000 foot were over, and Davout was to follow.', 'The bridge was mended, but the river was rising.', 'Yesterday his horse alone had held up the Austrian centre for hours.'], notKnew: ['That boats and rafts were already coming down the river.', 'That the Austrians had about 100,000 men.'],
       chose: 'He takes the villages first and then sends Lannes against the centre.', why: 'To break out of the pocket he must do it before they use their numbers.',
       guess: true, options: [
         { what: 'Go back to the Lobau now.', for: 'It is safe, and nobody knows how bad it was.', against: 'All Europe hears of a check.' },
