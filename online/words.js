@@ -9,10 +9,10 @@ ONLINE.WORDS = {
   shut: ['bad', 'The meeting place does not let the game in at the moment. The game tries again from time to time.'],
   alone: ['wait', 'Room {code}. Send the code or the link to your friend, then wait here.'],
   looking: ['wait', 'Looking for room {code}. Your friend must have the page open.'],
-  nobody: ['wait', 'Nobody answers in room {code}. Is the code right, and has your friend the page open?'],
+  nobody: ['wait', 'Nobody answers in room {code}. Is the code right? Does your friend have the page open?'],
   ready: ['you', '{he} is here. You can begin.'],
   hoststarts: ['wait', '{he} is choosing the battle and will begin.'],
-  full: ['bad', 'This room already has two players.'],
+  full: ['bad', 'This room already has two players. If one of them is you on another device, your friend can let you in.'],
   double: ['bad', 'This battle is open in another window. Go on there, or close it and load this page again.'],
   edition: ['bad', 'You and {he} have different versions of the game. Both load the page again, then it goes on.'],
   // getting the battle onto both devices
@@ -27,6 +27,7 @@ ONLINE.WORDS = {
   mending: ['wait', 'The two devices did not agree. The battle is being put right: {n}%.'],
   // the evening before
   evening: ['you', 'The evening before the battle. Give your orders, then begin.'],
+  eveningheready: ['you', '{he} is ready. Give your orders, then begin.'],
   eveningwait: ['wait', 'You are ready. {he} is still giving orders.'],
   // the clock
   running: ['go', 'The battle is on.'],

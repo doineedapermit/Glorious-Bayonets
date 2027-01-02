@@ -18,6 +18,7 @@ button.main { background: var(--blue); border-color: var(--blue); color: #fff; }
 #hint { position: absolute; left: 10px; bottom: 10px; right: 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; pointer-events: none; } #hint > * { pointer-events: auto; } #hint span { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; }
 #news { overflow: auto; border-left: 1px solid var(--line); padding: 10px 12px; } #news article { border-bottom: 1px solid var(--line); padding: 8px 0; } #news article.ask { background: #fbedcd; } #news button { display: block; width: 100%; text-align: left; margin-top: 6px; } #note { color: var(--red); }
 @media (max-width: 700px) { #field { grid-template: minmax(0, 1fr) 38% / minmax(0, 1fr); } #news { border-left: 0; border-top: 1px solid var(--line); } .set { grid-template-columns: 1fr; gap: 2px; } }
+.set select, .set input { min-width: 0; max-width: 100%; } .set[hidden] { display: none; }
 </style>
 </head>
 <body>
