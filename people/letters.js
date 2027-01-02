@@ -100,7 +100,7 @@ const SAY = {
     courtly: ['I have the honour to report {what,} {at}{move}.', 'Allow me to report {what,} {at}{move}.', 'May it please you to know: {what} {at}{move}.'],
     warm: ['There they are: {what} {at}{move}.', 'Look {at}: {what}{move}.', 'I see them: {what} {at}{move}.'],
     fiery: ['There they are! {What} {at}{move}.', '{What} {at}{move}!', 'I have them in sight {at}: {what}{move}.'],
-    proud: ['I have before my eyes {what,} {at}{move}.', 'Know that I see {what,} {at}{move}.', 'My officers and I see {what,} {at}{move}.'],
+    proud: ['I have before my eyes {what,} {at}{move}.', 'From here I see {what,} {at}{move}.', 'My officers and I see {what,} {at}{move}.'],
     cautious: ['As far as I can judge, {what} {at}{move}.', 'I can report {what,} {at}{move}.', 'So far I see {what,} {at}{move}.'],
     dry: ['I observe {what,} {at}{move}.', 'We have company {at}: {what}{move}.', '{What} {at}{move}.'] },
   before: { any: ['{N} of the enemy are before me.', 'I see {n} of the enemy before me.', 'Before me: {n} of the enemy.'],
@@ -108,7 +108,7 @@ const SAY = {
     formal: ['I have to report {n} of the enemy before me.', 'I beg to report {n} of the enemy in my front.', 'The enemy before me: {n} men.'],
     courtly: ['I have the honour to report {n} of the enemy before me.', 'Allow me to report {n} of the enemy in my front.', 'The enemy before me shows {n} men.'],
     warm: ['{N} of them stand before me.', 'I have {n} of the enemy in front of me.', 'There are {n} of the enemy before me.'],
-    fiery: ['{N} of the enemy, right before me!', 'I have the enemy before me, {n} of them.', 'There is the enemy: {n}, before me.'],
+    fiery: ['{N} of the enemy, here before me!', 'I have the enemy before me, {n} of them.', 'There is the enemy: {n}, before me.'],
     proud: ['I face {n} of the enemy.', 'The enemy has set {n} men before me.', 'Before my troops stand {n} of the enemy.'],
     cautious: ['I judge the enemy before me at {n}.', 'As far as I can count, {n} of the enemy are before me.', 'So far I see {n} of the enemy before me.'],
     dry: ['I observe {n} of the enemy before me.', 'The enemy before me: {n}.', '{N} of the enemy have come to call on me.'] },
@@ -197,7 +197,7 @@ const SAY = {
     fiery: ['I am here! {N} men, coming on {at}.', 'The head of my column is {at}. {N} men, all eager.', '{N} men, and the first of them are {at}!'],
     proud: ['You see my column come on the field {at}. I bring {n} men.', 'I am on the field {at} with {n} men.', 'I bring you {n} men. The head of my column is {at}.'],
     cautious: ['The head of my column has come up {at}. I have {n} men, as near as I can say.', 'I have arrived {at} in good time. I bring {n} men.', 'My column begins to arrive {at}; {n} men in all.'],
-    dry: ['I have arrived {at} with {n} men.', 'The head of my column is {at}. {N} men to follow your wishes.', 'Better late than not at all: I am {at} with {n} men.'] },
+    dry: ['I have arrived {at} with {n} men.', 'The head of my column is {at}. {N} men to follow your wishes.', 'I am here {at}, at your service, with {n} men.'] },
   orders: { any: ['What are your orders?', 'Where do you want me?', 'I await your orders.'], terse: ['Orders?', 'Your orders?', 'What are my orders?'], formal: ['I ask for your orders.', 'I await your commands.', 'What do you command?'],
     courtly: ['What do you wish of me?', 'I am at your command.', 'May I have your orders?'], warm: ['Where do you want us?', 'Tell me where to go.', 'What shall we do for you?'], fiery: ['Where do I strike?', 'Where do you want me?', 'Give me my orders!'],
     proud: ['Show me my place.', 'Where is my place in the line?', 'I expect your orders.'], cautious: ['I shall do nothing until I have your orders.', 'May I ask for your orders?', 'What are your wishes?'], dry: ['Where would you like us?', 'Your orders, if you please.', 'What are your orders?'] },
@@ -247,7 +247,7 @@ const SAY = {
     fiery: ['My reserve is gone and {n} in a hundred can still fight!', '{N} in a hundred still fit to fight, and not a man in reserve!', 'I have {n} in a hundred who can fight. My reserve is spent!'],
     dry: ['I have {n} in a hundred fit to fight, and the reserve is a memory.', '{N} in a hundred are fit to fight. I have no reserve left.', 'My reserve is used up and {n} in a hundred can still fight.'] },
   half: { any: ['More than half of my men have given way. I cannot hold without help.', 'I have lost hold of more than half my men. Without help I cannot stand here.', 'More than half of my command has given way. I need help to hold.'],
-    terse: ['More than half of my men have given way. Without help I cannot hold.', 'Over half my command has given way. Help, or I cannot hold.', 'More than half gone back. I cannot hold alone.'],
+    terse: ['More than half of my men have given way. Without help I cannot hold.', 'Over half my command has given way. Help, or I cannot hold.', 'More than half gone back. I need help to hold.'],
     fiery: ['More than half of my men have given way! I cannot hold without help!', 'Over half of them have given way. Help me, or this place is gone!', 'More than half have run from me! Help, or I cannot hold!'],
     formal: ['I regret to report that more than half of my men have given way. I cannot hold without help.', 'More than half of my command has given way. I ask for help; without it I cannot hold.', 'I have to report more than half of my men giving way. Without help I cannot hold.'],
     courtly: ['It is my painful duty to report that more than half of my men have given way. I cannot hold without help.', 'More than half of my men have given way. I beg for help, without which I cannot hold.', 'I must confess that more than half of my men have given way. Without help I cannot hold.'] },
@@ -364,7 +364,7 @@ const SOFT = /^(I|My|The|We|They|Their|There|Before|Few|Most|More|Nobody|Your|No
 // ---------- 4 putting it together ----------
 const mix = (id, salt) => { let h = 2166136261; for (const c of `${id}/${salt}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822519); h ^= h >>> 13; return h >>> 0; };
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s, many = who => /(^\d+ of my units$)| and /.test(who);
-const fill = (way, f) => way.replace(/\{([^}]+)\}/g, (all, key) => {
+const fill = (way, f) => way.replace(/\{([Ww]hat)\} \{at\}/, '{$1,} {at}').replace(/\{([^}]+)\}/g, (all, key) => {
   const big = /^[A-Z]/.test(key), k = key.toLowerCase(), v = k === 'what,' ? /, /.test(f.what) && /mass/.test(f.what) ? `${f.what},` : f.what : k === 'where' ? f.at.replace(/^(at|near|on) /, '') : f[k] ?? ''; return big ? cap(v) : v; });
 const wayIn = (k, f) => k !== '{where}' || /^(at|near) /.test(f.at);
 const state = (f, voice, h) => {                             // the return of a command: figures first, whatever his temper
@@ -374,8 +374,15 @@ const state = (f, voice, h) => {                             // the return of a 
   return `${head}.${body ? ` ${cap(body)}.` : ''}${f.took ? ` ${short ? 'Taken:' : 'We have taken'} ${f.took}.` : ''}`;
 };
 const memory = new Map();                                    // what was said last, so that the same turn of phrase does not come twice running
+const comma = s => s.replace(/\d{4,}/g, d => d.replace(/\B(?=(\d{3})+$)/g, ','));
+// "General Cooke, the Guards" is a name for a list; in a letter he is General Cooke, unless two men share the name
+const heads = new Map(), short = (s, key) => {
+  if (!key || !globalThis.PEOPLE) return s; let h = heads.get(key);
+  if (!h) { const all = PEOPLE.list.flatMap(p => p.posts).filter(q => q.battle === key).map(q => q.name), head = n => n.split(', ')[0]; heads.set(key, h = all.filter(n => n.includes(', ') && all.filter(m => head(m) === head(n)).length === 1).sort((a, b) => b.length - a.length).map(n => [n, head(n)])); }
+  for (const [n, head] of h) if (s.includes(n)) s = s.split(n).join(head); return s; };
 const clause = (c, who, id, n, used) => {
-  const f = { ...c.facts }, set = SAY[c.id], voice = who.voice;
+  const f = { ...c.facts }; for (const k of ['who', 'boss', 'all', 'heir']) if (f[k]) f[k] = short(f[k], who.battle); if (f.n) f.n = comma(f.n.replace(/^About/, 'about')); if (f.m) f.m = comma(f.m); if (f.all) f.all = f.all.replace(/^(I have sent in [^,]+), ([^,]+)'s men are spent$/, '$1; the men of $2 are spent');
+  const set = SAY[c.id], voice = who.voice;
   if (c.id === 'see' && f.what) { f.what = f.what.replace(/,$/, ''); f.move = f.move || ''; }
   if (f.who) { const p = many(f.who); Object.assign(f, { has: p ? 'have' : 'has', is: p ? 'are' : 'is', stands: p ? 'stand' : 'stands', wavers: p ? 'waver' : 'wavers', it: p ? 'they' : 'it' }); }
   if (c.id === 'state') return state(f, voice, mix(id, n));
@@ -398,17 +405,18 @@ const writer = (report, o) => {
   const live = o.battle && typeof o.battle === 'object' ? o.battle : null, key = keyOf(o.battle), P = globalThis.PEOPLE; let id = o.commander && o.commander.id || o.commander || report.from, c = o.commander && o.commander.id ? o.commander : live && live.commanders && live.commanders.get(id);
   if (!c && live && live.byId && live.byId.get(id)) { id = live.byId.get(id).commander; c = live.commanders.get(id); }
   const side = report.side ?? (c ? c.side : 0), man = P && key ? P.find(key, id) : null, chief = live ? live.sides[side].chief === id : !!(man && man.posts && man.posts.some(p => p.battle === key && p.rank === 'army'));
-  const nation = man && man.nation || live && live.sides[side].nation || null, staff = { key: null, voice: 'plain', nation, sir: null };
+  const nation = man && man.nation || live && live.sides[side].nation || null, staff = { key: null, voice: 'plain', nation, sir: null, battle: key };
   const sir = key && SIR[key] ? SIR[key][typeof side === 'number' ? side : side === 'B' ? 1 : 0] : null;
   if (chief) return { ...staff, chief: true }; if (!man || report.kind === 'commander-hit') return { ...staff, sir };
-  if (c && c.acting && c.acting !== c.name) { const heir = P.named && P.named(key, c.acting); return heir ? { key: heir.key, voice: heir.voice, nation: heir.nation, sir, rank: c.rank } : { ...staff, sir }; }
-  return { key: man.key, voice: man.voice || 'plain', nation, sir, rank: c && c.rank || man.rank };
+  if (c && c.acting && c.acting !== c.name) { const heir = P.named && P.named(key, c.acting); return heir ? { key: heir.key, voice: heir.voice, nation: heir.nation, sir, rank: c.rank, battle: key } : { ...staff, sir }; }
+  return { key: man.key, voice: man.voice || 'plain', nation, sir, rank: c && c.rank || man.rank, battle: key };
 };
 const letter = (report, o, used, bare) => {
   const plain = String(report && report.text || ''); if (!report) return '';
   if (report.kind === 'sheet') return sheet(report, o, used);
   const parts = parse(plain); if (!parts) return plain;
-  const who = writer(report, o), text = parts.map((c, i) => clause(c, who, report.id ?? plain, i, used)).join(' '), h = mix(report.id ?? plain, 'sir');
+  const who = writer(report, o), id = report.id ?? plain, h = mix(id, 'sir'), key = `last ${report.from}`; let text = '';
+  for (let k = 0; k < 4; k++) { text = parts.map((c, i) => clause(c, who, id, i + k * 20, used)).join(' '); if (text !== used.get(key)) break; } used.set(key, text);
   return bare || (h >>> 8) % 1000 / 1000 > (OFTEN[who.voice] ?? 0.2) * (who.rank === 'brigade' ? 1.3 : 1) ? text : address(text, who.sir, h);
 };
 // several letters on one sheet: each in the words of its man, if the letters are at hand
@@ -431,7 +439,7 @@ const LETTERS = {
   all(reports, o = {}) { const used = new Map(), out = new Map(); for (const r of reports) { let t; try { t = letter(r, o, used); } catch (e) { t = r.text; } out.set(r.id, t); } return out; },
   plain: report => report ? report.text : '',
   forget() { memory.clear(); },                              // at the beginning of a new battle
-  known: text => !!parse(text), parse, clauses: CLAUSES, say: SAY, own: OWN, nations: NATION, sir: SIR, voices: Object.keys(OFTEN).filter(v => v !== 'staff'),
+  known: text => !!parse(text), parse, short, clauses: CLAUSES, say: SAY, own: OWN, nations: NATION, sir: SIR, voices: Object.keys(OFTEN).filter(v => v !== 'staff'),
 };
 globalThis.LETTERS = LETTERS; if (typeof module === 'object') module.exports = LETTERS;
 })();

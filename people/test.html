@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The commanders</title>
+<style>
+body{margin:0;background:#d9ccae;color:#2e271c;font:15px/1.45 Georgia,'Times New Roman',serif}header{position:sticky;top:0;z-index:1;background:#3b3226;color:#efe5cf;padding:10px 14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+h1{font-size:18px;margin:0 12px 0 0}select,input{font:inherit;background:#efe5cf;border:0;padding:5px 8px;border-radius:3px;max-width:100%}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;padding:14px}
+article{background:#f0e6cf;border:1px solid #b9a67d;padding:12px;overflow:hidden}article>img{float:left;width:96px;height:120px;margin:0 12px 8px 0;border:1px solid #8d7b56}h2{font-size:17px;margin:0;line-height:1.2}.who{font-size:13px;color:#6b5c3e;margin:2px 0 6px}p{margin:0 0 8px}
+.letters{clear:both;border-top:1px solid #cbb98f;padding-top:8px}.letters p{font-style:italic;margin:0 0 2px}.letters small{display:block;color:#7b6b4a;margin:0 0 8px;font-size:12px}.src{font-size:12px;color:#7b6b4a}.src a{color:#5b4420}
+</style></head><body>
+<header><h1>The commanders</h1><select id="battle"></select><select id="side"><option value="">Both sides</option><option>A</option><option>B</option></select><input id="find" placeholder="Find a name"><label><input type="checkbox" id="bare"> without portrait</label><span id="count"></span></header><main id="list"></main>
+<script src="../war/load.js"></script>
+<script charset="utf-8" src="marks.js"></script><script charset="utf-8" src="people.js"></script><script charset="utf-8" src="letters.js"></script>
+<script>
+const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const SAMPLES = ['I see about 3,000 foot, 400 horse and 6 guns near the mill, moving north-west.', 'I am hard pressed near the mill and have lost about 30 men in a hundred. I need support.', 'The head of my column has come on the field at the bridge. I bring about 5200 men. What are your orders?',
+  'I am going forward to the attack.', 'We have lost the mill.', 'the mill is ours.', 'I hear heavy firing 2,300 m to the south-east of me. I have no orders. Shall I go there?', 'I have about 5,300 men with me of 6,400, and 12 guns. About half the cartridges are left. My men are tired. I see no enemy.'];
+$('battle').innerHTML = '<option value="">All battles</option>' + WAR.battles.map(b => `<option value="${b.key}">${esc(b.name)} ${b.year}</option>`).join('');
+const life = p => p.body ? 'a body of troops' : p.born || p.died ? `${p.born || '?'}-${p.died || '?'}` : 'years not known';
+const draw = () => { const key = $('battle').value, side = $('side').value, q = $('find').value.toLowerCase();
+  const list = PEOPLE.list.filter(p => (!key || p.posts.some(x => x.battle === key && (!side || x.side === side))) && (!q || `${p.full} ${p.posts.map(x => x.name).join(' ')}`.toLowerCase().includes(q)) && (!$('bare').checked || !p.portrait)); $('count').textContent = `${list.length}`; LETTERS.forget();
+  $('list').innerHTML = list.map(p => { const post = p.posts.find(x => x.battle === key) || p.posts[0], n = parseInt(p.key, 36) % 8;
+    const some = [0, 1, 3].map(k => SAMPLES[(k + n) % 8]).map((text, i) => { const r = { id: 100 + i, from: post.id, side: 'AB'.indexOf(post.side), kind: 'contact', text }; return `<p>${esc(LETTERS.word(r, { battle: post.battle }))}</p><small>${esc(text)}</small>`; }).join('');
+    return `<article id="${p.key}"><img loading="lazy" alt="" src="${PEOPLE.picture(p, '')}"><h2>${esc(p.full)}</h2><div class="who">${life(p)}, ${esc(PEOPLE.nations[p.nation])}<br>${p.posts.filter(x => !key || x.battle === key).map(x => `${esc(x.name)}: ${esc(PEOPLE.role(x))}${key ? '' : `, ${esc(WAR.battles.find(b => b.key === x.battle).name)}`}`).join('<br>')}</div><p>${esc(p.text)}</p><div class="letters">${some}</div><div class="src">${esc(p.traits.join(', '))}. ${p.sources.map(s => { const x = PEOPLE.source(s); return x.url ? `<a href="${esc(x.url)}">${esc(x.title)}</a>` : esc(x.title); }).join('; ')}</div></article>`; }).join(''); };
+for (const id of ['battle', 'side', 'find', 'bare']) $(id).addEventListener('input', draw); draw();
+</script></body></html>
