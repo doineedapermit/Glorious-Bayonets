@@ -70,11 +70,11 @@ const CLAUSES = [
   ['armyRuns', 'Their whole army is going back in disorder\\. Shall we go after them\\?', ''],
   ['armyGoes', 'Their whole army is marching off\\. Shall we go after them\\?', ''],
   ['broke', 'My command is broken\\. I can do no more today\\.', ''],
-  ['unitBroke', '(.+?) (?:has|have) broken and (?:is|are) going back\\.', 'who'],
-  ['unitStands', '(.+?) stands? again\\.', 'who'],
+  ['unitBroke', '(.+?) (has|have) broken and (?:is|are) going back\\.', 'who verb'],
+  ['unitStands', '(.+?) (stands|stand) again\\.', 'who verb'],
   ['unitOrder', `(.+?) is in order again, ${N} men\\.`, 'who n'],
-  ['unitWavers', '(.+?) wavers?\\.', 'who'],
-  ['unitShort', '(.+?) (?:is|are) short of cartridges\\.', 'who'],
+  ['unitWavers', '(.+?) (wavers|waver)\\.', 'who verb'],
+  ['unitShort', '(.+?) (is|are) short of cartridges\\.', 'who verb'],
   ['hitHeir', '(.+?) has been (killed|wounded)\\. (.+) takes over\\.', 'who fate heir'],
   ['hit', '(.+?) is hit\\.', 'who'],
   ['willNot', 'The army will not stand much longer\\. (The enemy is near our road|There is no fresh reserve left|Too much has broken)\\. If it is to be saved, it must break off now\\.', 'why'],
@@ -101,7 +101,7 @@ const SAY = {
     warm: ['There they are: {what} {at}{move}.', 'Look {at}: {what}{move}.', 'I see them: {what} {at}{move}.'],
     fiery: ['There they are! {What} {at}{move}.', '{What} {at}{move}!', 'I have them in sight {at}: {what}{move}.'],
     proud: ['I have before my eyes {what,} {at}{move}.', 'From here I see {what,} {at}{move}.', 'My officers and I see {what,} {at}{move}.'],
-    cautious: ['As far as I can judge, {what} {at}{move}.', 'I can report {what,} {at}{move}.', 'So far I see {what,} {at}{move}.'],
+    cautious: ['I can report {what,} {at}{move}.', 'I have {what,} in sight {at}{move}.', 'So far I see {what,} {at}{move}.'],
     dry: ['I observe {what,} {at}{move}.', 'We have company {at}: {what}{move}.', '{What} {at}{move}.'] },
   before: { any: ['{N} of the enemy are before me.', 'I see {n} of the enemy before me.', 'Before me: {n} of the enemy.'],
     terse: ['Before me: {n} of the enemy.', '{N} of the enemy in front.', 'Enemy before me: {n}.'],
@@ -110,7 +110,7 @@ const SAY = {
     warm: ['{N} of them stand before me.', 'I have {n} of the enemy in front of me.', 'There are {n} of the enemy before me.'],
     fiery: ['{N} of the enemy, here before me!', 'I have the enemy before me, {n} of them.', 'There is the enemy: {n}, before me.'],
     proud: ['I face {n} of the enemy.', 'The enemy has set {n} men before me.', 'Before my troops stand {n} of the enemy.'],
-    cautious: ['I judge the enemy before me at {n}.', 'As far as I can count, {n} of the enemy are before me.', 'So far I see {n} of the enemy before me.'],
+    cautious: ['I can report {n} of the enemy before me.', 'I have counted {n} of the enemy before me.', 'So far I see {n} of the enemy before me.'],
     dry: ['I observe {n} of the enemy before me.', 'The enemy before me: {n}.', '{N} of the enemy have come to call on me.'] },
   strange: { any: ['Troops {at}. I cannot tell whether they are ours.', 'There are troops {at}: ours or theirs, I cannot tell.', 'I see troops {at} and do not know whose they are.'],
     terse: ['Troops {at}. Ours or theirs, unknown.', 'Troops {at}. I cannot tell whose.', 'Unknown troops {at}.'],
@@ -121,7 +121,7 @@ const SAY = {
     fiery: ['The enemy {at} is running!', 'They run {at}!', 'The enemy {at} shows us his back!'],
     warm: ['The enemy {at} is running at last.', 'They are running {at}!', 'The enemy {at} has had enough and runs.'],
     dry: ['The enemy {at} is leaving in haste.', 'The enemy {at} is running.', 'The enemy {at} has thought better of it and runs.'],
-    cautious: ['The enemy {at} appears to be running.', 'The enemy {at} is running.', 'I can report that the enemy {at} is running.'] },
+    cautious: ['The enemy {at} is in flight.', 'The enemy {at} is running.', 'I can report that the enemy {at} is running.'] },
   none: { any: ['I see no enemy.', 'No enemy in sight.', 'There is no enemy to be seen.'], terse: ['No enemy in sight.', 'No enemy.', 'I see no enemy.'], cautious: ['So far I see no enemy.', 'I can see no enemy.', 'No enemy that I can see.'] },
   gone: { any: ['The enemy has left the ground in front of me.', 'The ground in front of me is empty. The enemy has gone.', 'The enemy has gone from my front.'],
     terse: ['Enemy gone from my front.', 'My front is clear. The enemy has left.', 'The enemy has left my front.'],
@@ -129,10 +129,10 @@ const SAY = {
     courtly: ['I have the honour to report that the enemy has left my front.', 'Allow me to report that the enemy has left the ground before me.', 'The enemy has withdrawn from my front.'],
     fiery: ['They have gone! My front is empty.', 'The enemy will not wait for me: he has left my front.', 'Nobody in front of me any more. The enemy has left.'],
     proud: ['The enemy has not stayed to face me. He has left my front.', 'The enemy has yielded the ground in front of me.', 'The ground before me is free. The enemy has left it.'],
-    cautious: ['The enemy seems to have left the ground in front of me.', 'I no longer see the enemy in front of me. He has left.', 'The enemy has left my front, as far as I can see.'],
+    cautious: ['I can report that the enemy has left the ground in front of me.', 'I no longer see the enemy in front of me. He has left.', 'The enemy has left my front.'],
     dry: ['The enemy has left my front without a word.', 'My front is empty. The enemy has gone elsewhere.', 'The enemy has gone from before me.'] },
   nothing: { any: ['Nothing new in front of me.', 'No change before me.', 'All as before in my front.'] },
-  strength: { any: ['{N} of the enemy, {m} metres from me.', 'I count {n} of the enemy at {m} metres.', 'The enemy is {m} metres from me, {n} men.'], cautious: ['I judge them at {n}, {m} metres from me.', 'The enemy, {n} as I judge, is {m} metres from me.', '{N} of the enemy, {m} metres from me.'] },
+  strength: { any: ['{N} of the enemy, {m} metres from me.', 'I count {n} of the enemy at {m} metres.', 'The enemy is {m} metres from me, {n} men.'], cautious: ['I count {n} of them, {m} metres from me.', 'The enemy is {m} metres from me, {n} men.', '{N} of the enemy, {m} metres from me.'] },
   prisoners: { any: ['Prisoners of {unit} say they belong to {boss}; {n} units of his are here.', 'We have prisoners of {unit}. They say they belong to {boss}, who has {n} units here.', 'From prisoners of {unit}: they are of {boss}, and {n} units of his are here.'] },
   papers: { any: ['We have taken an enemy officer. {rest}', 'An enemy officer is in our hands. {rest}', 'We have caught an enemy officer on the road. {rest}'] },
   looked: { any: ['Back from {place}. {rest}', 'I have been to look at {place}. {rest}', 'From {place}, as you ordered. {rest}'] },
@@ -169,24 +169,24 @@ const SAY = {
     warm: ['Forward! We are going to the attack.', 'My boys are going in. We attack.', 'We are going at them now.'],
     fiery: ['Forward! I attack!', 'We go straight at them. I attack!', 'No more waiting. I attack!'],
     proud: ['I am leading my troops to the attack.', 'You will see my colours go forward. I attack.', 'I attack, and I go with them.'],
-    cautious: ['All is ready, and I am going forward to the attack.', 'I am now going forward to the attack, in order.', 'My troops go forward to the attack.'],
+    cautious: ['I have considered it, and I am going forward to the attack.', 'I am now going forward to the attack.', 'My troops go forward to the attack.'],
     dry: ['I am going forward to attack.', 'I am about to trouble the enemy: I attack.', 'We are going forward to the attack.'] },
-  up: { any: ['My men are up. I am going forward.', 'All my men are up, and I go forward.', 'I have my men together and go forward.'], terse: ['My men are up. I advance.', 'All up. Going forward.', 'We are up. I go forward.'], fiery: ['My men are up. Forward!', 'Everybody is up. I am off!', 'All up at last. I go forward!'] },
+  up: { any: ['My men are up. I am going forward.', 'All my men are up, and I go forward.', 'I have my men together and go forward.'], terse: ['My men are up. I advance.', 'All up. Going forward.', 'We are up. I go forward.'], fiery: ['My men are up. Forward!', 'Everybody is up. I go forward!', 'All up at last. I go forward!'] },
   weak: { any: ['The enemy before me is weak. I am attacking him.', 'They are weak before me, and I attack.', 'I find the enemy weak here and am attacking.'],
     terse: ['Enemy weak here. I attack.', 'They are weak before me. Attacking.', 'The enemy before me is weak. I attack.'],
     fiery: ['They are weak here. I am at them!', 'The enemy before me is weak. In we go!', 'They are weak before me, and I attack at once!'],
     warm: ['There are few enough of them here. I am going for them.', 'They are weak before me. My boys are going in.', 'The enemy here is weak, and I am attacking him.'],
     formal: ['I find the enemy before me weak and am attacking him.', 'I beg to report the enemy weak in my front. I am attacking.', 'As the enemy before me is weak, I attack.'],
-    cautious: ['The enemy before me is weak, as far as I can see. I am attacking him.', 'I believe the enemy here to be weak and am attacking.', 'The enemy before me is weak. I have thought it right to attack.'] },
+    cautious: ['The enemy before me is weak. I am attacking him.', 'I have found the enemy here weak and am attacking.', 'The enemy before me is weak. I have thought it right to attack.'] },
   across: { any: ['They march across my front and show me their side. I am falling on them.', 'The enemy offers me his flank on the march. I am falling on him.', 'They are passing before me, side on. I go for them.'] },
   guns: { any: ['Their guns stand alone before me. I am sending two battalions to take them.', 'I see their guns without cover. Two battalions are going to take them.', 'Nobody guards the guns before me. I am sending two battalions for them.'] },
   sentIn: { any: ['{all}.', 'To keep up the fight: {all}.', 'To report: {all}.'] },
   relieving: { any: ['I am relieving my first line.', 'My second line is taking over from the first.', 'I am changing my first line for fresh men.'] },
-  toHelp: { any: ['I am going on to help {who}.', '{Who} needs me. I am going on to help.', 'I march to the help of {who}.'] },
-  inPlace: { any: ['{Who} is giving way; I am taking his place.', 'I am taking the place of {who}, who is giving way.', '{Who} is giving way. I step into his place.'] },
-  trouble: { any: ['{Who} is in trouble; I am going to him.', 'I am going to {who}, who is in trouble.', '{Who} is in trouble. I will not leave him so and am going to him.'] },
+  toHelp: { any: ['I am going on to help {who}.', '{Who} {needs} me. I am going on to help.', 'I march to the help of {who}.'] },
+  inPlace: { any: ['{Who} {is} giving way; I am taking {his} place.', 'I am taking the place of {who}, who {is} giving way.', '{Who} {is} giving way. I step into {his} place.'] },
+  trouble: { any: ['{Who} {is} in trouble; I am going to {him}.', 'I am going to {who}, who {is} in trouble.', '{Who} {is} in trouble. I will not leave {him} so and am going to {him}.'] },
   noCover: { any: ['There is no cover behind this crest. I stand on it.', 'The crest hides nothing. I have to stand on top of it.', 'I found no cover behind this crest and stand on it.'] },
-  ally: { any: ['{Who} goes forward {how} {at}.', 'I have sent {who} forward {how} {at}.', '{Who} is on his way, {how} {at}.'] },
+  ally: { any: ['{Who} {goes} forward {how} {at}.', '{Who} {is} going forward {how} {at}.', '{Who} {is} on {his} way, {how} {at}.'] },
   wontStand: { any: ['I do not stand by while you are fighting. I go forward.', 'You are fighting, and I am to stand still? No. I go forward.', 'I cannot obey this. You are fighting, so I go forward.'] },
   wontAttack: { any: ['They are stronger than I am here. I shall attack when you do, or when my other troops are up.', 'I cannot attack alone: they are stronger here. I shall do it with you, or when my other troops are up.', 'Not yet. They are stronger than I am; I attack when you do, or when the rest of my troops are up.'] },
   arrive: { any: ['The head of my column has come on the field {at}. I bring {n} men.', 'I am here {at} with the head of my column: {n} men in all.', 'My column is coming on the field {at}, {n} men.'],
@@ -194,9 +194,9 @@ const SAY = {
     formal: ['I have to report the head of my column {at}. I bring {n} men.', 'I beg to report my arrival {at} with {n} men.', 'The head of my column has reached the field {at}. Strength: {n} men.'],
     courtly: ['I have the honour to report my arrival {at}. I bring you {n} men.', 'The head of my column has come on the field {at}, with {n} men at your service.', 'Allow me to report my column on the field {at}: {n} men.'],
     warm: ['Here I am! The head of my column is {at}, and I bring {n} men.', 'You have been waiting for me: I am coming on {at} with {n} men.', 'Here we come {at}, {n} of us, with our head on the field.'],
-    fiery: ['I am here! {N} men, coming on {at}.', 'The head of my column is {at}. {N} men, all eager.', '{N} men, and the first of them are {at}!'],
+    fiery: ['I am here! {N} men, coming on {at}.', 'The head of my column is {at}. {N} men, and I am with them.', '{N} men, and the first of them are {at}!'],
     proud: ['You see my column come on the field {at}. I bring {n} men.', 'I am on the field {at} with {n} men.', 'I bring you {n} men. The head of my column is {at}.'],
-    cautious: ['The head of my column has come up {at}. I have {n} men, as near as I can say.', 'I have arrived {at} in good time. I bring {n} men.', 'My column begins to arrive {at}; {n} men in all.'],
+    cautious: ['The head of my column has come up {at}. I have {n} men.', 'I have arrived {at}. I bring {n} men.', 'My column begins to arrive {at}; {n} men in all.'],
     dry: ['I have arrived {at} with {n} men.', 'The head of my column is {at}. {N} men to follow your wishes.', 'I am here {at}, at your service, with {n} men.'] },
   orders: { any: ['What are your orders?', 'Where do you want me?', 'I await your orders.'], terse: ['Orders?', 'Your orders?', 'What are my orders?'], formal: ['I ask for your orders.', 'I await your commands.', 'What do you command?'],
     courtly: ['What do you wish of me?', 'I am at your command.', 'May I have your orders?'], warm: ['Where do you want us?', 'Tell me where to go.', 'What shall we do for you?'], fiery: ['Where do I strike?', 'Where do you want me?', 'Give me my orders!'],
@@ -206,8 +206,8 @@ const SAY = {
     formal: ['I have to report myself in place {at}, as ordered.', 'I beg to report that I stand {at} as ordered.', 'Your order is carried out. I stand {at}.'],
     courtly: ['I have the honour to stand {at}, as you ordered.', 'As you wished, I stand {at}.', 'Allow me to report myself {at} as ordered.'],
     warm: ['Here we are {at}, as you wanted.', 'We have come to {where}, as ordered, and stand there.', 'You will find us {at}, as ordered.'],
-    fiery: ['I am {at} as ordered. What next?', 'I stand {at}, as ordered, and we are ready.', 'We are {at}. Your order is done.'],
-    cautious: ['I stand {at} as ordered, and in good order.', 'I have gone where you ordered, and stand {at}.', 'As ordered, I have halted {at}.'] },
+    fiery: ['I am {at} as ordered. What next?', 'I stand {at}, as ordered. And now?', 'We are {at}. Your order is done.'],
+    cautious: ['I stand {at}, as you ordered.', 'I have gone where you ordered, and stand {at}.', 'As ordered, I have halted {at}.'] },
   done: { any: ['I have done what you ordered.', 'Your order is carried out.', 'It is done as you ordered.'], terse: ['Done as ordered.', 'Order carried out.', 'It is done.'], formal: ['I have to report your order carried out.', 'I beg to report that your order is carried out.', 'What you ordered has been done.'],
     courtly: ['I have the honour to report that your order is carried out.', 'What you wished is done.', 'Allow me to report your order carried out.'], warm: ['It is done, just as you wanted.', 'We have done what you ordered.', 'Your order is done, and gladly.'], fiery: ['Done! What next?', 'I have done what you ordered. Give me more.', 'Your order is done. We are ready for another.'],
     proud: ['You gave me an order. It is done.', 'I have done what you asked of me.', 'My troops have done what you ordered.'] },
@@ -219,15 +219,15 @@ const SAY = {
   down: { any: ['{Place} is down.', 'The work is done: {place} is down.', 'Nobody will cross there now. {Place} is down.'] },
   ground: { any: ['The ground is ours.', 'We have the ground.', 'The ground is taken.'], terse: ['Ground taken.', 'The ground is ours.', 'We have it.'], formal: ['I have to report that the ground is ours.', 'I beg to report the ground in our hands.', 'The ground has been taken.'],
     courtly: ['I have the honour to report that the ground is ours.', 'The ground is yours.', 'Allow me to report the ground taken.'], warm: ['We have it! The ground is ours.', 'My boys have taken the ground.', 'The ground is ours, and well won.'], fiery: ['The ground is ours!', 'We have it! They are off the ground.', 'I told you we would: the ground is ours.'],
-    proud: ['The ground is ours. I am standing on it.', 'I have taken the ground.', 'My colours stand on the ground you wanted.'], cautious: ['The ground is ours for the present.', 'The ground is now in our hands.', 'I can report that the ground is ours.'], dry: ['The ground is ours.', 'The enemy has let us have the ground.', 'We have relieved the enemy of the ground.'] },
+    proud: ['The ground is ours. I am standing on it.', 'I have taken the ground.', 'My colours stand on the ground you wanted.'], cautious: ['I can tell you that the ground is ours.', 'The ground is now in our hands.', 'I can report that the ground is ours.'], dry: ['The ground is ours.', 'The enemy has let us have the ground.', 'We have relieved the enemy of the ground.'] },
   ours: { any: ['{Place} is ours.', 'We have {place}.', '{Place} is in our hands.'], terse: ['{Place} is ours.', '{Place} taken.', 'I have {place}.'], formal: ['I have to report that {place} is ours.', 'I beg to report {place} in our hands.', '{Place} has been taken.'],
     courtly: ['I have the honour to report that {place} is ours.', '{Place} is yours.', 'Allow me to report that {place} is in our hands.'], warm: ['We have {place}!', 'My boys are in {place}. It is ours.', '{Place} is ours, and a fine thing it is.'], fiery: ['{Place} is ours!', 'We have {place}! They are out.', 'I have {place}, and I mean to keep it.'],
-    proud: ['{Place} is mine, and therefore yours.', 'I have taken {place}.', 'My colours are on {place}.'], cautious: ['{Place} is ours for the present.', '{Place} is now in our hands.', 'I can report that {place} is ours.'], dry: ['{Place} is ours.', 'The enemy has let us have {place}.', 'We have relieved the enemy of {place}.'] },
+    proud: ['{Place} is mine, and therefore yours.', 'I have taken {place}.', 'My colours are on {place}.'], cautious: ['I can tell you that {place} is ours.', '{Place} is now in our hands.', 'I can report that {place} is ours.'], dry: ['{Place} is ours.', 'The enemy has let us have {place}.', 'We have relieved the enemy of {place}.'] },
   lost: { any: ['We have lost {place}.', '{Place} is lost.', 'The enemy has {place}.'], terse: ['{Place} is lost.', 'Lost: {place}.', 'The enemy has {place}.'], formal: ['I have to report the loss of {place}.', 'I regret to report that we have lost {place}.', 'The enemy has taken {place}.'],
-    courtly: ['It is my painful duty to report the loss of {place}.', 'I must tell you, with regret, that {place} is lost.', 'To my sorrow we have lost {place}.'], warm: ['Bad news: we have lost {place}.', 'They have got {place}, the devils.', 'I am sorry. {Place} is lost.'], fiery: ['They have taken {place}! It makes me sick.', 'We have lost {place}. That cannot stay so!', '{Place} is lost. Damn them!'],
-    proud: ['I do not hide it: {place} is lost.', '{Place} is lost. I feel it.', 'We have lost {place}. I hide nothing from you.'], cautious: ['I am obliged to report that {place} is lost.', 'We could not keep {place}. It is lost.', '{Place} is, for now, lost.'], dry: ['I regret to say that we have lost {place}.', '{Place} is no longer ours.', 'The enemy has {place}, for the moment.'] },
+    courtly: ['It is my painful duty to report the loss of {place}.', 'I must tell you, with regret, that {place} is lost.', 'To my sorrow we have lost {place}.'], warm: ['Bad news: we have lost {place}.', 'They have got {place}. I am sorry for it.', 'I am sorry. {Place} is lost.'], fiery: ['They have taken {place}! It burns me to write it.', 'We have lost {place}. That cannot stay so!', '{Place} is lost. I am furious.'],
+    proud: ['I do not hide it: {place} is lost.', '{Place} is lost. I feel it.', 'We have lost {place}. I hide nothing from you.'], cautious: ['I am obliged to report that {place} is lost.', 'We could not keep {place}. It is lost.', '{Place} is lost. I have to tell you so.'], dry: ['I regret to say that we have lost {place}.', '{Place} is no longer ours.', 'The enemy has {place}, for the moment.'] },
   driven: { any: ['I have been driven from the place.', 'They have driven me from the place.', 'The place is lost. I have been driven out.'], terse: ['Driven out. The place is lost.', 'I have been driven from the place.', 'We are driven back. The enemy has the place.'], formal: ['I regret to report that I have been driven from the place.', 'I have to report that the enemy has driven me from the place.', 'The place is lost; I have been driven from it.'],
-    courtly: ['It is my painful duty to report that I have been driven from the place.', 'I must confess that I have been driven from the place.', 'To my sorrow the enemy has driven me from the place.'], fiery: ['They have thrown me out of the place! It will not rest there.', 'I have been driven out. I am furious.', 'They have driven me from the place, damn them!'], warm: ['They have pushed us out. I have been driven from the place.', 'I am sorry: I have been driven from the place.', 'It hurts to write it: I have been driven from the place.'],
+    courtly: ['It is my painful duty to report that I have been driven from the place.', 'I must confess that I have been driven from the place.', 'To my sorrow the enemy has driven me from the place.'], fiery: ['They have thrown me out of the place!', 'I have been driven out of the place. I am furious.', 'They have driven me from the place! I take it ill.'], warm: ['They have pushed us out. I have been driven from the place.', 'I am sorry: I have been driven from the place.', 'It hurts to write it: I have been driven from the place.'],
     dry: ['I regret to say that I have been driven from the place.', 'I have been driven from the place, and not gently.', 'The enemy has the place. I have been driven from it.'] },
   worse: { any: ['It has become worse.', 'Things are worse than when I last wrote.', 'It is worse now.'] },
   pressed: { any: ['I am hard pressed {at} and have lost about {n} men in a hundred. I need support.', 'About {n} in a hundred of my men are down, and they press me hard {at}. Send support.', 'They press me hard {at}. About {n} in a hundred are lost; I need support.'],
@@ -235,9 +235,9 @@ const SAY = {
     formal: ['I have to report that I am hard pressed {at} and have lost about {n} men in a hundred. I ask for support.', 'I am hard pressed {at}; my loss is about {n} in a hundred. I request support.', 'My loss is about {n} in a hundred, and I am hard pressed {at}. I ask for support.'],
     courtly: ['I am hard pressed {at} and have lost about {n} men in a hundred. I beg you for support.', 'My troops do their duty {at}, but are hard pressed; about {n} in a hundred are lost. Be so good as to support me.', 'I must confess myself hard pressed {at}, with about {n} in a hundred lost. May I ask for support?'],
     warm: ['They are giving it to us hard {at}. About {n} in a hundred are gone. Send me support.', 'My poor fellows are hard pressed {at}; about {n} in a hundred are down. We need support.', 'It is hot {at} and we are hard pressed: about {n} in a hundred lost. Help us.'],
-    fiery: ['They are at my throat {at}! About {n} in a hundred gone. Send me men!', 'I am hard pressed {at}. About {n} in a hundred are down. Support me, and quickly!', 'Hard pressed {at}, about {n} in a hundred lost. Give me support and I can go on!'],
+    fiery: ['They press me hard {at}! About {n} in a hundred gone. Send me men!', 'I am hard pressed {at}. About {n} in a hundred are down. Support me, and quickly!', 'Hard pressed {at}, about {n} in a hundred lost. Give me support and I can go on!'],
     proud: ['I do not ask lightly: I am hard pressed {at} and about {n} in a hundred are lost. I need support.', 'My troops {at} are hard pressed and have paid with about {n} in a hundred. Now they need support.', 'About {n} in a hundred of my men have fallen out, and I am hard pressed {at}. Support me.'],
-    cautious: ['I must warn you: I am hard pressed {at} and have lost about {n} in a hundred. I need support.', 'I am hard pressed {at}, with about {n} in a hundred lost. Without hurry, but surely, I need support.', 'About {n} in a hundred are lost and I am hard pressed {at}. I should be glad of support.'],
+    cautious: ['I must warn you: I am hard pressed {at} and have lost about {n} in a hundred. I need support.', 'I am hard pressed {at}, with about {n} in a hundred lost. I need support.', 'About {n} in a hundred are lost and I am hard pressed {at}. I should be glad of support.'],
     dry: ['It is warm work {at}. I am hard pressed, about {n} in a hundred are lost, and I need support.', 'I am hard pressed {at} and about {n} in a hundred the poorer. Support would be welcome.', 'About {n} in a hundred lost, and hard pressed {at}. I must ask for support.'] },
   fit: { any: ['I have {n} in a hundred of my men fit to fight and no reserve left.', 'Only {n} in a hundred of my men can still fight. My reserve is used up.', 'No reserve left, and {n} in a hundred fit to fight.'],
     terse: ['{N} in a hundred fit to fight. No reserve.', 'My reserve is gone. {N} in a hundred can still fight.', 'No reserve left. {N} in a hundred fit.'],
@@ -264,23 +264,23 @@ const SAY = {
     formal: ['I hear heavy firing {at} and have no orders. I ask whether I am to go there.', 'There is heavy firing {at}. Being without orders, I ask: am I to march there?', 'I am without orders and hear heavy firing {at}. Do you command me to go there?'],
     courtly: ['I hear heavy firing {at} and am without orders. Do you wish me to go there?', 'There is heavy firing {at}. I have no orders; may I march to it?', 'Allow me to ask, as I have no orders: there is heavy firing {at}. Shall I go there?'],
     warm: ['There is heavy firing {at}, and here we sit without orders. Shall we go there?', 'I hear heavy firing {at}. No orders yet; will you let me go there?', 'Heavy firing {at}! I have no orders. Shall I go and help?'],
-    fiery: ['Heavy firing {at}, and I have no orders! Let me go there?', 'I hear heavy firing {at}. I have no orders. Say the word: shall I go?', 'No orders, and heavy firing {at}! Shall I march to it?'],
+    fiery: ['Heavy firing {at}, and I have no orders! May I go there?', 'I hear heavy firing {at}. I have no orders. Say the word: shall I go?', 'No orders, and heavy firing {at}! Shall I march to it?'],
     proud: ['I hear heavy firing {at} and have no orders. Is my place not there?', 'There is heavy firing {at}. I have no orders. Shall I go there?', 'Without orders, I listen to heavy firing {at}. Do you want me there?'],
     cautious: ['I hear heavy firing {at}, but I have no orders and will not leave without them. Shall I go there?', 'There is heavy firing {at}. I have no orders. Would you have me go there?', 'I have no orders. There is heavy firing {at}; should I go there?'],
     dry: ['There is heavy firing {at}. I have no orders. Am I wanted there?', 'Somebody is busy {at}: heavy firing. I have no orders. Shall I go there?', 'Heavy firing {at}, and I have no orders. Shall I go there?'] },
   gives: { any: ['The enemy before me gives way.', 'They are giving way before me.', 'The enemy in front of me is going back.'], terse: ['Enemy before me gives way.', 'They give way.', 'The enemy before me is going back.'], formal: ['I have to report that the enemy before me gives way.', 'I beg to report the enemy before me giving way.', 'The enemy in my front gives way.'],
     courtly: ['I have the honour to report that the enemy before me gives way.', 'Allow me to report that the enemy before me gives way.', 'The enemy before me gives way.'], warm: ['They are giving way before me! Good.', 'The enemy before me has had enough: he gives way.', 'See how they give way before me.'], fiery: ['They give way before me!', 'The enemy before me gives way! Forward!', 'I have shaken them: they give way before me!'],
-    proud: ['The enemy gives way before my troops.', 'They could not stand before me. They give way.', 'The enemy before me yields.'], cautious: ['The enemy before me seems to give way.', 'The enemy before me is giving way.', 'I can report that the enemy before me gives way.'], dry: ['The enemy before me is giving way.', 'The enemy before me has begun to leave.', 'The enemy before me gives way, and with good reason.'] },
-  armyRuns: { any: ['Their whole army is going back in disorder. Shall we go after them?', 'The whole enemy army is falling back in disorder. Do we go after them?', 'Disorder in their whole army: it is going back. Shall we follow?'], fiery: ['Their whole army is going back in disorder! Let us go after them?', 'The whole lot of them are going back in disorder! Shall we be after them?', 'They are beaten: their whole army goes back in disorder. Do we go after them?'],
-    formal: ['I have to report that their whole army is going back in disorder. Are we to go after them?', 'The whole enemy army is going back in disorder. I ask whether we are to follow.', 'Their whole army goes back in disorder. Do you order the pursuit?'], cautious: ['Their whole army seems to be going back in disorder. Should we go after them?', 'Their whole army is going back in disorder. Do you think it wise to follow?', 'I can report their whole army going back in disorder. Shall we go after them?'] },
-  armyGoes: { any: ['Their whole army is marching off. Shall we go after them?', 'The whole enemy army is leaving the field. Do we follow?', 'They are marching off, the whole army. Shall we go after them?'], fiery: ['Their whole army is marching off! Shall we let them? Or go after them?', 'They are off, the whole army! Do we go after them?', 'Their whole army marches away. Let us go after them?'],
+    proud: ['The enemy gives way before my troops.', 'They could not stand before me. They give way.', 'The enemy before me yields.'], cautious: ['I see the enemy before me give way.', 'The enemy before me is giving way.', 'I can report that the enemy before me gives way.'], dry: ['The enemy before me is giving way.', 'The enemy before me has begun to leave.', 'The enemy before me gives way, and with good reason.'] },
+  armyRuns: { any: ['Their whole army is going back in disorder. Shall we go after them?', 'The whole enemy army is falling back in disorder. Do we go after them?', 'Disorder in their whole army: it is going back. Shall we follow?'], fiery: ['Their whole army is going back in disorder! Shall we go after them?', 'They are going back in disorder, the whole army! Do we go after them?', 'Disorder everywhere: their whole army is going back! May we go after them?'],
+    formal: ['I have to report that their whole army is going back in disorder. Are we to go after them?', 'The whole enemy army is going back in disorder. I ask whether we are to follow.', 'Their whole army goes back in disorder. Do you order the pursuit?'], cautious: ['Their whole army is going back in disorder. Should we go after them?', 'Their whole army is going back in disorder. Do you think it wise to follow?', 'I can report their whole army going back in disorder. Shall we go after them?'] },
+  armyGoes: { any: ['Their whole army is marching off. Shall we go after them?', 'The whole enemy army is leaving the field. Do we follow?', 'They are marching off, the whole army. Shall we go after them?'], fiery: ['Their whole army is marching off! Shall we go after them?', 'They are off, the whole army! Do we go after them?', 'Their whole army marches away. May we go after them?'],
     formal: ['I have to report that their whole army is marching off. Are we to go after them?', 'The whole enemy army is marching off. I ask whether we are to follow.', 'Their whole army marches off. Do you order the pursuit?'] },
   broke: { any: ['My command is broken. I can do no more today.', 'I have no command left that can fight. It is broken, and can do no more today.', 'We are broken and can do no more today.'], terse: ['My command is broken. It can do no more today.', 'We are broken. No more today.', 'Broken. I can do no more today.'],
     formal: ['I regret to report that my command is broken. It can do no more today.', 'It is my duty to report my command broken. I can do no more today.', 'My command is broken and can do no more today.'], courtly: ['It is my painful duty to report my command broken. I can do no more today.', 'I must confess that my command is broken and can do no more today.', 'To my sorrow my command is broken. I can do no more today.'],
-    warm: ['My poor fellows are broken. We can do no more today.', 'It is over with us: my command is broken. I can do no more today.', 'They gave what they had. My command is broken and can do no more today.'], fiery: ['My command is broken. I have only my sword left today; I can do no more.', 'They have broken my command, and I can do no more today. I could weep.', 'Broken! I can do no more today.'],
+    warm: ['My poor fellows are broken. We can do no more today.', 'It is over with us: my command is broken. I can do no more today.', 'They gave what they had. My command is broken and can do no more today.'], fiery: ['My command is broken! I can do no more today.', 'They have broken my command, and I can do no more today.', 'Broken! I can do no more today.'],
     proud: ['My command is broken, but not ashamed. I can do no more today.', 'My troops have spent themselves. The command is broken; I can do no more today.', 'I have nothing left to lead. My command is broken; I can do no more today.'] },
-  unitBroke: { any: ['{Who} {has} broken and {is} going back.', 'I could not keep {who} together: broken, and going back.', 'Broken and going back: {who}.'] },
-  unitStands: { any: ['{Who} {stands} again.', '{Who} {has} been brought to a stand again.', 'Once more in hand: {who}.'] },
+  unitBroke: { any: ['{Who} {has} broken and {is} going back.', 'I could not keep {who} together: broken, and going back.', 'Broken and going back: {who}.', '{Who} {is} broken. I see them going back.', 'I have to tell you that {who} {has} broken and {is} going back.'], terse: ['{Who} broken, going back.', 'Broken and going back: {who}.', '{Who} {has} broken and {is} going back.'] },
+  unitStands: { any: ['{Who} {stands} again.', '{Who} {has} been brought to a stand again.', 'Once more in hand: {who}.', 'I have {who} in hand again.', '{Who} {has} rallied and {stands} again.'], terse: ['{Who} {stands} again.', 'Rallied: {who}.', 'In hand again: {who}.'] },
   unitOrder: { any: ['{Who} is in order again, {n} men.', '{Who} is formed again, {n} strong.', 'I have {who} in order again: {n} men.'] },
   unitWavers: { any: ['{Who} {wavers}.', 'I do not trust the look of {who}: {it} {wavers}.', 'Wavering: {who}.'] },
   unitShort: { any: ['{Who} {is} short of cartridges.', 'Short of cartridges: {who}.', 'Few cartridges left with {who}.'] },
@@ -289,10 +289,12 @@ const SAY = {
   willNot: { any: ['The army will not stand much longer. {Why}. If it is to be saved, it must break off now.', 'The army is near its end. {Why}. To save it, we must break off now.', '{Why}, and the army will not stand much longer. Only breaking off now can save it.'] },
   offGround: { any: ['Most of the army is off the ground it held, and the enemy is not following. If we do not go back, the field is his.', 'The field will be his if we do not go back: most of the army is off its ground, and he is not following.', 'Most of our army has left the ground it held. The enemy does not follow; unless we go back, the field is his.'] },
 };
+const CROWD = ['Prisoners of {unit} say they belong to {boss}; {n} units of that body are here.', 'We have prisoners of {unit}. They belong to {boss}, they say, and {n} units of that body are here.'];      // the troops of no named leader
+const NONE_LOST = { pressed: ['I am hard pressed {at}. I have lost hardly a man yet, but I need support.', 'They press me hard {at}. Hardly a man is lost so far, but I need support.'] };      // "about 0 in a hundred"
 // Ways of one nation, added to those of his temper.
 const NATION = {
   ru: { ours: ['{Place} is ours, thank God.'], ground: ['Thank God, the ground is ours.'], gives: ['God be thanked, the enemy before me gives way.'] },
-  tr: { ours: ['God has given us {place}. It is ours.'], ground: ['By God\'s favour the ground is ours.'], lost: ['It was written: we have lost {place}.'], gives: ['God be praised, the enemy before me gives way.'] },
+  tr: { ours: ['God has given us {place}. It is ours.'], ground: ['By God\'s favour the ground is ours.'], gives: ['God be praised, the enemy before me gives way.'] },
   at: { done: ['Your order has been carried out to the letter.'], ours: ['{Place} is occupied and ours.'] },
   pr: { done: ['Order carried out.'], ours: ['{Place} has been stormed and is ours.'] },
   uk: { ours: ['{Place} is carried. It is ours.'], ground: ['We have carried the ground.'], lost: ['I am sorry to say that {place} is lost.'] },
@@ -302,13 +304,13 @@ const NATION = {
 // Ways of one man only. They follow what the sources of people.js say of his manner; the words are ours.
 const OWN = {
   davout: { pressed: ['They press me hard {at}. About {n} in a hundred are lost. I need support, and soon.'], see: ['To be exact. {At}: {what}{move}.'], orders: ['Tell me the place, and I hold it.'], ours: ['{Place} is ours and will be put in order.'], action: ['Engaged {at}. My divisions know their work.'] },
-  ney: { attacking: ['I am in front. We attack!', 'Follow my hat! I attack.'], pressed: ['Hard pressed {at}, about {n} in a hundred down. Send me infantry!'], action: ['I am in the thick of it {at}.'], orders: ['Point me at them.'] },
+  ney: { attacking: ['I am in front. We attack!', 'I go in with the first of my men. We attack.'], pressed: ['Hard pressed {at}, about {n} in a hundred down. Send me infantry!'], action: ['I am in the thick of it {at}.'], orders: ['Point me at them.'] },
   lannes: { attacking: ['My grenadiers are going in. I attack.'], pressed: ['They want to swallow me {at}. Hard pressed, about {n} in a hundred gone; support me.'], see: ['{What} {at}{move}. Good.'], weak: ['They are weak here. Why wait? I attack.'] },
   murat: { attacking: ['Sabres out! I attack.', 'I am at the head. We charge.'], gives: ['They give way before my horse!'], armyRuns: ['Their whole army is going back in disorder! Let me loose: shall we go after them?'], orders: ['My squadrons are waiting. Where?'], see: ['From the saddle I see {what,} {at}{move}.'] },
   soult: { attacking: ['All is arranged as written. I attack.'], done: ['Done, exactly as you laid it down.'], see: ['For your plan: {what} {at}{move}.'], stand: ['My columns stand {at}, as ordered, and in the order you gave.'] },
   massena: { lost: ['They have {place}. It is lost, for the moment.'], pressed: ['They press me hard {at} and about {n} in a hundred are lost. I am still here. Send support.'], action: ['The guns are talking {at} and my head is clear. I am in action.'] },
   bernadotte: { orders: ['I am ready, and my troops are superb. What are your orders?'], ours: ['My brave men have given you {place}. It is ours.'], pressed: ['I must protest that I stand alone. Hard pressed {at}, about {n} in a hundred lost: I need support.'] },
-  augereau: { attacking: ['My old fellows are going in. We attack.'], pressed: ['By thunder, I am hard pressed {at}! About {n} in a hundred lost. Support!'] },
+  augereau: { attacking: ['My old fellows are going in. We attack.'], pressed: ['I am hard pressed {at}! About {n} in a hundred lost. Support!'] },
   oudinot: { pressed: ['My grenadiers are hard pressed {at}; about {n} in a hundred are down, and for once not I. Send support.'], attacking: ['My grenadiers are going in. We attack.'] },
   lasalle: { attacking: ['My hussars are bored. We attack.', 'Pipes out! We attack.'], gives: ['They give way before me. We shall be there first.'], action: ['We are dancing {at}: in action.'] },
   vandamme: { attacking: ['Enough talk. I attack.'], lost: ['{Place} is lost, and somebody will hear from me about it.'] },
@@ -322,20 +324,20 @@ const OWN = {
   bagration: { pressed: ['We stand with the bayonet {at}. Hard pressed, about {n} in a hundred gone; I need support.'], lost: ['{Place} is lost. It burns me.'], attacking: ['Forward with the bayonet! I attack.'], see: ['{What} {at}{move}. Let them come.'], orders: ['My men are waiting. Where is the enemy?'] },
   barclay: { pressed: ['I report the facts: hard pressed {at}, about {n} in a hundred lost. I need support.'], lost: ['{Place} is lost. I state it without excuse.'], see: ['To be exact: {what} {at}{move}.'] },
   miloradovich: { attacking: ['A fine day for it! I attack.'], action: ['They are firing at me {at}. I am flattered. We are in action.'] },
-  platov: { see: ['Word from the Don. {At}: {what}{move}.'], orders: ['The Don is in the saddle. Where to?'], gives: ['They give way before me. My lads smell it.'] },
+  platov: { see: ['My Cossacks have seen it. {At}: {what}{move}.'], orders: ['The Don is in the saddle. Where to?'], gives: ['They give way before me. My lads see it too.'] },
   raevsky: { pressed: ['My place {at} is hard pressed and I have lost about {n} in a hundred. I am still in it. Send support.'] },
   dokhturov: { pressed: ['I stand {at}, hard pressed, with about {n} in a hundred lost. I am not a man to cry out early. Send support.'], stand: ['I am {at}, as ordered, and here I stay.'] },
   langeron: { see: ['You will forgive my frankness: {what} {at}{move}.'], orders: ['I should be glad to understand your orders. What are they?'] },
   constantine: { attacking: ['The Guard goes forward! We attack.'], arrive: ['The Guard is here! Its head is {at}, {n} men.'] },
-  bluecher: { attacking: ['Forward, children! I attack.', 'Enough talking. Forward! I attack.'], action: ['I am at them {at}, and it does my old heart good.'], arrive: ['I gave my word and here I am {at}, with {n} men.'], wontStand: ['Hold? While you are fighting? Not I. I go forward.'], gives: ['They give way before me! After them, I say.'], pressed: ['They are pulling my beard {at}: hard pressed, about {n} in a hundred gone. Send me support.'], orders: ['Where do I hit them?'] },
+  bluecher: { attacking: ['Enough talking. I attack.', 'I have waited long enough. We attack, and I ride in front.'], action: ['I am at them {at}, and it does my old heart good.'], arrive: ['Here I am {at}, with {n} men. Show me the enemy.'], wontStand: ['Hold? While you are fighting? Not I. I go forward.'], gives: ['They give way before me! After them, I say.'], pressed: ['They are giving me trouble {at}. I am hard pressed, about {n} in a hundred are gone; send me support.'], orders: ['Where do I hit them?'] },
   yorck: { attacking: ['I do not like it, but I attack.'], orders: ['I ask for a clear order.'], ours: ['{Place} is ours, whatever they say at headquarters.'] },
   buelow: { arrive: ['You may count on my corps. Its head is {at}; I bring {n} men.'] },
   'hiller-johann': { orders: ['I am ready, and have been for some time. What are your orders?'] },
   liechtenstein: { attacking: ['The horse goes in, and I with it. We attack.'] },
   melas: { orders: ['An old soldier awaits your orders.'] },
   kray: { lost: ['{Place} is lost. I am not done with it.'], attacking: ['I am going in again. We attack.'] },
-  picton: { attacking: ['We are going in, and be damned to them. I attack.'], pressed: ['They are hard at us {at} and have had about {n} in a hundred. Send me support, and no fine words.'], ours: ['My rascals have {place}.'] },
-  pakenham: { attacking: ['We shall go at them at once. I attack.'], orders: ['Give me the word and a grasp of the hand.'] },
+  picton: { attacking: ['We are going in, and they may look out. I attack.'], pressed: ['They are hard at us {at} and have had about {n} in a hundred. Send me support, and no fine words.'], ours: ['We have {place}, and we did not ask for it politely.'] },
+  pakenham: { attacking: ['We shall go at them at once. I attack.'], orders: ['Say the word and we go. What are your orders?'] },
   hill: { stand: ['We are {at}, as ordered. Pray do not trouble about us.'], pressed: ['I am sorry to trouble you. We are hard pressed {at}, about {n} in a hundred lost, and need support.'] },
   uxbridge: { attacking: ['The cavalry is going in, and I lead it. We attack.'] },
   ponsonby: { attacking: ['The heavy horse is going in. We attack.'] },
@@ -344,10 +346,9 @@ const OWN = {
   macdonell: { stand: ['We are {at}, as ordered. It is a good place to be stubborn in.'] },
   poniatowski: { orders: ['The Poles are ready. What are your orders?'], ours: ['The Poles have {place}. It is ours.'] },
   dombrowski: { orders: ['My Poles are ready. What are your orders?'] },
-  dupont: { pressed: ['Fortune is hard on me {at}. Hard pressed, about {n} in a hundred lost; I need support.'] },
+  dupont: { pressed: ['It is hot work {at}. I am hard pressed, about {n} in a hundred lost; I need support.'] },
   coupigny: { orders: ['My division is ready. What does the General wish?'] },
   venegas: { stand: ['I stand {at} as ordered, and shall not stir from it.'] },
-  'osman-rymnik': { attacking: ['My horsemen kiss your hand and charge. We attack.'] },
 };
 
 // ---------- 3 how he is addressed ----------
@@ -363,7 +364,11 @@ const SOFT = /^(I|My|The|We|They|Their|There|Before|Few|Most|More|Nobody|Your|No
 
 // ---------- 4 putting it together ----------
 const mix = (id, salt) => { let h = 2166136261; for (const c of `${id}/${salt}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822519); h ^= h >>> 13; return h >>> 0; };
-const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s, many = who => /(^\d+ of my units$)| and /.test(who);
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+// one or many: "4th Dragoons stand", "4th Dragoons, 1st wing stands", "the wells by Caiata are ours"
+const plural = name => /(?:[^s]s|'s)$/.test(name) && !/corps$/i.test(name), noun = name => name.split(/ (?:of|du|des?|by|from|in|at|on|near|behind|above|below|between|towards|before|formed|No) /)[0].replace(/ \d+$/, '');
+const many = (who, verb) => { if (/^(have|stand|waver|are)$/.test(verb || '')) return true; const parts = who.split(', '), last = parts[parts.length - 1]; return (parts.length < 2 || !/\b(battalion|wing|battery|part|company|half|squadron|brigade|regiment|division|bn)$/i.test(last)) && plural(noun(parts[0].replace(/^.*: /, ''))); };
+const places = p => /^the /i.test(p) && plural(noun(p));
 const fill = (way, f) => way.replace(/\{([Ww]hat)\} \{at\}/, '{$1,} {at}').replace(/\{([^}]+)\}/g, (all, key) => {
   const big = /^[A-Z]/.test(key), k = key.toLowerCase(), v = k === 'what,' ? /, /.test(f.what) && /mass/.test(f.what) ? `${f.what},` : f.what : k === 'where' ? f.at.replace(/^(at|near|on) /, '') : f[k] ?? ''; return big ? cap(v) : v; });
 const wayIn = (k, f) => k !== '{where}' || /^(at|near) /.test(f.at);
@@ -378,20 +383,24 @@ const comma = s => s.replace(/\d{4,}/g, d => d.replace(/\B(?=(\d{3})+$)/g, ','))
 // "General Cooke, the Guards" is a name for a list; in a letter he is General Cooke, unless two men share the name
 const heads = new Map(), short = (s, key) => {
   if (!key || !globalThis.PEOPLE) return s; let h = heads.get(key);
-  if (!h) { const all = PEOPLE.list.flatMap(p => p.posts).filter(q => q.battle === key).map(q => q.name), head = n => n.split(', ')[0]; heads.set(key, h = all.filter(n => n.includes(', ') && all.filter(m => head(m) === head(n)).length === 1).sort((a, b) => b.length - a.length).map(n => [n, head(n)])); }
+  if (!h) { const all = PEOPLE.list.filter(p => !p.body).flatMap(p => p.posts).filter(q => q.battle === key).map(q => q.name), head = n => n.split(', ')[0]; heads.set(key, h = all.filter(n => n.includes(', ') && all.filter(m => head(m) === head(n)).length === 1).sort((a, b) => b.length - a.length).map(n => [n, head(n)])); }
   for (const [n, head] of h) if (s.includes(n)) s = s.split(n).join(head); return s; };
+const troops = new Map(), bodies = key => {                  // names of bodies of troops that the game lists without a leader: no "he" for them
+  if (!key || !globalThis.PEOPLE) return NONE; let s = troops.get(key); if (!s) troops.set(key, s = new Set(PEOPLE.list.filter(p => p.body).flatMap(p => p.posts).filter(q => q.battle === key).map(q => q.name))); return s; }, NONE = new Set();
 const clause = (c, who, id, n, used) => {
-  const f = { ...c.facts }; for (const k of ['who', 'boss', 'all', 'heir']) if (f[k]) f[k] = short(f[k], who.battle); if (f.n) f.n = comma(f.n.replace(/^About/, 'about')); if (f.m) f.m = comma(f.m); if (f.all) f.all = f.all.replace(/^(I have sent in [^,]+), ([^,]+)'s men are spent$/, '$1; the men of $2 are spent');
+  const f = { ...c.facts }; for (const k of ['who', 'boss', 'all', 'heir']) if (f[k]) f[k] = short(f[k], who.battle); if (f.heir) f.heir = f.heir.replace(/^The /, 'the '); if (f.n) f.n = comma(f.n.replace(/^About/, 'about')); if (f.m) f.m = comma(f.m); if (f.all) f.all = f.all.replace(/^(I have sent in [^,]+), ([^,]+)'s men are spent$/, '$1; the men of $2 are spent');
   const set = SAY[c.id], voice = who.voice;
   if (c.id === 'see' && f.what) { f.what = f.what.replace(/,$/, ''); f.move = f.move || ''; }
-  if (f.who) { const p = many(f.who); Object.assign(f, { has: p ? 'have' : 'has', is: p ? 'are' : 'is', stands: p ? 'stand' : 'stands', wavers: p ? 'waver' : 'wavers', it: p ? 'they' : 'it' }); }
+  if (f.who) { const group = bodies(who.battle).has(c.facts.who), p = many(f.who, f.verb) && (c.id.startsWith('unit') || group); Object.assign(f, { has: p ? 'have' : 'has', is: p ? 'are' : 'is', stands: p ? 'stand' : 'stands', wavers: p ? 'waver' : 'wavers', needs: p ? 'need' : 'needs', it: p ? 'they' : 'it', his: group ? 'their' : 'his', him: group ? 'them' : 'him', goes: p ? 'go' : 'goes' }); if (group) { f.who = f.who.replace(/^The /, 'the '); if (f.fate) f.who = `the commander of ${f.who}${/, /.test(f.who) ? ',' : ''}`; } }
+  const crowd = f.boss && bodies(who.battle).has(c.facts.boss); if (crowd) f.boss = f.boss.replace(/^The /, 'the '); const spread = f.place && places(f.place);
   if (c.id === 'state') return state(f, voice, mix(id, n));
   if (f.rest && c.id === 'looked') { const inner = parse(f.rest.replace(/^(I could not get there\.) ?/, '')), cut = /^I could not get there\./.test(f.rest); f.rest = f.rest === 'no enemy there.' ? 'No enemy there.' : f.rest === 'I could not get there. no enemy there.' ? 'I could not get there. No enemy there.' : inner ? `${cut ? 'I could not get there. ' : ''}${inner.map((q, i) => clause(q, { ...who, voice: 'plain' }, id, n + 9 + i, used)).join(' ')}` : f.rest; }
   const own = who.key && OWN[who.key] && OWN[who.key][c.id] || [], land = NATION[who.nation] && NATION[who.nation][c.id] || [];
-  const pool = own.concat(own.length ? own : [], set[voice] || set.any, land).filter(w => !/\{where\}/.test(w) || wayIn('{where}', f));
+  const base = crowd ? CROWD : f.n === '0' && NONE_LOST[c.id] || null, pool = (base || own.concat(own.length ? own : [], set[voice] || set.any, land)).filter(w => (!/\{where\}/.test(w) || wayIn('{where}', f)) && !(spread && /\bit\b|\bmine\b/i.test(w)));
   const last = used.get(c.id) || []; let free = pool.filter(w => !last.includes(w)); if (!free.length) free = pool.filter(w => w !== last[0]); if (!free.length) free = pool;
   const way = free[mix(id, `${c.id}${n}`) % free.length]; used.set(c.id, [way, last[0]]);
-  return fill(way, f).replace(/([^.])\.\.$/, '$1.');
+  let text = fill(way, f).replace(/([^.])\.\.$/, '$1.'); if (spread) for (const [one, two] of [['is', 'are'], ['has', 'have']]) { const i = text.toLowerCase().indexOf(`${f.place.toLowerCase()} ${one} `); if (i >= 0) { const e = i + f.place.length + 1; text = text.slice(0, e) + two + text.slice(e + one.length); } }
+  return text;
 };
 const address = (text, sir, h) => {
   if (!sir) return text; const end = text[text.length - 1];
