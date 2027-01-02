@@ -416,8 +416,8 @@ const letter = (report, o, used, bare) => {
   if (report.kind === 'sheet') return sheet(report, o, used);
   const parts = parse(plain); if (!parts) return plain;
   const who = writer(report, o), id = report.id ?? plain, h = mix(id, 'sir'), key = `last ${report.from}`; let text = '';
-  if (bare && used.has(`bare ${id}`)) return used.get(`bare ${id}`);                         // he has read it already: on the sheet it says the same
-  for (let k = 0; k < 4; k++) { text = parts.map((c, i) => clause(c, who, id, i + k * 20, used)).join(' '); if (text !== used.get(key)) break; } used.set(key, text); used.set(`bare ${id}`, text);
+  if (bare && used.has(`bare ${id} ${report.from}`)) return used.get(`bare ${id} ${report.from}`);                         // he has read it already: on the sheet it says the same
+  for (let k = 0; k < 4; k++) { text = parts.map((c, i) => clause(c, who, id, i + k * 20, used)).join(' '); if (text !== used.get(key)) break; } used.set(key, text); used.set(`bare ${id} ${report.from}`, text);
   return bare || (h >>> 8) % 1000 / 1000 > (OFTEN[who.voice] ?? 0.2) * (who.rank === 'brigade' ? 1.3 : 1) ? text : address(text, who.sir, h);
 };
 // several letters on one sheet: each in the words of its man, if the letters are at hand
@@ -432,7 +432,7 @@ const LETTERS = {
   // the one call. o: battle = key ('jena-1806') or the running battle; commander = his id or object, by default report.from; reports = the list, for a sheet
   word(report, o = {}) {
     if (!report) return ''; const tag = `${keyOf(o.battle) || ''}/${report.side ?? ''}`; let m = memory.get(tag); if (!m) memory.set(tag, m = { used: new Map(), said: new Map() });
-    const k = `${report.id}/${report.text}`; if (report.id !== undefined && m.said.has(k)) return m.said.get(k);
+    const k = `${report.id}/${report.from}/${report.text}`; if (report.id !== undefined && m.said.has(k)) return m.said.get(k);
     let text; try { text = letter(report, o, m.used); } catch (e) { text = report.text; }
     if (report.id !== undefined) m.said.set(k, text); return text;
   },

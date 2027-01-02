@@ -1,6 +1,8 @@
 # Portrait credits
 
-Each file is a crop, head and shoulders, 192 x 240, of the picture named. Nothing was drawn in, stretched or retouched. All are on Wikimedia Commons, where the file page was read through the site's own interface and its licence noted: every one is marked public domain (the author is dead for more than 70 years, or the work is older than the rules ask) or CC0. Each was looked at, and the sitter compared with the name, the years and the caption on the page. Where two men could be meant, or the picture is a modern one, there is no portrait and a drawn badge stands in its place.
+Each file is a crop, head and shoulders, 192 x 240, of the picture named. No face was drawn in, stretched or retouched; the crops were only made smaller, or a little larger where the scan is small. All are on Wikimedia Commons. The licence, the sitter, the artist and the date were read from the file page through the site's own interface; most of the files themselves came from the copy of Commons at the Internet Archive.
+
+Every page marks its file as public domain or CC0. Each picture was looked at, and the sitter compared with the name, the years and the caption. Where two men could be meant, where the page itself has doubts, or where the licence asks for anything, there is no portrait and a drawn badge stands in its place. Where the page names no artist, the mark rests on the age of the print or painting, and we could not check more than that. Many portraits were made years after the battles.
 
 | File | Sitter | Artist | Date | Source | Licence |
 |---|---|---|---|---|---|
@@ -17,7 +19,7 @@ Each file is a crop, head and shoulders, 192 x 240, of the picture named. Nothin
 | bakhmetyev-nikolai.webp | Nikolai Nikolaevich Bakhmetyev | Неизвестный художник | 1810s | https://commons.wikimedia.org/wiki/File:N.N.Bahmetev.jpg | Public domain |
 | barclay.webp | Michael Andreas Barclay de Tolly | George Dawe | 1829 | https://commons.wikimedia.org/wiki/File:Barclay1829.jpg | Public domain |
 | baring.webp | Georg Baring | Unknown author | 1832 | https://commons.wikimedia.org/wiki/File:Baring_BomannMuseum@20150903.jpg | Public domain |
-| bauer.webp | Friedrich Wilhelm Bauer | Friedrich Wilhelm Bauer | Not given on the page (only the date of the scan) | https://commons.wikimedia.org/wiki/File:Friedrich_Wilhelm_Bauer.jpg | Public domain |
+| bauer.webp | Friedrich Wilhelm Bauer | Not named on the page (old engraving with his name on it) | Not given on the page (only the date of the scan) | https://commons.wikimedia.org/wiki/File:Friedrich_Wilhelm_Bauer.jpg | Public domain |
 | bellegarde.webp | Heinrich von Bellegarde | Josef Kriehuber | 1844 | https://commons.wikimedia.org/wiki/File:Heinrich_von_Bellegarde.jpg | Public domain |
 | bennigsen.webp | Levin August von Bennigsen | George Dawe | 1820 | https://commons.wikimedia.org/wiki/File:Bennigsen.jpg | Public domain |
 | bernadotte.webp | Jean-Baptiste Bernadotte | Unknown author | Not given on the page | https://commons.wikimedia.org/wiki/File:CarlXIVJohnSweden.jpg | Public domain |
@@ -25,9 +27,11 @@ Each file is a crop, head and shoulders, 192 x 240, of the picture named. Nothin
 | bianchi.webp | Vinzenz Ferrer Friedrich von Bianchi | Not named on the page | Not given on the page | https://commons.wikimedia.org/wiki/File:Vinzenz_Ferrerius_von_Bianchi.jpg | Public domain |
 | bistrom.webp | Karl Ivanovich Bistrom | George Dawe | between 1819 and 1824 | https://commons.wikimedia.org/wiki/File:Karl_Bistrom.jpg | Public domain |
 | bluecher.webp | Gebhard Leberecht von Blücher | Peter Edward Stroehling | between 7 June 1814 and August 1815 | https://commons.wikimedia.org/wiki/File:Peter_Edward_Stroehling_-_Portr%C3%A4t_Gebhard_Leberecht_von_Bl%C3%BCcher.jpg | Public domain |
+| bon.webp | Louis-André Bon | Unknown author | 19 th century | https://commons.wikimedia.org/wiki/File:Louis_Andr%C3%A9_Bon.jpg | Public domain |
 | bonnet.webp | Jean-Pierre-François Bonet | Unknown author | XIXe siècle | https://commons.wikimedia.org/wiki/File:Jean_Pierre_Fran%C3%A7ois_Bonet_(1768-1857).jpg | Public domain |
 | borozdin-mikhail.webp | Mikhail Mikhailovich Borozdin | Неизвестный автор | 19 th century | https://commons.wikimedia.org/wiki/File:%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D0%BB_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%91%D0%BE%D1%80%D0%BE%D0%B7%D0%B4%D0%B8%D0%BD.jpg | Public domain |
 | borozdin-nikolai.webp | Nikolai Mikhailovich Borozdin | George Dawe | between 1820 and 1825 | https://commons.wikimedia.org/wiki/File:Borozdin_2_Nikolay_Mikhailovich.jpg | Public domain |
+| boudet.webp | Jean Boudet | Marie-Guillemine Benoist | between 1798 and 1803 | https://commons.wikimedia.org/wiki/File:Portrait_of_General_Jean_Boudet_by_Marie-Guillemine_Benoist.jpg | Public domain |
 | bourcier.webp | François-Antoine-Louis Bourcier | Unknown author | circa 1815 | https://commons.wikimedia.org/wiki/File:Bourcierdet.jpg | Public domain |
 | boyer.webp | Pierre-François-Xavier Boyer | J.M.N. Frémy (graveur), d'après Robert Lefèvre (peintre). | 1815 | https://commons.wikimedia.org/wiki/File:Boyer,_Pierre_baron,_d%27apr%C3%A8s_Robert_Lefevre.jpg | Public domain |
 | bradford.webp | Thomas Bradford | George Sanders | circa 1840 | https://commons.wikimedia.org/wiki/File:Sir_Thomas_Bradford.jpg | Public domain |
@@ -40,6 +44,7 @@ Each file is a crop, head and shoulders, 192 x 240, of the picture named. Nothin
 | buxhoeveden.webp | Friedrich Wilhelm von Buxhoeveden | Vladimir Borovikovsky | 1809 | https://commons.wikimedia.org/wiki/File:Buxhoevden.jpg | Public domain |
 | carra-saint-cyr.webp | Claude Carra Saint-Cyr | Circle of Jacques-Louis David | early 19 th century | https://commons.wikimedia.org/wiki/File:General_Claude_Carra_de_Saint-Cyr_(1756-1834),_Circle_of_Jacques-Louis_David.jpg | Public domain |
 | chabert.webp | Théodore Chabert | Toussaint & Veyran | 19 th century | https://commons.wikimedia.org/wiki/File:Th%C3%A9odore_Chabert.jpg | Public domain |
+| chambarlhac.webp | Jacques-Antoine de Chambarlhac de Laubespin | Unknown author | circa 1805 | https://commons.wikimedia.org/wiki/File:Jacques-Antoine_de_Chambarlhac_de_Laubespin.png | Public domain |
 | charles.webp | Archduke Charles of Austria | Thomas Lawrence | 1819 | https://commons.wikimedia.org/wiki/File:Thomas-Lawrence_Archduke-Charles-of-Austria.jpg | Public domain |
 | charpentier.webp | Henri-François-Marie Charpentier | Anonymous | Not given on the page | https://commons.wikimedia.org/wiki/File:Comte_g%C3%A9n%C3%A9ral_Henri_Fran%C3%A7ois_Marie_Charpentier_(1769-1831).jpg | Public domain |
 | chasse.webp | David Hendrik Chassé | Jan Willem Pieneman | 1832 | https://commons.wikimedia.org/wiki/File:General_D_H_Chass%C3%A9.jpg | Public domain |
@@ -53,15 +58,16 @@ Each file is a crop, head and shoulders, 192 x 240, of the picture named. Nothin
 | cole.webp | Galbraith Lowry Cole | William Dyce | Unknown date, but author died in 1864 | https://commons.wikimedia.org/wiki/File:Sir_Galbraith_Lowry_Cole_by_William_Dyce.jpg | Public domain |
 | compans.webp | Jean-Dominique Compans | Unknown author | 19 th century | https://commons.wikimedia.org/wiki/File:G%C3%A9n%C3%A9ral_Compans.jpg | Public domain |
 | constantine.webp | Grand Duke Konstantin Pavlovich | George Dawe | 1834 | https://commons.wikimedia.org/wiki/File:Konstantinpaulowrussland(crop).jpg | Public domain |
+| cooke.webp | George Cooke | Jan Willem Pieneman | circa 1824 | https://commons.wikimedia.org/wiki/File:Portrait_of_General_Sir_George_Cooke_(1768%E2%80%931837)_(by_Jan_Willem_Pieneman).jpg | Public domain |
 | cotton.webp | Stapleton Cotton | Mary Martha Pearson (née Dutton) (died 1871) | Unknown date, but author died in 1871 | https://commons.wikimedia.org/wiki/File:Stapleton_Cotton,_1st_Viscount_Combermere_by_Mary_Martha_Pearson_(n%C3%A9e_Dutton).jpg | Public domain |
-| curial.webp | Philibert-Jean-Baptiste Curial | Ecole française | Not given on the page (only the date of the scan) | https://commons.wikimedia.org/wiki/File:Philibert_Curial.jpg | Public domain |
+| curial.webp | Philibert-Jean-Baptiste Curial | French school | Not given on the page (only the date of the scan) | https://commons.wikimedia.org/wiki/File:Philibert_Curial.jpg | Public domain |
 | davout.webp | Louis-Nicolas Davout | After Pierre-Claude Gautherot / Tito Marzocchi de Bellucci | 1852 | https://commons.wikimedia.org/wiki/File:Louis_nicolas_davout.jpg | Public domain |
 | delmas.webp | Antoine-Guillaume Delmas | portrait gravé du 19e siècle | Not given on the page (only the date of the scan) | https://commons.wikimedia.org/wiki/File:Delmas.jpg | Public domain |
 | delzons.webp | Alexis-Joseph Delzons | Not named on the page | 1830 | https://commons.wikimedia.org/wiki/File:General_Delzons_Maitrier_-_cropped.png | Public domain |
 | derfelden.webp | Otto Wilhelm von Derfelden | Unknown author | before 1820 | https://commons.wikimedia.org/wiki/File:Derfelden.jpg | Public domain |
 | derlon.webp | Jean-Baptiste Drouet, comte d'Erlon | Ary Scheffer | 19 th century | https://commons.wikimedia.org/wiki/File:Jean-Baptiste_Drouet,_comte_d%27Erlon.jpg | Public domain |
 | desaix.webp | Louis-Charles-Antoine Desaix | Andrea Appiani | circa 1800/1801 | https://commons.wikimedia.org/wiki/File:Louis_charles_desaix.jpg | Public domain |
-| dessaix.webp | Joseph-Marie Dessaix | Nom écrit en bas à gauche | 19 th century | https://commons.wikimedia.org/wiki/File:Le_g%C3%A9n%C3%A9ral_Joseph_Marie_Dessaix.jpg | Public domain |
+| dessaix.webp | Joseph-Marie Dessaix | Signed at the lower left, not read | 19 th century | https://commons.wikimedia.org/wiki/File:Le_g%C3%A9n%C3%A9ral_Joseph_Marie_Dessaix.jpg | Public domain |
 | dhautpoul.webp | Jean-Joseph Ange d'Hautpoul | Not named on the page | Not given on the page (only the date of the scan) | https://commons.wikimedia.org/wiki/File:G%C3%A9n%C3%A9ral_Jean_Joseph_Ange_d%27Hautpoul.jpg | Public domain |
 | dokhturov.webp | Dmitry Sergeyevich Dokhturov | After George Dawe | between 1823 and 1825 | https://commons.wikimedia.org/wiki/File:RusPortraits_v2-196_Dmitri_Segueewitch_Dokhtouroff.jpg | Public domain |
 | dombrowski.webp | Jan Henryk Dąbrowski | Unknown artist | 18 th century | https://commons.wikimedia.org/wiki/File:Jan_Henryk_D%C4%85browski_111.PNG | Public domain |
@@ -71,10 +77,10 @@ Each file is a crop, head and shoulders, 192 x 240, of the picture named. Nothin
 | duhesme.webp | Philibert-Guillaume Duhesme | Not named on the page | Not given on the page (only the date of the scan) | https://commons.wikimedia.org/wiki/File:G%C3%A9n%C3%A9ral_Philibert_Duhesme.jpg | Public domain |
 | duka.webp | Ilya Mikhailovich Duka | George Dawe | 1824 | https://commons.wikimedia.org/wiki/File:Duka_Ilya_Michailovich.jpg | Public domain |
 | dupas.webp | Pierre-Louis Dupas | André Dutertre | between 1801 and 1812 | https://commons.wikimedia.org/wiki/File:General_Pierre-Louis_Dupas.jpg | Public domain |
-| dupont.webp | Pierre-Antoine Dupont de l'Étang | http://napoleonbonaparte.wordpress.com/2007/12/18/les-generaux-de-napoleon-general-dupont- | Not given on the page | https://commons.wikimedia.org/wiki/File:General_Pierre_Dupont_de_l%27%C3%89tang.jpg | Public domain |
+| dupont.webp | Pierre-Antoine Dupont de l'Étang | Not named on the page (old engraving; the page names only the site of the scan) | Not given on the page | https://commons.wikimedia.org/wiki/File:General_Pierre_Dupont_de_l%27%C3%89tang.jpg | Public domain |
 | durban.webp | Benjamin D'Urban | Unknown author | 19 th century | https://commons.wikimedia.org/wiki/File:Sir_Benjamin_d%27Urban_(1777-1849).jpg | Public domain |
 | durosnel.webp | Antoine-Jean-Auguste-Henri Durosnel | Not named on the page | Not given on the page (only the date of the scan) | https://commons.wikimedia.org/wiki/File:G%C3%A9n%C3%A9ral_Antoine_Jean_Auguste_Henri_Durosnel.jpg | Public domain |
-| durutte.webp | Pierre-François-Joseph Durutte | Jean-Claude Perez | Not given on the page (only the date of the scan) | https://commons.wikimedia.org/wiki/File:G%C3%A9n%C3%A9ral_Durutte(1767-1827).jpg | Public domain |
+| durutte.webp | Pierre-François-Joseph Durutte | Not named on the page (old lithograph; the page names only the man who loaded it) | Not given on the page (only the date of the scan) | https://commons.wikimedia.org/wiki/File:G%C3%A9n%C3%A9ral_Durutte(1767-1827).jpg | Public domain |
 | engelhardt-friedland.webp | Grigory Grigorievich Engelhardt | George Dawe | between 1820 and 1825 | https://commons.wikimedia.org/wiki/File:EngelgartGG.jpg | Public domain |
 | espagne.webp | Jean-Louis-Brigitte Espagne | Not named on the page | Not given on the page (only the date of the scan) | https://commons.wikimedia.org/wiki/File:G%C3%A9n%C3%A9ral_Jean_Louis_Brigitte_Espagne.jpg | Public domain |
 | espana.webp | Carlos de España | Arturo Carretero | 1886 | https://commons.wikimedia.org/wiki/File:Arturo_carretero-conde_de_espa%C3%B1a.jpg | Public domain |
@@ -82,7 +88,7 @@ Each file is a crop, head and shoulders, 192 x 240, of the picture named. Nothin
 | eugen.webp | Duke Eugen of Württemberg | George Dawe | by 1825 | https://commons.wikimedia.org/wiki/File:Eugene_of_Wurtemberg.jpg | Public domain |
 | eugene.webp | Eugène de Beauharnais | Andrea Appiani | 1810 | https://commons.wikimedia.org/wiki/File:EugeneBeau.jpg | Public domain |
 | exelmans.webp | Rémy-Joseph-Isidore Exelmans | Charles-Philippe Larivière | 1852 | https://commons.wikimedia.org/wiki/File:R%C3%A9my-Isidore_Exelmans.jpg | Public domain |
-| ferey.webp | Claude-François Férey | Creator:F. G. Weitsch | 1808 | https://commons.wikimedia.org/wiki/File:Claude_Fran%C3%A7ois_Ferey,_baron_de_Rosengath_(1771-1812).jpg | Public domain |
+| ferey.webp | Claude-François Férey | Friedrich Georg Weitsch | 1808 | https://commons.wikimedia.org/wiki/File:Claude_Fran%C3%A7ois_Ferey,_baron_de_Rosengath_(1771-1812).jpg | Public domain |
 | foucher.webp | Louis-François Foucher de Careil | Unknown French artist, early 19th century | early 19 th century | https://commons.wikimedia.org/wiki/File:Louis_Fran%C3%A7ois_Foucher_de_Careil.jpg | Public domain |
 | foy.webp | Maximilien Sébastien Foy | Pierre-Roch Vigneron | 1820 | https://commons.wikimedia.org/wiki/File:Pierre_Roch_Vigneron_-_Portrait_du_g%C3%A9n%C3%A9ral_Foy_(1775-1825)_-_P763_-_Mus%C3%A9e_Carnavalet.jpg | Public domain |
 | frere.webp | Bernard-Georges-François Frère | Nicolas Gosse | 1808 | https://commons.wikimedia.org/wiki/File:General_Bernard_Fr%C3%A8re_cropped.jpg | Public domain |
@@ -93,6 +99,7 @@ Each file is a crop, head and shoulders, 192 x 240, of the picture named. Nothin
 | girardin.webp | Alexandre-Louis-Robert de Girardin | Unknown author | 19 th century | https://commons.wikimedia.org/wiki/File:Alexandre_Louis_Robert_Girardin_d%27Ermenonville.jpg | Public domain |
 | golitsyn.webp | Dmitry Vladimirovich Golitsyn | George Dawe | circa 1825 | https://commons.wikimedia.org/wiki/File:Dmitriy_Vladimirovich_Golitsyn.jpg | Public domain |
 | gorchakov.webp | Andrei Ivanovich Gorchakov | George Dawe | between 1820 and 1825 | https://commons.wikimedia.org/wiki/File:Gorchakov_2_Andrey_Ivanovich.jpg | Public domain |
+| gottesheim.webp | Friedrich Heinrich von Gottesheim | Unknown author | circa 1907 | https://commons.wikimedia.org/wiki/File:Friedrich_Heinrich_von_Gottesheim_-_portrait_painting.jpg | Public domain |
 | gouvion-saint-cyr.webp | Laurent de Gouvion Saint-Cyr | Horace Vernet | 1821 [1] | https://commons.wikimedia.org/wiki/File:Laurent_de_Gouvion-Saint-Cyr.jpg | Public domain |
 | grouchy.webp | Emmanuel de Grouchy | Georges Rouget | 1835 | https://commons.wikimedia.org/wiki/File:EMMANUEL_DE_GROUCHY(1766-1847).jpg | Public domain |
 | gudin.webp | Charles-Étienne Gudin de La Sablonnière | Georges Rouget | 1839 | https://commons.wikimedia.org/wiki/File:Charles_%C3%89tienne_Gudin.jpg | Public domain |
@@ -101,6 +108,7 @@ Each file is a crop, head and shoulders, 192 x 240, of the picture named. Nothin
 | hardegg.webp | Ignaz von Hardegg | Josef Kriehuber | 1833 | https://commons.wikimedia.org/wiki/File:Ignaz_Graf_Hardegg.jpg | Public domain |
 | hill.webp | Rowland Hill | William Beechey | 19 th century | https://commons.wikimedia.org/wiki/File:Rowland,_lord_Hill.jpg | Public domain |
 | hiller-johann.webp | Johann von Hiller | Unknown author | 19 th century | https://commons.wikimedia.org/wiki/File:Johann_von_Hiller.jpg | Public domain |
+| hirschfeld.webp | Karl Friedrich von Hirschfeld | Not named on the page (print in the Rijksmuseum) | between circa 1800 and circa 1825 | https://commons.wikimedia.org/wiki/File:Portret_van_Carl_Friedrich_von_Hirschfeld,_RP-P-1914-2337.jpg | CC0 |
 | hohenlohe.webp | Friedrich Ludwig, Prince of Hohenlohe-Ingelfingen | unbekannter Maler | 18 th century | https://commons.wikimedia.org/wiki/File:1746_Friedrich_Ludwig.jpg | Public domain |
 | hohenlohe-bartenstein.webp | Louis Aloysius of Hohenlohe-Waldenburg-Bartenstein | Not named on the page | 18?? | https://commons.wikimedia.org/wiki/File:Hohenlohe.jpg | Public domain |
 | hohenzollern.webp | Friedrich Franz Xaver of Hohenzollern-Hechingen | Unidentified painter | circa 1830 | https://commons.wikimedia.org/wiki/File:FriedrichFranzXaverHohenzHech.jpg | Public domain |
@@ -113,6 +121,7 @@ Each file is a crop, head and shoulders, 192 x 240, of the picture named. Nothin
 | kamensky-nikolai.webp | Nikolai Mikhailovich Kamensky | Friedrich Georg Weitsch | from 1807 until 1810 | https://commons.wikimedia.org/wiki/File:Nikolay_Kamensky.jpg | Public domain |
 | kamensky-sergei.webp | Sergei Mikhailovich Kamensky | Неизвестный художник | 1790s | https://commons.wikimedia.org/wiki/File:Serge_Kamenski1.jpg | Public domain |
 | kaptsevich.webp | Pyotr Mikhailovich Kaptsevich | George Dawe | 1821 | https://commons.wikimedia.org/wiki/File:Kaptzevich_Petr.jpg | Public domain |
+| karaiczay.webp | Andreas Karaczay | Unknown author | 19 th century | https://commons.wikimedia.org/wiki/File:Andreas_Karaczay.jpg | Public domain |
 | karpov.webp | Akim Akimovich Karpov | Workshop of George Dawe | between 1820 and 1827 | https://commons.wikimedia.org/wiki/File:Karpov_2_Akim_Akimovich.jpg | Public domain |
 | kellermann.webp | François-Étienne Kellermann | anonymous | 1814 | https://commons.wikimedia.org/wiki/File:G%C3%A9n%C3%A9ral_Fran%C3%A7ois_%C3%89tienne_Kellermann.jpg | Public domain |
 | khrapovitsky.webp | Matvei Yevgrafovich Khrapovitsky | George Dawe | between 1820 and 1825 | https://commons.wikimedia.org/wiki/File:Hrapovitsky_M_E.jpg | Public domain |
@@ -126,6 +135,7 @@ Each file is a crop, head and shoulders, 192 x 240, of the picture named. Nothin
 | krasinski.webp | Izydor Krasiński | Unknown author | 19 th century | https://commons.wikimedia.org/wiki/File:Izydor_Krasi%C5%84ski.png | Public domain |
 | kray.webp | Paul Kray | Artist not named on the page (scan by J.-F. Ebert) | Not given on the page (only the date of the scan) | https://commons.wikimedia.org/wiki/File:Pal_Kray.jpg | Public domain |
 | kreutz.webp | Cyprian von Kreutz | George Dawe | 1826 | https://commons.wikimedia.org/wiki/File:Cyprian_Kreutz.jpg | Public domain |
+| kunheim.webp | Johann Ernst von Kunheim | Unknown author | circa 1800 | https://commons.wikimedia.org/wiki/File:Punktstich_-_Portrait_des_Johann_Ernst_von_Kunheim.jpg | Public domain |
 | kutaisov.webp | Alexander Ivanovich Kutaisov | George Dawe | between 1820 and 1825 | https://commons.wikimedia.org/wiki/File:Kutaisov.jpg | Public domain |
 | kutuzov.webp | Mikhail Illarionovich Golenishchev-Kutuzov | R.M. Volkov (1776-1831) | between 1812 and 1830 | https://commons.wikimedia.org/wiki/File:Kutuzov_by_Volkov.jpg | Public domain |
 | lahoussaye.webp | Armand Lebrun de La Houssaye | Unknown artist | 19 th century | https://commons.wikimedia.org/wiki/File:Armand_Lebrun_de_La_Houssaye_(1768-1846)_Col.jpg | Public domain |
@@ -165,8 +175,10 @@ Each file is a crop, head and shoulders, 192 x 240, of the picture named. Nothin
 | merle.webp | Pierre Hugues Victoire Merle | Unknown artist | Not given on the page (only the date of the scan) | https://commons.wikimedia.org/wiki/File:Pierre_Hugues_Victoire_Merle_(1766-1830).jpg | Public domain |
 | milhaud.webp | Édouard-Jean-Baptiste Milhaud | Charles Verhulst | 1808 | https://commons.wikimedia.org/wiki/File:Jean_Baptiste_Milhaud.jpg | Public domain |
 | miloradovich.webp | Mikhail Andreyevich Miloradovich | Not named on the page | Not given on the page | https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B5%D0%B2%D0%B8%D1%87_%D0%9C%D0%B8%D0%BB%D0%BE%D1%80%D0%B0%D0%B4%D0%BE%D0%B2%D0%B8%D1%87.jpg | Public domain |
+| molitor.webp | Gabriel-Jean-Joseph Molitor | Horace Vernet | 1831 | https://commons.wikimedia.org/wiki/File:Gabriel-Jean-Joseph,_comte_Molitor,_mar%C3%A9chal_de_France_(1770-1849).jpg | Public domain |
 | monnier.webp | Jean-Charles Monnier | Charles-Étienne Gaucher / After Jean-Jacques-François Le Barbier | an X (1801-1802) | https://commons.wikimedia.org/wiki/File:Jean-Charles_Monnier_(Barbier_l%27a%C3%AEn%C3%A9).JPG | Public domain |
 | montbrun.webp | Louis-Pierre Montbrun | Not named on the page | 02-07-2007 | https://commons.wikimedia.org/wiki/File:G%C3%A9n%C3%A9ral_Louis_Pierre_Montbrun.jpg | Public domain |
+| montrichard.webp | Joseph-Hélie-Désiré Perruquet de Montrichard | Unknown author | 19 th century | https://commons.wikimedia.org/wiki/File:Joseph_H%C3%A9lie_D%C3%A9sir%C3%A9_Perruquet_de_Montrichard.jpg | Public domain |
 | morand.webp | Charles-Antoine Morand | Unknown author | 1820 | https://commons.wikimedia.org/wiki/File:G%C3%A9n%C3%A9ral_Charles_Antoine_Louis_Alexis_Morand1.jpg | Public domain |
 | moreau.webp | Jean-Victor-Marie Moreau | François Gérard | circa 1797 | https://commons.wikimedia.org/wiki/File:G%C3%A9n%C3%A9ral_JEAN_VICTOR_MOREAU.jpg | Public domain |
 | morkov.webp | Irakly Ivanovich Morkov | Vasily Andreevich Tropinin | Не ранее 1815 | https://commons.wikimedia.org/wiki/File:Portrait_of_Count_Hercule_Ivanowitch_Morkoff.jpg | Public domain |
@@ -175,11 +187,13 @@ Each file is a crop, head and shoulders, 192 x 240, of the picture named. Nothin
 | murat.webp | Joachim Murat | François Gérard | circa 1808 | https://commons.wikimedia.org/wiki/File:Murat2.jpg | Public domain |
 | nansouty.webp | Étienne-Marie-Antoine Champion de Nansouty | Drawn by L. Lanta and engraved by Paul Petit | 19 th century | https://commons.wikimedia.org/wiki/File:Etienne-Marie-Antoine_Champion_de_Nansouty.jpg | Public domain |
 | napoleon.webp | Napoleon Bonaparte | Jacques-Louis David | 1812 | https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg | Public domain |
+| neverovsky.webp | Dmitry Petrovich Neverovsky | Workshop of George Dawe | between 1820 and 1825 | https://commons.wikimedia.org/wiki/File:Dmitry_Petrovich_Neverovsky.jpg | Public domain |
 | ney.webp | Michel Ney | François Gérard | circa 1805 | https://commons.wikimedia.org/wiki/File:Marechal_Ney.jpg | Public domain |
 | ochs.webp | Adam Ludwig von Ochs | Unknown author | 1823 | https://commons.wikimedia.org/wiki/File:Adam_ludwig_von_ochs.jpg | Public domain |
 | olsufiev.webp | Zakhar Dmitrievich Olsufiev | Workshop of George Dawe | between 1820 and 1826 | https://commons.wikimedia.org/wiki/File:Olsufjev_1_Zahar_Dmitrievich.jpg | Public domain |
 | orange.webp | William, Prince of Orange | Nicolaas Pieneman | 1849 | https://commons.wikimedia.org/wiki/File:King_Willem_II.jpg | Public domain |
 | oranien.webp | William Frederick, Prince of Orange | Joseph Paelinck | 1819 | https://commons.wikimedia.org/wiki/File:William_I_of_the_Netherlands.jpg | Public domain |
+| oreilly.webp | Andreas O'Reilly von Ballinlough | Unknown author | 1800s | https://commons.wikimedia.org/wiki/File:Andreas_Graf_O%27Reilly_von_Ballinlough.jpg | Public domain |
 | ornano.webp | Philippe-Antoine d'Ornano | Robert Lefèvre | 1814 | https://commons.wikimedia.org/wiki/File:Philippe_Antoine_d%27Ornano_(R._Lefevre).jpg | Public domain |
 | osterman.webp | Alexander Ivanovich Osterman-Tolstoy | George Dawe / After Pierre-Paul Prud'hon | 1825 | https://commons.wikimedia.org/wiki/File:Ostermann-tolstoi.jpg | Public domain |
 | ott.webp | Peter Karl Ott von Bátorkéz | Artist not named on the page (scan by J.-F. Ebert) | Not given on the page | https://commons.wikimedia.org/wiki/File:Peter_Karl_Ott_von_B%C3%A1tork%C3%A9z.jpg | Public domain |
@@ -207,7 +221,7 @@ Each file is a crop, head and shoulders, 192 x 240, of the picture named. Nothin
 | raevsky.webp | Nikolai Nikolaevich Raevsky | George Dawe | before 1825 | https://commons.wikimedia.org/wiki/File:Rajevskij_N_N.jpg | Public domain |
 | rapp.webp | Jean Rapp | Henri-François Riesener | 1806 | https://commons.wikimedia.org/wiki/File:Jean_Rapp_2.jpg | Public domain |
 | reille.webp | Honoré-Charles-Michel-Joseph Reille | Unknown artist | 19 th century | https://commons.wikimedia.org/wiki/File:Honor%C3%A9-Charles-Michel-Joseph_Reille_(1775-1860).jpg | Public domain |
-| repnin.webp | Nikolai Vasilievich Repnin | Ивашкевич | after a work of around 1792 | https://commons.wikimedia.org/wiki/File:Nikolai_Vasilyevich_Repnin.jpg | Public domain |
+| repnin.webp | Nikolai Vasilievich Repnin | Ivashkevich, after an older picture | after a work of around 1792 | https://commons.wikimedia.org/wiki/File:Nikolai_Vasilyevich_Repnin.jpg | Public domain |
 | reynier.webp | Jean-Louis-Ébénézer Reynier | Engraving by Elisabeth G. Herhan (floruit 1797-1803), after a drawing by Jean-Urbain Guéri | Not given on the page | https://commons.wikimedia.org/wiki/File:Regnier_IMG_3218.JPG | Public domain |
 | ricard.webp | Étienne-Pierre-Sylvestre Ricard | Serie Portraits Généraux Français 1792-1815. Panckoucke Paris 1818. Année: 1818, Ambroise  | Not given on the page (only the date of the scan) | https://commons.wikimedia.org/wiki/File:Etienne_Pierre_Sylvestre_Ricard.jpg | Public domain |
 | richepanse.webp | Antoine Richepanse | Louis-Édouard Rioult | 1846 | https://commons.wikimedia.org/wiki/File:Rioult_-_Antoine_Richepance_(1770-1802).jpg | Public domain |

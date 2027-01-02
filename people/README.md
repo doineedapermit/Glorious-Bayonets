@@ -35,7 +35,7 @@ img.src = PEOPLE.picture(man, 'people/', battle.data.key);   // portrait, or the
 | `marks.js` | drawn badges (cockade and crossed arms) where there is no portrait; plainly not a likeness |
 | `letters.js` | 1 the sentences of the engine, 2 the same said in other ways, by temper (`SAY`), nation (`NATION`) and man (`OWN`), 3 how the chief is addressed, 4 putting it together |
 | `test.html` | every man with picture, text and sample letters; choose a battle |
-| `tools/check.js` | `node people/tools/check.js` (three battles), or name battles, or `all` (about three minutes) |
+| `tools/check.js` | `node people/tools/check.js` (three battles), or name battles, or `all` (three to five minutes) |
 
 ## The letters
 **They are written for this game. They are not quotations**, and no real saying is used as if it stood in the letter. The manner follows what the sources say of a man: a Davout is short, a Blücher hearty, a Nansouty dry.
