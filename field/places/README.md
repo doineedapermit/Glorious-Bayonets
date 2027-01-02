@@ -63,3 +63,6 @@ Up to 16 km: a height every 25 m, ground drawn every 6 m, plan of the fields in 
 - **Hedges and walls** want points every 10-20 m where the ground rolls. A hedge along a road must keep off it by half its width and 2 m.
 - **Roads meet** only if they share a point. Roads through villages become the streets, so draw them before you place houses.
 - The names of crops, woods and works are those of CONTRACT.md. An unknown one falls back silently.
+
+
+> Dress, houses and plants: see docs/world/DRESS-ELSEWHERE.md before building any of them.
