@@ -58,3 +58,14 @@ The radar stands 2.5 m too low in the middle of all spots, with 3 m of scatter. 
 | heights | raw radar | the corrected heights above | survey |
 
 No unit was moved. Units on ice and the guns between the last houses are right and are noted as settled in the place file. Left as they were: the birch wood and the wood of Auklappen (half of each lies in the picture's woods), and the French line of retreat, which the engine draws to (-5600, -4700) although the Landsberg road leaves the field at (-4590, -6390).
+
+## Checked
+
+- `same.js`: the picture and the engine agree, save the two settled points.
+- `war/tools/check.js battle=eylau-1807` (six hours, two games): no rule broken.
+- Pictures from above the lakes, the churchyard, the Russian battery, the ice, the Kreegeberg and Kutschitten, in both looks; the low level also from `file://`. The ground is 523 KB to download.
+
+## Weak points
+
+- Under full snow the open fields are nearly blank from the air. Only avenues, roads, shores and woods draw them.
+- Seen in the picture: the tufts that stick out of the snow look alike.
