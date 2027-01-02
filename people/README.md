@@ -45,4 +45,4 @@ Every fact comes from the engine: number, place, time, direction, how sure it is
 A sentence that is not known leaves the whole report as the engine wrote it. So after a change of wording in `war/` nothing breaks, but the checker says which sentence is no longer known; add it to `CLAUSES` and give it a line in `SAY`. One line under `any` is enough.
 
 ## The people
-Years and lives rest on the encyclopedia page named for each man, opened for this work, and on the studies in `docs/research`. Where the page was missing or little is known the text says so and stays short. `voice` and `traits` are our reading of the man, made for the letters.
+Years come from the encyclopedia page named for each man; of these pages the opening part was read. What he did in our battles was compared with the studies in `docs/research`, by samples. Other lines of the lives are common knowledge about these men and are not traced one by one: check a line before you build on it. Where the page was missing or little is known the text says so and stays short. `voice` and `traits` are our reading of the man, made for the letters.
