@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Credits: Glorious Bayonets</title>
+<link rel="icon" href="../favicon.png">
+<style>
+@font-face{font-family:Alegreya;font-weight:400 600;src:url(../fonts/alegreya-latin-500-normal.woff2) format('woff2');font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#2b2117;--soft:#675440;--rule:#cdbb97;--link:#7c2417}
+html{background:#efe4cb;scroll-padding-top:12px}
+body{margin:0 auto;max-width:860px;padding:22px 20px 60px;font:18px/1.5 Alegreya,Georgia,serif;color:var(--ink);overflow-wrap:anywhere}
+h1{font-size:34px;line-height:1.15;margin:10px 0 6px;font-weight:500}
+h2{display:inline;font-size:22px;font-weight:500;margin:0}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--link)}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #7c2417;outline-offset:2px}
+.back{display:inline-block;padding:8px 0}
+label{display:block;margin:20px 0 14px}
+input{font:inherit;color:inherit;width:100%;max-width:420px;display:block;margin-top:4px;padding:9px 12px;border:1px solid #8d7650;border-radius:4px;background:#fbf5e6}
+section{border-top:1px solid var(--rule)}
+section>details>summary{padding:13px 0;cursor:pointer;list-style-position:outside;margin-left:20px}
+summary em{font-style:normal;color:var(--soft);display:block}
+ul{list-style:none;margin:0;padding:0 0 16px}
+li{display:flex;gap:14px;padding:10px 0;border-top:1px dotted var(--rule)}
+li img{width:56px;height:70px;object-fit:cover;flex:none;background:#d9cba9}
+li img.wide{width:100px;height:56px}
+li div{min-width:0;flex:1}
+li b{font-weight:500;font-size:19px;display:block;line-height:1.3}
+li span{display:block;color:var(--soft);font-size:16px;line-height:1.4}
+li span a{display:inline-block;padding:3px 0}
+pre{white-space:pre-wrap;font:15px/1.5 Georgia,serif;background:#fbf5e6;border:1px solid var(--rule);padding:14px;margin:8px 0 18px}
+dl{margin:0 0 12px}dt{margin-top:12px}dd{margin:0;color:var(--soft)}
+#none{padding:14px 0}
+@media(max-width:560px){body{font-size:17px;padding:12px 14px 40px}h1{font-size:28px}li img.wide{width:76px;height:44px}}
+@media print{details>*{display:block}}
+</style>
+</head>
+<body>
+<a class="back" href="../index.html">Back to the game</a>
+<h1>Credits</h1>
+<p>The rules, the battlefield, the soldiers in it and the sounds are made for this game. The pictures, the marches, the photographs of ground and walls, the letters and the symbols come from the people and collections named here. Thank you.</p>
+<p>Open a part to see every single piece, who made it, where it comes from and under which terms it is used. Nobody named here has looked at this game or stands behind it.</p>
+<label id="find" hidden>Search the credits<input type="search" id="q" placeholder="a name, a regiment, a collection" autocomplete="off"></label>
+<p id="none" hidden role="status"></p>
+<main id="all"><p>The list needs JavaScript. The same words stand in the file credits.js beside this page.</p></main>
+<script src="credits.js" charset="utf-8"></script>
+<script>
+(() => {
+const T = THANKS, $ = id => document.getElementById(id), all = $('all'); all.textContent = '';
+const el = (tag, text, more) => Object.assign(document.createElement(tag), text == null ? {} : { textContent: text }, more);
+const link = (text, url) => { const a = el('a', text, { href: /^https?:/.test(url) ? url : '../' + url }); if (/^https?:/.test(url)) a.target = '_blank', a.rel = 'noopener'; return a; };
+const join = (...parts) => { const s = el('span'); s.append(...parts.filter(Boolean)); return s; };
+const cap = s => /^(three\.js|ambientCG)/.test(s) ? s : s.charAt(0).toUpperCase() + s.slice(1), rows = [], parts = [];
+const part = (key, title, short) => { const s = el('section', null, { id: key }), d = el('details'), h = el('summary'); h.append(el('h2', title), el('em', short)); d.append(h); s.append(d); all.append(s); return d; };
+for (const g of T.groups) {
+  const d = part(g.key, g.title, g.short), ul = el('ul'); let built = false; if (g.changed) d.append(el('p', 'Changed for the game: ' + g.changed.charAt(0).toLowerCase() + g.changed.slice(1)));
+  d.append(ul); const list = [];
+  // the rows of a part are made when it is opened: 500 pictures need not wait behind closed doors
+  const build = () => { if (built) return; built = true; for (const i of g.items) {
+    const li = el('li'), box = el('div'), f = i.files.find(f => /\.(webp|jpg)$/.test(f)), l = T.licences[i.licence];
+    if (f) li.append(el('img', null, { src: '../' + f, alt: '', loading: 'lazy', className: /^(art|scene)-/.test(i.key || '') ? 'wide' : '' }));
+    if (i.links) { const b = el('b'); i.links.forEach(([n, u], k) => b.append(k ? ', ' : '', link(n.replace(/-/g, ' '), u))); box.append(b); } else box.append(el('b', i.what));
+    box.append(join(cap(i.by), i.year ? `, ${i.year}` : ''));
+    if (i.title) box.append(join(`“${i.title}”`));
+    box.append(join(i.links ? i.at : link(i.at, i.from)));
+    box.append(join(l.url && i.licence !== 'pd' ? link(l.name, l.url) : l.name, i.changed ? `. Changed: ${i.changed}.` : i.licence === 'own' ? '.' : g.changed ? '. Changed as said above.' : '.', i.near ? ' The regiment is near, not the very one.' : '', i.note ? ` ${i.note}` : ''));
+    li.append(box); ul.append(li); list.push([li, [i.what, i.by, i.title, i.year, i.at, i.note, l.name, i.key, ...i.files].join(' ').toLowerCase()]); } };
+  d.addEventListener('toggle', () => d.open && build()); parts.push({ d, s: d.parentNode, build, list });
+}
+const t = part('licences', 'Terms and licences', 'What each of them allows, and the texts that must go with the game.'), dl = el('dl');
+for (const k in T.licences) { const l = T.licences[k]; if (k === 'own' || !T.groups.some(g => g.items.some(i => i.licence === k))) continue; const dt = el('dt'), dd = el('dd', l.plain); dt.append(link(l.name, l.url)); dl.append(dt, dd); if (l.text) dl.append(el('pre', l.text)); }
+t.append(dl);
+const q = $('q'), none = $('none'); $('find').hidden = false;
+q.oninput = () => { const w = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean); let n = 0;
+  for (const p of parts) { if (w.length) p.build(); let hit = 0; for (const [li, text] of p.list) { const ok = w.every(x => text.includes(x)); li.hidden = !ok; li.style.display = ok ? '' : 'none'; hit += ok; } p.s.hidden = w.length && !hit; p.d.open = !!w.length && hit > 0; n += w.length ? hit : 0; }
+  t.parentNode.hidden = !!w.length; none.hidden = !w.length; none.textContent = n ? `${n} found` : 'Nothing found. Try a shorter word.'; };
+const open = () => { const s = location.hash.length > 1 && $(decodeURIComponent(location.hash.slice(1))); if (s && s.firstChild && s.firstChild.tagName === 'DETAILS') { s.firstChild.open = true; s.scrollIntoView(); } };
+addEventListener('hashchange', open); open();
+})();
+</script>
+</body>
+</html>
