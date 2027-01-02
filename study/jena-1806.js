@@ -36,7 +36,7 @@ STUDY.add('jena-1806', {
     { t: '13:00', who: ['hohenlohe', 'grawert', 'winkel'], places: ['klein-romstedt'], text: 'Hohenlohe orders the retreat. It goes in order for about an hour, and then French horse turns it into a flood of fugitives.', src: ['hop', 'fou'] },
     { t: '14:30', who: ['ruchel'], places: ['kapellendorf', 'gross-romstedt'], text: 'Rüchel comes up against the stream of fugitives and attacks uphill. He gets within about 200 paces of the guns. Then fresh lines close round him, and in less than half an hour it is over.', src: ['hop'] },
     { t: '15:00', who: ['niesemeuschel', 'zeschwitz', 'heudelet', 'murat'], places: ['schnecke', 'koetschau'], text: 'The Saxons at the Schnecke have had no order to go. Heudelet comes in front and Murat behind, and about 6,000 give themselves up.', src: ['pet', 'mon'] },
-    { t: '18:00', who: ['murat'], text: 'Murat is in Weimar, and night ends the pursuit. In Jena Napoleon learns that Davout has beaten the main army at Auerstedt.', src: ['fou'] },
+    { t: '18:00', who: ['murat'], text: 'Murat is in Weimar, and night ends the pursuit. Back in Jena Napoleon learns that Davout has beaten the main army at Auerstedt.', src: ['fou'] },
   ],
   why: [
     { text: 'Hohenlohe\'s army fought in three pieces: 8,000 at dawn, 25,000 at ten and 15,000 after two. Each was beaten before the next came.', src: ['hop', 'note'] },
@@ -47,19 +47,19 @@ STUDY.add('jena-1806', {
   ],
   decisions: [
     { see: 'A', side: 'A', who: 'napoleon', day: -1, t: '16:00', title: 'One narrow hill above the town',
-      knew: ['Lannes saw 40,000 to 50,000 men.', 'The hill had room for few battalions.', 'Ney, Soult, Augereau and the horse were a night\'s march away.'], notKnew: ['That only a third of the Prussian army was here.', 'That their main army was marching towards Davout.'],
+      knew: ['Lannes reported 40,000 to 50,000 men before him.', 'The hill had room for few battalions.', 'Ney, Soult, Augereau and the horse were a night\'s march away.'], notKnew: ['That less than half of the Prussian army was here.', 'That their main army was marching towards Davout.'],
       chose: 'He crams Lannes and the Guard on to the hill in the dark and calls the other corps to march all night.', why: 'If the enemy attacks at dawn, the hill must be held. If he does not, it is the door to the plateau.',
       options: [
         { what: 'Wait below until all corps are up.', for: 'Nobody is thrown down the slope.', against: 'The enemy may take the edge back and close the door.' },
         { what: 'Cross somewhere else, by Dornburg or Kahla.', for: 'The enemy is turned and not met in front.', against: 'It costs a day and divides the army.' },
-        { what: 'Pack the hill tonight.', for: 'At dawn two corps can break out at once.', against: 'A strong attack in the night would catch them without room to fight.' }],
+        { what: 'Pack the hill tonight.', for: 'At dawn Lannes and the Guard can break out at once.', against: 'A strong attack in the night would catch them without room to fight.' }],
       lesson: 'He prepared for the wrong enemy, but the preparation was right for this one too.', src: ['hop', 'pet', 'fou'] },
     { side: 'A', who: 'ney', t: '09:45', title: 'A gap and a fight in front of you',
       knew: ['There was a gap to the left of Lannes.', 'He had only his advance guard.'], notKnew: ['That the fog hid a whole Prussian line and much horse.', 'That Napoleon wanted a pause.'],
       chose: 'He goes in at once without orders.', why: 'He saw others fighting. The reports give no better reason.',
       options: [
         { what: 'Wait for his two divisions.', for: 'In an hour and a half he has almost 20,000 men.', against: 'The gap stays open until then.' },
-        { what: 'Fill the gap and stand.', for: 'The line is whole, and he can attack later.', against: 'Little, except that it asks for patience.' },
+        { what: 'Fill the gap and stand.', for: 'The line is whole, and he can attack later.', against: 'Lannes\'s tired men get no help from him for an hour or more.' },
         { what: 'Attack.', for: 'The enemy may still be forming.', against: '4,500 men against an army.' }],
       lesson: 'Napoleon had to send others to free him. By luck the scramble also won the village.', src: ['pet', 'fou', 'ber'] },
     { side: 'A', who: 'napoleon', t: '10:15', title: 'The fog lifts and the battle has begun without you',
@@ -98,7 +98,7 @@ STUDY.add('jena-1806', {
       knew: ['Heudelet stood in front and did little.', 'No order had come for hours.'], notKnew: ['That the army behind him was gone.'],
       chose: 'He stays at the Schnecke, and orders the retreat only when it is too late.', why: 'His task was to hold the high road, and nobody had taken it from him.',
       guess: true, options: [
-        { what: 'Send officers to find the army.', for: 'In half an hour he knows.', against: 'It costs nothing.' },
+        { what: 'Send officers to find the army.', for: 'In half an hour or so he knows.', against: 'The answer may come too late, and until then he does nothing.' },
         { what: 'Go back at two on his own judgement.', for: 'The road to Weimar is still open.', against: 'If the army still stands, he has opened its flank.' },
         { what: 'Stay.', for: 'The order is clear.', against: 'The fire on his left has moved far behind him.' }],
       lesson: 'The order to retreat must reach everybody. Who hears nothing must send and ask.', src: ['pet', 'mon', 'ber'] },

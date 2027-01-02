@@ -72,7 +72,7 @@ STUDY.add('marengo-1800', {
       knew: ['No French column was in the north.', 'The main fight was raging to his right.'], notKnew: ['How thin the French right was.'],
       chose: 'He turns towards the guns without waiting for orders.', why: 'The reason for his march has gone.',
       options: [
-        { what: 'March on towards Sale as ordered.', for: 'It is the plan.', against: 'He beats the air.' },
+        { what: 'March on towards Sale as ordered.', for: 'It is the plan.', against: 'He marches against nobody while the battle is fought behind him.' },
         { what: 'Halt and ask.', for: 'The chief keeps the whole in hand.', against: 'The answer needs an hour or more.' },
         { what: 'Turn to the guns.', for: 'There the French right has no ditch before it.', against: 'If a force does come from Sale, it finds his back.' }],
       lesson: 'This was the best Austrian decision of the day.', src: ['he', 'note'] },
@@ -107,6 +107,14 @@ STUDY.add('marengo-1800', {
         { what: 'Break off now and stand at San Giuliano.', for: 'The reserve stays whole and waits for Desaix.', against: 'An army in retreat may not stop, and the First Consul may fall with it.' },
         { what: 'Prop up the right.', for: 'The army can go back in order.', against: 'The reserve is used in the open against horse.' }],
       lesson: 'The Guard was ridden down. But an hour or more was won.', src: ['he', 'mu', 'note'] },
+    { side: 'B', who: 'bonaparte', t: '17:15', title: 'Desaix is here. Attack again today?',
+      knew: ['Boudet\'s 5,300 men were fresh. The rest of the army was beaten and short of cartridges.', 'The Austrians were coming on down the high road.', 'More than two hours of daylight were left.'], notKnew: ['That the Austrian main body had fallen a long way behind its head.', 'That Melas had left the field.'],
+      chose: 'He attacks with Boudet across the high road. Marmont\'s guns fire first, and Kellermann\'s horse stands to the side.', why: 'Desaix was for it and asked for strong gunfire before the charge. His famous words about a second battle come in several versions, and none is sure.',
+      options: [
+        { what: 'Let Desaix cover a retreat over the Scrivia.', for: 'The army can rest, and Lapoype\'s division can come back.', against: 'The Scrivia is swollen, and the First Consul goes home beaten.' },
+        { what: 'Hold San Giuliano until dark.', for: 'Fresh foot behind vines is hard to shift.', against: 'The enemy is given time to bring up his main body.' },
+        { what: 'Attack the head of the column.', for: 'It is out on its own, and nobody over there expects it.', against: 'The last fresh division is staked on one blow.' }],
+      lesson: 'The first regiment of the attack was already giving way when the canister and the horse turned the fight.', src: ['he', 'ti', 'bo'] },
     { side: 'B', who: 'kellermann', t: '18:00', title: 'Grenadiers run past you with their flank open',
       knew: ['The 9th was giving way.', 'The grenadiers had just fired and were running forward.'], notKnew: ['What the Austrian dragoons beyond the road would do.'],
       chose: 'He wheels his 400 to 600 horse by platoons and rides into the flank.', why: 'In two minutes they will have loaded again.',
