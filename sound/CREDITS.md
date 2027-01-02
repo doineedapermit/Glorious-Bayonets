@@ -28,4 +28,10 @@ The index *Early American Secular Music and its European Sources, 1589-1839* (EA
 
 The marches of the Russians and the Spaniards; the drums for the assault of all but the French; the trumpet calls of all but the French and the British (they use only the notes a trumpet without valves has); both Ottoman pieces. Of the mehter the instruments and the metre düyek are real. The mehter marches sung today are later than this war.
 
-The shouts have no words: they are the vowels of a hurrah, of the French cheer and of an Ottoman cry, from many throats.
+The shouts have no words: they are the vowels of a hurrah, of the French cheer and of an Ottoman cry, from many throats. How a shouted voice differs from a spoken one (pitch, resonances, tilt): after D. Rostolland, *Acoustic features of shouted voice*, Acustica 50, 1982, and the vowel measures of Peterson and Barney, 1952; only the facts, from memory of the literature, nothing copied.
+
+## Who has which instrument
+
+Not every source agrees. In the French line the fife went out about 1805 (some say earlier, some that it lived on in single regiments); we give the line drums alone and the Guard fifes. British, Portuguese and Austrian light infantry are heard with horns, without drums. The Ottoman mehter belongs to the janissaries; levies and horse have none here. Cossacks follow no trumpet. Small states that drilled by British or French rule get those drums without the foreign tune.
+
+Licences: every tune is older than 1870 and in the public domain; the Beethoven setting is marked "Public Domain" by the Mutopia Project (piece 991, looked up again January 2027). Of the EASMES index only facts are used.
