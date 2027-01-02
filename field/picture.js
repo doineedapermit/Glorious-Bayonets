@@ -21,7 +21,7 @@ const TONE = {
   // hold: strength of all colours   crisp: sharpness   shade: how many stops darker the near ground lies   sky: where the middle of the sky lands, in stops   pool: stops more where the fight is
   // toe: stops between the middle and the deepest dark   cloth: strength of the colours men wear   side: stops between the sky near the sun and the sky away from it
   // spread: the wished distance of lights and darks on the ground, in stops   clear: share of the near haze left   men: how far distant men are drawn clear of the ground   calm: how far small patches of distant ground melt together
-  living: { key: -1.74, gain: -2.45, adapt: .82, contrast: 1.28, body: 1.04, fine: 1.06, hold: .96, crisp: .25, shade: .12, sky: -1.5, pool: .08, toe: 5.6, cloth: 1.06, side: .4, spread: 1.35, clear: .5, men: 1, calm: .5 },
+  living: { key: -1.74, gain: -2.28, adapt: .82, contrast: 1.28, body: 1.04, fine: 1.06, hold: .96, crisp: .25, shade: .12, sky: -1.5, pool: .08, toe: 5.6, cloth: 1.06, side: .4, spread: 1.35, clear: .5, men: 1, calm: .5 },
   painting: { key: -1.74, gain: -2.5, adapt: .85, contrast: 1.34, body: 1.1, fine: 1, hold: .95, crisp: .1, shade: 1.75, sky: -2.15, pool: .5, toe: 5.2, cloth: 1.1, side: .6, spread: 1.3, clear: .6, men: 1, calm: .65 } };
 
 const GLSL = `
