@@ -27,6 +27,7 @@ const ways = {
       if (once(m, 'a', t >= 2)) give('belsky', { do: 'hold', place: 'gruenhof', facing: Math.PI });
       if (once(m, 'c', t >= 30 && a.near(k, -120, 120, 420) && !close)) { give('zorin', { do: 'go', x: 750, y: 120, facing: Math.PI }); m.t = t; }
       if (once(m, 'd', m.c && t > m.t + 22)) give('zorin', { do: 'hold', place: 'gruenhof', facing: Math.PI }); },
+    helped: (a, give, m, t) => { again(a, give); if (once(m, 'a', t >= 2)) give('belsky', { do: 'support', who: 'zorin' }); if (once(m, 'b', t >= 30 && a.near(a.own('belsky'), -120, 120, 520))) give('belsky', { do: 'hold', place: 'gruenhof', facing: Math.PI }); },
     nothing: () => {},
     wrongorder: (a, give, m, t) => { const o = a.own('zorin'); if (once(m, 'b', t >= 2)) { give('zorin', { do: 'withdraw', x: 1300, y: 150 }); m.t = t; } if (once(m, 'c', m.t && t > m.t + 20)) give('belsky', { do: 'hold', place: 'gruenhof', facing: Math.PI }); },
     forward: (a, give, m, t) => { if (once(m, 'a', t >= 1)) for (const id of ['zorin', 'belsky', 'lugin']) give(id, { do: 'attack', x: -2300, y: 100 }); },

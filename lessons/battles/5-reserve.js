@@ -16,7 +16,7 @@ LESSONS.add('reserve', {
       villages: [{ name: 'Seedorf', x: -1700, y: 400, r: 120, houses: 18, church: 1 }, { name: 'Rabenau', x: 2200, y: -200, r: 120, houses: 18 }],
       woods: [{ density: 0.85, poly: [[200, 1500], [1100, 1450], [1200, 2200], [100, 2300]] }, { density: 0.85, poly: [[100, -1500], [1000, -1450], [1100, -2200], [0, -2300]] }],
       roads: [{ kind: 'high', width: 8, pts: [[-4000, 500], [-1700, 400], [-550, 100], [950, 50], [2200, -200], [4000, -300]] }] },
-    villages: { Seedorf: 'seedorf', Rabenau: 'rabenau' }, places: [['mill', 'the windmill hill', 950, 50, 260], ['heights', 'your heights', -580, 0, 300]], detail: 'battalion',
+    villages: { Seedorf: 'seedorf', Rabenau: 'rabenau' }, places: [['mill', 'the windmill hill', 950, 50, 260], ['heights', 'the heights', -580, 0, 300]], detail: 'battalion',
     record: { origin: [0, 0], sides: [{ men: 7000, guns: 24, units: `
 P-1|7th Reserve Infantry|Tarnow|line|3|2000||-560|650|0
 P-A1|Foot battery no. 11|Tarnow|footGun|||8|-540|500|0
@@ -59,7 +59,7 @@ F-A3|Reserve battery|Tavernier|heavyGun|||8|1200|50|180` }] },
     for (const id of KEPT) { const o = k.orders(id).find(o => o.task.do !== 'go' && o.task.do !== 'withdraw' && !(o.task.do === 'hold' && (o.task.x ?? 0) < -820)); if (o && !f[id]) f[id] = { t: o.given, do: o.task.do }; }
     if (!f.won && b.sides[k.foe].state !== 'fighting') f.won = b.sides[k.foe].since; if (!f.hole && k.count(-580, 0, 350, k.foe, 'foot') > 600 && k.count(-580, 0, 350, k.side, 'foot') < 300) f.hole = b.now;
   },
-  ends: (k, f, last) => { const mill = k.holds(950, 50, 300), h = k.keeps(-580, 0, 900); if (!last && k.b.now < WAR.clockTime('11:50')) return null; const beaten = k.b.sides[1].state !== 'fighting'; return { won: beaten && k.b.sides[0].state === 'fighting', beaten, mill, h, firm: k.firm(0), lost: k.lost(0).share, his: k.firm(1) }; },
+  ends: (k, f, last) => { const mill = k.holds(950, 50, 300), h = k.keeps(-580, 0, 900); if (!last && !k.decided() && k.b.now < WAR.clockTime('11:50')) return null; const beaten = k.b.sides[1].state !== 'fighting'; return { won: beaten && k.b.sides[0].state === 'fighting', beaten, mill, h, firm: k.firm(0), lost: k.lost(0).share, his: k.firm(1) }; },
   judge: (k, f, e, w) => {
     const well = [], badly = [], s = f.steinau;
     if (!s) badly.push('Steinau\'s grenadiers, the best you had, did not fight at all.');

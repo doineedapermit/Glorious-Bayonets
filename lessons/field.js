@@ -1,7 +1,7 @@
 // The ground of the lessons for the 3D field (field/CONTRACT.md): the same heights, water, woods, villages and roads that the engine uses, in the words of field/maps.js.
-// Load it after the files of field/ and after lessons.js. It adds the scenes to FIELD.PLACE and answers FIELD.map for them; all other scenes go to the field's own map.
+// Load it after field/maps.js and after lessons.js. (FIELD is a const of its own script; putting it on globalThis also tells battle.js that the field is there already.) It adds the scenes to FIELD.PLACE and answers FIELD.map for them; all other scenes go to the field's own map.
 (() => {
-const F = globalThis.FIELD, LOOK = {      // country, season and the trees that belong there
+const F = globalThis.FIELD = FIELD, LOOK = {      // country, season and the trees that belong there
   order: ['saxony', 48.8, 12, 'spring', 'mixed'], ridge: ['castile', 40.4, -7.5, 'high summer', 'holm oak'], relief: ['saxony', 54.2, 20.5, 'summer', 'mixed'],
   horse: ['russia', 54.6, 31.4, 'high summer', 'mixed'], reserve: ['saxony', 51.2, 16, 'high summer', 'mixed'], flank: ['saxony', 48.3, 16, 'spring', 'oak'] };
 const made = new Map(), SIZE = 12800, N = 513;

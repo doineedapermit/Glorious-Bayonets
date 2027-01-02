@@ -1,4 +1,5 @@
 (() => {
+const there = a => a.near(a.own('hohenfels'), 950, 1400, 420) || a.near(a.own('hohenfels'), 900, 900, 600);
 LESSONS.add('flank', {
   number: 6, speed: 12, title: 'Front and flank', idea: 'Attack a flank while the front is held', year: 1809, minutes: [9, 17],
   invented: 'This action is invented. Regiments and strengths are those of Austrian and French troops of 1809.',
@@ -30,7 +31,7 @@ F-4|2nd Line|Vernet|line|2|1100||1100|-450|180
 F-A2|Foot battery|Vernet|footGun|||8|830|-300|180` }] },
     sides: [{ id: 'A', name: 'Your Austrian corps', nation: 'at', facing: 0, base: { x: -4000, y: -300 }, aim: { text: 'Take the long hill.', places: ['hill'], keep: [] },
       commanders: [['hartig', 'army', null, 'General Hartig', '', { at: [-900, 500] }], ['kolbitz', 'division', 'hartig', 'General Kolbitz', 'A-1 A-A1 A-A3'], ['hohenfels', 'division', 'hartig', 'General Hohenfels', 'A-2 A-A2'], ['auers', 'division', 'hartig', 'General Auers', 'A-3'], ['kessel', 'brigade', 'hartig', 'Colonel Kessel', 'A-H']],
-      units: { grade: [['trained', '*', 'armies.js'], ['veteran', 'A-3', 'grenadiers']] }, plans: { historical: { name: 'Before the hill', text: 'Nobody has orders yet.', orders: [] } } },
+      units: { grade: [['trained', '*', 'armies.js'], ['veteran', 'A-3', 'grenadiers']] }, plans: { historical: { name: 'Before the hill', text: 'Only the light horse has its post.', orders: [{ to: 'kessel', task: { do: 'hold', x: -900, y: -900, facing: 0 } }] } } },
     { id: 'B', name: 'The French', nation: 'fr', facing: 180, base: { x: 4000, y: 100 }, aim: { text: 'Hold the hill.', places: [], keep: ['hill'] },
       commanders: [['castel', 'army', null, 'General Castel', '', { at: [1150, 0] }], ['lacombe', 'division', 'castel', 'General Lacombe', 'F-1 F-2 F-A1'], ['vernet', 'division', 'castel', 'General Vernet', 'F-3 F-4 F-A2']],
       units: { grade: [['trained', '*', 'armies.js']] }, plans: { historical: { name: 'Hold the hill', text: 'Behind the bank.', orders: [{ to: 'lacombe', task: { do: 'hold', x: 820, y: 300, facing: 180 } }, { to: 'vernet', task: { do: 'hold', x: 850, y: -400, facing: 180 } }] } } }],
@@ -42,9 +43,11 @@ F-A2|Foot battery|Vernet|footGun|||8|830|-300|180` }] },
       text: 'If nobody troubles their front, they will simply turn round and meet him. Send Kolbitz forward to hold, half-way to the hill: near enough for his guns, too far for their muskets.', how: 'Tap Kolbitz, then the road half-way to the hill, then "Hold it".' },
     { id: 'ride', when: a => a.orders('hohenfels', 'go').length > 0 && a.orders('kolbitz').length > 0 && a.t > a.v0 + 600 && !a.near(a.v.chief, 950, 1400, 700), done: a => a.orders('hartig').length > 0 || a.near(a.v.chief, 950, 1400, 700), most: 1200,
       text: 'The moment will be decided at Sankt Veit. Ride there yourself, and Hohenfels has your word at once and not after a quarter of an hour.', how: 'Tap yourself, then Sankt Veit, then "Ride there".' },
+    { id: 'soon', when: a => a.orders('hohenfels', 'attack').length > 0 && !there(a) && !a.orders('hohenfels', 'attack').some(o => a.t - o.given > 1500), done: a => there(a) || (l => l[l.length - 1].task.do === 'go')(a.orders('hohenfels')), most: 900,
+      text: 'Hohenfels is not at Sankt Veit yet. Told to attack now, he turns off the road and goes straight for the hill. Let him get there first.' },
     { id: 'strike', when: a => a.near(a.own('hohenfels'), 950, 1400, 420) && !a.orders('hohenfels', 'attack').length, done: a => a.orders('hohenfels', 'attack').length > 0,
       at: () => ({ x: 860, y: 250 }), text: 'Hohenfels is there, and their line lies open before him. He is to attack the long hill.' },
-    { id: 'front', when: a => a.orders('hohenfels', 'attack').some(o => a.t - o.given > 480) && !a.orders(['kolbitz', 'auers'], 'attack').length, done: a => a.orders(['kolbitz', 'auers'], 'attack').length > 0, most: 1500,
+    { id: 'front', when: a => a.orders('hohenfels', 'attack').some(o => a.t - o.given > 480) && a.near(a.own('hohenfels'), 900, 900, 950) && !a.orders(['kolbitz', 'auers'], 'attack').length, done: a => a.orders(['kolbitz', 'auers'], 'attack').length > 0, most: 1500,
       text: 'Now the front as well, both Kolbitz and Auers. They need half an hour to get there, and by then the French must look two ways at once.' },
   ],
   watch: (k, f) => {
@@ -53,16 +56,16 @@ F-A2|Foot battery|Vernet|footGun|||8|830|-300|180` }] },
     if (!f.front && ['kolbitz', 'auers'].some(id => { const m = k.middle(id); return m && m.x > 450; })) { f.front = b.now; f.before = k.lost(k.side).n; } if (!f.pin && k.orders('kolbitz', 'hold', 'go', 'attack').length) f.pin = b.now;
     if (!f.rode && (c => (c.x - 950) * (c.x - 950) + (c.y - 1400) * (c.y - 1400) < 490000)(b.commanders.get('hartig'))) f.rode = b.now;
   },
-  ends: (k, f, last) => { const h = k.holds(840, 50, 400); if (!last && k.b.now < WAR.clockTime('12:20')) return null; const cost = k.lost(k.side).n; return { won: h === k.side && cost <= 850, cost, h, firm: k.firm(0), lost: k.lost(0).share, his: k.firm(1) }; },
+  ends: (k, f, last) => { const h = k.holds(840, 50, 400); if (!last && !(h === k.side && k.decided()) && k.b.now < WAR.clockTime('12:20')) return null; const cost = k.lost(k.side).n; return { won: h === k.side && cost <= 850, cost, h, firm: k.firm(0), lost: k.lost(0).share, his: k.firm(1) }; },
   judge: (k, f, e, w) => {
     const well = [], badly = [];
     if (!f.chapel) badly.push(f.front ? 'You went straight at the bank, where they wanted you.' : 'Nobody went round to the open end of their line.'); else well.push(`At ${w.clock(f.chapel)} Hohenfels stood at the open end of their line.`);
     if (f.rode && f.chapel) well.push('You were there yourself, and your order cost no time.');
-    if (f.chapel && !f.side) badly.push('But he never struck.');
+    if (f.chapel && !f.side) badly.push('But he did not strike in time.');
     if (f.side && !f.front) badly.push('Nobody attacked their front at the same time, so they could turn against him.');
     if (f.side && f.front) { const d = f.front - f.side; if (d < -900) badly.push(`Your front attacked ${w.minutes(-d)} before the flank. It had to take the whole fire alone.`); else if (d > 2100) badly.push(`Your front came ${w.minutes(d)} after the flank. That was too late to divide them.`); else well.push('Front and flank struck together.'); }
     if (e.cost > 850) badly.push(`You lost ${w.men(e.cost)} men, more than you could spare.`); else well.push(`It cost you ${w.men(e.cost)} men, the French ${w.men(k.lost(k.foe).n)}.`);
-    return { title: e.won ? 'The long hill is yours' : e.h === k.side ? 'The hill is taken, at too high a price' : 'The French still hold the hill', well, badly };
+    return { title: e.won ? 'The long hill is yours' : e.h === k.side ? 'The hill is taken, at too high a price' : e.h === null ? 'The hill is still fought over' : 'The French still hold the hill', well, badly };
   },
   why: 'A line can fire only to its front. Struck from the end, one battalion after the other fights alone against many. But this works only as long as the rest of the line is held fast and cannot turn.',
   history: { text: 'At Salamanca, on 22 July 1812, Wellington saw that the French left had marched too far from the rest. He rode some four kilometres to Pakenham\'s hidden division and gave him the order himself. Pakenham struck the head of the French column while it was still marching, and Leith attacked the next division in front. In forty minutes the French left had ceased to exist.',

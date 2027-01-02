@@ -9,7 +9,7 @@ LESSONS.add('ridge', {
   before: ['You are General Penrose, with a British and Portuguese division on a bare ridge. The French have brought up 36 guns in the night, and behind them stand two columns of foot.',
     'Your front brigades, under Ashby and Lockhart, stand on the open slope and are under fire already. Barros and his Portuguese wait behind, on the road.',
     'A cannon ball does not reach men behind a crest.'],
-  goal: 'At 10:15 both heights must be yours, and you must not have lost more than 700 men, one in eight.',
+  goal: 'At 10:15 both heights must be yours, and you must not have lost more than 600 men, one in ten.',
   battle: () => ({
     name: 'The far slope', year: 1811, day: 250, start: '08:00', end: '10:20', sun: ['05:40', '18:30'], weather: [{ t: '06:00', cloud: 0.2, wind: [1, 2] }],
     about: 'A bare ridge, and many French guns before it. Invented.',
@@ -65,14 +65,14 @@ F-4|70th Line|Vernet|line|1|500||2100|-900|180` }] },
     if (hidden === 2 && !f.hid) { f.hid = b.now; f.before = lost; } if (!f.met && k.count(350, 650, 380, k.foe, 'foot') + k.count(350, -650, 380, k.foe, 'foot') > 300) { f.met = b.now; f.guns = lost; }
     if (!f.down && ['ashby', 'lockhart', 'barros'].some(id => { const m = k.middle(id); return m && m.x > 450; })) f.down = b.now;
   },
-  ends: (k, f, last) => { if (!last && k.b.now < WAR.clockTime('10:15')) return null; const a = k.keeps(0, 650, 340), c = k.keeps(0, -650, 340); const cost = k.lost(k.side).n; return { won: (k.b.sides[1].state !== 'fighting' || a && c) && cost <= 700, cost, a, c, firm: k.firm(0), lost: k.lost(0).share }; },
+  ends: (k, f, last) => { if (!last && !k.decided() && k.b.now < WAR.clockTime('10:15')) return null; const a = k.keeps(0, 650, 340), c = k.keeps(0, -650, 340); const cost = k.lost(k.side).n; return { won: (k.b.sides[1].state !== 'fighting' || a && c) && cost <= 600, cost, a, c, firm: k.firm(0), lost: k.lost(0).share }; },
   judge: (k, f, e, w) => {
     const well = [], badly = [], guns = f.guns ?? k.lost(k.side).n;
     if (f.hid && f.hid < k.b.start + 2100) well.push(`By ${w.clock(f.hid)} your front stood behind the crest. In the whole cannonade you lost only ${w.men(guns)} men.`); else if (f.hid) badly.push(`Your front went behind the crest only at ${w.clock(f.hid)}. Until then the guns had cost you ${w.men(f.before)} men.`);
     else badly.push(`Your front stayed on the open slope. The guns alone cost you ${w.men(guns)} men before the French foot had fired a shot.`);
     if (f.down) badly.push(`At ${w.clock(f.down)} your men were down on the plain, in front of the guns, and no longer on the ridge.`);
     if (e.a && e.c) well.push('Both heights are yours.'); else badly.push(e.a ? 'The south height was lost.' : e.c ? 'The north height was lost.' : 'Both heights were lost.');
-    if (e.cost > 700) badly.push(`You lost ${w.men(e.cost)} men, more than you could spare.`); else well.push(`It cost you ${w.men(e.cost)} men.`);
+    if (e.cost > 600) badly.push(`You lost ${w.men(e.cost)} men, more than you could spare.`); else well.push(`It cost you ${w.men(e.cost)} men.`);
     return { title: e.won ? f.hid ? 'The ridge is yours, and your division is whole' : 'The ridge is yours, but it was luck' : e.a && e.c ? 'The ridge is held, at too high a price' : 'The ridge is lost', well, badly };
   },
   why: 'Guns kill what they see. A line behind the crest is fresh when the enemy arrives out of breath at the top, and he does not know where it stands until it fires.',

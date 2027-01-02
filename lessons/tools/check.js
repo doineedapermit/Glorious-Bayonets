@@ -34,7 +34,7 @@ for (const { key, number, title, minutes, side: me } of L.list()) {
   const shown = new Set(), rates = []; let first = null;
   try {
     for (const [name, way] of Object.entries(set)) {
-      const good = name === 'sound', games = Array.from({ length: SEEDS }, (_, i) => once(short, way, FROM + i)), won = games.filter(g => g.v.won).length / SEEDS; if (good) first = games; else rates.push(won);
+      const good = name === 'sound' || name === 'helped', games = Array.from({ length: SEEDS }, (_, i) => once(short, way, FROM + i)), won = games.filter(g => g.v.won).length / SEEDS; if (name === 'sound') first = games; else if (good) ; else rates.push(won);
       for (const g of games) for (const id of Object.keys(g.hints)) shown.add(id);
       console.log(`  ${good ? 'sensible' : 'foolish '} ${name.padEnd(11)} wins ${pc(won).padStart(4)}   lost ${pc(mean(games.map(g => g.lost[0])))} against ${pc(mean(games.map(g => g.lost[1])))}   real play about ${mean(games.map(g => g.real)).toFixed(0)} min   orders ${mean(games.map(g => g.orders)).toFixed(1)}, stops ${mean(games.map(g => g.stops)).toFixed(1)}, hints ${mean(games.map(g => Object.keys(g.hints).length)).toFixed(1)}`);
       if (good && won < LEAST) fault(short, `the sensible way wins only ${pc(won)} of ${SEEDS} games (should be ${pc(LEAST)} or more): what the hints advise no longer works`);

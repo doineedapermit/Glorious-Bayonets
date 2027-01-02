@@ -1,8 +1,9 @@
 (() => {
 const left = a => a.orders('zorin', 'go', 'withdraw', 'support')[0] || null, leaves = a => { const l = a.orders('zorin'), o = l[l.length - 1]; return !!o && ['go', 'withdraw'].includes(o.task.do); };
+const helps = a => { const l = a.orders('belsky'), o = l[l.length - 1]; return !!o && o.task.do === 'support'; };
 const up = a => a.near(a.own('belsky'), -120, 120, 420), close = a => a.foes(-420, 120, 420, { arm: 'foot', age: 400 }).length > 0, again = a => { const o = left(a); return !!o && a.orders('zorin', 'hold', 'support', 'attack').some(q => q.given > o.given + 300); };
 LESSONS.add('relief', {
-  number: 3, speed: 12, title: 'The tired line', idea: 'Support a line and relieve it', year: 1807, minutes: [9, 17],
+  number: 3, speed: 15, title: 'The tired line', idea: 'Support a line and relieve it', year: 1807, minutes: [9, 17],
   invented: 'This action is invented. The regiments and their strengths are those of the Russian and French armies in East Prussia in 1807.',
   before: ['You are General Barsukov, with the rearguard of the Russian army. The army is crossing a river behind you and needs until half past ten.',
     'General Zorin has held the stone houses of Grünhof since dawn. His men are tired and have fired more than half their cartridges. General Belsky is fresh, a kilometre behind.',
@@ -35,8 +36,8 @@ F-H|Chasseurs|Sorel|lightCav|4|500||-1700|-700|0
 F-D1|Dragoons|Sorel|heavyCav|4|480||-1800|-500|0
 F-D2|Dragoons|Sorel|heavyCav|4|460||-1900|-600|0` }] },
     sides: [{ id: 'A', name: 'The Russian rearguard', nation: 'ru', facing: 180, base: { x: 4000, y: 200 }, aim: { text: 'Keep Grünhof.', places: [], keep: ['gruenhof'] },
-      commanders: [['barsukov', 'army', null, 'General Barsukov', '', { at: [700, 100] }], ['zorin', 'division', 'barsukov', 'General Zorin', 'R-1 R-2 R-A1'], ['belsky', 'division', 'barsukov', 'General Belsky', 'R-3 R-4 R-A2'], ['lugin', 'brigade', 'barsukov', 'Colonel Lugin', 'R-H']],
-      units: { grade: [['trained', '*', 'armies.js']], fatigue: [[0.4, 'R-1 R-2 R-A1', 'in action since dawn']] }, plans: { historical: { name: 'Since dawn', text: 'Zorin holds Grünhof.', orders: [{ to: 'zorin', task: { do: 'hold', place: 'gruenhof', facing: 180 } }] } } },
+      commanders: [['barsukov', 'army', null, 'General Barsukov', '', { at: [450, -420] }], ['zorin', 'division', 'barsukov', 'General Zorin', 'R-1 R-2 R-A1'], ['belsky', 'division', 'barsukov', 'General Belsky', 'R-3 R-4 R-A2'], ['lugin', 'brigade', 'barsukov', 'Colonel Lugin', 'R-H']],
+      units: { grade: [['trained', '*', 'armies.js']], fatigue: [[0.4, 'R-1 R-2 R-A1', 'in action since dawn']] }, plans: { historical: { name: 'Since dawn', text: 'Zorin holds Grünhof.', orders: [{ to: 'zorin', task: { do: 'hold', place: 'gruenhof', facing: 180 } }, { to: 'lugin', task: { do: 'hold', x: 1000, y: -700, facing: 180 } }] } } },
     { id: 'B', name: 'The French', nation: 'fr', facing: 0, base: { x: -4000, y: 500 }, aim: { text: 'Take Grünhof.', places: ['gruenhof'] },
       commanders: [['castel', 'army', null, 'General Castel', '', { at: [-2200, 200] }], ['lacombe', 'division', 'castel', 'General Lacombe', 'F-1 F-2 F-A1'], ['vernet', 'division', 'castel', 'General Vernet', 'F-3 F-4 F-A2'], ['tavernier', 'division', 'castel', 'General Tavernier', 'F-5 F-6'], ['sorel', 'brigade', 'castel', 'Colonel Sorel', 'F-H F-D1 F-D2']],
       units: { grade: [['trained', '*', 'armies.js']] }, plans: { historical: { name: 'Three attacks', text: 'One division after the other.', orders: [
@@ -46,11 +47,13 @@ F-D2|Dragoons|Sorel|heavyCav|4|460||-1900|-600|0` }] },
   trim: data => { for (const u of data.units) if (u.commander === 'zorin') { if (u.arm === 'foot') u.rounds = 25; } },
   hints: [
     { id: 'bring', when: a => !a.orders('belsky').length, done: a => a.orders('belsky').length > 0,
-      text: 'Zorin cannot stand another long fight alone. Send Belsky up to Grünhof, to hold it with him.', how: 'Tap Belsky, then Grünhof, then "Hold it".' },
+      text: 'Zorin cannot stand another long fight alone. Send Belsky up to Grünhof, to hold it with him.', how: 'Tap Belsky, then the houses beside Zorin (not Zorin himself), then "Hold it".' },
+    { id: 'both', when: a => helps(a) && a.near(a.own('belsky'), -120, 120, 560), done: a => !helps(a), most: 1500,
+      text: 'Belsky stands behind Zorin now, and goes wherever Zorin goes. Give him the village itself: he is to hold Grünhof too.', how: 'Tap Belsky, then the houses beside Zorin, then "Hold it".' },
     { id: 'wait', when: a => leaves(a) && !up(a), done: a => up(a) || !leaves(a), most: 600,
       text: 'Zorin has orders to leave, and Belsky is not there yet. A village stands empty very quickly. Tell Zorin to hold until Belsky is beside him.' },
-    { id: 'rest', when: a => up(a) && !close(a) && a.t > a.v0 + 1500 && !left(a), done: left, most: 1200,
-      text: 'Belsky is in line, and the French are not close at this moment. Use it: send Zorin a few hundred metres back to rest and to fill his pouches.', how: 'Tap Zorin, then the road behind Grünhof, then "March there".' },
+    { id: 'rest', when: a => up(a) && !helps(a) && !close(a) && a.t > a.v0 + 1500 && !left(a), done: left, most: 1200,
+      text: 'Belsky is in line, and the French are not close at this moment. Use it: send Zorin a few hundred metres back to rest and to fill his pouches.', how: 'Tap Zorin, then the road half-way back to where Belsky stood, then "March there".' },
     { id: 'again', when: a => left(a) && up(a) && a.t - left(a).given > 1500 && !again(a), done: again, most: 1500,
       text: 'Zorin has had his rest and has new cartridges. The French are not finished. Bring him back into line before their last attack, not after it.' },
     { id: 'help', when: a => !close(a) ? false : a.told('help', null, a.t - 500).length > 0, done: (a, from) => a.orders(null).some(o => o.given >= from), most: 420,
@@ -61,7 +64,7 @@ F-D2|Dragoons|Sorel|heavyCav|4|460||-1900|-600|0` }] },
     if (!f.belsky && d(y) < 420) f.belsky = b.now; if (!f.back && d(z) > 480) { f.back = b.now; f.alone = own < 400; } if (f.back && !f.again && d(z) < 320) f.again = b.now;
     if (own < 200 && !k.keeps(-120, 120, 200)) { f.empty ||= b.now; f.gap = (f.gap || 0) + 1; }
   },
-  ends: (k, f, last) => { if (!last && k.b.now < WAR.clockTime('10:30')) return null; const a = k.holds(-120, 120, 190); return { won: k.b.sides[1].state !== 'fighting' || k.keeps(-120, 120, 200), a, firm: k.firm(0), lost: k.lost(0).share }; },
+  ends: (k, f, last) => { if (!last && !k.decided() && k.b.now < WAR.clockTime('10:30')) return null; const a = k.holds(-120, 120, 190); return { won: k.b.sides[1].state !== 'fighting' || k.keeps(-120, 120, 200), a, firm: k.firm(0), lost: k.lost(0).share }; },
   judge: (k, f, e, w) => {
     const well = [], badly = [], cost = k.lost(k.side);
     if (!f.belsky) badly.push('Belsky never came to Grünhof. Zorin had to do it alone, with tired men and few cartridges.'); else if (f.belsky < k.b.start + 2400) well.push(`Belsky stood beside Zorin at ${w.clock(f.belsky)}, before the first division was used up.`); else if (f.back && f.back < f.belsky) badly.push(`Belsky came at ${w.clock(f.belsky)}, after Zorin had gone.`); else badly.push(`Belsky came only at ${w.clock(f.belsky)}. Zorin had been alone for too long.`);

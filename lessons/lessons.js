@@ -60,6 +60,8 @@ const make = WAR => {
       // the orders the player gave: read from the record, which holds what was really sent
       orders: (to, ...does) => b.orders.filter(o => o.side === side && !o.evening && (!to || [].concat(to).includes(o.to)) && (!does.length || does.includes(o.task.do))),
       middle: id => WAR.middle(b, b.commanders.get(id)),
+      // his army has given way and ours has not: after a quarter of an hour the player has the news, and the lesson need not wait for its hour
+      decided: () => { const his = b.sides[1 - side]; return his.state !== 'fighting' && b.now - his.since > 900 && b.sides[side].state === 'fighting'; },
     };
   };
   // where a hint points: the middle of some enemy bodies, as far as he knows them
