@@ -67,3 +67,5 @@ Up to 16 km: a height every 25 m, ground drawn every 6 m, plan of the fields in 
 
 > Dress, houses and plants: see docs/world/DRESS-ELSEWHERE.md before building any of them.
 - **Frozen lakes that bore troops**: give the pond `firm: 1`. Its bed is then filled up to just under the ice, so that men stand on it and not waist-deep in it. Under full snow cover (`snowcover` near 1) the ice is snowed over and the beaten roads show grey.
+
+> Plants of the regions are built (branch helper2, file `field/plants-regions.js`, merged here soon). How to ask for palms, olives, mulberry rows, vines on trees, river woods, maize, lodged rye: `docs/world/plants-regions.md`. Rymnik must put `maize` into `fields.courses` itself; Marengo gives `alberata` as a list, so that the open ground east of the town stays open. After any change of map run `node field/tools/heights.js KEY plan`, or the plan is laid out anew at every load (Waterloo's is out of date now: its checker mends it).
