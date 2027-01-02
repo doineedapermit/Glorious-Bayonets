@@ -65,7 +65,7 @@ STUDY.add('novi-1799', {
       chose: 'He does not move and sends to Suvorov.', why: 'An attack would go against his orders.',
       options: [
         { what: 'Attack at once.', for: 'The French centre is thin just now.', against: 'He breaks his order and meets a wall without heavy guns.' },
-        { what: 'Show his men and open fire.', for: 'The enemy dares not send more to his left.', against: 'It is half an act and may bleed him for nothing.' },
+        { what: 'Show his men and open fire.', for: 'The enemy dares not send more to his left.', against: 'It is only half a measure, and he may lose men for nothing.' },
         { what: 'Wait for the order.', for: 'The plan of the chief stays whole.', against: 'Kray is beaten in the meantime.' }],
       lesson: 'Moreau used these hours to send men from his idle side to the one in danger.', src: ['m'] },
     { side: 'A', who: 'melas', t: '14:00', title: 'Help in front or go for the flank',
@@ -77,7 +77,7 @@ STUDY.add('novi-1799', {
         { what: 'Take the near end of the ridge.', for: 'It helps the Russians and threatens the road to Gavi.', against: 'The net is smaller.' }],
       lesson: 'This was the turning point. What he had been ordered to do is still disputed.', src: ['h', 'j', 'cl'] },
     { side: 'A', who: 'lusignan', t: '15:45', title: 'The first height is yours',
-      knew: ['A second height lay behind a plateau of some 700 paces.', 'Other columns were going round the end.'], notKnew: ['If the French had a reserve behind the second height.'],
+      knew: ['A second height lay behind a plateau of some 700 paces.', 'Other columns were going round the end.'], notKnew: ['Whether the French had a reserve behind the second height.'],
       chose: 'He waits for guns, horse and reserve. Then he attacks without firing.', why: 'So far everyone who had run on alone had been thrown back.',
       guess: true, options: [
         { what: 'Go on at once behind the running men.', for: 'The enemy has no time to form.', against: 'His own men are out of order and without guns.' },

@@ -50,7 +50,7 @@ STUDY.add('rymnik-1789', {
   decisions: [
     { see: 'A', side: 'A', who: 'suvorov', day: -1, t: '12:00', title: 'Stand, retreat or attack tonight',
       knew: ['The Grand Vizier himself was at Martinești.', 'The nearest camp had perhaps 10,000 to 12,000 men.', 'The lower fords were not watched.'], notKnew: ['How strong the whole army was.', 'What works stood in the wood.'],
-      chose: 'A night march by the lower fords, first against the small camp and then against the large one.', why: 'The enemy has halted and does not expect him. Each day he waits, more men may join the enemy.',
+      chose: 'A night march by the lower fords, first against the small camp and then against the large one.', why: 'The enemy has halted and seems not to expect him. Each day he waits, more men may join the enemy.',
       options: [
         { what: 'Dig in at Focșani.', for: 'The men can rest, and squares behind works are strong.', against: 'The enemy has horse enough to surround them and cut off the food.' },
         { what: 'Go back along the Siret.', for: 'The corps are saved for another day.', against: 'Many rearguard fights, and the land behind lies open.' },

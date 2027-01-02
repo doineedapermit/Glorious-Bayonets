@@ -18,7 +18,7 @@ STUDY.add('salamanca', {
     { see: 'all', text: 'Two armies of about 50,000 have marched side by side for a week. Each general wanted the other to attack uphill.', src: ['om'] },
     { see: 'all', text: 'Wellington\'s road home runs south-west to Ciudad Rodrigo. Whenever the French go round his right, he has to step back.', src: ['om'] },
     { see: 'A', text: 'Joseph is coming from Madrid with about 14,000 men, and horse from the north is a day away. Time works for the French.', src: ['om'] },
-    { see: 'B', text: 'The French hold the greater Arapil since the morning. It looks down on the lesser one by about 13 m and hides the army behind it.', src: ['mm', 'note'] },
+    { see: 'B', text: 'The French have held the greater Arapil since the morning. It looks down on the lesser one by about 13 m and hides the army behind it.', src: ['mm', 'note'] },
     { see: 'A', text: 'The greater Arapil was left empty the evening before. Bonnet won the race for it in the morning.', src: ['om', 'lg'] },
     { see: 'all', text: 'The ground is dry and firm. The long slope from Arapiles up to the French plateau rises only 25 to 30 m in 1,000 m.', src: ['note', 'om'] },
     { see: 'A', text: 'The sun stands in the west, behind Pakenham and in the eyes of the French left.', src: ['note'] },

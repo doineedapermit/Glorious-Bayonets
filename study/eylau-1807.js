@@ -65,7 +65,7 @@ STUDY.add('eylau-1807', {
         { what: 'Wait until Davout has turned the left.', for: 'The enemy then sends his reserves away from the centre.', against: 'For hours the men stand under the stronger guns.' },
         { what: 'Send only Saint-Hilaire to link with Davout.', for: 'The corps of Augereau stays in reserve.', against: 'The link is thin and can be broken.' },
         { what: 'Send both now.', for: 'The enemy must fight in two places.', against: 'Foot without guns goes over open snow.' }],
-      lesson: 'The reasons were good and the luck was bad. But the guns were left behind, and that was no luck.', src: ['h', 'p'] },
+      lesson: 'The reasons were good and the luck was bad. But the guns were left behind, and that was a choice.', src: ['h', 'p'] },
     { side: 'A', who: 'napoleon', t: '10:40', title: 'A hole in the centre',
       knew: ['Augereau\'s corps was gone.', 'Between the town and Saint-Hilaire stood nobody but the Guard.', 'Russian foot was coming on in disorder.'], notKnew: ['How deep the Russian reserves were.'],
       chose: 'He sends Murat with the horse reserve.', why: 'Only horse can be there in time, and the enemy is out of order.',

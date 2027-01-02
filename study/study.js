@@ -4,7 +4,7 @@
 //   STUDY.terms(error => ...)                  fetch study/terms.js once; then STUDY.term('Column') -> { id, word, kind, text, also, see } or null
 //   STUDY.find(text)                           words in a text that have an entry: [{ at, length, id }]
 (() => {
-const here = typeof document !== 'undefined' && document.currentScript ? document.currentScript.src.replace(/[^/]*$/, '') : '', chapters = {}, waiting = {};
+const here = typeof document !== 'undefined' && document.currentScript ? document.currentScript.src.replace(/[^/]*$/, '') : '', chapters = Object.create(null), waiting = Object.create(null);
 const LISTS = ['setting', 'hours', 'why', 'decisions', 'disputes', 'numbers', 'questions'];
 let words = null, byName = null, pattern = null;
 
@@ -12,7 +12,7 @@ const fetchFile = (name, ready, done) => {             // one script tag for eac
   if (ready()) return done(null);
   if (waiting[name]) { waiting[name].push(done); return; }
   waiting[name] = [done];
-  const end = error => { const all = waiting[name]; delete waiting[name]; for (const f of all) f(error); };
+  const end = error => { const all = waiting[name]; delete waiting[name]; for (const f of all) try { f(error); } catch (e) { setTimeout(() => { throw e; }); } };      // one caller's fault does not keep the others waiting
   const s = document.createElement('script'); s.charset = 'utf-8'; s.src = here + name + '.js';
   s.onload = () => end(ready() ? null : Error(`${name} did not load`)); s.onerror = () => { s.remove(); end(Error(`${name} could not be fetched`)); };
   document.head.appendChild(s);
@@ -39,7 +39,7 @@ const term = word => { if (!words) return null; index(); const w = plain(word); 
 globalThis.STUDY = {
   chapters, clock, seeOf, view, term,
   add: (key, data) => { data.key = key; chapters[key] = data; },
-  load: (key, done) => fetchFile(key, () => !!chapters[key], error => done(error, chapters[key])),
+  load: (key, done = () => {}) => /^[\w-]+$/.test(key) ? fetchFile(key, () => !!chapters[key], error => done(error, chapters[key])) : done(Error(`${key} is not the key of a battle`)),
   addTerms: list => { const clean = n => n.replace(/^~/, ''); words = list.map(t => ({ ...t, word: clean(t.word), forms: (t.forms || []).map(clean), quiet: [t.word, ...(t.forms || [])].filter(n => n[0] === '~').map(clean) })); byName = null; },
   terms: done => fetchFile('terms', () => !!words, done || (() => {})),
   allTerms: () => words || [],

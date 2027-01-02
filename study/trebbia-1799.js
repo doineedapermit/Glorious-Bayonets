@@ -79,7 +79,7 @@ STUDY.add('trebbia-1799', {
       chose: 'He refuses to retreat, takes a horse and leads the men back himself.', why: 'The enemy must be as tired as his own men.',
       guess: true, options: [
         { what: 'Let Rosenberg fall back to the Tidone.', for: 'The line is shorter, and the men can breathe.', against: 'The left and centre are then open from the side.' },
-        { what: 'Hold where they stand and wait for the centre.', for: 'It saves the men one more attack.', against: 'Rusca is in the gap and has the say.' },
+        { what: 'Hold where they stand and wait for the centre.', for: 'It saves the men one more attack.', against: 'Rusca is in the gap and can strike when he likes.' },
         { what: 'Attack once more.', for: 'A blow in the flank counts for more than numbers.', against: 'If it fails, nothing is left on this wing.' }],
       lesson: 'The tale of the boulder that cannot be moved comes from an old soldier and not from a report.', src: ['m', 'pe'] },
     { see: 'B', side: 'B', who: 'macdonald', t: '07:00', title: 'Attack, wait or go',
