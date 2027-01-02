@@ -69,7 +69,7 @@ Changed in `war/battles/katzbach-1813.js`, each against the survey of 1886. No u
 | Nieder-Krayn to Gross-Jaenowitz | missing | added: the second way up the rim |
 | Silberfliess marsh | a strip across the hill | the floor of the brook |
 | Mönchswald, wood on the scarp | a rectangle, one rough shape | the woods of the survey |
-| Heights | the level of the reservoir | the old valley, at 189 of 25921 points. The rest is as it was |
+| Heights | the level of the reservoir | the old valley, at 188 of 25921 points. The rest is as it was |
 
 Tried with both sides following history, three games each on the old and the corrected ground: history's winner came out in 1 of 3 before and 3 of 3 now, losses hardly changed, two of the hours (Hennersdorf taken, Weinberg retaken) were met once before and never now. Three games prove nothing; they show that the battle still runs.
 
