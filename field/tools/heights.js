@@ -36,6 +36,7 @@ const pass = (z, n, dx, dy, r, f) => { const s = z.slice(); for (let y = 0; y < 
 const both = (z, n, r, f) => { pass(z, n, 1, 0, r, f); pass(z, n, 0, 1, r, f); return z; }, low = () => { let m = 1e9; return { add: v => { if (v < m) m = v; }, out: () => m }; }, high = () => { let m = -1e9; return { add: v => { if (v > m) m = v; }, out: () => m }; }, gauss = s => () => { let a = 0, w = 0; return { add: (v, k) => { const q = Math.exp(-k * k / 2 / s / s); a += v * q; w += q; }, out: () => a / w }; }, smooth = (z, n, s) => both(z, n, Math.ceil(s * 3), gauss(s));
 const size = P.size || 12800, n = size / (size > 16000 ? 40 : 25) + 1, cell = size / (n - 1), z = grid(n, size), FAR = Math.max(40000, size + 28000), F = Math.round(FAR / 160) + 1;
 if (own) require('./mend.js')(z, n, size, own.mend || []);
+if (own && own.spots) require('./spots.js')(z, n, size, own.spots);
 if (SOFT[0]) { const o = smooth(z.slice(), n, 1); both(o, n, SOFT[0], low); both(o, n, SOFT[0], high); for (let i = 0; i < z.length; i++) z[i] = Math.min(z[i], o[i] + .5); } smooth(z, n, SOFT[1]);
 const far = smooth(grid(F, FAR), F, .6);
 // ---------- streams: the cheapest way over the grid, where height above the near valley floor costs most
