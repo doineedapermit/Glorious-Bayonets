@@ -205,3 +205,5 @@ Use a timeout of 600000 ms. Add `--json` for start and script times by module, `
 ## 10. Before you hand over
 
 Your module in all four fields that concern it, both looks, high and low; no problems printed; within your share; runs with `--file`; correct after jumping in time both ways; sources and licences in `CREDITS.md` (CC0 only, or made in code).
+
+> Builders of uniforms, houses or plants: read docs/world/DRESS-ELSEWHERE.md first.
