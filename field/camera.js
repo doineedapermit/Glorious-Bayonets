@@ -35,7 +35,7 @@ F.module('camera', field => {
   const stow = () => { const p = past[past.length - 1]; if (!p || hypot(p.x - w.x, p.y - w.y) > 30 + w.h * .1 || abs(p.h - w.h) > w.h * .2 || abs(turn(p.yaw, w.yaw, 1) - p.yaw) > .2) { past.push(copy(w)); if (past.length > 30) past.shift(); } };
   const fly = (g, seconds) => { const way = hypot(g.x - v.x, g.y - v.y); if (!seconds) { Object.assign(v, g); Object.assign(w, g); flight = null; return; } // over the hills between, and high enough on long ways to see where one is going
     flight = { from: copy(v), to: g, seconds, t: 0, za: altitude(v.x, v.y, v.h), zb: altitude(g.x, g.y, g.h), arc: max(0, way * .16 - (v.h + g.h) * .25) }; };
-  const go = (to, seconds = 0) => { const g = read(to); follow = null; if (set) stow(); glassOn = false; naked = power(g.fov) < 1.9 ? g.fov : 45; if (!set || !home) home = copy(g); set = true; fly(g, seconds); };
+  const go = (to, seconds = 0) => { const g = read(to); follow = null; if (set) stow(); glassOn = false; if (!seconds) glass = 0; naked = power(g.fov) < 1.9 ? g.fov : 45; if (!set || !home) home = copy(g); set = true; fly(g, seconds); };
 
   // ---------- where a point of the screen lies on the field, from the eye as it wants to be ----------
   const ray = (px, py, o = w) => { const a = tan(o.fov * DEG / 2), X = (px / max(1, el.clientWidth) * 2 - 1) * a * cam.aspect, Y = (1 - py / max(1, el.clientHeight) * 2) * a, c = cos(o.pitch), s = sin(o.pitch), f = c - Y * s, u = s + Y * c, l = sqrt(1 + X * X + Y * Y), q = cos(o.yaw), r = sin(o.yaw); return [(q * f + r * X) / l, (r * f - q * X) / l, u / l]; };

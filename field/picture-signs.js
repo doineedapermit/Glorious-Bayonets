@@ -4,7 +4,7 @@
 // Seen from low down a wash on the ground is no use; there it stands up into a thin stroke just over the heads. It lies behind hills and under smoke like everything else.
 (() => {
 const F = FIELD, T = THREE, { clamp, lerp } = F, { cos, sin, min, max, hypot, round, PI } = Math;
-const TINT = { fr: '#2b52b0', ru: '#1f6b3a', at: '#e6cf86', uk: '#bb2a24', pr: '#22242c', pt: '#7d4a25', es: '#dd8a22', pl: '#c2486f', tr: '#1b8d8c', it: '#4f9a3c', ba: '#6fa6d8', sa: '#9aa06a', de: '#8a7fb0', nl: '#d8702a', se: '#d9c22e' }, KIND = { foot: 0, light: 1, horse: 2, guns: 3, limbered: 4, staff: 5 };
+const TINT = { fr: '#3560b8', ru: '#2a8550', at: '#f2e3ae', uk: '#d02c24', pr: '#22242c', pt: '#7d4a25', es: '#dd8a22', pl: '#c2486f', tr: '#1b8d8c', it: '#4f9a3c', ba: '#6fa6d8', sa: '#9aa06a', de: '#8a7fb0', nl: '#d8702a', se: '#d9c22e' }, KIND = { foot: 0, light: 1, horse: 2, guns: 3, limbered: 4, staff: 5 };
 F.pictureSigns = (field, own) => {
   const N = 14, M = 3, pos = [], idx = []; for (let j = 0; j <= M; j++) for (let i = 0; i <= N; i++) pos.push(i / N * 2 - 1, j / M * 2 - 1, 0); for (let j = 0; j < M; j++) for (let i = 0; i < N; i++) { const a = j * (N + 1) + i; idx.push(a, a + 1, a + N + 2, a, a + N + 2, a + N + 1); }
   const g = new T.InstancedBufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(pos), 3)); g.setIndex(idx); let cap = 0, A = [];
@@ -17,9 +17,9 @@ void main(){ vec2 f = vec2(cos(place.z), sin(place.z)), r = vec2(f.y, -f.x), c =
     fragmentShader: F.glsl.head + F.glsl.sky + F.glsl.clouds + F.glsl.air + `in vec2 vM; in vec3 vAt; flat in vec4 vHalf; flat in vec3 vTint; flat in float vKind; in float vShow; layout(location = 0) out vec4 o;
 float band(float x, float w, float e){ return 1. - smoothstep(w - e, w + e, abs(x)); }
 void main(){ if (vShow < .004) discard; vec2 h = vHalf.xy, e = h - abs(vM); float pxA = max(fwidth(vM.x), 1e-4), pxB = max(fwidth(vM.y), 1e-4), edge = min(e.x / pxA, e.y / pxB), in_ = smoothstep(0., 1.2, edge), rim = 1. - smoothstep(.6, 2.2, edge), front = smoothstep(h.y - 2.6 * pxB, h.y - 1.6 * pxB, vM.y) * vHalf.w, w = .5;
-  float wash = .9 + .35 * (texture(uNoise, vAt.xz / 90.).r - .5); if (vKind > .5 && vKind < 1.5) w = .1 + .38 * smoothstep(.35, .65, abs(fract((vM.x + vM.y) / (pxA * 7.)) - .5) * 2.); else if (vKind > 1.5 && vKind < 2.5) { float k = vM.x / h.x + vM.y / h.y; w = mix(.12, .62, smoothstep(-.06, .06, k)); } else if (vKind > 3.5 && vKind < 4.5) w = .06; else if (vKind > 4.5) w = .1;
-  w = mix(w * 1.5, w, vHalf.w); float a = in_ * clamp(w * wash + rim * .3 * vHalf.w + front * .5, 0., .92) * vShow; if (a < .004) discard;
-  vec3 light = (uSunColor * max(uSunDir.y, .12) * .55 + uSkyColor * .75), c = vTint * light * mix(1., .55, max(rim * .7, front)); c = mix(c, air(c, vAt), .6); o = vec4(c, a); }` });
+  float wash = 1.05 + .35 * (texture(uNoise, vAt.xz / 90.).r - .5); if (vKind > .5 && vKind < 1.5) w = .1 + .38 * smoothstep(.35, .65, abs(fract((vM.x + vM.y) / (pxA * 7.)) - .5) * 2.); else if (vKind > 1.5 && vKind < 2.5) { float k = vM.x / h.x + vM.y / h.y; w = mix(.12, .62, smoothstep(-.06, .06, k)); } else if (vKind > 3.5 && vKind < 4.5) w = .06; else if (vKind > 4.5) w = .1;
+  w = mix(w * 1.5, w, vHalf.w); float a = in_ * clamp(w * wash + rim * .4 * vHalf.w + front * .6, 0., .95) * vShow; if (a < .004) discard;
+  vec3 light = (uSunColor * max(uSunDir.y, .12) * .55 + uSkyColor * .75), c = vTint * mix(light, vec3(dot(light, vec3(.25, .6, .15))), .75) * mix(1., .55, max(rim * .7, front)); c = mix(c, air(c, vAt), .4); o = vec4(c, a); }` });
   const mesh = own.add(new T.Mesh(g, mat)); mesh.frustumCulled = false; mesh.renderOrder = 50; mesh.visible = false;
   const boxes = new Map(), colour = {}; let want = 0, now = 0;
   // the ground a form covers, from the places of its men: middle and half size along the front and in depth
