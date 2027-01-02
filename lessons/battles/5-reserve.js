@@ -22,7 +22,7 @@ F-1|13th Line|Lacombe|line|4|2400||1000|600|180
 F-A1|Foot battery|Lacombe|footGun|||8|1100|500|180
 F-2|22nd Line|Vernet|line|4|2400||1000|-550|180
 F-A2|Foot battery|Vernet|footGun|||8|1100|-450|180
-F-3|Grenadiers|Rigaud|grenadier|4|2700||1700|0|180
+F-3|Grenadiers|Rigaud|grenadier|4|2600||1700|0|180
 F-H1|4th Chasseurs|Sorel|lightCav|4|450||1500|-250|180
 F-H2|7th Dragoons|Sorel|heavyCav|4|450||1500|250|180
 F-A3|Reserve battery|Rigaud|heavyGun|||8|1200|50|180` }] },

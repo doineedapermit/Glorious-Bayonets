@@ -8,10 +8,11 @@ const again = (a, give) => { for (const o of a.v.orders) if (o.overdue && !['rep
 const help = (a, give, m, from, whom) => { for (const id of from) if (!m.helped && (a.told('help', id).length || ['pressed', 'broken'].includes(a.own(id).state))) { m.helped = id; give(whom, { do: 'support', who: id }); } };
 const ways = {
   order: {
-    sound: (a, give, m, t) => { if (once(m, 'a', t >= 1)) { give('perrin', { do: 'hold', place: 'altdorf' }); give('duclos', { do: 'hold', place: 'mill' }); } },
+    sound: (a, give, m, t) => { again(a, give); if (once(m, 'a', t >= 1)) give('perrin', { do: 'hold', place: 'altdorf' }); if (once(m, 'b', t >= 30 || a.foes(2600, -1500, 1500, { arm: 'foot' }).length)) give('duclos', { do: 'hold', place: 'mill' }); },
     nothing: () => {},
-    onebridge: (a, give, m, t) => { if (once(m, 'a', t >= 1)) { give('perrin', { do: 'hold', place: 'altdorf' }); give('duclos', { do: 'hold', place: 'altdorf' }); } },
-    late: (a, give, m, t) => { if (once(m, 'a', t >= 45)) { give('perrin', { do: 'hold', place: 'altdorf' }); give('duclos', { do: 'hold', place: 'mill' }); } },
+    onebridge: (a, give, m, t) => { if (once(m, 'a', t >= 1)) for (const id of ['perrin', 'duclos', 'moret']) give(id, { do: 'hold', place: 'altdorf' }); },
+    late: (a, give, m, t) => { if (once(m, 'a', t >= 1)) give('perrin', { do: 'hold', place: 'altdorf' }); if (once(m, 'b', a.foes(790, -1750, 700, { arm: 'foot' }).length)) give('duclos', { do: 'hold', place: 'mill' }); },
+    across: (a, give, m, t) => { if (once(m, 'a', t >= 1)) for (const id of ['perrin', 'duclos', 'moret']) give(id, { do: 'attack', x: 2500, y: 0 }); },
   },
   ridge: {
     sound: (a, give, m, t) => {
@@ -76,7 +77,7 @@ const ways = {
     sound: (a, give, m, t) => { again(a, give);
       if (once(m, 'a', t >= 1)) { give('kolbitz', { do: 'hold', x: 50, y: 50, facing: 0 }); give('radetz', { do: 'go', x: 950, y: 1400, facing: -1.6 }); give('auers', { do: 'go', x: -400, y: -100 }); }
       if (once(m, 'r', t >= 14)) give('lindenau', { do: 'rally', x: 700, y: 1450 });
-      if (once(m, 'b', a.told(['arrived', 'done'], 'radetz').length || a.near(a.own('radetz'), 950, 1400, 250))) { give('radetz', { do: 'attack', x: 860, y: 250 }); m.t = t; } const D = +(process.env.D || 0); if (once(m, 'c', m.t && t >= m.t + D)) { give('auers', { do: 'attack', x: 840, y: -100 }); give('kolbitz', { do: 'attack', x: 840, y: 250 }); } },
+      if (once(m, 'b', a.told(['arrived', 'done'], 'radetz').length || a.near(a.own('radetz'), 950, 1400, 250))) { give('radetz', { do: 'attack', x: 860, y: 250 }); m.t = t; } if (once(m, 'c', m.t && t >= m.t + 10)) { give('auers', { do: 'attack', x: 840, y: -100 }); give('kolbitz', { do: 'attack', x: 840, y: 250 }); } },
     nothing: () => {},
     front: (a, give, m, t) => { if (once(m, 'a', t >= 1)) { give('kolbitz', { do: 'attack', x: 840, y: 250 }); give('radetz', { do: 'attack', x: 840, y: 0 }); give('auers', { do: 'attack', x: 840, y: -350 }); } },
     flankonly: (a, give, m, t) => { if (once(m, 'a', t >= 1)) give('radetz', { do: 'go', x: 950, y: 1400, facing: -1.6 }); if (once(m, 'b', a.near(a.own('radetz'), 950, 1400, 400))) give('radetz', { do: 'attack', x: 860, y: 250 }); },
