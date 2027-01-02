@@ -65,3 +65,18 @@ These are types as open-air museums and survey works of each country show them, 
 - The bell openings have louvres but no bells; no house has an inside.
 - Hougoumont's formal garden has no beds or paths.
 - A burnt state of Hougoumont is not drawn: `state.fires` near its buildings burns them like any house.
+
+## Figures (level high, shadows counted)
+
+| view | draws | triangles |
+|---|---|---|
+| Hougoumont from 300 m, before / after | 20 / 11 | 71 k / 76 k |
+| La Haye Sainte from the crossroads, before / after | 18 / 19 | 83 k / 85 k |
+| Plancenoit from 200 m | 17 | 222 k |
+| Hassenhausen from the air, every village of the field loaded | 10 | 140 k |
+| Essling by day from the east | 37 | 191 k |
+| a village of 50 houses from its street | 12-16 | 100-150 k |
+| an East Prussian town of 130 houses from within | 15 | about 300 k: at the limit |
+| Hougoumont at level low | 3 | 11 k |
+
+No texture was added. Single buildings of `mills` and `farms` within 350 m of each other now share one mesh, which saves a draw each.
