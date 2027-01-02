@@ -61,7 +61,7 @@ class Room {
       const kept = await this.keep.get(this.key); if (this.dead) return;
       if (kept && kept.no === this.setup.no && kept.epoch === this.epoch && C.cleanSave(kept.save)) try { snap = this.load(kept.save); } catch (e) { console.warn('the kept battle is damaged', e.message); }
       if (other && this.tick > 0) {                            // the game was renewed since: old orders would not give the old battle. The host's goes on by the new rules, and over to the guest
-        if (!snap || !this.host) { if (this.host) { this.end('old'); return; } this.epoch = -1; snap = null; } else this.epoch++;
+        if (!snap || !this.host) { if (this.host) { this.stale = true; return; } this.epoch = -1; snap = null; } else this.epoch++;
       } else if (!snap && this.epoch > 0) { this.epoch = -1; }      // put right once by the other's battle, and that is gone: orders alone will not do
       if (this.epoch >= 0) { this.battle = snap || fresh; this.catchFrom = this.battle.tick; this.catchTo = Math.max(this.tick, this.battle.tick); this.plug(); if (!other || this.host) { this.setup.print = print; this.setup.mark = this.mark; } if (snap && snap.mended) this.snap(); } else { this.ask(Math.max(1, this.peer && this.peer.b ? this.peer.b.k : 1)); }
     } catch (e) { console.warn('the battle did not open', e); this.nobattle = true; this.later = this.world.now() + 4000; } finally { this.busy = false; }
@@ -112,7 +112,7 @@ class Room {
   async take() {
     const c = this.coming; c.taking = true; try {
       const save = C.cleanSave(await unpack(c.z, c.parts.join(''))); if (this.coming !== c || this.dead) return; if (!save) throw Error('it has not the form of a battle'); const b = this.load(save); if (b.mended) throw Error('other rules');
-      this.battle = b; this.epoch = c.k; this.need = 0; this.coming = null; this.parted = null; this.tick = b.tick; this.setup.mark = this.mark; this.mine = Math.max(this.mine, b.tick); this.theirs = Math.max(this.theirs, b.tick); this.catchFrom = this.catchTo = b.tick; if (this.setup.mode === 'turns' && this.mine > b.tick) this.catchTo = this.mine; this.plug(); this.snap(save); this.store(true);
+      this.battle = b; this.epoch = c.k; this.need = 0; this.coming = null; this.parted = null; this.tick = b.tick; this.setup.mark = this.mark; this.mine = Math.max(this.mine, b.tick); this.theirs = Math.max(this.theirs, b.tick); this.catchFrom = this.catchTo = b.tick; this.plug(); this.snap(save); this.store(true);
     } catch (e) { console.warn('the battle that came over cannot be used', e.message); if (this.coming === c) this.coming = null; if (++this.mends > 5) this.end('apart'); }
     this.dirty = true; this.changed();
   }
@@ -128,7 +128,8 @@ class Room {
   drive(dt) {
     const b = this.battle, P = this.peer && this.peer.b, turns = this.setup.mode === 'turns', from = this.world.work(); if (this.need) return;
     const grown = () => { const r = b.mind.refused; while (r && this.seenRefused < r.length) { const text = r[this.seenRefused++], at = text.indexOf(' '), to = text.slice(at + 1, text.indexOf(':', at)), man = b.commanders.get(to) || b.byId.get(to); if (man && man.side === this.side) this.note('refused', { to, text: text.slice(text.indexOf(':', at) + 2) }); } };
-    if (P && !this.solo && P.at > b.tick + this.lag + 24 && P.at > this.catchTo) { this.catchFrom = b.tick; this.catchTo = Math.min(P.at, this.theirs); }
+    if (turns) { if (!this.fighting && this.mine > Math.max(b.tick, this.catchTo)) { this.catchFrom = b.tick; this.catchTo = this.mine; } }      // in the middle of a turn that I have ended already, after a closed page
+    else if (P && !this.solo && P.at > b.tick + this.lag + 24 && P.at > this.catchTo) { this.catchFrom = b.tick; this.catchTo = Math.min(P.at, this.theirs); }
     if (b.tick < this.catchTo && !b.over) {                     // behind: as fast as it goes, without film
       if (!this.settled && b.tick >= this.tick) return; while (b.tick < this.catchTo && b.tick < this.theirs && !b.over && this.world.work() - from < 30) { this.war.step(b); this.check(); } grown(); this.tick = Math.max(this.tick, b.tick); if (b.tick < this.catchTo && !b.over) return; this.clock = this.turns = null; this.fighting = false; this.since = this.now; this.dirty = true;
       if (turns && this.on.turn) this.on.turn({ frames: [], reports: b.sides[this.side].reports.filter(r => r.arrived > b.start + this.catchFrom * b.dt), over: b.over }); this.changed();
@@ -161,7 +162,7 @@ class Room {
   talk(now) {
     const O = this.offer, pieces = O && O.parts && !O.done, every = now < this.heavy ? 1200 : pieces || this.coming ? 1000 : EVERY, since = now - this.sentAt;
     if (pieces && now - Math.max(this.pieceAt || 0, this.sentAt) >= (now < this.heavy ? 900 : 260) && this.up && this.there) { let k = -1, old = Infinity; for (let i = 0; i < O.parts.length; i++) if (O.got[i] !== '1' && (O.at[i] || 0) < old) { old = O.at[i] || 0; k = i; } if (k >= 0 && now - old > 1500 + this.rtt * 1000) { O.at[k] = this.pieceAt = now; this.post({ p: [O.id, k, O.parts.length, O.k, O.z, O.parts[k]] }); return; } }
-    if (this.up && (this.dirty && since >= every || since >= IDLE)) { this.sentAt = now; this.dirty = false; this.post(this.words(now)); }
+    if (this.up && (this.dirty && since >= every || since >= IDLE)) { this.sentAt = now; this.dirty = false; this.post(this.stale ? { bye: 3 } : this.words(now)); }
   }
   words(now) {
     const P = this.peer, m = { name: this.name, mark: this.mark }; if (P) m.echo = [P.run, P.t, now - P.at]; if (this.host) m.guest = this.guest; else if (!this.began) m.plan = this.plan; m.has = this.setup && (this.began || this.host) ? this.setup.no : 0;
@@ -183,12 +184,12 @@ class Room {
     else { if (m.guest && m.guest !== this.id) { if (now - this.born > AWAY + 2000) this.end('full'); return; } if (P && P.id !== m.id && this.there) return; }
     if (m.p) { if (this.peer && this.peer.id === m.id && this.peer.run === m.run) { this.peer.at = now; this.piece(m.p); } return; }
     if (this.peer && this.peer.id === m.id && !(now - this.peer.at > AWAY && m.run !== this.peer.run)) { if (m.run < this.peer.run || m.run === this.peer.run && m.no <= this.peer.no) { if (m.run === this.peer.run && m.b && this.began && !m.foul && !this.peer.left) this.orders(m.b); return; } }      // older than what is known already: only its orders count
-    const first = !this.peer || this.peer.id !== m.id, again = first || this.peer.run !== m.run, old = this.peer || {}; if (m.bye) { if (!first) { this.peer.left = true; this.peer.no = m.no; this.peer.run = m.run; if (this.host && !this.began) this.guest = null; this.changed(); } return; }
+    const first = !this.peer || this.peer.id !== m.id, again = first || this.peer.run !== m.run, old = this.peer || {}; if (m.bye === 3 && this.began) { this.end('old', 0); return; } if (m.bye) { if (!first) { this.peer.left = true; this.peer.failed = m.bye === 2; this.peer.no = m.no; this.peer.run = m.run; if (this.host && !this.began) this.guest = null; this.changed(); } return; }
     if (this.host && !this.guest) { this.guest = m.id; this.store(true); }
     if (again) { this.tried = [new Map(), new Map()]; this.dirty = true; } else if (!old.left && !this.hold && m.b && !m.b.hold && old.b && !old.b.hold) { this.gaps.push([now, (now - old.at) / 1000]); } this.gaps = this.gaps.filter(g => now - g[0] < 12000);
     if (m.echo && m.echo[0] === this.run) { const r = ((now % 1e6) - m.echo[1] - m.echo[2]) / 1000; if (r >= 0 && r < 10) this.rtt += (r - this.rtt) * (r > this.rtt ? 0.3 : 0.1); }
     const his = m.b && old.b && !again ? { sec: (now - old.saidAt) / 1000, n: m.b.at - old.b.at } : null; if (his && his.sec > 0.2 && this.setup && !m.b.hold && !this.hold) this.pace = clamp((this.pace || 1) + (his.n / his.sec / (this.setup.speed / 5) - (this.pace || 1)) * 0.2, 0.05, 1.2);
-    this.peer = { id: m.id, run: m.run, no: m.no, at: now, saidAt: now, t: m.t, name: m.name, v: m.v, mark: m.mark, plan: m.plan, has: m.has, b: m.b || (again ? null : old.b), left: false }; if (this.began && this.friend !== m.name) this.friend = m.name;
+    this.peer = { id: m.id, run: m.run, no: m.no, at: now, saidAt: now, t: m.t, name: m.name, v: m.v, mark: m.mark, plan: m.plan, has: m.has, nothing: !m.setup && !m.began && !m.has, b: m.b || (again ? null : old.b), left: false }; if (this.began && this.friend !== m.name) this.friend = m.name;
     if (this.odd) { this.changed(); return; }
     if (m.setup && (!this.began || !this.setup) && (!this.host || !this.setup)) { const was = JSON.stringify(this.setup); this.setup = m.setup; if (m.began) { this.began = true; this.friend = m.name; this.store(true); this.restore(); } if (was !== JSON.stringify(this.setup)) this.changed(); } else if (m.setup && m.began && !this.host && this.began && m.setup.no !== this.setup.no && !this.log[0].length && !this.log[1].length && !this.tick) { this.setup = m.setup; this.restore(); }
     if (m.foul) { this.end('foul'); return; } if (m.b && this.began) this.follow(m.b, m.echo && m.echo[0] === this.run); if (first || old.left) this.changed();
@@ -202,7 +203,7 @@ class Room {
     const me = this.side, far = this.far; if (b.pace && !this.host) this.setup.speed = b.pace;
     this.orders(b); if (this.dead) return;
     // after a closed page: first hear from him what I had promised and ordered, for he may have acted on it already
-    if (!this.settled && answers && (this.battle || this.need) && this.log[me].length >= b.have[me] && this.log[far].length >= b.n) { this.mine = Math.max(this.mine, b.heard); this.settled = true; this.dirty = true; if (this.battle && this.mine > 0 && this.hold === 'evening') this.hold = null; if (this.setup.mode === 'turns' && this.battle && this.mine > this.battle.tick) { this.catchFrom = this.battle.tick; this.catchTo = this.mine; } this.changed(); }
+    if (!this.settled && answers && (this.battle || this.need) && this.log[me].length >= b.have[me] && this.log[far].length >= b.n) { this.mine = Math.max(this.mine, b.heard); this.settled = true; this.dirty = true; if (this.battle && this.mine > 0 && this.hold === 'evening') this.hold = null; this.changed(); }
     const O = this.offer; if (b.need) { if (this.need && !this.battle) { this.end('lost'); return; } if (this.battle && b.need > this.epoch && this.host && !(O && !O.done)) this.epoch = Math.max(this.epoch + 1, 1); if (this.battle && b.need <= this.epoch && (!O || O.done && this.now - O.end > 5000)) this.give(); if (O && b.got && b.got[0] === O.id) O.got = b.got[1]; } else if (O && !O.done && b.k === O.k) { O.done = true; O.parts = null; O.end = this.now; this.parted = null; this.sums.clear(); this.his.clear(); this.changed(); }
     if (b.k > this.epoch && !this.need && this.battle) this.ask(b.k); else if (this.need && b.k > this.need) this.ask(b.k);
     if (b.k === this.epoch && !this.need && !b.need) { for (const [t, s] of b.sums) this.his.set(t, s); while (this.his.size > 40) this.his.delete(this.his.keys().next().value); this.compare(); }
@@ -219,16 +220,17 @@ class Room {
 
   // ---------- the end of it ----------
   fail(e) { console.error(e); this.fault = e; this.end('broken'); }
-  end(why, bye = 2) { if (this.dead) return; if (!this.solo && why !== 'double' && why !== 'full') for (let i = 0; i < 3; i++) this.post({ bye }); this.dead = why; this.stop(); if (typeof document !== 'undefined') removeEventListener('pagehide', this.bye); this.line.close(); this.changed(); }
+  end(why, bye = 2) { if (this.dead) return; if (bye && !this.solo && why !== 'double' && why !== 'full') for (let i = 0; i < 3; i++) this.post({ bye }); this.dead = why; this.stop(); if (typeof document !== 'undefined') removeEventListener('pagehide', this.bye); this.line.close(); this.changed(); }
   changed(key) { this.shown = key || JSON.stringify([this.state.key, this.state.n]); if (this.on.change) this.on.change(this.state); }
 
   // ---------- the state in words ----------
   get stage() {
     const P = this.peer, B = P && P.b, b = this.battle; if (this.dead) return this.dead; if (b && b.over) return 'over'; if (this.solo) return this.hold ? this.hold === 'pause' ? 'paused' : this.hold : 'solo';
-    if (!this.up) return this.bad && !this.began ? 'noline' : this.began || P ? 'cut' : 'opening'; if (this.odd && this.there) return 'edition';
+    if (this.stale) return 'old'; if (!this.up) return this.bad && !this.began ? 'noline' : this.began || P ? 'cut' : 'opening'; if (this.odd && this.there) return 'edition';
+    if (!this.began && this.there && P.nothing && (!this.host || !this.setup)) return 'lost';
     if (!this.began) return P && P.left ? this.host ? 'alone' : 'looking' : this.host && this.setup ? this.there ? 'ready' : 'alone' : this.there ? 'hoststarts' : this.now - this.born > 12000 ? 'nobody' : 'looking';
     if (this.nobattle) return 'nobattle'; if (!b && !this.need) return 'fetching'; if (b && b.tick < Math.min(this.catchTo, this.theirs) && b.tick + 1 < this.catchTo) return 'catching';
-    if (P && P.left) return 'left'; if (!this.there) return P ? 'away' : this.peer === null && this.now - this.born > 2500 ? 'back' : 'silent'; if (this.need) return this.parted ? 'mending' : 'fetchsave'; if (this.offer && !this.offer.done) return this.parted ? 'mending' : 'givesave';
+    if (P && P.left) return P.failed ? 'failed' : 'left'; if (!this.there) return P ? 'away' : this.peer === null && this.now - this.born > 2500 ? 'back' : 'silent'; if (this.need) return this.parted ? 'mending' : 'fetchsave'; if (this.offer && !this.offer.done) return this.parted ? 'mending' : 'givesave';
     if (!this.settled) return B ? 'silent' : 'hefetches'; if (!B) return 'hefetches'; if (this.hold === 'evening') return 'evening'; if (B.hold === 'evening' || !this.theirs) return 'eveningwait';
     if (this.setup.mode === 'turns') { if (this.fighting || this.mine > b.tick) return b.tick < this.theirs ? 'fighting' : B.at < b.tick - 1 && B.up < b.tick ? 'hecatches' : this.now - P.at > 4000 ? 'silent' : 'hisorders'; return B.hold === 'pause' ? 'hepauses' : this.theirs > b.tick ? 'heisready' : 'orders'; }
     if (this.hold) return this.hold === 'pause' ? 'paused' : 'reading'; if (B.hold) return B.hold === 'pause' ? 'hepauses' : 'hereads'; if (B.at < b.tick - this.lag - 24) return 'hecatches';

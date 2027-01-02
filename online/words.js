@@ -44,6 +44,7 @@ ONLINE.WORDS = {
   silent: ['wait', 'Waiting for the device of {he}…'],
   away: ['wait', '{he} has been away for {n} seconds. The battle waits. Nothing is lost.'],
   left: ['wait', '{he} has closed the battle. It is kept on both devices: you can wait, or go on another day with the same code.'],
+  failed: ['bad', 'On the device of {he} the battle could not go on. Both load the page again to try once more.'],
   apart: ['bad', 'The two devices do not agree about the battle, and it could not be put right. It cannot go on.'],
   broken: ['bad', 'The battle has come to a fault in the game and cannot go on.'],
   lost: ['bad', 'Neither device has this battle any more. Please begin a new one.'],
