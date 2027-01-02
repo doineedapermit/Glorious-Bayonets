@@ -6,7 +6,7 @@ const FILES = ['lib/three', 'shared', 'maps', 'places', 'core', 'standin', 'land
 let field = null, scene = '', busy = null, on = false, want = query.get('view') !== 'map', known = null, tags = new Map();
 
 const script = src => new Promise((done, fail) => { const s = document.createElement('script'); s.src = src; s.charset = 'utf-8'; s.onload = done; s.onerror = () => fail(Error(`${src.split('/').pop()} could not be fetched`)); document.head.append(s); });
-const files = async () => { if (!globalThis.FIELD || !FIELD.open) for (const f of FILES) await script(`${here}field/${f}.js`); };
+const files = async () => { if (typeof FIELD === 'undefined' || !FIELD.open) for (const f of FILES) await script(`${here}field/${f}.js`); };
 const key = () => TABLE.game && TABLE.game.options.battle, side = () => TABLE.game.battle.sides[TABLE.game.side].id;
 const say = text => { $('wait').hidden = !text; $('wait').textContent = text || ''; };
 
