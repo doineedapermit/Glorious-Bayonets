@@ -11,11 +11,11 @@ STUDY.add('friedland-1807', {
     w: { author: 'Robert Wilson', title: 'Brief Remarks on the Russian Army', year: 1810, url: 'https://archive.org/stream/10526383bsb/10526383bsb_djvu.txt' },
     j: { author: 'The French I Corps', title: 'Journal of operations, in Carnet de la Sabretache', year: 1897, url: 'https://archive.org/details/bub_gb_H4VWAAAAMAAJ' },
     c: { author: 'Napoleon', title: 'Correspondance, volume 15, numbers 12749 to 12758', year: 1864, url: 'https://archive.org/details/correspondancede15napouoft' },
-    s: { author: 'A. J. M. R. Savary', title: 'Mémoires', year: 1828, url: 'https://archive.org/details/mmoiresduduccde02roviuoft' },
+    s: { author: 'A. J. M. R. Savary', title: 'Mémoires', year: 1828, url: 'https://archive.org/details/mmoiresduducde02roviuoft' },
     hr: { author: 'L.-A. Piéron', title: 'Histoire d\'un régiment: la 32e demi-brigade, with the journal of Ravy', year: 1890, url: 'https://archive.org/details/histoiredunregim00pier' },
     ho: { author: 'Eduard von Höpfner', title: 'Der Krieg von 1806 und 1807, volume 3', year: 1851, url: 'https://archive.org/details/10594714bsb' },
     pl: { author: 'Carl von Plotho', title: 'Tagebuch während des Krieges 1806 und 1807', year: 1811, url: 'https://archive.org/details/10408057bsb' },
-    mi: { author: 'John Millar and George Nafziger', title: 'Orders of battle at Friedland (Napoleon Series)', year: 2003, url: 'https://www.napoleon-series.org/military-info/battles/Friedland/c_FriedlandFrenchOOB.html' },
+    mi: { author: 'John Millar and George Nafziger', title: 'Orders of battle at Friedland (Napoleon Series)', year: 'no date', url: 'https://www.napoleon-series.org/military-info/battles/Friedland/c_FriedlandFrenchOOB.html' },
   },
   setting: [
     { see: 'all', text: 'Bennigsen marches north along the Alle. Napoleon wants to cut him off from Königsberg. At Friedland their roads meet.', src: ['p'] },

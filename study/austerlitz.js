@@ -15,8 +15,8 @@ STUDY.add('austerlitz', {
     ob: { author: 'English Wikipedia', title: 'Battle of Austerlitz order of battle (after Duffy and Smith)', year: 2026, url: 'https://en.wikipedia.org/wiki/Battle_of_Austerlitz_order_of_battle' },
     en: { author: 'English Wikipedia', title: 'Battle of Austerlitz', year: 2026, url: 'https://en.wikipedia.org/wiki/Battle_of_Austerlitz' },
     ru: { author: 'Russian Wikipedia', title: 'The battle of Austerlitz (in Russian)', year: 2026, url: 'https://ru.wikipedia.org/wiki/Аустерлицкое_сражение' },
-    ga: { author: 'Jacques Garnier', title: 'Napoleon\'s perfect battle: an interview', year: 2005, url: 'https://www.napoleon.org/en/history-of-the-two-empires/articles/napoleons-perfect-battle-an-interview-with-jacques-garnier/' },
-    an: { author: 'Battlefield Anomalies', title: 'The Battle of Austerlitz (after Duffy and Castle)', year: 2010, url: 'https://battlefieldanomalies.com/napoleonic-wars/the-battle-of-austerlitz/' },
+    ga: { author: 'Jacques Garnier', title: 'Napoleon\'s perfect battle: an interview', year: 'no date', url: 'https://www.napoleon.org/en/history-of-the-two-empires/articles/napoleons-perfect-battle-an-interview-with-jacques-garnier/' },
+    an: { author: 'Battlefield Anomalies', title: 'The Battle of Austerlitz (after Duffy and Castle)', year: 'no date', url: 'https://battlefieldanomalies.com/napoleonic-wars/the-battle-of-austerlitz/' },
   },
   setting: [
     { see: 'all', text: 'Napoleon held Vienna but stood far from France in winter. Prussia was wavering, and Archduke Charles was coming from Italy. He needed a quick battle.', src: ['note'] },

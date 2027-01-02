@@ -13,7 +13,7 @@ STUDY.add('borodino', {
     tr: { author: 'B. M. Kolyubakin (editor)', title: 'Documents on 1812, with Harting\'s journal (in Russian)', year: 1912, url: 'https://archive.org/details/russkoevoennoistoricheskoeobschestvotr18' },
     bo: { author: 'M. I. Bogdanovich', title: 'History of the war of 1812, volume 2 (in Russian)', year: 1859, url: 'https://archive.org/details/kamunikat-18087-1.djvu' },
     sv: { author: 'M. S. Svechnikov', title: 'The war of 1812: Borodino (in Russian)', year: 1937, url: 'https://archive.org/details/svechnikovmsvojna1812godaborodinom56' },
-    mi: { author: 'Alexander Mikaberidze', title: 'Russian order of battle at Borodino', year: 2004, url: 'https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html' },
+    mi: { author: 'Alexander Mikaberidze', title: 'Russian order of battle at Borodino', year: 'no date', url: 'https://www.napoleon-series.org/military-info/battles/Borodino/Mikaberidze/OrdersofBattle/c_MikaberidzeOOB1.html' },
     wi: { author: 'Russian Wikipedia', title: 'The battle of Borodino (in Russian)', year: 2026, url: 'https://ru.wikipedia.org/wiki/Бородинское_сражение' },
   },
   setting: [

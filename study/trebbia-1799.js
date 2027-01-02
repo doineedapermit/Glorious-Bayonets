@@ -11,7 +11,7 @@ STUDY.add('trebbia-1799', {
     c: { author: 'Carl von Clausewitz', title: 'Die Feldzüge von 1799', year: 1833, url: 'https://archive.org/details/2bub-gb-g-6s-waaaaqaaj' },
     j: { author: 'A. H. Jomini', title: 'Histoire critique et militaire des guerres de la Révolution: 1799', year: 1822, url: 'https://archive.org/details/histoirecritiqu18jomigoog' },
     pe: { author: 'A. F. Petrushevsky', title: 'Generalissimo Prince Suvorov (in Russian)', year: 1884, url: 'https://archive.org/details/generalisimusknjazsuvorovt347' },
-    ac: { author: 'E. Acerbi', title: 'The 1799 campaign in Italy (Napoleon Series)', year: 2008, url: 'https://www.napoleon-series.org/military-info/battles/1799/Italy/c_1799z8.html' },
+    ac: { author: 'E. Acerbi', title: 'The 1799 campaign in Italy (Napoleon Series)', year: 'no date', url: 'https://www.napoleon-series.org/military-info/battles/1799/Italy/c_1799z8.html' },
     w: { author: 'English Wikipedia', title: 'Battle of Trebbia (1799), after Duffy', year: 2026, url: 'https://en.wikipedia.org/wiki/Battle_of_Trebbia_(1799)' },
   },
   setting: [
