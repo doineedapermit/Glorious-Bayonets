@@ -66,3 +66,8 @@ All pictures are CC0 (public domain dedication); nothing else was taken from out
 
 ## Plants of single countries (plants-regions.js)
 - Everything is made in code: palm fronds, olive twigs, maize, feather grass, wormwood and thistles are drawn when the field opens. Vine, poplar, mulberry, alder and willow use the CC0 leaves listed under Vegetation. Nothing downloaded. Read only: Siborne and Cotton on Waterloo (Project Gutenberg).
+
+Allied uniforms and colours (field/uniforms-allies.js): made in code. Seen for reference, nothing copied: plates of A. Sauerweid (1810), R. Knoetel (1890-1914, public domain), H. Knoetel; A. Cabaret, centjours.mont-saint-jean.com. See docs/world/uniforms-allies.md.
+
+## Dress before 1807 (uniforms-early.js)
+- All hats, cuts, riders and colours are made in code. Read for facts: A. V. Viskovatov, Historical Description of the Clothing and Arms of the Russian Army (1841-62 and 1899-1902, public domain), text in Mark Conrad's translation, plates in the electronic library of the State Public Historical Library of Russia; tables of facings of the War Times Journal and napoleonguide.com (facts only). Nothing of them is in the files.

@@ -67,7 +67,7 @@ class Sew {
       for (const q of put) grid[q] = 0; if (this.lod) for (let i = 0; i < n; i++) ao[i] = 1 - (1 - ao[i]) * .55; }      // far men are also drawn in full light from these corners: deep hollows there would blacken the whole man
     const g = new T.BufferGeometry(), A = (k, d, s) => g.setAttribute(k, new T.BufferAttribute(d, s)); A('position', Float32Array.from(P, v => v * U), 3); A('normal', new Float32Array(this.n), 3); A('part', new Float32Array(this.q), 4); A('ao', ao, 1); g.setIndex(new T.BufferAttribute(n > 65535 ? new Uint32Array(this.i) : new Uint16Array(this.i), 1)); g.computeBoundingSphere(); return g; }
 }
-F.tailor = { Sew, B, AR, NB, U, J, LEN, TRUNK, on, at, mul, ap, dir, norm, cross, sub, add, dot, look, inv, mixV, G2, AN, TOP, HAND, W, HATS: {}, ARMS: {} };
+F.tailor = { Sew, B, AR, NB, U, J, LEN, TRUNK, on, at, mul, ap, dir, norm, cross, sub, add, dot, look, inv, mixV, G2, AN, TOP, HAND, W, HATS: {}, ARMS: {}, MORE: {} };
 // ---------- close by, cloth is cloth: folds, weave, dust to the knee, and a different man in every coat. s.albedo comes from the palette; l is the place on the body, seed the man ----------
 const surface = `float menFade(vec3 at){ return 1. - smoothstep(3., 16., distance(at, uEye)); }
 // noise without the steps of the texel grid, so that relief made from it is smooth under the nose
@@ -156,7 +156,7 @@ let told = false; const each = C => { const g = manGLSL(C); F.tailor.man = g; if
     else if (n === 'crowd-far') { const p = into(place, [['smoothstep(180., 600., l * uZoom)', '(.34 + .4 * smoothstep(160., 600., l * uZoom))']]), q = into(surface, [['s.thin = .55 + .5 * clear;', 's.thin = .22;'], ['s.ao = 1. + .55 * clear;', 's.ao = 1. + 1.1 * clear;'],      // the light that saves a coat's colour is that of the sky: the sun behind him would dye every man orange
         ['s.albedo = c.rgb / max(c.a, .01); }', 's.albedo = mix(c.rgb / max(c.a, .01), band((vUv.y / vec2(textureSize(uAtlas, 0)).x * ' + (4 * 16) + '. - .04) / .74 * 10.), .55); }']]); if (p && q) { place = p; surface = q; } }
     return plain({ ...o, place, surface, uniforms }); }; F.material.men = v => { G = v; }; };
-F.module('men', async () => { for (const f of ['men-kit.js', 'men-body.js', 'men-moves.js']) await F.need(f); const A = F.tailor, baked = F.bake(NB, A.clips), cache = new Map(), cuts = F.wardrobe ? F.wardrobe.cuts : new Map(), same = new Map();
+F.module('men', async () => { for (const f of ['men-kit.js', 'men-body.js', 'men-moves.js']) await F.need(f); for (const t of F.tailors || []) t.sew && t.sew(F.tailor); const A = F.tailor, baked = F.bake(NB, A.clips), cache = new Map(), cuts = F.wardrobe ? F.wardrobe.cuts : new Map(), same = new Map();
   const mesh = (kind, lod) => { const key = kind + '|' + lod; let g = cache.get(key); if (g) return g; const cut = cuts.get(kind) || cuts.get(kind === 'rider' ? 'rider' : 'foot') || { hat: 'shako', lapel: 1, belts: 2, pack: 1 };
     const k2 = lod < 3 ? key : outline(cut); if (lod === 3) { const old = same.get(k2); if (old) { cache.set(key, old); return old; } } g = A.figure(cut, lod); cache.set(key, g); if (lod === 3) same.set(k2, g); return g; };
   const outline = c => JSON.stringify([c.hat, (c.hatO || {}).h > 4.5, (c.hatO || {}).tall > 3, c.skirt || 0, !!c.kilt, !!c.pack, c.plate ? 1 : c.lapel ? 2 : c.braid ? 3 : 0, c.item || 'musket', c.set || 0, !!c.drum, c.legs === 'baggy']);
