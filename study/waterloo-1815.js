@@ -37,7 +37,7 @@ STUDY.add('waterloo-1815', {
     { t: '13:30', who: ['desales'], places: ['grand-battery'], units: ['F-b-g12', 'F-b-12I'], text: 'About 80 guns fire on the left centre of the ridge. Most of the Allied foot lie behind the crest, and the mud swallows many shots.', src: ['hou', 'rop'] },
     { t: '14:00', who: ['derlon', 'quiot', 'donzelot', 'marcognet', 'durutte'], places: ['haye-sainte', 'left-crest', 'papelotte'], text: 'D\'Erlon goes forward with about 16,000 foot. Three divisions march as single blocks 24 ranks deep. Durutte refuses that formation.', src: ['hou'] },
     { t: '14:20', who: ['picton', 'perponcher'], places: ['left-crest'], units: ['A-kempt', 'A-pack', 'A-bylandt'], text: 'Bylandt\'s weakened militia give way at the hedge. Kempt and Pack fire close volleys and charge. Picton is killed.', src: ['hou', 'sib', 'bas'] },
-    { t: '14:25', who: ['uxbridge', 'somerset', 'ponsonby'], places: ['left-crest', 'grand-battery'], units: ['A-somerset', 'A-ponsonby', 'F-gobrecht'], text: 'Both heavy brigades charge and wreck the columns. They take two eagles and 2,000 to 3,000 men. Then they ride on into the great battery, and fresh horse cuts them down.', src: ['hou', 'sib'] },
+    { t: '14:25', who: ['uxbridge', 'somerset', 'ponsonby'], places: ['left-crest', 'grand-battery'], units: ['A-somerset', 'A-ponsonby', 'F-gobrecht'], text: 'Both heavy brigades charge and wreck the columns. They take two eagles and 2,000 to 3,000 prisoners. Then they ride on into the great battery, and fresh horse cuts them down.', src: ['hou', 'sib'] },
     { t: '15:30', who: ['ney', 'napoleon', 'baring'], places: ['haye-sainte'], text: 'A second attack on La Haye Sainte fails. A letter from Grouchy shows that he cannot come in time.', src: ['hou'] },
     { t: '16:00', who: ['ney', 'milhaud', 'lefebvre'], places: ['right-crest'], units: ['F-dubois', 'F-travers', 'F-farine', 'F-vial', 'F-gcc', 'F-glanc'], text: 'Ney sees wounded men, prisoners and wagons going back and takes it for a retreat. He sends Milhaud\'s cuirassiers. The light horse of the Guard follows them.', src: ['hou'] },
     { t: '16:30', who: ['bluecher', 'buelow', 'losthin', 'hiller', 'lobau'], places: ['plancenoit'], units: ['P-15', 'P-16'], text: 'Bülow attacks out of the Bois de Paris with only two brigades. Lobau stands well, but he is turned on the side of Plancenoit.', src: ['cot', 'sib', 'hou'] },
@@ -79,9 +79,9 @@ STUDY.add('waterloo-1815', {
       chose: 'He sends both heavy brigades at once.', why: 'The columns could not form square quickly. Minutes later they might have been over the crest in order.',
       guess: true, options: [
         { what: 'Send one brigade and hold the other back.', for: 'A second line can catch the blown horses and meet fresh lancers.', against: 'One brigade may be too weak for three divisions.' },
-        { what: 'Leave it to Picton\'s foot.', for: 'The horse stays fresh for the whole day.', against: 'About 3,000 foot face many times their number, and Bylandt has already gone.' },
+        { what: 'Leave it to Picton\'s foot.', for: 'The horse stays fresh for the whole day.', against: 'Two thin brigades of foot face many times their number, and Bylandt has already gone.' },
         { what: 'Send both, as he did.', for: 'The blow falls on the whole width of the attack.', against: 'Nobody is left to bring them home.' }],
-      lesson: 'The main French attack was wrecked in less than an hour. So was the best Allied cavalry, which lost about 45 men in a hundred that day.', src: ['hou', 'sib', 'wlt'] },
+      lesson: 'The main French attack was wrecked in less than an hour. So was the best Allied cavalry.', src: ['hou', 'sib', 'wlt'] },
     { side: 'A', who: 'bluecher', t: '16:30', title: 'Attack with two brigades or wait for four',
       knew: ['Wellington looked hard pressed.', 'Only Losthin and Hiller were up.', 'The Bois de Paris was empty of French foot.'], notKnew: ['How long Wellington could still hold.', 'How much of the French reserve he would draw.'],
       chose: 'He attacks at once towards the French right and Plancenoit.', why: 'An ally in danger cannot wait for a tidy line of battle.',
@@ -106,7 +106,7 @@ STUDY.add('waterloo-1815', {
         { what: 'Thin out the wings and wait.', for: 'The line stays and a small reserve is made.', against: 'If Zieten does not come, the left is nearly bare.' }],
       lesson: 'Half an hour without a French attack was enough to close the gap.', src: ['hou', 'sib'] },
     { see: 'B', side: 'B', who: 'napoleon', t: '10:00', title: 'What to tell Grouchy',
-      knew: ['Grouchy had reported a Prussian column near Wavre.', 'Soult wanted part of Grouchy\'s men back.', 'Jérôme had told him of a planned meeting of the two enemy armies.'], notKnew: ['That four Prussian corps were at Wavre and Blücher had promised to march.', 'That a letter would need four to seven hours.'],
+      knew: ['Grouchy had reported a Prussian column near Wavre.', 'Soult wanted part of Grouchy\'s men back.', 'Jérôme had told him of a planned meeting of the two enemy armies.'], notKnew: ['That four Prussian corps were at Wavre and Blücher had promised to march.', 'That a letter would need about six hours.'],
       chose: 'He lets Grouchy go on to Wavre and only asks him to keep in touch.', why: 'He held it for impossible that a beaten army could join Wellington within two days.',
       options: [
         { what: 'Call Grouchy back to this field in the night.', for: 'About 33,000 men more, or at least a force on the right.', against: 'The Prussians would be free to go where they like.' },
@@ -138,13 +138,21 @@ STUDY.add('waterloo-1815', {
         { what: 'Take La Haye Sainte first.', for: 'The farm opens the centre for all arms.', against: 'Two attacks have failed there.' }],
       lesson: 'Guns on the crest were overrun again and again, but nobody spiked them or dragged them away.', src: ['hou', 'sib'] },
     { side: 'B', who: 'napoleon', t: '18:30', title: 'Ney asks for the Guard',
-      knew: ['La Haye Sainte had fallen.', 'Plancenoit was lost and his road was under fire.', 'He had 14 Guard battalions left.'], notKnew: ['How near to breaking the Allied centre was.', 'That Zieten and Pirch were close.'],
+      knew: ['La Haye Sainte had fallen.', 'Plancenoit was lost and his road was under fire.', 'He had 14 Guard battalions left.'], notKnew: ['How near to breaking the Allied centre was.', 'That two more Prussian corps were close.'],
       chose: 'He refuses. He first clears Plancenoit with two battalions and sends the Middle Guard only an hour later.', why: 'With the enemy in his back he could not stake the last reserve in front.',
       options: [
         { what: 'Give Ney half the Guard at once.', for: 'The centre is open now. Houssaye thinks that this might have won.', against: 'If Plancenoit stays lost, the road home is cut.' },
         { what: 'Use the Guard to cover a retreat.', for: 'The army lives to fight again with Grouchy.', against: 'It admits defeat, and the engaged corps are hard to draw out.' },
         { what: 'Save the rear first, then attack.', for: 'It removes the nearest danger.', against: 'Wellington gets the one thing he needs, time.' }],
       lesson: 'The refusal saved his rear and cost him the moment.', src: ['hou'] },
+    { side: 'B', who: 'napoleon', t: '19:30', title: 'The last reserve',
+      knew: ['More Prussians were coming out on his far right, by Papelotte.', 'Plancenoit was his again, for the moment.', 'A few battalions of the Guard stood ready below the ridge.'], notKnew: ['That Wellington had filled his centre again.', 'That a French officer had gone over and told of the attack.'],
+      chose: 'He gives Ney five battalions for a last attack, and has it cried along the line that Grouchy has come.', why: 'Houssaye\'s reading: a retreat now meant a broken army and the loss of France. One more effort might still win.',
+      options: [
+        { what: 'Draw the Guard up at La Belle Alliance and cover a retreat.', for: 'The army has a wall behind which it can go back.', against: 'The corps are mixed up and far forward, with one road behind them.' },
+        { what: 'Wait until all the Guard is up and attack in one mass.', for: 'The blow is twice as strong.', against: 'The Prussians come nearer with every minute.' },
+        { what: 'Attack at once with what is there.', for: 'It may break a tired line before the Prussians join it.', against: 'If it fails, everybody sees the Guard go back.' }],
+      lesson: 'The false news gave new heart for half an hour. When Prussians came instead of Grouchy, it turned into panic.', src: ['hou'] },
   ],
   disputes: [
     { text: 'When did the battle begin?', views: [
@@ -179,7 +187,7 @@ STUDY.add('waterloo-1815', {
   questions: [
     { q: 'Hougoumont was meant to draw Wellington\'s reserves. Count who was drawn in on each side. When should Reille have stopped?', hint: 'Most of three French brigades against a few battalions of Guards and Germans. Once the walls had stopped the first attack, guns and a screen would have been enough.', src: ['hou', 'sib'] },
     { q: 'You are Ney at 16:00 and see crowds going back behind the ridge. Which two facts would prove a retreat, and how do you get them in ten minutes?', hint: 'Do the guns on the crest limber up? Is there formed foot behind it? A few squadrons or an officer on the flank can see both.', src: ['hou'] },
-    { q: 'At 18:30 Napoleon had 14 Guard battalions. Divide them between Plancenoit and the centre, and say what you risk.', hint: 'Two were enough for Plancenoit for about an hour. Half the rest at once might have broken the centre. What covers the road if they fail?', src: ['hou'] },
+    { q: 'At 18:30 Napoleon had 14 Guard battalions. Divide them between Plancenoit and the centre, and say what you risk.', hint: 'Two cleared Plancenoit, and it held for more than an hour. Half the rest at once might have broken the centre. What covers the road if they fail?', src: ['hou'] },
     { q: 'Was Blücher right to attack at 16:30 with half a corps?', hint: 'Judge it by the French reserves that it drew and not by the ground that it won.', src: ['cot', 'hou'] },
     { q: 'La Haye Sainte fell for want of rifle cartridges. Whose task was it to see to that, and what else could have saved the farm?', hint: 'Baring asked several times. An opening at the back, mixed arms in the garrison or a store laid in at dawn would each have helped.', src: ['hou', 'sib'] },
   ],

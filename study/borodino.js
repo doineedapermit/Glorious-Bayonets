@@ -44,7 +44,7 @@ STUDY.add('borodino', {
     { t: '12:15', who: ['napoleon', 'ney', 'murat', 'roguet'], places: ['shevardino-redoubt', 'semenovskoe'], text: 'Ney, Murat and Davout ask for the Guard. Napoleon starts the Young Guard, stops it and sends guns. About 80 guns on the heights break a Russian counter-attack.', src: ['se', 'ch'] },
     { t: '12:30', who: ['uvarov', 'platov', 'eugene', 'ornano'], places: ['bezzubovo'], text: 'Uvarov and Platov ride against the French left across the Kolocha. They win nothing, but Eugene goes to look, and the next great attack waits about two hours.', src: ['sv', 'bo', 'ye'] },
     { t: '13:30', who: ['barclay', 'osterman', 'raevsky'], places: ['redoubt'], text: 'Osterman\'s corps takes the place of Raevsky\'s ruined men. Both armies stand in columns under fire for hours.', src: ['ba', 'gr'] },
-    { t: '15:00', who: ['montbrun', 'latour', 'eugene', 'likhachev'], places: ['redoubt'], text: 'Cuirassiers ride past the central battery and in by its open back, and Eugene\'s foot climbs the front. The battery falls. Auguste de Caulaincourt, who led the charge, is killed.', src: ['gr', 'se', 'ch'] },
+    { t: '15:00', who: ['latour', 'eugene', 'likhachev'], places: ['redoubt'], text: 'Cuirassiers ride past the central battery and in by its open back, and Eugene\'s foot climbs the front. The battery falls. Montbrun was dead by then. Auguste de Caulaincourt, who led his corps in, is killed too.', src: ['gr', 'se', 'ch'] },
     { t: '15:45', who: ['barclay', 'borozdin-horse', 'korf', 'grouchy'], places: ['gorki'], text: 'Barclay uses his last fresh heavy horse. It holds Grouchy and the others, and the line closes again behind the next ravine.', src: ['ba'] },
     { t: '17:00', who: ['poniatowski', 'baggovut'], places: ['utitsa-mound'], text: 'Poniatowski takes the mound. Baggovut goes back level with the army.', src: ['ba', 'bo'] },
     { t: '18:45', who: ['napoleon', 'mortier'], places: ['redoubt'], text: 'The fire dies at dusk. Mortier is told to keep the field and to begin nothing. The French leave the captured works for the night.', src: ['se', 'ba'] },
@@ -68,7 +68,7 @@ STUDY.add('borodino', {
       lesson: 'The frontal fight bled his best corps. Nobody can say if the night march would have found its way.', src: ['se', 'ch', 'sv'] },
     { side: 'A', who: 'eugene', t: '10:40', title: 'Bonamy is in the battery',
       knew: ['The 30th had climbed in.', 'Smoke covered the height.'], notKnew: ['That the guns had no charges left.', 'That a counter-attack was minutes away.'],
-      chose: 'No second line goes in at once.', why: 'The sources name no order for a second line. Bonamy\'s supports came too late.',
+      chose: 'No second line goes in at once.', why: 'No source gives a reason. Griois, who was there, calls it a want of care that nobody can explain.',
       options: [
         { what: 'Push Morand\'s other regiments in at once.', for: 'It is cheap, and Griois thought that the capture decided the battle.', against: 'They must pass the same fire, and the height is crowded.' },
         { what: 'Turn guns on the ground behind the battery.', for: 'It slows every counter-attack.', against: 'In the smoke they may hit their own men.' },
@@ -86,7 +86,7 @@ STUDY.add('borodino', {
       knew: ['The French horse was spent.', 'The Russians stood in order behind the next ravine.', 'The Old Guard had not fired a shot.'], notKnew: ['That Barclay had put in his last fresh heavy horse.'],
       chose: 'He lets the guns go on and ends the attacks.', why: 'The enemy was hurt but not running, and the last reserve was not to be staked.',
       guess: true, options: [
-        { what: 'The Guard foot over the Gorki ravine.', for: 'The enemy has hardly a fresh corps left, and more than two hours of light remain.', against: 'Steep banks, and guns still firing at Gorki.' },
+        { what: 'The Guard foot over the Gorki ravine.', for: 'The enemy has bled all day, and more than two hours of light remain.', against: 'Steep banks, and guns still firing at Gorki.' },
         { what: 'The Guard down the Old road behind Poniatowski.', for: 'It comes to the road to Mozhaisk from the side.', against: 'It needs two hours or more through wood.' },
         { what: 'Stop here.', for: 'The ground is won, and tomorrow is still possible.', against: 'The enemy can march off in the night.' }],
       lesson: 'The Russians did march off in the night. The French followed late and slowly.', src: ['se', 'ba', 'bo'] },
@@ -107,7 +107,7 @@ STUDY.add('borodino', {
         { what: 'Fight for every metre with everything.', for: 'The French bleed and lose time.', against: 'Raevsky and Tuchkov are weakened before their own fight.' }],
       lesson: 'The left held for about six hours. When he fell, it was used up.', src: ['bo', 'ye', 'sv'] },
     { side: 'B', who: 'kutuzov', t: '08:45', title: 'Send the horse round the French left?',
-      knew: ['Platov\'s men had found a way over the Kolocha.', 'The French left looked thin.', 'Nobody attacked his own right.'], notKnew: ['How steep the next stream was.', 'How much foot stood there.'],
+      knew: ['Platov\'s men had found a way over the Kolocha and had seen the French left from the side.', 'Toll had just told him that Bagration had beaten off the first attacks.', 'Nobody attacked his own right.'], notKnew: ['How steep the next stream was.', 'How much foot stood there.'],
       chose: 'He sends Uvarov and Platov without any foot.', why: 'It cost little and might draw men from the attack on his left.',
       guess: true, options: [
         { what: 'Send foot and more guns with them.', for: 'Only foot can hold what they take.', against: 'That foot is already called to the left.' },
@@ -122,6 +122,14 @@ STUDY.add('borodino', {
         { what: 'Go back at once to Gorki and Psarevo.', for: 'Fresh ground and a shorter line.', against: 'A retreat in front of victorious horse can become a rout.' },
         { what: 'Charge with the last horse.', for: 'It meets tired horses.', against: 'After that nothing is left.' }],
       lesson: 'He had kept this horse until the hour when nothing else would do.', src: ['ba'] },
+    { side: 'B', who: 'kutuzov', day: 1, t: '00:00', title: 'Fight again tomorrow, or go back?',
+      knew: ['He had told Barclay and Dokhturov to make ready for a second day.', 'Toll rode along the 2nd Army and found it in disorder everywhere.', 'The French had left the captured works for the night.'], notKnew: ['How much the French had lost.', 'That Napoleon\'s Guard foot had hardly been used.'],
+      chose: 'He orders the retreat through Mozhaisk.', why: 'Toll told him that a new battle was not possible. Bogdanovich counts about 20,000 men gone from the 2nd Army and 14,000 left.',
+      options: [
+        { what: 'Stand on the same ground at dawn.', for: 'The French are tired too, and Moscow is the prize.', against: 'The left wing has hardly any formed battalions.' },
+        { what: 'Go back a few kilometres and stand again.', for: 'The line is shorter, and stragglers come in.', against: 'The French follow at once, and no good position is known.' },
+        { what: 'March off in the night.', for: 'The army lives, and fresh men may meet it near Moscow.', against: 'Thousands of wounded stay behind, and Moscow is open.' }],
+      lesson: 'The army was saved and Moscow was lost. Barclay saw no French behind him until about nine in the morning.', src: ['bo', 'ba', 'note'] },
   ],
   disputes: [
     { text: 'When did the flèches fall for good?', views: [{ who: 'Chambray', says: 'Ney was in them by 08:00.', src: ['ch'] }, { who: 'Bogdanovich and Svechnikov', says: 'At about 11:30, after they had been lost and won back at ten.', src: ['bo', 'sv'] }, { who: 'Yermolov and Harting', says: 'At about noon.', src: ['ye', 'tr'] }] },
