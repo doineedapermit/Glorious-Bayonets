@@ -1,6 +1,6 @@
 # Dress of the allies (field/uniforms-allies.js)
 
-Before this, every nation unknown to `uniforms.js` marched in French blue. Now these have their own dress by year: Westphalia (wf), Kingdom of Italy (it), Württemberg (wb), Saxony (sx), Bavaria (bv), the Netherlands (nl), Baden and Hesse-Darmstadt (both are `bd` in the orders of battle; a name with "Hess" decides), Hanover (hn), Brunswick (bw), Nassau (ns), Croats in French service (hr). Also the King's German Legion inside `uk`, the Dutch 3rd Grenadiers of the French Guard, the Saxon battalion in Dupas's division at Wagram, and two Prussian battalions in Saxon brigades at Jena (only as a stopgap, if nobody else dresses them).
+Before this, every nation unknown to `uniforms.js` marched in French blue. Now these have their own dress by year: Westphalia (wf), Kingdom of Italy (it), Württemberg (wb), Saxony (sx), Bavaria (bv), the Netherlands (nl), Baden and Hesse-Darmstadt (both are `bd` in the orders of battle; a name with "Hess" decides), Hanover (hn), Brunswick (bw), Nassau (ns), Croats in French service (hr). Also the King's German Legion inside `uk`, the Dutch 3rd Grenadiers of the French Guard (until 1812; the 3rd Grenadiers of 1815 were Frenchmen in blue), the Saxon battalion in Dupas's division at Wagram, and two Prussian battalions in Saxon brigades at Jena (only as a stopgap, if nobody else dresses them).
 
 ## How it works
 
@@ -12,18 +12,23 @@ Before this, every nation unknown to `uniforms.js` marched in French blue. Now t
 - Colours painted when needed: wf it bv wb sx bd hs nl hn kg bw ns. Battalions that carried none (Brunswick light battalions, KGL light battalions, jägers) have a soldier in that place instead of a bearer.
 - Look at it: `node field/tools/shot.js --scene parade --allies 1 --cam wf` and the other sets in `field/allies-proof.js`; `--cam wf.b` shows the backs.
 
-**Palette.** Only 256 rows serve men and horses. Centre company, officers, pioneers and colour bearer of a regiment share one row, grenadiers and drummers another. In `horses-dress.js` two rows that no eye can tell apart are now one, and when the palette is full a rider takes the nearest row. All roles of the whole order of battle, asked at once:
+**Palette.** Only 256 rows serve men and horses. Centre company, officers, pioneers and colour bearer of a regiment share one row, grenadiers and drummers another. Two rows that no eye can tell apart are one: for men on foot in `uniforms.js` (every slot within 12 of 255), for riders and horses in `horses-dress.js` (within 20; small things and the shade of a horse, which the crowd varies by itself, a little more). A cavalry officer's lace and epaulettes have the metal of his regiment, so that in a regiment of white buttons he shares the row of his men. All roles of the whole order of battle, asked at once:
 
-| | rows before | rows now, with the older dresses of uniforms-early.js | far pictures asked before / now |
+| | before the allies had their dress | first version | now |
 |---|---|---|---|
-| Borodino | 287 | 255 | 129 / 111 |
-| Waterloo | 192 | 283 | 99 / 142 |
-| Wagram | 168 | 173 | 84 / 89 |
-| Jena | 127 | 146 | 61 / 70 |
-
-Borodino just fits. At Waterloo some 30 horses and riders borrow the nearest row, which changes a shade of housing or coat.
+| Waterloo | 192 | 283 | 250 |
+| Borodino | 287 | 255 | 228 |
+| Austerlitz | | 240 | 211 |
+| Salamanca | | 230 | 209 |
+| Friedland | | 197 | 172 |
+| Wagram | 168 | 173 | 151 |
+| Jena | 127 | 146 | 135 |
+| Aspern | | 121 | 107 |
+| Katzbach | | 115 | 99 |
 
 The far pictures of the crowd (`crowd.js`) had 64 places (48 on a phone), and Borodino and Waterloo need over 100: whole French regiments were seen in Russian green or Westphalian white from 160 m. Now there are 96 (80); once the places fill up, dresses that differ only in small things (a plume, a shade) share a picture, and when all are taken the nearest in coat, breeches, facings, hat and shape is used. Counted over the orders of battle: no poor match at either level. Cost: some 13 MB of texture at high, 10 MB at low, only in battles with so many dresses.
+
+**Cloth, near and far.** Blue and green coats were as full of colour as a paint box, and from 200 m on `crowd.js` made them more so: its far pictures multiplied the saturation by 1.25 to 1.8, a dark coat's lightness by up to 2.7 and the light of the sky by 1.55 (CLEAR = 1). That, not the dyes, turned green lines emerald, blue ones violet and red ones crimson. CLEAR is now .2 and nothing is added to the saturation near by. In both `uniforms.js` and `horses-dress.js` wool loses 40 per cent of its saturation if blue or green, 18 if red, yellow or brown; the infantry had no such rule before, the cavalry a weaker one. This holds for all nations.
 
 All colours used to hang upside down in `crowd.js`; that is put right.
 
@@ -41,7 +46,7 @@ Pictures were looked at, not copied.
 
 ## Sure
 
-Bavarian facings of 1809; Saxon facings before and after 1810, bicorne until 1810, Garde du Corps in straw yellow and blue with crested brass helmet, Zastrow in white and yellow with a black breastplate; Westphalian line white and blue, light infantry green and sky blue, 2nd Hussars sky blue; Waterloo: Belgian shako with a high front, Dutch without; white facings of the line, orange of the militia, yellow of the jägers; 2nd Carabiniers in helmets, 1st and 3rd in hats; Nassau green with yellow-brown leather, white shako covers of the 1st regiment, fur caps of the grenadiers; Brunswick black with its facings; Hanoverian facings battalion by battalion.
+Bavarian facings of 1809; Saxon facings before and after 1810, bicorne until 1810, Württemberg's crested leather helmet until 1813, Garde du Corps in straw yellow and blue with crested brass helmet, Zastrow in white and yellow with a black breastplate; Westphalian line white and blue, light infantry green and sky blue, 2nd Hussars sky blue; Waterloo: Belgian shako with a high front, Dutch without; white facings of the line, orange of the militia, yellow of the jägers; 2nd Carabiniers in helmets, 1st and 3rd in hats; Nassau green with yellow-brown leather, white shako covers of the 1st regiment, fur caps of the grenadiers; Brunswick black with its facings; Hanoverian facings battalion by battalion.
 
 ## Guessed or simplified
 
@@ -51,14 +56,16 @@ Bavarian facings of 1809; Saxon facings before and after 1810, bicorne until 181
 - Bavarian Chevaulegers of 1812: black, red and crimson are right as colours, which regiment had which is from memory.
 - Which Saxon battalion stands in which part of a mixed brigade at Jena and Wagram; the grenadier battalions' facings.
 - Hesse: bicorne still worn at Aspern and Wagram.
-- Sources disagree whether the 1st or the 3rd Carabiniers had pink; here the 1st. Ghigny's and van Merlen's brigades are one unit each in the engine and wear the dress of their light dragoons; the hussars appear only if a unit is named so.
-- All colours (flags) are in the spirit of the originals, not copies. Least sure: Württemberg, Hanover, and the orange one of the Netherlands (most battalions of 1815 had none yet). Only one pattern for each country.
+- Sources disagree whether the 1st or the 3rd Carabiniers had pink; here the 1st. Ghigny's and van Merlen's brigades are one unit each in the engine and wear the dress of their light dragoons; the hussars appear only if a unit is named so. The Brunswick brigade wears the dress of its hussars, three in four of its men.
+- All colours (flags) are in the spirit of the originals, not copies. Least sure: Württemberg and Hanover. Only one pattern for each country, two for Hesse (the Guard brigade white, the others black). The Netherlands battalions carry none in 1815: none had been given out yet, or nobody can prove one.
 - Paint of gun carriages: grey for Baden is from a source; Saxon dark grey, Bavarian blue-grey, Hessian blue, Württemberg wood are common statements, not checked.
 - Generals wear one plain form for each country.
 
 ## Weak
 
-- Officers' epaulettes are gold everywhere, also where the buttons were silver (one row saved).
+- Officers of foot wear gold epaulettes everywhere, also where the buttons were silver (one row saved).
+- The Royal Horse Artillery still wears the shako of the foot; only the King's German Legion's horse gunners have the crested leather helmet.
+- A brigade that the engine keeps as one unit of horse wears one regiment's dress.
 - No lace of the Saxon heavy horse, no Landwehr caps, no cords of the Nassau leather breeches, no striped comb of the Baden helmet.
 - Trumpeters of all horse wear the common trumpeter's shako.
 - Guns are the French, or for Hanover and Brunswick the British, models.
