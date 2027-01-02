@@ -38,9 +38,11 @@ Or simply link to the page: `study/read.html#waterloo-1815/A` (before the battle
 
 ## Words
 
-`terms.js`: `{ id, word, forms, kind, text, also: [ids] }`.
+`terms.js`: rows of `id, word, other forms, text, see also`, by kind. `STUDY.allTerms()` gives `{ id, word, forms, kind, text, also }`.
 
 ## Tools
 
 - `node study/tools/check.js [KEY ...]`: ids, order of times, sources, numbers against the engine, length of sentences, links between words, spoilers.
 - `node study/tools/names.js`: writes `names.js` again after a change of ids.
+
+`~` before a word in `terms.js` means that the word has other meanings too: `STUDY.term` finds it, `STUDY.find` does not mark it.

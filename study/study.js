@@ -29,15 +29,15 @@ const view = (chapter, { side = null, after = false } = {}) => {
   return out;
 };
 const index = () => { if (byName) return; byName = new Map(); for (const t of words) for (const n of [t.id, t.word, ...(t.forms || [])]) byName.set(plain(n), t);
-  const names = [...new Set(words.flatMap(t => [t.word, ...(t.forms || [])]))].sort((a, b) => b.length - a.length || (a < b ? -1 : 1)).map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-  pattern = new RegExp(`(^|[^\\p{L}\\p{N}-])(${names.join('|')})(?![\\p{L}\\p{N}-])`, 'giu'); };
+  const names = [...new Set(words.flatMap(t => [t.word, ...t.forms].filter(n => !t.quiet.includes(n))))].sort((a, b) => b.length - a.length || (a < b ? -1 : 1)).map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  pattern = new RegExp(`(^|[^\\p{L}\\p{N}-])((?:${names.join('|')})(?:s|es)?)(?![\\p{L}\\p{N}-])`, 'giu'); };
 const term = word => { if (!words) return null; index(); const w = plain(word); return byName.get(w) || byName.get(w.replace(/s$/, '')) || byName.get(w.replace(/ies$/, 'y')) || byName.get(w.replace(/es$/, '')) || null; };
 
 globalThis.STUDY = {
   chapters, clock, seeOf, view, term,
   add: (key, data) => { data.key = key; chapters[key] = data; },
   load: (key, done) => fetchFile(key, () => !!chapters[key], error => done(error, chapters[key])),
-  addTerms: list => { words = list; byName = null; },
+  addTerms: list => { const clean = n => n.replace(/^~/, ''); words = list.map(t => ({ ...t, word: clean(t.word), forms: (t.forms || []).map(clean), quiet: [t.word, ...(t.forms || [])].filter(n => n[0] === '~').map(clean) })); byName = null; },
   terms: done => fetchFile('terms', () => !!words, done || (() => {})),
   allTerms: () => words || [],
   find: text => { if (!words) return []; index(); const out = []; for (const m of text.matchAll(pattern)) { const t = term(m[2]); if (t) out.push({ at: m.index + m[1].length, length: m[2].length, id: t.id }); } return out; },
