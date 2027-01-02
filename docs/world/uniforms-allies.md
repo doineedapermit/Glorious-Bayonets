@@ -21,7 +21,9 @@ Before this, every nation unknown to `uniforms.js` marched in French blue. Now t
 | Wagram | 168 | 187 | 84 / 87 |
 | Jena | 127 | 136 | 61 / 56 |
 
-The crowd keeps 64 far pictures (48 on a phone); beyond that it borrows one of the same nation, as before.
+The far pictures of the crowd (`crowd.js`) had 64 places (48 on a phone), and Borodino and Waterloo need over 100: whole French regiments were seen in Russian green or Westphalian white from 160 m. Now there are 96 (80); once the places fill up, dresses that differ only in small things (a plume, a shade) share a picture, and when all are taken the nearest in coat, breeches, facings, hat and shape is used. Counted over the orders of battle: no poor match at the high level, about ten at Waterloo with 72 places on the low one. Cost: some 13 MB of texture at high, 10 MB at low, only in battles with so many dresses.
+
+All colours used to hang upside down in `crowd.js`; that is put right.
 
 ## Sources
 
