@@ -1,6 +1,6 @@
 (() => {
 LESSONS.add('flank', {
-  number: 6, title: 'Front and flank', idea: 'Attack a flank while the front is held', year: 1809, minutes: [10, 18],
+  number: 6, speed: 12, title: 'Front and flank', idea: 'Attack a flank while the front is held', year: 1809, minutes: [9, 17],
   invented: 'This action is invented. Regiments and strengths are those of Austrian and French troops of 1809.',
   before: ['You are General Hartig, with an Austrian corps. Two French divisions stand on the long hill, and in front of them lies a bank of earth that they threw up in the night.',
     'Kolbitz stands before the hill with most of the guns. Hohenfels is on the left, hidden by a wood. Auers and his grenadiers are in the second line.',
@@ -37,13 +37,13 @@ F-A2|Foot battery|Vernet|footGun|||8|830|-300|180` }] },
   }),
   hints: [
     { id: 'round', when: a => !a.orders('hohenfels').length, done: a => a.orders('hohenfels').length > 0,
-      text: 'Straight at that bank is the bloody way. Send Hohenfels round behind the wood to Sankt Veit. From there he looks along their line from its open end.', how: 'Tap Hohenfels, then Sankt Veit, then "March there".' },
+      at: () => ({ x: 950, y: 1400 }), text: 'Straight at that bank is the bloody way. Send Hohenfels round behind the wood to Sankt Veit. From there he looks along their line from its open end.', how: 'Tap Hohenfels, then Sankt Veit, then "March there".' },
     { id: 'pin', when: a => a.orders('hohenfels').length > 0 && !a.orders('kolbitz').length, done: a => a.orders('kolbitz').length > 0, most: 1200,
       text: 'If nobody troubles their front, they will simply turn round and meet him. Send Kolbitz forward to hold, half-way to the hill: near enough for his guns, too far for their muskets.', how: 'Tap Kolbitz, then the road half-way to the hill, then "Hold it".' },
     { id: 'ride', when: a => a.orders('hohenfels', 'go').length > 0 && a.orders('kolbitz').length > 0 && a.t > a.v0 + 600 && !a.near(a.v.chief, 950, 1400, 700), done: a => a.orders('hartig').length > 0 || a.near(a.v.chief, 950, 1400, 700), most: 1200,
       text: 'The moment will be decided at Sankt Veit. Ride there yourself, and Hohenfels has your word at once and not after a quarter of an hour.', how: 'Tap yourself, then Sankt Veit, then "Ride there".' },
     { id: 'strike', when: a => a.near(a.own('hohenfels'), 950, 1400, 420) && !a.orders('hohenfels', 'attack').length, done: a => a.orders('hohenfels', 'attack').length > 0,
-      text: 'Hohenfels is there, and their line lies open before him. He is to attack the long hill.' },
+      at: () => ({ x: 860, y: 250 }), text: 'Hohenfels is there, and their line lies open before him. He is to attack the long hill.' },
     { id: 'front', when: a => a.orders('hohenfels', 'attack').some(o => a.t - o.given > 480) && !a.orders(['kolbitz', 'auers'], 'attack').length, done: a => a.orders(['kolbitz', 'auers'], 'attack').length > 0, most: 1500,
       text: 'Now the front as well, both Kolbitz and Auers. They need half an hour to get there, and by then the French must look two ways at once.' },
   ],

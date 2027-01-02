@@ -15,13 +15,13 @@ const make = WAR => {
   // ridges: { pts, h, top, front, back }: h above the plain along the line, flat for `top` m to each side, falling over `front` m on the left hand of the line and `back` m on the right hand
   // hills: { x, y, h, top, side }. dips: the same with h below nothing. They do not add up where they meet: the highest counts, so a spur joins its ridge cleanly
   const fall = d => d <= 0 ? 1 : d >= 1 ? 0 : 1 - d * d * (3 - 2 * d);
-  const toLine = (pts, x, y) => { let best = 1e9, left = true; for (let i = 1; i < pts.length; i++) { const [ax, ay] = pts[i - 1], dx = pts[i][0] - ax, dy = pts[i][1] - ay, t = M.clamp(((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1)), d = M.len(x - ax - dx * t, y - ay - dy * t); if (d < best) { best = d; left = dx * (y - ay) - dy * (x - ax) > 0; } } return [best, left]; };
+  const toLine = (pts, x, y) => { let best = 1e9, left = 0.5; for (let i = 1; i < pts.length; i++) { const [ax, ay] = pts[i - 1], dx = pts[i][0] - ax, dy = pts[i][1] - ay, t = M.clamp(((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1)), d = M.len(x - ax - dx * t, y - ay - dy * t); if (d < best) { best = d; left = 0.5 + 0.5 * M.clamp((dx * (y - ay) - dy * (x - ax)) / (M.len(dx, dy) * d || 1), -1, 1); } } return [best, left]; };
   const land = ({ size = 8000, level = 200, ridges = [], hills = [], roll = 3, n = 257 }) => {
     const low = Math.floor((level - 60) * 10), bytes = new Uint8Array(n * n * 2);
     for (let j = 0, i = 0; j < n; j++) for (let k = 0; k < n; k++, i += 2) {
       const x = (k / (n - 1) - 0.5) * size, y = (j / (n - 1) - 0.5) * size; let up = 0, down = 0;
       const put = h => { if (h > up) up = h; if (h < down) down = h; };
-      for (const r of ridges) { const [d, left] = toLine(r.pts, x, y); put(r.h * fall((d - (r.top || 0)) / (left ? r.front : r.back))); }
+      for (const r of ridges) { const [d, left] = toLine(r.pts, x, y); put(r.h * fall((d - (r.top || 0)) / (r.back + (r.front - r.back) * left))); }
       for (const q of hills) put(q.h * fall((M.len(x - q.x, y - q.y) - (q.top || 0)) / q.side));
       const z = level + up + down + roll * (M.sin(x / 530 + 1) * M.sin(y / 610) + 0.5 * M.sin(x / 270 - y / 330 + 2)), v = round(z * 10) - low;
       bytes[i] = v & 255; bytes[i + 1] = v >> 8;
@@ -62,6 +62,8 @@ const make = WAR => {
       middle: id => WAR.middle(b, b.commanders.get(id)),
     };
   };
+  // where a hint points: the middle of some enemy bodies, as far as he knows them
+  const middle = list => { let x = 0, y = 0, n = 0; for (const c of list) { const w = c.men || 300; x += c.x * w; y += c.y * w; n += w; } return n ? { x: round(x / n), y: round(y / n) } : null; };
   const words = {
     clock: t => `${String(Math.floor(t / 3600)).padStart(2, '0')}:${String(Math.floor(t / 60 + 1e-6) % 60).padStart(2, '0')}`,
     men: n => n < 1 ? 'no' : n >= 950 ? `${Math.floor(round(n / 100) / 10)},${String(round(n / 100) % 10)}00` : String(n >= 100 ? round(n / 50) * 50 : n >= 20 ? round(n / 10) * 10 : n),
@@ -105,7 +107,7 @@ const make = WAR => {
   };
   const hints = (b, side) => {
     const l = of(b); if (!l || side !== undefined && side !== sideOf(b, l)) return []; const m = memory(b), h = !m.end && l.hints.concat(COMMON).find(q => q.id === m.on); if (!h) return [];
-    const a = ask(b.mods.know.view(b, sideOf(b, l), 'reports'), b.start); return h.done(a, m.past[h.id].from) ? [] : [{ id: h.id, text: typeof h.text === 'function' ? h.text(a) : h.text, how: h.how || null, since: m.past[h.id].from }];
+    const a = ask(b.mods.know.view(b, sideOf(b, l), 'reports'), b.start); return h.done(a, m.past[h.id].from) ? [] : [{ id: h.id, text: typeof h.text === 'function' ? h.text(a) : h.text, how: typeof h.how === 'function' ? h.how(a) : h.how || null, at: h.at ? h.at(a) : null, since: m.past[h.id].from }];
   };
   const verdict = (b, side) => {
     const l = of(b); if (!l) return null; const m = memory(b), me = sideOf(b, l); if (side !== undefined && side !== me) return null;
@@ -123,7 +125,7 @@ const make = WAR => {
 
   const ready = () => [...books.values()].sort((a, b) => a.number - b.number);
   const L = {
-    add, land, words, attach, hints, verdict, progress, forget, of,
+    add, land, middle, words, attach, hints, verdict, progress, forget, of,
     get: need, ask,
     list: () => { const p = progress(); let open = true; return ready().map(l => { const q = p[l.key] || { played: 0, won: 0 }, o = { key: l.key, number: l.number, title: l.title, idea: l.idea, invented: l.invented, before: l.before, goal: l.goal, side: l.side, speed: l.speed, minutes: l.minutes, history: l.history, played: q.played, won: q.won, next: open && !q.won }; if (!q.won) open = false; return o; }); },
     data: (key, options = {}) => { const l = need(key), foe = l.side === 'A' ? 'B' : 'A'; return WAR.prepare(l.key, { control: { [l.side]: 'human', [foe]: l.foe || 'plan' }, ...options }); },

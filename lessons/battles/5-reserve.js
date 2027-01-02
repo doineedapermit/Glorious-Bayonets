@@ -1,9 +1,10 @@
 (() => {
+const { middle } = LESSONS;
 const KEPT = ['steinau', 'ahlen'], centre = a => a.foes(0, 0, 560, { arm: 'foot', age: 400 }).length > 0;
 // is the reserve given away? An order to march or to wait behind the heights is not that
 const spent = a => { const l = a.orders('steinau'), o = l[l.length - 1]; return !!o && (['attack', 'support', 'pursue'].includes(o.task.do) || (o.task.x ?? -2000) > -820); };
 LESSONS.add('reserve', {
-  number: 5, speed: 12, title: 'The last reserve', idea: 'Commit the reserve at the right moment', year: 1813, minutes: [10, 18],
+  number: 5, speed: 15, title: 'The last reserve', idea: 'Commit the reserve at the right moment', year: 1813, minutes: [9, 17],
   invented: 'This action is invented. Regiments and strengths are those of Prussian and French troops in Silesia in 1813.',
   before: ['You are General von Brandt, with a Prussian corps on low heights. Tarnow stands on the left, Retzin on the right, and between them there is a gap.',
     'Behind them you have kept the best you have: Steinau\'s grenadiers and the horse of Count Ahlen.',
@@ -49,7 +50,7 @@ F-A3|Reserve battery|Tavernier|heavyGun|||8|1200|50|180` }] },
     { id: 'cry', when: a => !spent(a) && !centre(a) && (a.told(['help', 'engaged', 'commander-hit'], ['tarnow', 'retzin'], a.t - 400).length > 0), done: a => spent(a) || centre(a), most: 900,
       text: 'The front is fighting hard. It will shout for help before it needs it. Ask yourself one thing only: where is their third division? As long as you do not know, keep Steinau.' },
     { id: 'now', when: a => a.t > a.v0 + 2700 && centre(a) && !spent(a), done: spent,
-      text: 'There they are: their last division is coming at the gap. Now they have nothing left behind them, and you have. Steinau is to attack them!', how: 'Tap Steinau, then the French before the gap, then "Attack".' },
+      at: a => middle(a.foes(0, 0, 560, { arm: 'foot', age: 400 })), text: 'There they are: their last division is coming at the gap. Now they have nothing left behind them, and you have. Steinau is to attack them!', how: 'Tap Steinau, then the French before the gap, then "Attack".' },
     { id: 'horse', when: a => a.orders('steinau', 'attack').some(o => a.t - o.given > 900) && !a.orders('ahlen', 'attack', 'support', 'pursue').length, done: a => a.orders('ahlen', 'attack', 'support', 'pursue').length > 0, most: 900,
       text: 'The grenadiers are at them. Send Ahlen with the horse after them, into whatever gives way.' },
   ],

@@ -16,12 +16,12 @@ const once = (key, way, seed, { watch = true, save = false } = {}) => {
   const end = watch ? () => L.verdict(b, side).done : () => b.over || b.now >= save;      // without a judge: as far as the other one came
   while (!end()) {
     if (b.tick % 12 === 0) play(WAR, L, b, side, way, mem, (kind, to, text) => { if (/REFUSED/.test(kind)) refused.push(`${to}: ${text}`); else { orders++; busy.push(b.now); } });
-    WAR.step(b); stops += b.fresh.filter(r => r.side === side && r.needs).length;
+    WAR.step(b); { const n = b.fresh.filter(r => r.side === side && r.needs).length; if (n) { stops += n; busy.push(b.now); } }
     if (save === true && b.tick === 600) { const was = b; b = L.attach(WAR.load(JSON.parse(JSON.stringify(WAR.save(was))))); }
     if (watch && b.tick % 6 === 0) { const h = L.hints(b, side); most = Math.max(most, h.length); if (h[0] && !seen[h[0].id]) { seen[h[0].id] = h[0].text; busy.push(b.now); } }
     if (!near && b.tick % 24 === 0) near = b.live.some(u => u.side !== side && u.sees.some(e => WAR.math.dist(u, e) < 300));
   }
-  const T = WAR.tally(b), v = watch ? L.verdict(b, side) : null, past = watch ? b.mind.lesson.past : {}; busy.sort((x, y) => x - y); let gap = 0; busy.reduce((x, y) => { gap = Math.max(gap, y - x); return y; }, b.start);
+  const T = WAR.tally(b), v = watch ? L.verdict(b, side) : null, past = watch ? b.mind.lesson.past : {}; busy.sort((x, y) => x - y); let gap = 0; busy.reduce((x, y) => { gap = Math.max(gap, y - x); return y; }, b.start); gap = Math.max(gap, b.now - (busy.at(-1) || b.start)) / l.speed / 60;
   return { b, v, now: b.now, hints: seen, past, refused, orders, stops, most, near, gap, tally: JSON.stringify(T), lost: T.map(t => (t.killed + t.wounded + t.taken) / b.sides[t.side ?? T.indexOf(t)].start),
     real: (b.now - b.start) / l.speed / 60 + (orders * PAUSE.order + Object.keys(seen).length * PAUSE.hint + stops * PAUSE.stop) / 60 };
 };
@@ -48,6 +48,7 @@ for (const { key, number, title, minutes, side: me } of L.list()) {
     // hints: every one is seen by somebody; the sensible player makes them go by what he does
     for (const h of L.get(short).hints) if (!shown.has(h.id)) console.log(`  note: nobody in this check saw the hint "${h.id}"`);
     const all = first.flatMap(g => Object.values(g.past)).filter(p => p.how !== 'known'), understood = all.filter(p => p.how === 'understood').length / all.length; if (understood < 0.5) fault(short, `only ${pc(understood)} of the hints go away when the sensible player does what they say`);
+    const wait = mean(first.map(g => g.gap)); console.log(`  longest quiet time for the sensible player: ${wait.toFixed(1)} min`); if (wait > 3.5) fault(short, `${wait.toFixed(1)} minutes with nothing to decide or to read: too long`);
     const real = mean(first.map(g => g.real)); if (real < minutes[0] - 0.5 || real > minutes[1] + 2) fault(short, `real play takes about ${real.toFixed(0)} minutes, the lesson promises ${minutes.join(' to ')}`);
     if (mean(first.map(g => +g.near)) < 0.9) fault(short, 'the enemy never comes to close quarters: where is he?');
     const his = mean(first.map(g => g.lost[1])); if (his < 0.03 || his > 0.7) fault(short, `the enemy loses ${pc(his)} of his men against the sensible way: not plausible`);

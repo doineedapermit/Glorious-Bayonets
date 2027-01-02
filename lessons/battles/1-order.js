@@ -1,9 +1,10 @@
 // Lesson 1: an order needs time. Two bridges, two divisions, one enemy on the march. Invented; the country and the numbers are those of Bavaria, April 1809.
 (() => {
+const { middle } = LESSONS;
 const TOWN = { id: 'town', name: 'Altdorf', x: 560, y: 250 }, MILL = { id: 'mill', name: 'the mill', x: 600, y: -1750 }, BRIDGES = [TOWN, MILL], near = (t, p, r) => t.x !== undefined && Math.abs(t.x - p.x) < r && Math.abs(t.y - p.y) < r;
 const toMill = a => a.orders(null, 'go', 'hold', 'attack').some(o => o.to !== 'valory' && near(o.task, MILL, 500));
 LESSONS.add('order', {
-  number: 1, title: 'Two bridges', idea: 'Send a division to a place', year: 1809, minutes: [10, 18],
+  number: 1, speed: 15, title: 'Two bridges', idea: 'Send a division to a place', year: 1809, minutes: [9, 17],
   invented: 'This action is invented. Strengths, arms and marching times are those of the French and Austrian armies of 1809.',
   before: ['You are General Valory. An Austrian column is marching on the bridge at Altdorf. There is a second bridge in the south, at the mill. Nobody must cross before your army is up.',
     'Your two divisions, under Perrin and Duclos, are in camp well behind the river. You stand on the hill between them. Moret\'s hussars watch the far bank.',
@@ -43,7 +44,7 @@ A-H|Light horse|Kessel|lightCav|4|450||3900|-400|180` }] },
       commanders: [['rosenau', 'army', null, 'General Rosenau', '', { at: [3900, -300] }], ['hohenfels', 'division', 'rosenau', 'General Hohenfels', 'A-1 A-A1'], ['weyer', 'division', 'rosenau', 'General Weyer', 'A-2 A-3 A-A2'], ['kessel', 'brigade', 'rosenau', 'Colonel Kessel', 'A-H']],
       units: { grade: [['trained', '*', 'Austrian line of 1809, armies.js']], arrives: { 'A-H': { t: '08:00' }, 'A-1': { t: '08:02' }, 'A-A1': { t: '08:16' }, 'A-2': { t: '08:22' }, 'A-3': { t: '08:38' }, 'A-A2': { t: '08:46' } } },
       plans: { historical: { name: 'Both bridges', text: 'The smaller part goes to Altdorf and holds the French there. The greater part takes the mill.', orders: [
-        { to: 'kessel', task: { do: 'screen', x: 2000, y: -500, facing: 180 } }, { to: 'hohenfels', task: { do: 'attack', place: 'altdorf', effort: 0.6 } }, { to: 'weyer', task: { do: 'attack', place: 'mill', effort: 0.7 } }] } } }],
+        { to: 'kessel', task: { do: 'hold', x: 3500, y: -400, facing: 180 } }, { to: 'hohenfels', task: { do: 'attack', place: 'altdorf', effort: 0.6 } }, { to: 'weyer', task: { do: 'attack', place: 'mill', effort: 0.7 } }] } } }],
   }),
   hints: [
     { id: 'send', when: a => !a.orders(['perrin', 'duclos']).length, done: a => a.orders(['perrin', 'duclos']).length > 0,
@@ -51,7 +52,8 @@ A-H|Light horse|Kessel|lightCav|4|450||3900|-400|180` }] },
     { id: 'rider', most: 480, when: a => a.orders(['perrin', 'duclos']).some(o => !o.receipt), done: a => a.orders(['perrin', 'duclos']).some(o => o.receipt) || ['perrin', 'duclos'].some(id => a.own(id).state === 'marching'),
       text: 'The gold dot is your officer with the order. He rides, he looks for the general, the men fall in: about ten minutes before the first man moves.' },
     { id: 'second', when: a => !toMill(a) && a.foes(2600, -1400, 1700, { arm: 'foot' }).length > 0, done: toMill,
-      text: 'A second column, in the south, and a strong one! It can be at the mill in less than an hour. Your own men need nearly as long. Who shall hold the mill?' },
+      at: a => middle(a.foes(2600, -1400, 1700, { arm: 'foot' })),
+      text: 'Troops in the south as well! Nobody can say yet how many. They can be at the mill in less than an hour. Your own men need nearly as long. Who shall hold the mill?' },
     { id: 'ride', when: a => a.t > a.v0 + 1800 && toMill(a) && a.orders(['perrin', 'duclos']).length > 1, done: a => a.orders('valory').length > 0 || BRIDGES.some(p => a.near(a.v.chief, p.x, p.y, 1100)),
       text: 'You are far from both bridges. From here each new order takes a quarter of an hour. Ride nearer to the one that worries you more.', how: 'Tap yourself, then a place, then "Ride there".', most: 600 },
     { id: 'help', when: a => a.told('help', ['perrin', 'duclos'], a.t - 600).length > 0, done: (a, from) => a.orders(null).some(o => o.given >= from), most: 480,

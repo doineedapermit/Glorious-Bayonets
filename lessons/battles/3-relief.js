@@ -2,7 +2,7 @@
 const left = a => a.orders('zorin', 'go', 'withdraw', 'support')[0] || null, leaves = a => { const l = a.orders('zorin'), o = l[l.length - 1]; return !!o && ['go', 'withdraw'].includes(o.task.do); };
 const up = a => a.near(a.own('belsky'), -120, 120, 420), close = a => a.foes(-420, 120, 420, { arm: 'foot', age: 400 }).length > 0, again = a => { const o = left(a); return !!o && a.orders('zorin', 'hold', 'support', 'attack').some(q => q.given > o.given + 300); };
 LESSONS.add('relief', {
-  number: 3, title: 'The tired line', idea: 'Support a line and relieve it', year: 1807, minutes: [10, 18],
+  number: 3, speed: 12, title: 'The tired line', idea: 'Support a line and relieve it', year: 1807, minutes: [9, 17],
   invented: 'This action is invented. The regiments and their strengths are those of the Russian and French armies in East Prussia in 1807.',
   before: ['You are General Barsukov, with the rearguard of the Russian army. The army is crossing a river behind you and needs until half past ten.',
     'General Zorin has held the stone houses of Grünhof since dawn. His men are tired and have fired more than half their cartridges. General Belsky is fresh, a kilometre behind.',

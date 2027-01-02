@@ -1,12 +1,11 @@
 /* The test page of the lessons: what stands beside war/play.css. */
-#lesson { position: absolute; left: 12px; top: 12px; width: min(390px, calc(100% - 24px)); z-index: 1; display: grid; gap: 8px; pointer-events: none; }
-#eyes:not([hidden]) ~ #lesson { top: 62px; }
-#goal { justify-self: start; background: var(--ink); color: var(--card); border-radius: 6px; padding: 6px 10px; font-size: 14px; }
-#tip { background: var(--ask); border: 2px solid var(--gold); border-radius: 8px; padding: 10px 13px; font-size: 16px; line-height: 1.4; } #tip small { display: block; margin-top: 6px; font-size: 14px; color: #6b4a08; } #tip small:empty { display: none; }
+#lesson { border-bottom: 1px solid var(--line); } #goal { background: var(--ink); color: var(--card); padding: 8px 14px; font-size: 14px; }
+#map #hint, #list > .empty ~ .empty { display: none; }      /* what play.js says to a player of a whole battle */
+#tip { background: var(--ask); border-left: 5px solid var(--gold); padding: 11px 14px 11px 11px; font-size: 16px; line-height: 1.4; } #tip small { display: block; margin-top: 6px; font-size: 14px; color: #6b4a08; } #tip small:empty { display: none; }
 #school { position: fixed; inset: 0; z-index: 9; overflow: auto; background: var(--paper); } #school.over { background: rgba(43, 42, 37, .55); display: grid; place-items: center; padding: 16px; }
 #school > div { max-width: 760px; margin: 0 auto; padding: 28px 20px 60px; } #school.over > div { background: var(--card); border-radius: 10px; padding: 24px 26px; max-width: 640px; max-height: 100%; overflow: auto; }
 #school h1 { font-size: 30px; margin-bottom: 6px; } #school h3 { margin: 18px 0 4px; } #school p { margin: 8px 0; font-size: 17px; line-height: 1.5; } #school p.small { font-size: 14px; color: var(--soft); }
 #school .goal { border-left: 4px solid var(--gold); padding: 4px 12px; font-weight: 600; } #school ul { margin: 6px 0; padding-left: 22px; font-size: 16px; line-height: 1.5; } #school .bad li::marker { color: var(--red); } #school .well li::marker { color: #47713a; }
 #school .lesson { display: grid; grid-template-columns: 40px 1fr auto; gap: 4px 12px; align-items: center; width: 100%; text-align: left; padding: 12px 14px; margin: 8px 0; } #school .lesson b { font-size: 18px; } #school .lesson .n { grid-row: span 2; font-size: 26px; text-align: center; } #school .lesson .done { grid-row: span 2; color: #47713a; } #school .lesson.next { border-color: var(--gold); border-width: 2px; }
 #school .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-@media (max-width: 620px) { #lesson { top: 8px; left: 8px; width: calc(100% - 16px); } #tip { font-size: 15px; padding: 8px 10px; } #hint { display: none; } }
+@media (max-width: 620px) { #goal { font-size: 13px; padding: 5px 12px; } #tip { font-size: 15px; padding: 8px 10px; } }

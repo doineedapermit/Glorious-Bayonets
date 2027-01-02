@@ -15,8 +15,8 @@ $('school').onclick = e => { const b = e.target.closest('button'); if (!b) retur
 let game = null, told = false, tip = '';
 const look = () => {
   const G = globalThis.TABLE && TABLE.game; if (!G) return; const b = G.battle, l = LESSONS.of(b); if (!l) return;
-  if (G !== game) { game = G; told = false; G.speed = l.speed; $('goal').textContent = l.goal; $('lesson').hidden = false; for (const s of $('speeds').children) s.classList.toggle('on', Math.abs(s.dataset.x - l.speed) < 5); }
-  const h = told ? null : LESSONS.hints(b, G.side)[0], html = h ? h.text + (h.how || '') : ''; if (html !== tip) { tip = html; $('tip').hidden = !h; if (h) { $('tip').children[0].textContent = h.text; $('tip').children[1].textContent = h.how || ''; } }
+  if (G !== game) { game = G; told = false; G.speed = l.speed; $('goal').textContent = l.goal; $('lesson').hidden = false; for (const s of $('speeds').children) s.classList.toggle('on', Math.abs(s.dataset.x - l.speed) <= 5); }
+  const h = told ? null : LESSONS.hints(b, G.side)[0], html = h ? h.text + (h.how || '') : ''; if (html !== tip) { tip = html; $('tip').hidden = !h; if (h) { $('tip').children[0].textContent = h.text; $('tip').children[1].textContent = h.how || ''; if (h.at && !TABLE.draft) { $('whole').click(); G.point = { x: h.at.x, y: h.at.y }; } } }
   if (told) return; const v = LESSONS.verdict(b, G.side); if (v && v.done) { told = true; G.running = false; G.told = true; $('sheet').hidden = true; after(l, v); }
 };
 if (query.get('battle')) setInterval(look, 200); else { $('sheet').hidden = true; try { query.get('lesson') ? before(query.get('lesson')) : list(); } catch (e) { list(); } }
