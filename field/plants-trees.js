@@ -38,6 +38,7 @@ class Shape { constructor() { this.p = []; this.n = []; this.t = []; this.k = []
   take(o) { const b = this.p.length / 3; for (const k of ['p', 'n', 't', 'k']) for (const v of o[k]) this[k].push(v); for (const v of o.i) this.i.push(v + b); }
   make() { const g = new T.InstancedBufferGeometry(); for (const [n, a, k] of [['position', this.p, 3], ['normal', this.n, 3], ['tex', this.t, 3], ['look', this.k, 4]]) g.setAttribute(n, new T.BufferAttribute(new Float32Array(a), k)); g.setIndex(this.i); return g; } }
 
+F.PlantShape = Shape;
 // gives { h, r, near: [geometry lod 0, geometry lod 1] }; sheet(name) tells the layer of a picture
 F.growPlant = (name, seed, leafless, sheet) => {
   const S = SPEC[name], R = F.random(seed * 7919 + F.hash(name)), G = (s = 1) => (R() + R() + R() - 1.5) * s, shapes = [new Shape(), new Shape(), new Shape()], leaf = sheet(leafless || S.leaf), bough = sheet((leafless || S.leaf) + '~') ?? leaf, bark = sheet('bark-' + S.bark) ?? sheet(S.bark), bare = /^bare/.test(leafless || ''), crown = !S.kind, cards = [], done = (h, r) => { const [a, b, c] = shapes.map(s => s.make()); return { h, r, near: [a, b], picture: c }; };      // the third is only for the far pictures: the full model with the finest leaves

@@ -14,14 +14,16 @@ Before this, every nation unknown to `uniforms.js` marched in French blue. Now t
 
 **Palette.** Only 256 rows serve men and horses. Centre company, officers, pioneers and colour bearer of a regiment share one row, grenadiers and drummers another. In `horses-dress.js` two rows that no eye can tell apart are now one, and when the palette is full a rider takes the nearest row. All roles of the whole order of battle, asked at once:
 
-| | rows before | rows now | kinds of men in far pictures before / now |
+| | rows before | rows now, with the older dresses of uniforms-early.js | far pictures asked before / now |
 |---|---|---|---|
-| Borodino | 287 (over) | 248 | 129 / 107 |
-| Waterloo | 192 | 245 | 99 / 116 |
-| Wagram | 168 | 187 | 84 / 87 |
-| Jena | 127 | 136 | 61 / 56 |
+| Borodino | 287 | 255 | 129 / 111 |
+| Waterloo | 192 | 283 | 99 / 142 |
+| Wagram | 168 | 173 | 84 / 89 |
+| Jena | 127 | 146 | 61 / 70 |
 
-The far pictures of the crowd (`crowd.js`) had 64 places (48 on a phone), and Borodino and Waterloo need over 100: whole French regiments were seen in Russian green or Westphalian white from 160 m. Now there are 96 (80); once the places fill up, dresses that differ only in small things (a plume, a shade) share a picture, and when all are taken the nearest in coat, breeches, facings, hat and shape is used. Counted over the orders of battle: no poor match at the high level, about ten at Waterloo with 72 places on the low one. Cost: some 13 MB of texture at high, 10 MB at low, only in battles with so many dresses.
+Borodino just fits. At Waterloo some 30 horses and riders borrow the nearest row, which changes a shade of housing or coat.
+
+The far pictures of the crowd (`crowd.js`) had 64 places (48 on a phone), and Borodino and Waterloo need over 100: whole French regiments were seen in Russian green or Westphalian white from 160 m. Now there are 96 (80); once the places fill up, dresses that differ only in small things (a plume, a shade) share a picture, and when all are taken the nearest in coat, breeches, facings, hat and shape is used. Counted over the orders of battle: no poor match at either level. Cost: some 13 MB of texture at high, 10 MB at low, only in battles with so many dresses.
 
 All colours used to hang upside down in `crowd.js`; that is put right.
 
