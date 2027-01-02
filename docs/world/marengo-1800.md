@@ -34,6 +34,7 @@ Each plan was fitted to the villages and then stretched between them. After that
 - Marengo itself: two dwellings and a silk-worm house with an old tower about 10 m high are recorded; how they stood to one another is not known to us.
 - Which field bore which crop, and which had vines or a row of trees. The plans give the belts, chance the fields.
 - The shape and height of the bridgehead's rampart, its guns by side, the two bridges' form, and that the trees before it had been felled.
+- The marshes: the plans give their outline. Within it the picture has wet meadow, willow scrub and a few pools; where each pool lay is a guess.
 - The river woods: the plans show scrub in the loops, not its kind. Willow, poplar, oak and bush are mixed for it.
 - The eastern works of Alessandria, at the very edge, are a plain wall of brick.
 
