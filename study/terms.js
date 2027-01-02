@@ -158,7 +158,7 @@ STUDY.addTerms(Object.entries({
   ['spent', '~Spent', ['worn down'], 'Used up by losses and effort. A spent unit can still hold a wall, but it cannot attack.', ['fatigue', 'relieve', 'reserve']],
   ['hard-pressed', 'Hard pressed', ['~pressed'], 'In a fight that is going badly. He needs help soon.', ['support', 'relieve', 'wavering']],
   ['killed-wounded', 'Killed and wounded', ['casualties', '~losses'], 'Men hit in the fight. For each man killed on the spot three or four were wounded, and many of those died later.', ['missing', 'prisoner']],
-  ['missing', 'Missing', [], 'Men who did not answer at roll-call. Some were dead, some taken, and many came back.', ['straggler', 'prisoner', 'killed-wounded']],
+  ['missing', '~Missing', [], 'Men who did not answer at roll-call. Some were dead, some taken, and many came back.', ['straggler', 'prisoner', 'killed-wounded']],
   ['prisoner', 'Prisoner', ['~prisoners', '~captured'], 'A man taken alive. Most are taken after the battle, when order is gone.', ['pursuit', 'missing', 'broken']],
   ['straggler', 'Straggler', ['stragglers', 'straggling'], 'A man who cannot or will not keep up. On forced marches armies lost more that way than in battles.', ['forced-march', 'missing', 'returns']]],
 

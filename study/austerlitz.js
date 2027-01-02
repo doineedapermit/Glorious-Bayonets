@@ -100,7 +100,8 @@ STUDY.add('austerlitz', {
       options: [
         { what: 'Ask for a day\'s delay, or go back towards Olmütz.', for: 'Essen brings 10,000 men, and Charles and perhaps Prussia come nearer.', against: 'The food there is gone, and to turn round with the enemy so near is dangerous.' },
         { what: 'Attack, but keep the fourth column and the Guard on the plateau until the left is across.', for: 'The heights stay in hand whatever the French do.', against: 'The turning move is weaker and slower.' },
-        { what: 'Send horse forward first to find the French.', for: 'It costs little and shows where they stand.', against: 'It may cost half a day and warn them.' }],
+        { what: 'Send horse forward first to find the French.', for: 'It costs little and shows where they stand.', against: 'It may cost half a day and warn them.' },
+        { what: 'Say nothing and let the plan go out.', for: 'The Tsar has decided, and a quarrel at this hour may only confuse the army.', against: 'Nobody else in the room can stop it.' }],
       lesson: 'To keep the plateau until the left was over was the likeliest way to avoid disaster.', src: ['md', 'st', 'note'] },
     { side: 'B', who: 'buxhoeveden', t: '08:30', title: 'Tellnitz is taken. Go on or wait?',
       knew: ['The village was empty and the way west was open.', 'The second column was not up.', 'The order said that the columns go forward side by side.'], notKnew: ['That Davout was only an hour away.', 'That Soult was below the plateau.'],

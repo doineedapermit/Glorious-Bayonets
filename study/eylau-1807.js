@@ -89,7 +89,8 @@ STUDY.add('eylau-1807', {
       options: [
         { what: 'Attack at dawn with all.', for: 'If the enemy is not yet together, this is the hour.', against: 'The town breaks up every attack.' },
         { what: 'Stand, but hold the Kreegeberg and Klein Sausgarten in strength.', for: 'From there guns can rake the whole line. The enemy must not have it.', against: 'The line becomes longer.' },
-        { what: 'March off before dawn.', for: 'Königsberg and its bread are a day away.', against: 'Hungry men in the snow with horse behind them.' }],
+        { what: 'March off before dawn.', for: 'Königsberg and its bread are a day away.', against: 'Hungry men in the snow with horse behind them.' },
+        { what: 'Stand as the army is placed, with three divisions in reserve.', for: 'The guns are in position, and the reserves can go to either side.', against: 'The high ground beyond the left is weakly held.' }],
       lesson: 'He had his best odds before noon and did not know it.', src: ['b', 'w', 'p', 'l'] },
     { side: 'B', who: 'tuchkov', t: '14:00', title: 'Your wing is idle, and the left is breaking',
       knew: ['His men were resting beside their muskets.', 'Steinheil, the quartermaster-general, told him that the left was beaten.', 'Steinheil said that Bennigsen would like an attack here. He brought advice and not a clear order.'], notKnew: ['That the French before him were weak.'],

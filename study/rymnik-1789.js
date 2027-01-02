@@ -87,7 +87,8 @@ STUDY.add('rymnik-1789', {
       options: [
         { what: 'Attack the Austrians today.', for: 'If help is really near, every hour counts.', against: 'The camps must first be brought together, and the day is late.' },
         { what: 'Draw all camps together behind the works.', for: 'Nobody can be beaten alone.', against: 'Tired men must move in the evening for what may be only a rumour.' },
-        { what: 'Put guards on every ford.', for: 'It costs a few hundred riders and gives hours of warning.', against: 'A guard can warn, but it cannot stop an army.' }],
+        { what: 'Put guards on every ford.', for: 'It costs a few hundred riders and gives hours of warning.', against: 'A guard can warn, but it cannot stop an army.' },
+        { what: 'Keep to the plan and attack tomorrow.', for: 'The men rest, and the works can be finished.', against: 'If the second report is true, the help has come already.' }],
       lesson: 'He had one true report and one false one. He chose the one that fitted his plan.', src: ['p', 'an', 's'] },
     { side: 'B', who: 'soytari', t: '05:15', title: 'Save the baggage or hold the ravine',
       knew: ['One enemy corps was coming at him.', 'A deep ravine lay before his camp.'], notKnew: ['That two corps were over the stream.'],

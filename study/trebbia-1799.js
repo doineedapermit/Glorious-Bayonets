@@ -57,7 +57,8 @@ STUDY.add('trebbia-1799', {
       options: [
         { what: 'Keep the reserve under his own hand.', for: 'It goes where he points.', against: 'Melas is offended, and he is a full ally.' },
         { what: 'Stand today and let the men rest.', for: 'Stragglers come in, and the river covers the front.', against: 'Moreau comes nearer each hour.' },
-        { what: 'Attack by the high road.', for: 'Guns can move there and Piacenza is near.', against: 'The bank and the French guns are strongest there.' }],
+        { what: 'Attack by the high road.', for: 'Guns can move there and Piacenza is near.', against: 'The bank and the French guns are strongest there.' },
+        { what: 'Yesterday\'s plan once more, with a new order for the reserve.', for: 'Everybody knows his part, and the French left has been beaten twice.', against: 'It hangs again on Melas, who did not send the reserve yesterday.' }],
       lesson: 'A reserve under a man who does not agree is no reserve. Today that error put Liechtenstein in the right place by chance.', src: ['m', 'g', 'note'] },
     { side: 'A', who: 'suvorov', t: '10:15', title: 'Poles on the far right',
       knew: ['Dombrowski was coming down from Rivalta.', 'Bagration was his best man on that side.'], notKnew: ['How strong the French were opposite the gap.'],

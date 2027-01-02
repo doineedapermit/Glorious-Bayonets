@@ -84,7 +84,8 @@ STUDY.add('kagul-1770', {
       options: [
         { what: 'Hold Trajan\'s Wall with a strong guard.', for: 'The bank is already there and gives three kilometres of warning.', against: 'Tired men must march on and stand watch.' },
         { what: 'Camp on the heights behind and to the right.', for: 'The guns look down and not up.', against: 'Water is further off.' },
-        { what: 'Stay in the older lines by the lake.', for: 'They are strong, and hunger works for him.', against: 'The khan expects him, and men may drift away.' }],
+        { what: 'Stay in the older lines by the lake.', for: 'They are strong, and hunger works for him.', against: 'The khan expects him, and men may drift away.' },
+        { what: 'Camp in the low ground and dig in.', for: 'The water is near, and tired men can rest behind a bank tonight.', against: 'Higher ground looks down on the camp, and nobody stands at the old wall.' }],
       lesson: 'Şemdanizade wished that he had stayed in the old lines. That was probably his best course.', src: ['s', 'p', 'note'] },
     { side: 'B', who: 'halil', t: '05:00', title: 'They are here. Use the horse, but how?',
       knew: ['Russian squares were over the wall.', 'His own horse was the larger part of his army.'], notKnew: ['That the squares were five and could not all see each other.', 'Whether the khan had heard the guns.'],

@@ -59,7 +59,8 @@ STUDY.add('marengo-1800', {
       options: [
         { what: 'Take Marengo back tonight.', for: 'The ditch is then behind you and not in front.', against: 'A night fight over a bridge with tired men.' },
         { what: 'Open a second gate and a third bridge.', for: 'The army comes out twice as fast.', against: 'It costs the night, and the enemy may hear it.' },
-        { what: 'March at midnight as first planned.', for: 'The French are surprised.', against: 'In the dark the columns may lose their way.' }],
+        { what: 'March at midnight as first planned.', for: 'The French are surprised.', against: 'In the dark the columns may lose their way.' },
+        { what: 'Keep the plan and start in the morning.', for: 'The orders are known, and nobody gets lost in the dark.', against: 'The French in Marengo have the whole night to settle in.' }],
       lesson: 'A second exit was the cheapest of all improvements. Four hours of daylight were lost.', src: ['hu', 'he', 'note'] },
     { side: 'A', who: 'melas', t: '09:15', title: 'French troops in the south?',
       knew: ['An outpost had been thrown back near Acqui.', 'Suchet and Masséna were somewhere in the south.'], notKnew: ['That it was only a few hundred horse.'],

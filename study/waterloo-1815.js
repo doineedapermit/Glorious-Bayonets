@@ -136,7 +136,8 @@ STUDY.add('waterloo-1815', {
       options: [
         { what: 'Look first, with a few squadrons.', for: 'Ten minutes give the truth about the back of the ridge.', against: 'If the enemy really leaves, time is lost.' },
         { what: 'Send horse, foot and horse guns together.', for: 'Squares are good targets for guns. Foot can hold what the horse takes.', against: 'Most of d\'Erlon\'s foot is still being rallied. Bachelu and Foy must be brought over.' },
-        { what: 'Take La Haye Sainte first.', for: 'The farm opens the centre for all arms.', against: 'Two attacks have failed there.' }],
+        { what: 'Take La Haye Sainte first.', for: 'The farm opens the centre for all arms.', against: 'Two attacks have failed there.' },
+        { what: 'Charge now with the horse that is ready.', for: 'If he is leaving, every minute counts, and fresh cuirassiers stand behind the line.', against: 'If he is not, horse alone rides at formed foot.' }],
       lesson: 'Guns on the crest were overrun again and again, but nobody spiked them or dragged them away.', src: ['hou', 'sib'] },
     { side: 'B', who: 'napoleon', t: '18:30', title: 'Ney asks for the Guard',
       knew: ['La Haye Sainte had fallen.', 'Plancenoit was lost and his road was under fire.', 'He had 14 Guard battalions left.'], notKnew: ['How near to breaking the Allied centre was.', 'That two more Prussian corps were close.'],
