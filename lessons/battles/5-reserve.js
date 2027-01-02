@@ -1,3 +1,4 @@
+// Lesson 5: a gap in the line, a third French division that comes for it after about an hour, and one reserve. Invented; names of generals too. Ground, strengths and hours are balanced with tools/check.js: after a change run it.
 (() => {
 const { middle } = LESSONS;
 const KEPT = ['steinau', 'ahlen'], centre = a => a.foes(0, 0, 560, { arm: 'foot', age: 400 }).length > 0;

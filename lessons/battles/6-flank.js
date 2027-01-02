@@ -1,3 +1,4 @@
+// Lesson 6: a bank of earth that faces one way. The flank march takes forty minutes, the front must be held meanwhile and attack when the flank strikes. Invented; names of generals too. Ground, strengths and hours are balanced with tools/check.js: after a change run it.
 (() => {
 const there = a => a.near(a.own('hohenfels'), 950, 1400, 420) || a.near(a.own('hohenfels'), 900, 900, 600);
 LESSONS.add('flank', {

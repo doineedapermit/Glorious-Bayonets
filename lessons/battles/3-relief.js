@@ -1,3 +1,4 @@
+// Lesson 3: fresh men beside the tired ones first, then the tired ones out, and back again before the last attack. Invented; names of generals too. Ground, strengths and hours are balanced with tools/check.js: after a change run it.
 (() => {
 const left = a => a.orders('zorin', 'go', 'withdraw', 'support')[0] || null, leaves = a => { const l = a.orders('zorin'), o = l[l.length - 1]; return !!o && ['go', 'withdraw'].includes(o.task.do); };
 const helps = a => { const l = a.orders('belsky'), o = l[l.length - 1]; return !!o && o.task.do === 'support'; };

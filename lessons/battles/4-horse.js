@@ -1,3 +1,4 @@
+// Lesson 4: squares that horse alone cannot break, guns make them waver, horse finishes them. Brunel has foot with his guns because a battery without any goes home as soon as enemy foot comes near. Invented; names of generals too. Ground, strengths and hours are balanced with tools/check.js: after a change run it.
 (() => {
 const { middle } = LESSONS;
 const RIDERS = ['valmont', 'tessier'], weak = a => a.v.contacts.some(c => c.arm === 'foot' && ['shaken', 'routing'].includes(c.state) && a.t - c.at < 400), last = (a, ...does) => { const l = a.orders(RIDERS), o = l[l.length - 1]; return !!o && does.includes(o.task.do); };

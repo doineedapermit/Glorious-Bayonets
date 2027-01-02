@@ -1,3 +1,4 @@
+// Lesson 2: a line behind the crest loses half as much as one on the slope. 36 guns, a guard for them (without it the battery rides away from foot), two attacks one after the other. Invented; names of generals too. Ground, strengths and hours are balanced with tools/check.js: after a change run it.
 (() => {
 const { middle } = LESSONS;
 const hid = (a, id) => a.orders(id, 'hold').some(o => o.task.behind);
