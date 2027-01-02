@@ -23,7 +23,7 @@ Look at it: `demo.html?scene=parade&only=crowd&year=1799&tailors=ru:f:line:Muske
 
 ## Sources
 
-- Russia 1796-1807: A. V. Viskovatov, *Historical Description of the Clothing and Arms of the Russian Army*, volumes 7b, 8, 9, 10b and 11, in Mark Conrad's English (marksrussianmilitaryhistory.info), read for cut, hats, hair and the facings of every regiment; the plates of volume 7 (edition of 1899-1902) in the electronic library of the State Public Historical Library, Moscow, looked at one by one.
+- Russia 1796-1807: A. V. Viskovatov, *Historical Description of the Clothing and Arms of the Russian Army*, volumes 7b, 10b and 11 (the passages on cut, hats, hair and facings), in Mark Conrad's English (marksrussianmilitaryhistory.info); the plates of volume 7 (edition of 1899-1902) in the electronic library of the State Public Historical Library, Moscow, seen as a sheet, a dozen of them enlarged.
 - Austria: facings after the table of the War Times Journal; T. H. Turner's drawing of Austrian caps, 1799 (Royal Collection) is known to me only by its title.
 - Prussian dragoons and Spanish facings of the 1790s: tables of napoleonguide.com. British, French, Prussian foot, Ottomans, Spain 1808: common knowledge of the standard works (Haythornthwaite, Funcken, Knötel, Hofschröer, Bueno), from memory.
 
