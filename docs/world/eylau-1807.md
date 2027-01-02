@@ -69,3 +69,5 @@ No unit was moved. Units on ice and the guns between the last houses are right a
 
 - Under full snow the open fields are nearly blank from the air. Only avenues, roads, shores and woods draw them.
 - Seen in the picture: the tufts that stick out of the snow look alike.
+- On the low level (phones) the woods are thin: the number of plants is capped there.
+- The game's own page with the real armies has not been looked at; the pictures show the renderer's trial battle on this ground.
