@@ -56,7 +56,7 @@ STUDY.add('kagul-1770', {
     { see: 'A', side: 'A', who: 'rumyantsev', day: -1, t: '21:00', title: 'One square or five',
       knew: ['Most of the enemy was horse.', 'Ridges and hollows run side by side towards the camp.'], notKnew: ['That a hollow close to the work could hide thousands.'],
       chose: 'Every division forms a square of its own, with guns in front and horse in the gaps.', why: 'Small squares move faster, fire over more ground and can help one another.',
-      options: [
+      guess: true, options: [
         { what: 'One great square.', for: 'No gaps for horse, and one will commands.', against: 'It is slow, and one breach opens all of it.' },
         { what: 'Lines with barriers against horse.', for: 'More muskets fire.', against: 'The barriers slow the march, and the flanks are open.' },
         { what: 'Five squares.', for: 'They strike on a wide front and from several ridges.', against: 'Across a hollow one square cannot see the next.' }],
@@ -64,7 +64,7 @@ STUDY.add('kagul-1770', {
     { side: 'A', who: 'rumyantsev', t: '06:30', title: 'Horse in your back',
       knew: ['Through the smoke he saw the hollow on his left full of horsemen.', 'Some of them fired from the ditch behind him.'], notKnew: ['How much of the enemy was still in camp.'],
       chose: 'He sends reserves with guns back to rake the ditch and steps left with the whole square to shut the hollow.', why: 'Horsemen whose way home is closing do not stay.',
-      options: [
+      guess: true, options: [
         { what: 'Halt and fight on all sides.', for: 'The square is strong as it stands.', against: 'The day is lost in place, and the heat grows.' },
         { what: 'March on and leave them.', for: 'The camp is the aim.', against: 'The other squares are left with the whole mass.' },
         { what: 'Close their way back.', for: 'It works without a great fight.', against: 'The front stands still for a while.' }],
@@ -87,8 +87,8 @@ STUDY.add('kagul-1770', {
       lesson: 'Şemdanizade wished that he had stayed in the old lines. That was probably his best course.', src: ['s', 'p', 'note'] },
     { side: 'B', who: 'halil', t: '05:00', title: 'They are here. Use the horse, but how?',
       knew: ['Russian squares were over the wall.', 'His own horse was the larger part of his army.'], notKnew: ['That the squares were five and could not all see each other.', 'Whether the khan had heard the guns.'],
-      chose: 'The horse goes out in masses along the whole front and then finds its own way.', why: 'It was the custom, and there was no time for a plan.',
-      options: [
+      chose: 'The horse goes out in masses along the whole front and then finds its own way.', why: 'The sources name no plan. It looks as if nobody led the whole mass.',
+      guess: true, options: [
         { what: 'Keep the horse back until the guns have fired.', for: 'The squares come under fire first and lose order.', against: 'The guns and the work are new and not all ready.' },
         { what: 'Throw the whole mass on one outer square.', for: 'One breach may begin a rout.', against: 'It is hard to command so many, and smoke hides the rest.' },
         { what: 'Attack everywhere.', for: 'All can ride at once.', against: 'It is strong nowhere and hides the targets from his own guns.' }],
@@ -96,7 +96,7 @@ STUDY.add('kagul-1770', {
     { side: 'B', who: 'aga', t: '08:50', title: 'The sortie out of the hollow',
       knew: ['A Russian square was a few steps from the work and alone.', 'The hollow hid his men.'], notKnew: ['That a fresh regiment stood in the next square.'],
       chose: 'About 10,000 men rush at one corner with the sword.', why: 'At so short a distance the Russian fire counts for little.',
-      options: [
+      guess: true, options: [
         { what: 'Stay in the trench and fire.', for: 'The ditch is deep, and the Russians are tired.', against: 'Their guns are winning, and Bauer is coming along the trench.' },
         { what: 'Rush out and keep a second body back.', for: 'The second body meets the counter-stroke.', against: 'The first blow is weaker, and few men will stand and wait.' },
         { what: 'Rush out with all.', for: 'The shock is greatest.', against: 'Once they are out of order, nothing covers them.' }],

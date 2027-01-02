@@ -75,7 +75,7 @@ STUDY.add('rymnik-1789', {
     { side: 'A', who: 'suvorov', t: '15:00', title: 'Works in front of you, and 42 squadrons',
       knew: ['The bank was low, the ditch shallow and the wood thin.', 'The Turkish guns were falling silent.', 'The crowd in front of the works was wavering.'], notKnew: ['How many janissaries were in the wood.'],
       chose: 'He moves the horse between the squares and lets it charge the works, with the foot close behind.', why: 'Speed is worth more than order against men who are already shaken.',
-      options: [
+      guess: true, options: [
         { what: 'Storm with the foot.', for: 'It is the usual way.', against: 'Tired men cross 800 m of open ground.' },
         { what: 'Shell the wood until evening.', for: 'It costs few lives.', against: 'Night comes, and the enemy finishes the works or gets away.' },
         { what: 'Charge with the horse.', for: 'It crosses the open ground in two or three minutes.', against: 'Against a high bank and steady men it would be ruin.' }],
@@ -91,7 +91,7 @@ STUDY.add('rymnik-1789', {
     { side: 'B', who: 'soytari', t: '05:15', title: 'Save the baggage or hold the ravine',
       knew: ['One enemy corps was coming at him.', 'A deep ravine lay before his camp.'], notKnew: ['That two corps were over the stream.'],
       chose: 'He sends about half his men off with the baggage and fights with the rest.', why: 'The tents and goods of 12,000 men could not be left to the enemy.',
-      options: [
+      guess: true, options: [
         { what: 'Hold the ravine with guns and foot.', for: 'Only one square can come over at a time.', against: 'It can be gone round if nobody helps him.' },
         { what: 'Fall back on Bogza with all.', for: 'The camps join.', against: 'Baggage and tents are lost.' },
         { what: 'Divide his men.', for: 'The goods are saved.', against: 'He has half his strength at the one good place.' }],
@@ -99,7 +99,7 @@ STUDY.add('rymnik-1789', {
     { side: 'B', who: 'hasan', t: '13:00', title: 'When to spend the fresh horse',
       knew: ['The two allied corps were drawing apart.', '20,000 horsemen were fresh.'], notKnew: ['That Suvorov would go round Bogza.'],
       chose: 'He throws them at Coburg at once.', why: 'Coburg\'s left was open, and one more blow might break him.',
-      options: [
+      guess: true, options: [
         { what: 'Keep them behind the wood until the enemy attacks it.', for: 'Then the squares are busy and in disorder.', against: 'Coburg gets a rest.' },
         { what: 'Send them round to the allied rear.', for: 'The wagons and the fords are there.', against: 'They are out of hand for the rest of the day.' },
         { what: 'Strike Coburg now.', for: 'Never again will he be so alone.', against: 'His squares have stood all morning.' }],

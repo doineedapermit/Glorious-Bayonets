@@ -5,7 +5,7 @@ STUDY.add('novi-1799', {
   sources: {
     note: { author: 'Research note of this project', title: 'Novi, with a grade for every source', year: 2026, file: 'docs/research/battles/novi-1799.md' },
     m: { author: 'D. A. Milyutin', title: 'History of the war of 1799, volume 3 (in Russian)', year: 1852, url: 'https://archive.org/details/miljutindaistorijavojnyrossiisfrantsie50' },
-    h: { author: 'Hermann Hüffer (editor)', title: 'Quellen zur Geschichte des Zeitalters der Französischen Revolution, volume 1: letters of Zach, Melas and Lusignan', year: 1900, url: 'https://archive.org/details/bub_gb__8saAAAAYAAJ' },
+    h: { author: 'Hermann Hüffer (editor)', title: 'Quellen zur Geschichte der Kriege von 1799 und 1800, volume 1: letters of Zach, Melas and Lusignan', year: 1900, url: 'https://archive.org/details/bub_gb__8saAAAAYAAJ' },
     o: { author: 'N. A. Orlov', title: 'Suvorov\'s operations in Italy in 1799 (in Russian)', year: 1892, url: 'https://archive.org/details/suvorov14' },
     st: { author: 'Y. M. Starkov', title: 'Tales of an old soldier about Suvorov (in Russian)', year: 1847, url: 'https://azbyka.ru/fiction/rasskazy-starogo-voina-o-suvorove-starkov/17/' },
     gr: { author: 'Marshal Grouchy', title: 'Mémoires', year: 1873, url: 'https://archive.org/details/mmoiresdumarcha08grougoog' },
@@ -79,7 +79,7 @@ STUDY.add('novi-1799', {
     { side: 'A', who: 'lusignan', t: '15:45', title: 'The first height is yours',
       knew: ['A second height lay behind a plateau of some 700 paces.', 'Other columns were going round the end.'], notKnew: ['If the French had a reserve behind the second height.'],
       chose: 'He waits for guns, horse and reserve. Then he attacks without firing.', why: 'So far everyone who had run on alone had been thrown back.',
-      options: [
+      guess: true, options: [
         { what: 'Go on at once behind the running men.', for: 'The enemy has no time to form.', against: 'His own men are out of order and without guns.' },
         { what: 'Wait, form and then storm.', for: 'The blow has depth, and the flank columns gain time.', against: 'The enemy can bring up a reserve.' }],
       lesson: 'It was the one attack of the day that was made in depth and with support. It was the one that held.', src: ['h'] },

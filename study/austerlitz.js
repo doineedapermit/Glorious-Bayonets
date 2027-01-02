@@ -80,7 +80,7 @@ STUDY.add('austerlitz', {
     { side: 'A', who: 'davout', t: '08:00', title: 'Sokolnitz or Tellnitz',
       knew: ['His orders sent him to Sokolnitz.', 'An officer said that the 3rd Line was hard pressed at Tellnitz.'], notKnew: ['That two more columns were coming down on Sokolnitz.'],
       chose: 'He turns Friant to Tellnitz on the messenger\'s word.', why: 'There the danger was now. His task was to hold the right and not a name on the map.',
-      options: [
+      guess: true, options: [
         { what: 'March on to Sokolnitz as ordered.', for: 'The order is clear, and the castle bars the next crossing.', against: 'Tellnitz opens the way round the whole army.' },
         { what: 'Divide the division.', for: 'Something stands at each village.', against: 'Friant has only about 3,300 men.' },
         { what: 'Turn to Tellnitz.', for: 'It stops the first column while it waits.', against: 'Sokolnitz is left to one light regiment.' }],
@@ -88,7 +88,7 @@ STUDY.add('austerlitz', {
     { side: 'A', who: 'napoleon', t: '13:00', title: 'The centre is won. Where now?',
       knew: ['The allied left was still down by the brook.', 'Lannes and Murat held the north.'], notKnew: ['Which road the beaten centre had taken.'],
       chose: 'He leaves Bernadotte on the plateau and turns Soult and the Guard to the south.', why: 'The allied left is the largest part of their army, and the ponds are at its back.',
-      options: [
+      guess: true, options: [
         { what: 'Follow the centre to Austerlitz.', for: 'The emperors and the baggage are there.', against: 'The left may slip away behind you.' },
         { what: 'Help Lannes against Bagration.', for: 'The high road to Olmütz is cut.', against: 'Bagration is strong in horse and goes back in order.' },
         { what: 'Wheel south.', for: 'Three columns can be shut in between heights and ponds.', against: 'It takes time, and Augezd is still open.' }],
@@ -112,7 +112,7 @@ STUDY.add('austerlitz', {
     { side: 'B', who: 'kutuzov', t: '09:00', title: 'The Tsar wants to march',
       knew: ['The other columns were not yet across the brook.', 'The fourth column was the last force on the heights.'], notKnew: ['That two French divisions were already climbing.'],
       chose: 'He tells the Tsar why he waits and then gives the order.', why: 'The Tsar commanded, and a general does not refuse him before the army.',
-      options: [
+      guess: true, options: [
         { what: 'Stay until the left reports.', for: 'The height is held.', against: 'It is open disobedience.' },
         { what: 'March, but with scouts and guns in front.', for: 'The Tsar is obeyed and surprise is less likely.', against: 'It delays the march a little.' },
         { what: 'March as ordered.', for: 'The plan is kept.', against: 'A column on the road cannot fight at once.' }],
@@ -120,7 +120,7 @@ STUDY.add('austerlitz', {
     { side: 'B', who: 'kamensky', t: '09:45', title: 'Firing behind you on the height',
       knew: ['French foot was on the plateau behind him.', 'His own chief was down at Sokolnitz.'], notKnew: ['How many French there were.'],
       chose: 'He turns his brigade back and attacks, and sends word to Langeron.', why: 'No order could come in time.',
-      options: [
+      guess: true, options: [
         { what: 'Follow the column as ordered.', for: 'Sokolnitz needs men.', against: 'The French get the height for nothing.' },
         { what: 'Halt and ask.', for: 'A wrong step is avoided.', against: 'An answer takes half an hour or more.' },
         { what: 'Turn and attack.', for: 'It strikes Saint-Hilaire in the flank.', against: 'One brigade cannot hold the height alone.' }],
@@ -128,7 +128,7 @@ STUDY.add('austerlitz', {
     { side: 'B', who: 'constantine', t: '11:30', title: 'The Guard finds the French in front of it',
       knew: ['He thought that Liechtenstein\'s horse covered him.', 'French foot was on Stare Vinohrady.'], notKnew: ['That the centre had already been beaten.'],
       chose: 'He attacks with the foot and then with the horse.', why: 'To fall back with the enemy so close seemed worse, and the centre had to be helped.',
-      options: [
+      guess: true, options: [
         { what: 'Take a position behind the Rausnitz brook.', for: 'The beaten centre can rally behind fresh men.', against: 'The left wing is given up.' },
         { what: 'Attack with foot, horse and guns in one blow.', for: 'It is the best force the allies have.', against: 'It takes time to form, and there is no second reserve.' },
         { what: 'Attack as the troops come up.', for: 'It is quick.', against: 'Each part is beaten alone.' }],

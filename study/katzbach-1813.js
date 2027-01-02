@@ -9,9 +9,9 @@ STUDY.add('katzbach-1813', {
     j: { author: 'Koch and others', title: 'Journal des opérations des IIIe et Ve corps en 1813', year: 1902, url: 'https://archive.org/details/journaldesoprat00histgoog' },
     mac: { author: 'Marshal Macdonald', title: 'Souvenirs', year: 1892, url: 'https://archive.org/details/souvenirsdumarc01unkngoog' },
     b: { author: 'M. I. Bogdanovich', title: 'History of the war of 1813, volume 2 (in Russian)', year: 1863, url: 'https://archive.org/details/istorijavojny1813godazanezavisimostgerm24' },
-    m: { author: 'Karl von Müffling', title: 'Zur Kriegsgeschichte der Jahre 1813 und 1814: the Silesian army', year: 1827, url: 'https://archive.org/details/kpbc.umk.pl.Gromadzenie_POPC_019_13_243017' },
+    m: { author: 'Karl von Müffling', title: 'Zur Kriegsgeschichte der Jahre 1813 und 1814: the Silesian army', year: 1824, url: 'https://archive.org/details/kpbc.umk.pl.Gromadzenie_POPC_019_13_243017' },
     p: { author: 'Carl von Plotho', title: 'Der Krieg in Deutschland und Frankreich 1813 und 1814, volume 2', year: 1817, url: 'https://archive.org/details/11249444bsb' },
-    w: { author: 'August Wagner', title: 'Plans of battles of the Prussian army 1813 to 1815, with text (French edition)', year: 1821, url: 'https://archive.org/details/bub_gb_TNNbZwlEpc0C' },
+    w: { author: 'August Wagner', title: 'Plans of battles of the Prussian army 1813 to 1815, with text (French edition)', year: 1822, url: 'https://archive.org/details/bub_gb_TNNbZwlEpc0C' },
     pet: { author: 'F. Loraine Petre', title: 'Napoleon\'s Last Campaign in Germany, 1813', year: 1912, url: 'https://archive.org/details/napoleonslastcam00petr' },
   },
   setting: [
@@ -60,7 +60,7 @@ STUDY.add('katzbach-1813', {
     { side: 'A', who: 'juergass', t: '15:30', title: 'French guns in front of you, almost alone',
       knew: ['The guns were near and had little foot with them.', 'The ground was deep mud.'], notKnew: ['How much French horse stood behind them.', 'That Sacken was preparing his own charge.'],
       chose: 'He charges at once with about ten squadrons.', why: 'Guns without cover are what horse lives for.',
-      options: [
+      guess: true, options: [
         { what: 'Wait for the Russians on the right.', for: 'Both strike together and from two sides.', against: 'The guns go on killing Yorck\'s foot.' },
         { what: 'Charge in two lines.', for: 'The second catches what comes against the first.', against: 'Each line is weaker.' },
         { what: 'Charge with what is at hand.', for: 'It may be over in ten minutes.', against: 'In the mud the line falls apart.' }],
@@ -68,7 +68,7 @@ STUDY.add('katzbach-1813', {
     { side: 'A', who: 'sacken', t: '17:00', title: 'Nobody stands beside the enemy\'s left',
       knew: ['His patrols had found the villages on that side empty.', 'His horse was fresh.', 'Jürgass had been thrown back in front.'], notKnew: ['That two French divisions would soon wade the river behind him.'],
       chose: 'He sends all his horse at once: hussars into the flank, Cossacks into the rear, the others in front. Foot follows.', why: 'The flank hangs in the air, and rain has silenced the muskets.',
-      options: [
+      guess: true, options: [
         { what: 'Keep half the horse back.', for: 'Something is left if the gap fills.', against: 'The blow is too light to sweep the plateau.' },
         { what: 'Go forward with foot and guns only.', for: 'Nothing can go very wrong.', against: 'It is slow in this mud, and the French get reinforcements.' },
         { what: 'Everything from three sides.', for: 'They cannot face three ways.', against: 'The right is then bare towards Liegnitz.' }],
@@ -84,7 +84,7 @@ STUDY.add('katzbach-1813', {
     { see: 'B', side: 'B', who: 'macdonald', day: -1, t: '23:00', title: 'How to follow an enemy who is going back',
       knew: ['Blücher had gone back for days.', 'Heavy rain was falling.', 'Napoleon had set no day for the task.'], notKnew: ['That Blücher had turned round.', 'That one of his orders would come hours late.'],
       chose: 'He marches next morning on a wide front, with two divisions far out to the right.', why: 'A wide net may catch or turn the enemy before Jauer.',
-      options: [
+      guess: true, options: [
         { what: 'Wait a day until the rain stops.', for: 'Muskets fire and guns move again.', against: 'The enemy gets away or gets ready.' },
         { what: 'March with the mass on the right bank of the Neisse and only a guard on the other.', for: 'The army stays together.', against: 'The roads on one side are too few.' },
         { what: 'The wide march.', for: 'It is quick if nobody resists.', against: 'If he does resist, each column is alone.' }],

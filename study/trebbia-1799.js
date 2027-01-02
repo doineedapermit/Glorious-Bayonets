@@ -9,7 +9,7 @@ STUDY.add('trebbia-1799', {
     g: { author: 'Edouard Gachot', title: 'Souvarow en Italie', year: 1903, url: 'https://archive.org/details/lescampagnesdes00gachgoog' },
     mac: { author: 'Marshal Macdonald', title: 'Souvenirs', year: 1892, url: 'https://archive.org/details/souvenirsdumarc00unkngoog' },
     c: { author: 'Carl von Clausewitz', title: 'Die Feldzüge von 1799', year: 1833, url: 'https://archive.org/details/2bub-gb-g-6s-waaaaqaaj' },
-    j: { author: 'A. H. Jomini', title: 'Histoire critique et militaire des guerres de la Révolution: 1799', year: 1822, url: 'https://archive.org/details/histoirecritiqu18jomigoog' },
+    j: { author: 'A. H. Jomini', title: 'Histoire critique et militaire des guerres de la Révolution: 1799', year: 1820, url: 'https://archive.org/details/histoirecritiqu18jomigoog' },
     pe: { author: 'A. F. Petrushevsky', title: 'Generalissimo Prince Suvorov (in Russian)', year: 1884, url: 'https://archive.org/details/generalisimusknjazsuvorovt347' },
     ac: { author: 'E. Acerbi', title: 'The 1799 campaign in Italy (Napoleon Series)', year: 'no date', url: 'https://www.napoleon-series.org/military-info/battles/1799/Italy/c_1799z8.html' },
     w: { author: 'English Wikipedia', title: 'Battle of Trebbia (1799), after Duffy', year: 2026, url: 'https://en.wikipedia.org/wiki/Battle_of_Trebbia_(1799)' },
@@ -52,7 +52,7 @@ STUDY.add('trebbia-1799', {
   decisions: [
     { see: 'A', side: 'A', who: 'suvorov', t: '08:00', title: 'The same plan again?',
       knew: ['His men were spent, and the start had to be put off.', 'Yesterday the reserve did not come to the right.', 'Moreau might be behind him.'], notKnew: ['That the French would attack first.', 'That they had cartridges for one day at most.'],
-      chose: 'He repeats yesterday\'s plan: the weight on the right, and the reserve ordered there once more.', why: 'The French left is the side to their way home over the hills.',
+      chose: 'He repeats yesterday\'s plan: the weight on the right, and the reserve ordered there once more.', why: 'He wants to turn the French left and cut in behind them.',
       options: [
         { what: 'Keep the reserve under his own hand.', for: 'It goes where he points.', against: 'Melas is offended, and he is a full ally.' },
         { what: 'Stand today and let the men rest.', for: 'Stragglers come in, and the river covers the front.', against: 'Moreau comes nearer each hour.' },
@@ -61,7 +61,7 @@ STUDY.add('trebbia-1799', {
     { side: 'A', who: 'suvorov', t: '10:15', title: 'Poles on the far right',
       knew: ['Dombrowski was coming down from Rivalta.', 'Bagration was his best man on that side.'], notKnew: ['How strong the French were opposite the gap.'],
       chose: 'He sends Bagration south with six battalions, Cossacks and dragoons.', why: 'If the Poles get round, the whole right is taken from behind.',
-      options: [
+      guess: true, options: [
         { what: 'Send only horse and Cossacks.', for: 'The line stays closed.', against: 'In vines and ditches horse can do little.' },
         { what: 'Draw the whole right back and bend it.', for: 'No gap opens.', against: 'The men must leave good ground in sight of the enemy.' },
         { what: 'Strike with Bagration.', for: 'The danger is gone within an hour.', against: 'A verst of the front stands empty until he is back.' }],
@@ -77,7 +77,7 @@ STUDY.add('trebbia-1799', {
     { side: 'A', who: 'suvorov', t: '14:00', title: 'Two generals say that they can do no more',
       knew: ['Bagration had lost half his men, and the muskets were fouled.', 'The gap was still open.'], notKnew: ['That the French centre was already running.'],
       chose: 'He refuses to retreat, takes a horse and leads the men back himself.', why: 'The enemy must be as tired as his own men.',
-      options: [
+      guess: true, options: [
         { what: 'Let Rosenberg fall back to the Tidone.', for: 'The line is shorter, and the men can breathe.', against: 'The left and centre are then open from the side.' },
         { what: 'Hold where they stand and wait for the centre.', for: 'It saves the men one more attack.', against: 'Rusca is in the gap and has the say.' },
         { what: 'Attack once more.', for: 'A blow in the flank counts for more than numbers.', against: 'If it fails, nothing is left on this wing.' }],
@@ -93,7 +93,7 @@ STUDY.add('trebbia-1799', {
     { side: 'B', who: 'victor', t: '12:30', title: 'You are in the gap',
       knew: ['15 battalions stood against five.', 'The allied right was split.'], notKnew: ['That Montrichard was not yet across.', 'That Bagration was free again.'],
       chose: 'He presses on against Shveikovsky at Casaliggio.', why: 'That enemy is in front of him and seems to be giving way.',
-      options: [
+      guess: true, options: [
         { what: 'Turn north against the back of the allied centre.', for: 'The army is cut in two.', against: 'Bagration then stands in his own back.' },
         { what: 'Ask for Watrin to come behind him.', for: 'A fresh division makes the breach safe.', against: 'Watrin is at the other end of the field, 8 to 10 km away.' },
         { what: 'Finish Shveikovsky first.', for: 'It is near and nearly done.', against: 'It takes time, and the gap closes.' }],

@@ -4,7 +4,7 @@ STUDY.add('bailen-1808', {
   names: { A: 'Reding', B: 'Dupont' },
   sources: {
     note: { author: 'Research note of this project', title: 'Bailén, with a grade for every source', year: 2026, file: 'docs/research/battles/bailen-1808.md' },
-    ar: { author: 'José Gómez de Arteche', title: 'Guerra de la Independencia, volume 2, with returns and Castaños\'s report', year: 1875, url: 'https://archive.org/details/gomez-de-arteche-y-moro-guerra-de-la-independencia-v-2' },
+    ar: { author: 'José Gómez de Arteche', title: 'Guerra de la Independencia, volume 2, with returns and Castaños\'s report', year: 1868, url: 'https://archive.org/details/gomez-de-arteche-y-moro-guerra-de-la-independencia-v-2' },
     ti: { author: 'Eugène Titeux', title: 'Le général Dupont, volume 2, with reports of both sides', year: 1903, url: 'https://archive.org/details/legnraldupontune02tite' },
     cl: { author: 'Lieutenant-Colonel Clerc', title: 'Guerre d\'Espagne: capitulation de Baylen', year: 1903, url: 'https://archive.org/details/guerredespagneca00cleruoft' },
     fo: { author: 'General Foy', title: 'Histoire de la guerre de la Péninsule, volume 4', year: 1827, url: 'https://archive.org/details/histoiredelaguer04foym' },
@@ -63,7 +63,7 @@ STUDY.add('bailen-1808', {
     { side: 'B', who: 'dupont', t: '10:00', title: 'One more attack, and where?',
       knew: ['All that had come up was tired.', 'The horse had won on both wings, but could hold nothing.', 'No word had come from Vedel.'], notKnew: ['That Reding felt safe enough to send guns to his rear.'],
       chose: 'He attacks the centre again and tells the men that Vedel is coming.', why: 'The road is there, and hope must carry tired men.',
-      options: [
+      guess: true, options: [
         { what: 'One thick column against the Spanish right, with all the horse beside it.', for: 'It is the way to Vedel, and the heavy guns are fewer.', against: 'The guns and wagons must be left.' },
         { what: 'Form a square camp in the trees and wait.', for: 'The men have shade.', against: 'There is no water.' },
         { what: 'The centre again.', for: 'It opens the road for everybody.', against: 'It has failed twice.' }],
@@ -71,7 +71,7 @@ STUDY.add('bailen-1808', {
     { see: 'A', side: 'A', who: 'reding', day: -1, t: '20:00', title: 'How to guard the road from Andújar',
       knew: ['Dupont was at Andújar.', 'His own march was set for dawn.', 'Another French force had gone to the north-east.'], notKnew: ['That Dupont would march this very night.'],
       chose: 'He leaves only outposts towards the Rumblar and puts 3,600 men on the road to Madrid.', why: 'He fears Vedel more, and he will march himself in a few hours.',
-      options: [
+      guess: true, options: [
         { what: 'Put a strong guard and guns at the Rumblar bridge.', for: 'It is the best obstacle on the whole road.', against: 'It is 5 km from the camp and alone in the night.' },
         { what: 'Send horse out towards Andújar.', for: 'He hears of any move hours before.', against: 'The horses get no rest before the march.' },
         { what: 'Outposts only.', for: 'The men sleep.', against: 'A surprise is possible.' }],
@@ -79,7 +79,7 @@ STUDY.add('bailen-1808', {
     { side: 'A', who: 'coupigny', t: '07:00', title: 'The dragoons are gone. Go after them?',
       knew: ['Privé had cleared the hill and gone back.', 'His regiments were eager.'], notKnew: ['That Privé would turn round at once.'],
       chose: 'He leads Jaén and the Swiss out of the line.', why: 'The hill covers his flank, and it seemed free.',
-      options: [
+      guess: true, options: [
         { what: 'Stay beside the battery.', for: 'The guns cover the foot.', against: 'The hill stays a door for the enemy.' },
         { what: 'Take the hill with skirmishers only.', for: 'Horse can do little against loose men among rocks.', against: 'They cannot hold it against foot.' },
         { what: 'Go out with two regiments.', for: 'The hill is held for good.', against: 'Recruits in the open against dragoons.' }],

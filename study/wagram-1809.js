@@ -10,7 +10,7 @@ STUDY.add('wagram-1809', {
     pt: { author: 'F. Loraine Petre', title: 'Napoleon and the Archduke Charles', year: 1909, url: 'https://archive.org/details/napoleon-the-archduke-charles' },
     pe: { author: 'General Pelet', title: 'Mémoires sur la guerre de 1809, volume 4', year: 1826, url: 'https://archive.org/details/bub_gb_dHmaN-evsjsC' },
     co: { author: 'Napoleon', title: 'Correspondance, volume 19, with the 25th bulletin', year: 1866, url: 'https://archive.org/details/correspondancede19napouoft' },
-    ma: { author: 'Marshal Macdonald', title: 'Recollections', year: 1892, url: 'https://archive.org/details/recollectionsofm00macduoft' },
+    ma: { author: 'Marshal Macdonald', title: 'Recollections', year: 1893, url: 'https://archive.org/details/recollectionsofm00macduoft' },
     le: { author: 'Louis-François Lejeune', title: 'Memoirs', year: 1897, url: 'https://archive.org/details/cu31924024337051' },
     sa: { author: 'A. J. M. R. Savary', title: 'Mémoires du duc de Rovigo, volume 2', year: 1828, url: 'https://archive.org/details/mmoiresduducde02roviuoft' },
     wi: { author: 'English Wikipedia', title: 'Battle of Wagram, and its order of battle (after Gill and others)', year: 2026, url: 'https://en.wikipedia.org/wiki/Battle_of_Wagram' },
@@ -55,7 +55,7 @@ STUDY.add('wagram-1809', {
   ],
   decisions: [
     { see: 'A', side: 'A', who: 'charles', day: -1, t: '23:30', title: 'Attack at dawn from all sides?',
-      knew: ['The French mass stood towards Wagram.', 'Their left by the Danube was thin.', 'His corps were spread over some 20 km.'], notKnew: ['When John would come.', 'How long his riders would need tonight.'],
+      knew: ['The French mass stood towards Wagram.', 'Their left by the Danube was thin.', 'His corps were spread over some 17 km.'], notKnew: ['When John would come.', 'How long his riders would need tonight.'],
       chose: 'He orders both wings forward for four o\'clock, and the right has to start at one.', why: 'If the right reaches the bridges, the French army is lost.',
       options: [
         { what: 'Stand behind the Russbach once more.', for: 'The heights held yesterday evening.', against: 'The enemy brings all his guns into line in the morning.' },
@@ -65,7 +65,7 @@ STUDY.add('wagram-1809', {
     { side: 'A', who: 'charles', t: '05:30', title: 'The left is fighting and the right is not there',
       knew: ['Rosenberg was in the fight alone.', 'Nothing was to be seen of Klenau and Kolowrat.'], notKnew: ['That they were on the march.', 'That Napoleon was drawing his reserve to that wing.'],
       chose: 'He calls Rosenberg back behind the stream.', why: 'One corps alone against Davout and the Guard would be destroyed.',
-      options: [
+      guess: true, options: [
         { what: 'Let him go on.', for: 'It holds the French reserve far from the centre and the bridges.', against: 'It costs him a corps.' },
         { what: 'Let him hold the villages that he has.', for: 'The French must take them first.', against: 'The stream is at his back.' },
         { what: 'Call him back.', for: 'The line behind the Russbach is whole.', against: 'Davout can now prepare his own blow in peace.' }],
@@ -73,14 +73,14 @@ STUDY.add('wagram-1809', {
     { side: 'A', who: 'klenau', t: '10:00', title: 'You are near the bridges',
       knew: ['Aspern and Essling were his.', 'The guns of the Lobau fired at him.', 'His left neighbour was not level with him.'], notKnew: ['That hardly anybody stood between him and the bridges.', 'That Masséna was marching towards him.'],
       chose: 'He stops and waits for his neighbour.', why: 'He has about 13,000 men and an open flank.',
-      options: [
+      guess: true, options: [
         { what: 'Go on to the bridges.', for: 'The whole French army would feel it.', against: 'The heavy guns of the island are there, and Masséna comes into his back.' },
         { what: 'Send only horse and light guns forward.', for: 'Panic among the wagons costs little.', against: 'It cannot hold a bridge.' },
         { what: 'Wait.', for: 'The corps stays whole.', against: 'The hour does not come back.' }],
       lesson: 'It was tempting, and probably too much for one corps. But each corps waited for the next.', src: ['an', 'pt', 'note'] },
     { side: 'A', who: 'charles', t: '14:15', title: 'The tower is lost. Go on?',
       knew: ['The left was turned and the heights were raked from the side.', 'John could be at Leopoldsdorf only at about five.', 'There was no reserve.'], notKnew: ['That Napoleon had only the Old Guard left.'],
-      chose: 'He orders the retreat, while his right is still unbroken.', why: 'The army is the last one the monarchy has.',
+      chose: 'He orders the retreat, while his right is still unbroken.', why: 'He has no reserve left, and John cannot come in time.',
       options: [
         { what: 'Hold on until John comes.', for: 'He would stand in Davout\'s back.', against: 'Three hours without a reserve are long.' },
         { what: 'Throw the right wing on the French centre.', for: 'The great battery is crippled.', against: 'Masséna stands on its flank.' },
@@ -92,24 +92,24 @@ STUDY.add('wagram-1809', {
       options: [
         { what: 'Leave Masséna\'s whole corps by the Danube.', for: 'The bridges are safe.', against: 'The centre is weaker by 25,000 men.' },
         { what: 'Leave two divisions and guns in Aspern and Essling.', for: 'The villages are strong and cost few men.', against: 'Little, if no blow comes there.' },
-        { what: 'Leave one division.', for: 'Nearly everything is in one hand.', against: 'If he comes along the river, 4,000 men meet a corps.' }],
+        { what: 'Leave one division.', for: 'Nearly everything is in one hand.', against: 'If he comes along the river, one division meets a corps.' }],
       lesson: 'The heavy guns on the Lobau had to do what Boudet could not.', src: ['pe', 'pt', 'an'] },
     { side: 'B', who: 'napoleon', t: '09:15', title: 'Left wing gone, centre broken, bridges in danger',
       knew: ['Klenau was behind his left.', 'The Saxons had run.', 'Davout was ready and no sign of John was seen.'], notKnew: ['That the Austrian right had no reserve behind it.'],
       chose: 'He takes Masséna south, puts guns and horse into the hole and lets Davout attack.', why: 'The left and centre must only hold. The right shall win.',
-      options: [
+      guess: true, options: [
         { what: 'Call Davout off and send him to the bridges.', for: 'The way home is safe.', against: 'The battle can then no longer be won.' },
         { what: 'Strike the Austrian centre at once with Macdonald and the Guard.', for: 'The bow is thin in the middle.', against: 'The enemy is in full swing and has fresh grenadiers.' },
         { what: 'Hold here and win there.', for: 'Each part has one clear task.', against: 'Masséna marches across the front of the enemy.' }],
       lesson: 'Three orders in a few minutes, and each of them fitted the other two.', src: ['pe', 'pt', 'an'] },
     { side: 'B', who: 'macdonald', t: '12:15', title: 'One great block against the centre',
-      knew: ['He had about 8,000 foot, and horse on both sides.', 'Small swells hid the Austrian right.'], notKnew: ['That he would be under fire from three sides.'],
-      chose: 'Eight battalions go in line, with the others in column behind both ends.', why: 'The columns can form towards the side if horse comes.',
+      knew: ['He had about 8,000 foot, and Nansouty\'s horse under his orders.', 'Austrian foot was coming on, and horse was getting ready to charge.'], notKnew: ['That he would be under fire from three sides.'],
+      chose: 'Eight battalions go in line, with the others in column behind both ends. He closes them into one great hollow block.', why: 'By his own account he had barely time to close up before the horse came.',
       options: [
         { what: 'Several columns with skirmishers and guns between them.', for: 'A smaller target and more fire.', against: 'Conscripts come apart, and Austrian horse is near.' },
         { what: 'Wait for the divisions behind him.', for: 'Three times the force arrives at once.', against: 'The Emperor wants the centre held fast now.' },
         { what: 'The block.', for: 'It is safe against horse and holds together.', against: 'It is a target that no gunner can miss.' }],
-      lesson: 'The horse beside it did not use the moment. It was not under his command.', src: ['ma', 'pt', 'pe'] },
+      lesson: 'He says that his fire threw the enemy into disorder. But Nansouty moved too late, and the horse of the Guard was not under his orders and stood still.', src: ['ma', 'pt', 'pe'] },
   ],
   disputes: [
     { text: 'What decided the battle?', views: [{ who: 'Legend', says: 'Macdonald\'s column broke the centre.', src: ['note'] }, { who: 'Petre and Angeli', says: 'Davout turned the left. The column only pinned the centre.', src: ['pt', 'an'] }] },
@@ -133,7 +133,7 @@ STUDY.add('wagram-1809', {
     { see: 'after', side: 'B', what: 'guns lost', values: [{ n: 11, src: ['sc', 'st'] }, { n: 21, src: ['an', 'pt'] }], engine: [11, 21] },
   ],
   questions: [
-    { q: 'It is 23:30 in a house at Wagram. How do you make sure that a corps 15 km away marches at one?', hint: 'Warn it at nine that an order will come. Send two riders by two ways, or move the hour. A rider at night makes perhaps 6 km an hour.', src: ['an', 'note'] },
+    { q: 'It is 23:30 in a house at Wagram. How do you make sure that a corps some 11 km away marches at one?', hint: 'Warn it at nine that an order will come. Send two riders by two ways, or move the hour. This order needed nearly three hours.', src: ['an', 'note'] },
     { q: 'Saint-Cyr\'s men took Aderklaa and lost it by running on. What should the second order of every attack on a village be?', hint: 'Stop at the far edge, man the walls, bring up guns. Only formed troops from behind go further.', src: ['pe', 'an'] },
     { q: 'What could a hundred guns in one line do at 10:30, and what could they not do?', hint: 'They stopped foot in closed masses. They could not take ground, and by noon they could not even move.', src: ['an', 'pt'] },
     { q: 'Charles left V Corps on the Bisamberg all day. Name two places where it would have mattered, and the hour for each.', hint: 'Behind the tower at ten, or behind Kolowrat at nine. But it was far away, so the order had to go out in the night.', src: ['an', 'note'] },

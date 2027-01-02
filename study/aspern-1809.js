@@ -57,7 +57,7 @@ STUDY.add('aspern-1809', {
     { side: 'A', who: 'charles', t: '07:45', title: 'The centre is bending',
       knew: ['He saw the breach himself.', 'Sixteen or seventeen grenadier battalions were behind.', 'Guns stood on both sides of the dent.'], notKnew: ['That the bridge was about to go.'],
       chose: 'He rides in, steadies the regiments and brings up the grenadiers.', why: 'If the centre goes, the army is cut in two in an open plain.',
-      options: [
+      guess: true, options: [
         { what: 'Draw the centre back to Breitenlee and let the wings close in.', for: 'The French walk into a sack of guns.', against: 'Shaken men may not stop again.' },
         { what: 'Strike with the grenadiers at once.', for: 'The French columns are far from their support.', against: 'The last reserve is then gone at eight in the morning.' },
         { what: 'Hold, and let the guns work.', for: 'Columns in the open melt.', against: 'It asks for steady men just here.' }],
@@ -65,7 +65,7 @@ STUDY.add('aspern-1809', {
     { side: 'A', who: 'charles', t: '12:00', title: 'How to take the granary',
       knew: ['The centre could not be forced while Essling fired into its flank.', 'The granary had thick walls and iron doors.'], notKnew: ['That Boudet\'s men were almost finished.'],
       chose: 'He sends four fresh grenadier battalions with the bayonet.', why: 'Time and shot are short, and his grenadiers are the best he has.',
-      options: [
+      guess: true, options: [
         { what: 'Bring heavy guns and howitzers up to it first.', for: 'Brick does not stand long at short range.', against: 'The French guns must be silenced first, and shot is short.' },
         { what: 'Shut it in and go past.', for: 'No men are lost at the walls.', against: 'It fires into everyone who goes by.' },
         { what: 'Storm.', for: 'It may fall at the first rush.', against: 'Muskets and bayonets do nothing to a wall.' }],
@@ -81,9 +81,9 @@ STUDY.add('aspern-1809', {
     { see: 'B', side: 'B', who: 'napoleon', t: '03:00', title: 'Attack with the river behind you?',
       knew: ['About 50,000 foot were over, and Davout was to follow.', 'The bridge was mended, but the river was rising.', 'The Austrian centre looked thin.'], notKnew: ['That boats and rafts were already coming down the river.', 'That the Austrians had about 100,000 men.'],
       chose: 'He takes the villages first and then sends Lannes against the centre.', why: 'To break out of the pocket he must do it before they use their numbers.',
-      options: [
+      guess: true, options: [
         { what: 'Go back to the Lobau now.', for: 'It is safe, and nobody knows how bad it was.', against: 'All Europe hears of a check.' },
-        { what: 'Hold the villages and attack only when Davout is over.', for: 'He then has 20,000 to 30,000 men more.', against: 'The bridge may break first, and the guns eat up the pocket.' },
+        { what: 'Hold the villages and attack only when Davout is over.', for: 'He then has a whole fresh corps more, and cartridges.', against: 'The bridge may break first, and the guns eat up the pocket.' },
         { what: 'Attack at dawn.', for: 'Fog hides the first moves.', against: 'If it stalls, everybody stands in the open.' }],
       lesson: 'In July he came back with strong bridges and booms, and then he won.', src: ['ho', 'pt', 'an', 'note'] },
     { side: 'B', who: 'napoleon', t: '08:45', title: 'The bridge is gone',
@@ -97,7 +97,7 @@ STUDY.add('aspern-1809', {
     { side: 'B', who: 'napoleon', t: '12:45', title: 'Essling is nearly lost',
       knew: ['Boudet held the granary and little else.', 'The Guard was the last formed body.'], notKnew: ['That this was the last Austrian storm.'],
       chose: 'He sends Young Guard battalions in, first under Mouton and then under Rapp.', why: 'If Essling falls, the way to the bridge is open.',
-      options: [
+      guess: true, options: [
         { what: 'Give up Essling and shorten the line.', for: 'Fewer men hold a smaller bow.', against: 'The bridgehead then lies under close fire.' },
         { what: 'Send the Old Guard as well.', for: 'It is surely enough.', against: 'Then nothing is left for the centre.' },
         { what: 'The Young Guard only.', for: 'It is just enough, if it works at once.', against: 'If it fails, he must send more and later.' }],

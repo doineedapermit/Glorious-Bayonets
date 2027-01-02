@@ -69,7 +69,7 @@ STUDY.add('waterloo-1815', {
       knew: ['He knew this ground.', 'In the small hours he had Blücher\'s promise to come.', 'He feared a march round his right.'],
       notKnew: ['When the Prussians would come. He seems to have expected them earlier.', 'That Napoleon had no plan to go round his right.'],
       chose: 'He stands on the ridge and hides most of his foot behind it. He fills the farms in front. He leaves about 17,000 men and 30 guns near Hal and Enghien.', why: 'The crest saves men from the guns and the farms break up an attack. The force at Hal covers the side he cannot see.',
-      options: [
+      guess: true, options: [
         { what: 'Call the force at Hal in to the ridge.', for: 'A quarter more men where the battle will be.', against: 'The road by Hal is then open, and he has no news that it is safe.' },
         { what: 'Go back through the forest to Brussels.', for: 'The army is not risked before the Prussians are near.', against: 'Blücher would march to an empty field, and the allies would lose touch.' },
         { what: 'Stand as he did.', for: 'Good ground for a long defence and close enough to Wavre.', against: 'If Blücher does not come, one army meets Napoleon alone.' }],
@@ -77,7 +77,7 @@ STUDY.add('waterloo-1815', {
     { side: 'A', who: 'uxbridge', t: '14:20', title: 'When to let the heavy horse go, and how much of it',
       knew: ['French foot in disorder is at the hedge.', 'Cuirassiers are near La Haye Sainte.'], notKnew: ['How far his own men would ride.', 'How much fresh French horse stood behind the battery.'],
       chose: 'He sends both heavy brigades at once.', why: 'The columns could not form square quickly. Minutes later they might have been over the crest in order.',
-      options: [
+      guess: true, options: [
         { what: 'Send one brigade and hold the other back.', for: 'A second line can catch the blown horses and meet fresh lancers.', against: 'One brigade may be too weak for three divisions.' },
         { what: 'Leave it to Picton\'s foot.', for: 'The horse stays fresh for the whole day.', against: 'About 3,000 foot face many times their number, and Bylandt has already gone.' },
         { what: 'Send both, as he did.', for: 'The blow falls on the whole width of the attack.', against: 'Nobody is left to bring them home.' }],
@@ -100,7 +100,7 @@ STUDY.add('waterloo-1815', {
     { side: 'A', who: 'wellington', t: '18:30', title: 'The centre is open',
       knew: ['La Haye Sainte was lost and French guns fired at 80 to 300 m.', 'Ompteda\'s and other battalions had been cut to pieces.', 'The left was quiet and Prussians were coming there.'], notKnew: ['That Ney had asked for the Guard and been refused.', 'The exact hour and place of the next attack.'],
       chose: 'He brings men from both wings to the centre: Vincke, the Brunswickers, Chassé, Vivian and Vandeleur.', why: 'The next blow could only fall here, and the wings could spare men.',
-      options: [
+      guess: true, options: [
         { what: 'Take back La Haye Sainte at once.', for: 'It would stop the close fire.', against: 'A counter-attack in line had just been ridden down.' },
         { what: 'Go back to a shorter line by the forest.', for: 'The men would leave the worst fire.', against: 'Tired troops with many recruits may not stop again. The Prussians would be left alone.' },
         { what: 'Thin out the wings and wait.', for: 'The line stays and a small reserve is made.', against: 'If Zieten does not come, the left is nearly bare.' }],
@@ -116,13 +116,13 @@ STUDY.add('waterloo-1815', {
     { see: 'B', side: 'B', who: 'napoleon', t: '11:00', title: 'How to attack the ridge',
       knew: ['The ground was still soft.', 'Reille said that well placed English foot could not be beaten from the front.', 'Haxo had seen no field works on the ridge.'], notKnew: ['How many men stood behind the crest. More than half the Allied army was hidden.', 'That time was worth more to him than dry ground.'],
       chose: 'He plans a great battery and a blow by d\'Erlon at the left centre, along the Brussels road.', why: 'It is the short way to the road fork and it divides Wellington from the Prussians.',
-      options: [
+      guess: true, options: [
         { what: 'Go round the Allied right.', for: 'It avoids the strong front. Reille spoke for manoeuvre.', against: 'It takes time on wet ground and leads away from the Prussian side.' },
         { what: 'Strike on the far left by Papelotte.', for: 'The left is thinly held and no wall bars the way.', against: 'Hollow lanes, and the attack would stand nearest to any Prussians.' },
         { what: 'Break the centre, as he ordered.', for: 'If it works, the army of Wellington is cut off from Brussels.', against: 'It goes straight at hidden foot with farms on both sides.' }],
       lesson: 'The plan could work only if foot, horse and guns struck together. They never did.', src: ['rop', 'hou', 'note'] },
     { side: 'B', who: 'napoleon', t: '13:00', title: 'Prussians in the east',
-      knew: ['Bülow\'s corps was near Chapelle-Saint-Lambert, about two hours away or more.', 'A prisoner and a letter proved it.'], notKnew: ['That other corps were behind Bülow.', 'That Grouchy was still far off.'],
+      knew: ['Bülow\'s corps was near Chapelle-Saint-Lambert, on the far side of the Lasne valley.', 'A prisoner and a letter proved it.'], notKnew: ['That other corps were behind Bülow.', 'That Grouchy was still far off.'],
       chose: 'He goes on. Domon\'s horse is sent to the right and Lobau is told to find a good position.', why: 'He hoped to beat Wellington first and thought that Grouchy was close behind Bülow.',
       options: [
         { what: 'Break off and go back to the Sambre.', for: 'The army is saved, and Grouchy can join.', against: 'The campaign is half lost, and the allies unite.' },
@@ -156,7 +156,7 @@ STUDY.add('waterloo-1815', {
     { text: 'Was any square broken?', views: [
       { who: 'The French bulletin', says: 'Several were.', src: ['cot'] }, { who: 'Wellington', says: 'The attacks failed every time.', src: ['wel'] }] },
     { text: 'When did La Haye Sainte fall?', views: [
-      { who: 'Houssaye and Siborne', says: 'About 18:00 to 18:30.', src: ['hou', 'sib'] }, { who: 'Charras', says: 'He lists witnesses from about 14:00 to after 18:00.', src: ['cha'] }] },
+      { who: 'Houssaye and Siborne', says: 'Soon after 18:00.', src: ['hou', 'sib'] }, { who: 'Charras', says: 'He lists witnesses from about 14:00 to after 18:00.', src: ['cha'] }] },
     { text: 'How many battalions of the Guard attacked, and who beat them?', views: [
       { who: 'The French bulletin', says: 'Four battalions.', src: ['cot'] }, { who: 'Houssaye', says: 'Five in the first line.', src: ['hou'] }, { who: 'Ropes', says: 'Six, at most eight.', src: ['rop'] }, { who: 'The officers\' letters', says: 'Maitland\'s Guards and the 52nd both claimed the chief part.', src: ['wlt'] }, { who: 'De Bas', says: 'Chassé\'s guns and Detmers had their share.', src: ['bas'] }] },
     { text: 'How much did the Prussians matter?', views: [

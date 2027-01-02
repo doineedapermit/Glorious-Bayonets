@@ -8,7 +8,7 @@ STUDY.add('salamanca', {
     lg: { author: 'The London Gazette, number 16633', title: 'Wellington\'s dispatch and the returns', year: 1812, url: 'https://www.thegazette.co.uk/London/issue/16633/page/1633/data.pdf' },
     mm: { author: 'Marshal Marmont', title: 'Mémoires, volume 4, with his dispatch of 31 July', year: 1857, url: 'https://archive.org/details/mmoiresduducdera04pari' },
     le: { author: 'J.-B. Lemonnier-Delafosse', title: 'Campagnes de 1810 à 1815', year: 1850, url: 'https://archive.org/details/campagnesdeouso00lemogoog' },
-    lh: { author: 'Andrew Leith Hay', title: 'A Narrative of the Peninsular War', year: 1831, url: 'https://archive.org/details/narrativeofpenin00hayauoft' },
+    lh: { author: 'Andrew Leith Hay', title: 'A Narrative of the Peninsular War', year: 1839, url: 'https://archive.org/details/narrativeofpenin00hayauoft' },
     gr: { author: 'William Grattan', title: 'Adventures with the Connaught Rangers', year: 1847, url: 'https://archive.org/details/adventureswithco00gratuoft' },
     na: { author: 'W. F. P. Napier', title: 'History of the War in the Peninsula, volume 5', year: 1836, url: 'https://archive.org/details/historyofwarinp05napi' },
     du: { author: 'Francis Duncan', title: 'History of the Royal Regiment of Artillery, volume 2', year: 1873, url: 'https://www.gutenberg.org/cache/epub/58209/pg58209.txt' },
@@ -64,7 +64,7 @@ STUDY.add('salamanca', {
     { see: 'A', side: 'A', who: 'wellington', t: '15:30', title: 'The French left is stretched out',
       knew: ['The French left had no depth and was out of touch with its centre.', 'Pakenham was hidden beyond its end.', 'Two lines of foot lay ready behind the Teso.'], notKnew: ['Where two of the eight French divisions were.', 'That the French would lose their commander within minutes.'],
       chose: 'He attacks at once with five divisions, from the right to the centre.', why: 'Such a fault lasts only minutes. Marmont could close the gap as soon as he saw it.',
-      options: [
+      guess: true, options: [
         { what: 'Retreat in the evening as planned.', for: 'It is safe and nearly ready.', against: 'An enemy with a broken front may not come again.' },
         { what: 'Wait until the French are still further west.', for: 'The gap grows.', against: 'Clausel and others come up to fill it, and the light goes.' },
         { what: 'Strike now.', for: 'Every French division can be beaten alone.', against: 'The attack crosses a mile of open slope under guns.' }],
@@ -72,7 +72,7 @@ STUDY.add('salamanca', {
     { side: 'A', who: 'pakenham', t: '16:50', title: 'Meeting a column on the march',
       knew: ['His order was to take the heights and drive all before him.', 'The French in front were not formed.'], notKnew: ['How much horse Curto had behind the hill.'],
       chose: 'He keeps his columns moving and turns them into line at 250 yards, without a halt.', why: 'A halt would give the French the time they lacked.',
-      options: [
+      guess: true, options: [
         { what: 'Halt, deploy and use the guns first.', for: 'The line is straight and the enemy is shaken.', against: 'The enemy deploys too.' },
         { what: 'Send D\'Urban\'s horse round alone.', for: 'It is fast.', against: 'A few hundred riders cannot hold what they upset.' },
         { what: 'Form line while marching.', for: 'The whole fire meets one regiment at a time.', against: 'It asks for very steady men.' }],
@@ -88,7 +88,7 @@ STUDY.add('salamanca', {
     { side: 'A', who: 'clinton', t: '19:15', title: 'A last ridge at dusk',
       knew: ['Ferey stood in line on El Sierro.', 'Little light was left.'], notKnew: ['That his own losses would be the worst of the day.'],
       chose: 'He attacks uphill at once, with little work by the guns.', why: 'The enemy was fleeing behind that ridge, and night was near.',
-      options: [
+      guess: true, options: [
         { what: 'Bring up guns first.', for: 'The bare slope is a good field of fire for them.', against: 'It costs perhaps a quarter of an hour.' },
         { what: 'Go round the left end.', for: 'The woods hide the way, and the line there has no support.', against: 'It needs fresh troops, and darkness comes.' },
         { what: 'Straight up.', for: 'It is the quickest.', against: 'Lines that stop to fire on a bare slope melt away.' }],
@@ -104,7 +104,7 @@ STUDY.add('salamanca', {
     { side: 'B', who: 'clausel', t: '18:00', title: 'Cover the retreat or strike back?',
       knew: ['The left was already lost.', 'The 4th Division was open on its left side.', 'Three divisions were still whole.'], notKnew: ['That the 6th Division stood behind the gap.'],
       chose: 'He strikes back with his own division and a part of Bonnet\'s, perhaps 10,000 to 12,000 men.', why: 'The gap offered a chance to save the day and not only the army.',
-      options: [
+      guess: true, options: [
         { what: 'Form a rearguard with Ferey, Sarrut and Foy.', for: 'It saves several thousand men, as Oman thinks.', against: 'The pursuit begins in daylight.' },
         { what: 'Strike and then go back at once.', for: 'The enemy is stopped for an hour.', against: 'Troops in a charge are hard to call back.' },
         { what: 'Strike with all.', for: 'For half an hour the allied centre is open.', against: 'If it fails, nothing covers the army but Ferey.' }],
@@ -112,7 +112,7 @@ STUDY.add('salamanca', {
     { side: 'B', who: 'clausel', t: '19:00', title: 'Who shall hold the door?',
       knew: ['The army was crowding into the forest.', 'Ferey\'s division was fresh.'], notKnew: ['Whether the bridge at Alba was free.'],
       chose: 'He tells Ferey to hold El Sierro or the army is lost.', why: 'The ridge has a bare slope in front and a wood behind. It was the best place on the field.',
-      options: [
+      guess: true, options: [
         { what: 'Everybody back at once.', for: 'No division is sacrificed.', against: 'Fresh allied horse would ride among the crowd.' },
         { what: 'Ferey on the ridge, Foy on the right.', for: 'Two whole divisions win the time until dark.', against: 'Ferey may not come away.' }],
       lesson: 'Ferey paid with his life and the army got to the river in the night.', src: ['om', 'le'] },

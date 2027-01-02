@@ -7,7 +7,7 @@ STUDY.add('borodino', {
     ch: { author: 'Georges de Chambray', title: 'Histoire de l\'expédition de Russie, volume 1', year: 1823, url: 'https://archive.org/details/histoiredelexpd03chamgoog' },
     se: { author: 'Philippe de Ségur', title: 'Histoire de Napoléon et de la Grande-Armée en 1812, volume 1', year: 1824, url: 'https://www.gutenberg.org/ebooks/19972' },
     gr: { author: 'Lubin Griois', title: 'Mémoires, volume 2', year: 1909, url: 'https://archive.org/details/memoires1792182202griouoft' },
-    ba: { author: 'M. B. Barclay de Tolly', title: 'Account of the operations of the 1st Army in 1812 (in Russian)', year: 1859, url: 'https://archive.org/details/barklajdetollimbizobrazhenievoennyhde41' },
+    ba: { author: 'M. B. Barclay de Tolly', title: 'Account of the operations of the 1st Army in 1812 (in Russian)', year: 1912, url: 'https://archive.org/details/barklajdetollimbizobrazhenievoennyhde41' },
     ku: { author: 'Report under Kutuzov\'s name, perhaps by Toll', title: 'Report to Alexander I on the battle of Borodino (in Russian)', year: 1812, url: 'https://ru.wikisource.org/wiki/Донесение_М._И._Кутузова_Александру_I_о_сражении_при_Бородине_(Кутузов)' },
     ye: { author: 'A. P. Yermolov', title: 'Notes, with orders and returns (in Russian)', year: 1865, url: 'https://archive.org/details/ermolovapzapiskialeksejapetrovichaermo98' },
     tr: { author: 'B. M. Kolyubakin (editor)', title: 'Documents on 1812, with Harting\'s journal (in Russian)', year: 1912, url: 'https://archive.org/details/russkoevoennoistoricheskoeobschestvotr18' },
@@ -85,7 +85,7 @@ STUDY.add('borodino', {
     { side: 'A', who: 'napoleon', t: '16:00', title: 'The battery has fallen. Press on?',
       knew: ['The French horse was spent.', 'The Russians stood in order behind the next ravine.', 'The Old Guard had not fired a shot.'], notKnew: ['That Barclay had put in his last fresh heavy horse.'],
       chose: 'He lets the guns go on and ends the attacks.', why: 'The enemy was hurt but not running, and the last reserve was not to be staked.',
-      options: [
+      guess: true, options: [
         { what: 'The Guard foot over the Gorki ravine.', for: 'The enemy has hardly a fresh corps left, and more than two hours of light remain.', against: 'Steep banks, and guns still firing at Gorki.' },
         { what: 'The Guard down the Old road behind Poniatowski.', for: 'It comes to the road to Mozhaisk from the side.', against: 'It needs two hours or more through wood.' },
         { what: 'Stop here.', for: 'The ground is won, and tomorrow is still possible.', against: 'The enemy can march off in the night.' }],
@@ -101,7 +101,7 @@ STUDY.add('borodino', {
     { side: 'B', who: 'bagration', t: '07:30', title: 'The flèches are shaking',
       knew: ['He saw the mass in front of him.', 'Only Borozdin\'s corps was near.', 'Help from the right was far off.'], notKnew: ['When Kutuzov\'s help would come.'],
       chose: 'He throws in all that he can reach, also men of Raevsky and Tuchkov, and fights for each work.', why: 'The works were the door of his wing. Attack was his habit and his trust.',
-      options: [
+      guess: true, options: [
         { what: 'Give up the flèches and stand behind the Semenovskoe ravine.', for: 'The ravine covers his front, and the French must come over it.', against: 'The French get room for more guns, and the men see a retreat at the start.' },
         { what: 'Hold them with few men and strike back from behind.', for: 'Fewer stand under the guns.', against: 'It needs calm and fresh troops for hours.' },
         { what: 'Fight for every metre with everything.', for: 'The French bleed and lose time.', against: 'Raevsky and Tuchkov are weakened before their own fight.' }],
@@ -109,7 +109,7 @@ STUDY.add('borodino', {
     { side: 'B', who: 'kutuzov', t: '08:45', title: 'Send the horse round the French left?',
       knew: ['Platov\'s men had found a way over the Kolocha.', 'The French left looked thin.', 'Nobody attacked his own right.'], notKnew: ['How steep the next stream was.', 'How much foot stood there.'],
       chose: 'He sends Uvarov and Platov without any foot.', why: 'It cost little and might draw men from the attack on his left.',
-      options: [
+      guess: true, options: [
         { what: 'Send foot and more guns with them.', for: 'Only foot can hold what they take.', against: 'That foot is already called to the left.' },
         { what: 'Keep the horse as a reserve.', for: 'Barclay needs fresh horse in the afternoon.', against: 'Behind the steep bank it does nothing for hours.' },
         { what: 'A raid with horse alone.', for: 'It is fast and leaves the line untouched.', against: 'Horse cannot break squares.' }],

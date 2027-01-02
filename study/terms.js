@@ -127,7 +127,7 @@ STUDY.addTerms(Object.entries({
   ['grand-vizier', 'Grand Vizier', ['vizier', '~pasha', '~bey'], 'First minister of the Ottoman Sultan, who also led the army. Pasha and bey are titles of high commanders.', ['janissary', 'general']],
   ['colours', 'Colours', ['~colour', 'eagle', '~standard', '~flag'], 'The flag of a unit. It marks its place and its honour, and to lose it is a disgrace.', ['regiment', 'trophy']],
   ['trophy', 'Trophies', ['trophy'], 'Flags and guns taken from the enemy. Each side counted them as proof of victory.', ['colours', 'prisoner']],
-  ['bayonets', 'Bayonets and sabres', ['~bayonets', '~sabres'], 'An old way to count an army: foot by bayonets, horse by sabres. Officers, sergeants and gunners are then often left out.', ['~returns', 'present-under-arms']],
+  ['bayonets', 'Bayonets and sabres', ['~bayonets', '~sabres'], 'An old way to count an army: foot by bayonets, horse by sabres. Officers, sergeants and gunners are then often left out.', ['returns', 'present-under-arms']],
   ['returns', 'Returns', ['~return', 'morning state', 'strength return'], 'The list on which each unit reports its men. Paper strength and men in the field are never the same.', ['present-under-arms', 'straggler']],
   ['present-under-arms', 'Present under arms', ['under arms', 'effective strength', 'effectives'], 'The men who really stand in the ranks. The sick, the sent away and the stragglers are not counted.', ['returns', 'straggler']]],
 

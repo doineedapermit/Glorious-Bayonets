@@ -54,7 +54,7 @@ STUDY.add('friedland-1807', {
     { see: 'A', side: 'A', who: 'lannes', t: '03:00', title: 'Hold on or fall back?',
       knew: ['He was outnumbered, and more Russians came over the river.', 'The Emperor was coming with the rest.'], notKnew: ['That Bennigsen thought of leaving again in the evening.'],
       chose: 'He stands, spreads a thick line of skirmishers and moves his columns about in the crops and woods.', why: 'Every hour that the enemy stays on this bank is worth a division.',
-      options: [
+      guess: true, options: [
         { what: 'Fall back on Domnau.', for: 'The corps is safe and meets the others sooner.', against: 'The enemy goes back over the river, and there is no battle.' },
         { what: 'Dig in at Posthenen.', for: 'The village is strong.', against: 'The enemy goes round by Heinrichsdorf.' },
         { what: 'Bluff on the whole line.', for: 'In high rye he cannot count you.', against: 'One hard push in the morning breaks the line.' }],
@@ -62,7 +62,7 @@ STUDY.add('friedland-1807', {
     { see: 'A', side: 'A', who: 'napoleon', t: '14:00', title: 'Attack today or tomorrow?',
       knew: ['The enemy stood with the river at his back.', 'All bridges were behind his left.', 'Murat and Davout could be here tomorrow.'], notKnew: ['How strong he was. Oudinot said 80,000.', 'That he had just sent 6,000 men away.'],
       chose: 'He attacks today, with the right wing against the town.', why: 'An enemy in such a place does not stay a second day.',
-      options: [
+      guess: true, options: [
         { what: 'Wait for Murat and Davout.', for: 'Two more corps and most of the horse.', against: 'In the night he slips away.' },
         { what: 'Attack his right wing.', for: 'It is open ground and good for horse.', against: 'It pushes him back on to his bridges.' },
         { what: 'Attack his left at the town.', for: 'The door is shut behind the whole army.', against: 'The ground grows narrow, and guns stand on the other bank.' }],
@@ -70,7 +70,7 @@ STUDY.add('friedland-1807', {
     { side: 'A', who: 'dupont', t: '18:15', title: 'Ney\'s men come running back',
       knew: ['Ney\'s left was giving way.', 'The Russian attack had passed his own front.'], notKnew: ['What the Emperor wanted from him now.'],
       chose: 'He turns to the right and goes into the flank.', why: 'In minutes the attack would have rolled over Ney and then over him.',
-      options: [
+      guess: true, options: [
         { what: 'Stand as the reserve and take Ney in.', for: 'The line behind is safe.', against: 'The attack has failed.' },
         { what: 'Go north of the stream to the town.', for: 'It is a fresh way in.', against: 'Ney is left to himself.' },
         { what: 'Strike the flank.', for: 'The enemy is tired, and his side is open.', against: 'His own left side hangs in the air.' }],
@@ -78,7 +78,7 @@ STUDY.add('friedland-1807', {
     { side: 'A', who: 'senarmont', t: '18:25', title: 'How near with the guns?',
       knew: ['The Russian foot stood crowded in the narrow ground.', 'Its guns were as many as his.'], notKnew: ['Whether the foot behind him would keep up.'],
       chose: 'He joins the guns of the corps into two batteries and goes nearer in leaps. He forbids his men to answer the Russian guns.', why: 'At short range canister kills the foot, and the foot decides.',
-      options: [
+      guess: true, options: [
         { what: 'Silence the Russian guns first.', for: 'His own gunners suffer less.', against: 'It takes an hour, and the foot forms again.' },
         { what: 'Stay with each division.', for: 'Every brigade has its own help.', against: 'No blow is great enough to break anything.' },
         { what: 'Mass and go close.', for: 'The crowd cannot move away.', against: 'Against fresh horse or in open country the guns would be lost.' }],
@@ -95,14 +95,14 @@ STUDY.add('friedland-1807', {
       knew: ['The French had grown to about 40,000.', 'Nothing was decided.', 'He had sent 6,000 men to the lower crossings.'], notKnew: ['That Napoleon himself had come.'],
       chose: 'He stays on the left bank and lets the men rest.', why: 'He meant to march in the evening, and he did not think that the main army was here.',
       options: [
-        { what: 'Go back now, in the lull.', for: 'Three bridges and seven hours of daylight.', against: 'The enemy sees it and follows.' },
+        { what: 'Go back now, in the lull.', for: 'Three bridges and eight hours of daylight.', against: 'The enemy sees it and follows.' },
         { what: 'Stay, but dig works before the town and mark a ford for the right wing.', for: 'If the worst comes, each wing has a door.', against: 'The men are tired and need their rest.' },
         { what: 'Stay as you are.', for: 'The men sleep.', against: 'If he attacks, it will be where the bridges are.' }],
       lesson: 'This was the last cheap way out. He later wrote that he had better not have begun it.', src: ['p', 'm', 'ho'] },
     { side: 'B', who: 'gorchakov', t: '18:00', title: 'You are told to go back, but your front stands',
       knew: ['The order to retreat had come.', 'The left was under heavy attack.'], notKnew: ['That the town would be lost within two hours.'],
       chose: 'He refuses to go before dusk and attacks instead.', why: 'A retreat by day in front of so much horse seemed more dangerous to him.',
-      options: [
+      guess: true, options: [
         { what: 'March to the bridges at once.', for: 'They are still whole.', against: 'The town is already full of the left wing.' },
         { what: 'Send half across the mill stream to help Bagration.', for: 'The fight at the town decides for both.', against: 'Guns cannot cross the cut, and the small bridges are few.' },
         { what: 'Stay until dark.', for: 'The line in the plain is unbroken.', against: 'If the town falls, there is no way home.' }],

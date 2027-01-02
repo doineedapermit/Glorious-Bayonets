@@ -11,7 +11,7 @@ STUDY.add('marengo-1800', {
     ke: { author: 'General Kellermann', title: 'Report on Marengo', year: 1800, url: 'https://www.wtj.com/articles/marengo/support_research/kellermann_01.htm' },
     bo: { author: 'General Boudet', title: 'Report on Marengo', year: 1800, url: 'https://www.wtj.com/articles/marengo/support_research/boudet_01.htm' },
     mu: { author: 'General Murat', title: 'Report on Marengo', year: 1800, url: 'https://www.wtj.com/articles/marengo/support_research/murat_01.htm' },
-    be: { author: 'Alexandre Berthier', title: 'Relation de la bataille de Marengo', year: 1805, url: 'https://archive.org/details/relationdelabat00bertgoog' },
+    be: { author: 'Alexandre Berthier', title: 'Relation de la bataille de Marengo (the official account of 1805)', year: 1806, url: 'https://archive.org/details/relationdelabat00bertgoog' },
     wi: { author: 'English Wikipedia', title: 'Battle of Marengo order of battle (after Arnold and Smith)', year: 2026, url: 'https://en.wikipedia.org/wiki/Battle_of_Marengo_order_of_battle' },
   },
   setting: [
@@ -79,7 +79,7 @@ STUDY.add('marengo-1800', {
     { side: 'A', who: 'kaim', t: '16:15', title: 'How to pursue',
       knew: ['The French were going back along the high road.', 'About 2,000 horse were fresh.'], notKnew: ['That Desaix was near.', 'That the skirmishers had lost touch with the French.'],
       chose: 'Zach goes ahead in column with one regiment and the grenadiers. The others follow at long intervals.', why: 'The battle seemed won, and a column on the road is the quickest.',
-      options: [
+      guess: true, options: [
         { what: 'Send all horse forward at once.', for: 'A beaten army cannot form again.', against: 'The vines slow the horse, and some of it must guard Ott\'s side.' },
         { what: 'Advance in two formed lines.', for: 'The head has support within 300 paces.', against: 'It is slow in fields and vines.' },
         { what: 'March in column down the road.', for: 'Ground is gained soon.', against: 'Only the head can fight, and its flank hangs on one regiment of horse.' }],
@@ -95,7 +95,7 @@ STUDY.add('marengo-1800', {
     { side: 'B', who: 'kellermann', t: '11:30', title: 'They are crossing one by one',
       knew: ['The Austrians came over the ditch in single file.', 'They had no support behind them.'], notKnew: ['How many more would follow.'],
       chose: 'He lets a part come over and form, sends in one regiment and then charges with the rest at 50 paces.', why: 'With the ditch behind them they cannot run away or be helped.',
-      options: [
+      guess: true, options: [
         { what: 'Hold the bank.', for: 'Nobody comes over.', against: 'They look for another place.' },
         { what: 'Strike when half are over.', for: 'The ditch does half the work.', against: 'If he waits too long, they are as strong as he is.' }],
       lesson: 'He kept a second line in hand, and they had none.', src: ['ke', 'hu'] },
@@ -110,7 +110,7 @@ STUDY.add('marengo-1800', {
     { side: 'B', who: 'kellermann', t: '18:00', title: 'Grenadiers run past you with their flank open',
       knew: ['The 9th was giving way.', 'The grenadiers had just fired and were running forward.'], notKnew: ['What the Austrian dragoons beyond the road would do.'],
       chose: 'He wheels his 400 to 600 horse by platoons and rides into the flank.', why: 'In two minutes they will have loaded again.',
-      options: [
+      guess: true, options: [
         { what: 'Wait for an order.', for: 'Foot, guns and horse act together.', against: 'The moment is gone when it comes.' },
         { what: 'Charge the dragoons first.', for: 'His own flank is then safe.', against: 'The French foot breaks meanwhile.' },
         { what: 'Charge now.', for: 'Empty muskets, no order and an open flank.', against: 'A few hundred against several thousand.' }],
@@ -135,7 +135,7 @@ STUDY.add('marengo-1800', {
     { see: 'after', side: 'B', what: 'prisoners', values: [{ n: 900, src: ['be'] }, { n: [2600, 3000], note: 'in Austrian hands in the afternoon, many soon freed', src: ['he', 'note'] }], engine: [500, 3000] },
   ],
   questions: [
-    { q: 'How long does an army of 28,000 need to pass one gate? Work it out, and say what you would send first.', hint: 'Foot in fours takes about a minute and a half for a battalion, and guns take longer. That is hours. Pioneers with planks and guns belong at the head.', src: ['he', 'note'] },
+    { q: 'How long does an army of 28,000 need to pass one gate? Work it out, and say what you would send first.', hint: 'Foot in fours takes two to three minutes for a battalion, and guns take longer. That is hours. Pioneers with planks and guns belong at the head.', src: ['he', 'note'] },
     { q: 'Both commanders held to a false picture although they had signs against it. Which sign should each have believed?', hint: 'Melas: the strength of the French in Marengo. Bonaparte: the swelling fire at nine, which no rearguard makes.', src: ['he', 'hu'] },
     { q: 'You are Kaim at 16:15. Draw the order of march for the pursuit.', hint: 'Horse in front and on both flanks, in touch with the enemy. Two lines of foot within 300 paces, and guns with the first.', src: ['hu', 'note'] },
     { q: 'Why did 500 horsemen destroy thousands of grenadiers at 18:00, when nine squadrons had failed at 11:30?', hint: 'Compare three things: muskets loaded or empty, flank or front, and what lay behind the attacker.', src: ['ke', 'hu'] },

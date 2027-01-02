@@ -52,7 +52,7 @@ STUDY.add('auerstedt-1806', {
     { see: 'A', side: 'A', who: 'davout', t: '05:30', title: 'Over the gorge in the fog?',
       knew: ['Prussians were on the plateau. He had seen them.', 'The order said Apolda.', 'There was one bridge and one steep road.'], notKnew: ['That the whole royal army was in front.', 'That Bernadotte would not help.'],
       chose: 'He crosses with Gudin first and sends horsemen ahead to take prisoners.', why: 'The order is clear, and the top of the pass must be his before the enemy has it.',
-      options: [
+      guess: true, options: [
         { what: 'Hold only the heights above the bridge.', for: 'The pass is easy to defend.', against: 'Napoleon counts on him in the enemy\'s back.' },
         { what: 'Wait for the fog to lift.', for: 'He sees what is there.', against: 'The enemy may reach the edge first.' },
         { what: 'Cross now.', for: 'He wins room for the other two divisions.', against: 'If he is beaten, 26,000 men have one bridge.' }],
@@ -75,7 +75,7 @@ STUDY.add('auerstedt-1806', {
     { see: 'B', side: 'B', who: 'schmettau', day: -1, t: '16:30', title: 'Kösen is 10 km away, and the men are tired',
       knew: ['The order told him to take Kösen if it was weakly held.', 'French horse had been seen.'], notKnew: ['That a whole corps was at Naumburg behind it.'],
       chose: 'He stops at Auerstedt for the night.', why: 'The day was late, and the men had been on the road since the morning.',
-      options: [
+      guess: true, options: [
         { what: 'Send the light horse and some fusiliers on to the bridge.', for: 'A few hundred men can hold the pass for hours.', against: 'They are alone in the night.' },
         { what: 'March on with the whole division.', for: 'The pass is shut, and the army can file past it.', against: 'Tired men fight in the dark.' },
         { what: 'Stop here.', for: 'The division is rested tomorrow.', against: 'The enemy gets the night.' }],
@@ -91,7 +91,7 @@ STUDY.add('auerstedt-1806', {
     { side: 'B', who: 'brunswick', t: '09:30', title: 'One French regiment stands south of the village',
       knew: ['He thought that the height south of Hassenhausen would decide the day.', 'Irwing\'s dragoons had just broken the 85th.'], notKnew: ['That Morand would be there within an hour.'],
       chose: 'He sends Wartensleben there and leads grenadiers against the village himself.', why: 'The village pours fire into every line that goes past it.',
-      options: [
+      guess: true, options: [
         { what: 'Gather all horse on this side and break through.', for: 'The French left is open right back to the bridge.', against: 'Blücher\'s squadrons are scattered, and time is short.' },
         { what: 'Go past the village on both sides and leave it alone.', for: 'It falls by itself when the wings are gone.', against: 'Its fire takes the lines in flank.' },
         { what: 'Take the village.', for: 'It is the one strong place.', against: 'It is the strongest place.' }],

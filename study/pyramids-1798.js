@@ -4,7 +4,7 @@ STUDY.add('pyramids-1798', {
   names: { A: 'Bonaparte', B: 'Murad Bey' },
   sources: {
     note: { author: 'Research note of this project', title: 'The Pyramids, with a grade for every source', year: 2026, file: 'docs/research/battles/pyramids-1798.md' },
-    lj: { author: 'C. de La Jonquière', title: 'L\'expédition d\'Égypte, volume 2, with the reports of Garbé, Reynier, Savary, Bertrand and others', year: 1900, url: 'https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2' },
+    lj: { author: 'C. de La Jonquière', title: 'L\'expédition d\'Égypte, volume 2, with the reports of Garbé, Reynier, Savary, Bertrand and others', year: 1899, url: 'https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2' },
     cor: { author: 'Napoleon', title: 'Correspondance, volume 4, numbers 2813 to 2834', year: 1860, url: 'https://archive.org/details/correspondancede04napouoft' },
     nap: { author: 'Napoleon', title: 'Guerre d\'Orient, volume 1 (dictated at St Helena)', year: 1847, url: 'https://archive.org/details/guerredorientcam01napouoft' },
     ber: { author: 'Alexandre Berthier', title: 'Relation des campagnes du général Bonaparte en Égypte', year: 1800, url: 'https://archive.org/details/relationdescampa00bertuoft' },
@@ -49,7 +49,7 @@ STUDY.add('pyramids-1798', {
     { see: 'A', side: 'A', who: 'bonaparte', t: '13:50', title: 'Attack today or rest first',
       knew: ['The men had marched since two in the morning.', 'The guns of the trench stood on ship carriages and could not follow into the plain.', 'Most of the enemy\'s horse was near Embabeh.'], notKnew: ['How many men and guns were in the works.', 'Whether Ibrahim could cross the river in time.'],
       chose: 'He attacks at once. The right goes round towards the road to Giza, and the left faces the works.', why: 'The beys may still cross to the other bank and make the Nile their ditch.',
-      options: [
+      guess: true, options: [
         { what: 'Rest and attack tomorrow.', for: 'The men can eat and sleep, and the heat is less at dawn.', against: 'The enemy may go over the river in the night.' },
         { what: 'Storm Embabeh first.', for: 'The guns fall, and the river side is safe.', against: 'Thousands of fresh horsemen stand on your flank.' },
         { what: 'Cut the road south first.', for: 'Murad has to come out or lose his way home.', against: 'The divisions are far apart while they march.' }],
@@ -89,7 +89,7 @@ STUDY.add('pyramids-1798', {
     { side: 'B', who: 'embabeh-horse', t: '15:08', title: 'Foot comes out of the square to storm',
       knew: ['Three bodies of about 300 men each ran towards the trench.', 'The great square stood some way behind.'], notKnew: ['That these men could fight to both sides.'],
       chose: 'They charge the stormers from behind.', why: 'Foot outside a square is the prey that horsemen hope for.',
-      options: [
+      guess: true, options: [
         { what: 'Ride out to Murad while the way is open.', for: 'Nearly 2,000 riders are saved.', against: 'The foot in the trench is left alone.' },
         { what: 'Get off and hold the trench.', for: 'The line gets good fighters.', against: 'A Mamluk on foot is no soldier of the line.' },
         { what: 'Charge.', for: 'It is the one chance to stop the storm.', against: 'After it the horses are blown and the exit is far.' }],

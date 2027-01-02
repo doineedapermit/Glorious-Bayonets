@@ -65,7 +65,7 @@ STUDY.add('jena-1806', {
     { side: 'A', who: 'napoleon', t: '10:15', title: 'The fog lifts and the battle has begun without you',
       knew: ['Ney stood alone before the Prussian line.', 'The reserves were one or two hours away.'], notKnew: ['That Hohenlohe had almost nothing behind his line.'],
       chose: 'He sends the horse at hand and Lannes\'s line to free Ney. The great attack waits until about noon.', why: 'Ney must not be lost. But a great attack needs the fresh divisions.',
-      options: [
+      guess: true, options: [
         { what: 'Throw everything in now, with the Guard.', for: 'The enemy line may break at once.', against: 'If it holds, nothing stands between it and the ravine behind you.' },
         { what: 'Leave Ney to fight his way back.', for: 'The plan stays whole.', against: 'A marshal and his best foot are lost.' },
         { what: 'Help Ney and hold until noon.', for: 'Every half hour brings more men.', against: 'The enemy may use the time as well.' }],
@@ -97,7 +97,7 @@ STUDY.add('jena-1806', {
     { side: 'B', who: 'zeschwitz', t: '14:00', title: 'Silence from headquarters',
       knew: ['Heudelet stood in front and did little.', 'No order had come for hours.'], notKnew: ['That the army behind him was gone.'],
       chose: 'He stays at the Schnecke, and orders the retreat only when it is too late.', why: 'His task was to hold the high road, and nobody had taken it from him.',
-      options: [
+      guess: true, options: [
         { what: 'Send officers to find the army.', for: 'In half an hour he knows.', against: 'It costs nothing.' },
         { what: 'Go back at two on his own judgement.', for: 'The road to Weimar is still open.', against: 'If the army still stands, he has opened its flank.' },
         { what: 'Stay.', for: 'The order is clear.', against: 'The fire on his left has moved far behind him.' }],

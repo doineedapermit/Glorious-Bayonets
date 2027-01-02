@@ -12,7 +12,7 @@ STUDY.add('eylau-1807', {
     w: { author: 'Robert Wilson', title: 'Brief Remarks on the Russian Army, with Bennigsen\'s dispatch', year: 1810, url: 'https://archive.org/details/briefremarksonc00wilsgoog' },
     c: { author: 'Napoleon', title: 'Correspondance, volume 14, with the 58th bulletin', year: 1863, url: 'https://archive.org/details/correspondancede14napouoft' },
     pl: { author: 'Carl von Plotho', title: 'Tagebuch während des Krieges 1806 und 1807', year: 1811, url: 'https://archive.org/details/10408057bsb' },
-    f: { author: 'Raymond de Fezensac', title: 'Souvenirs militaires', year: 1863, url: 'https://archive.org/details/bnf-bpt6k65140428' },
+    f: { author: 'Raymond de Fezensac', title: 'Souvenirs militaires', year: 1870, url: 'https://archive.org/details/bnf-bpt6k65140428' },
     dv: { author: 'Denis Davydov', title: 'Recollection of the battle of Eylau (in Russian)', year: 1835, url: 'http://az.lib.ru/d/dawydow_d_w/text_0050.shtml' },
     e: { author: 'A. P. Yermolov', title: 'Notes, part 1 (in Russian)', year: 1865, url: 'https://archive.org/details/zapiskialeksejapetrovichaermolovach141' },
   },
@@ -43,7 +43,7 @@ STUDY.add('eylau-1807', {
     { day: 1, t: '00:00', who: ['bennigsen', 'lestocq'], text: 'Against the wish of his generals Bennigsen leaves the field. He counts about 30,000 men under arms and has no bread.', src: ['p', 'h', 'b'] },
   ],
   why: [
-    { text: 'Nobody won. The French kept the field, and the Russian army got away whole. Both had lost about a third of their men.', src: ['note', 'p', 'h'] },
+    { text: 'Nobody won. The French kept the field, and the Russian army got away whole. Each had lost a quarter to a third of its men.', src: ['note', 'p', 'h'] },
     { text: 'Augereau was sent into a snow squall without his guns. Seventy heavy guns did the rest.', src: ['h', 'p'] },
     { text: 'Murat\'s charge saved Napoleon before noon. It won time and no ground, for no foot came behind it.', src: ['h', 'p', 'note'] },
     { text: 'Lestocq and the horse guns saved Bennigsen after three. A few thousand fresh men in good order outweighed a tired corps.', src: ['h', 'b', 'note'] },
@@ -77,7 +77,7 @@ STUDY.add('eylau-1807', {
     { side: 'A', who: 'napoleon', t: '15:00', title: 'The Guard behind Davout?',
       knew: ['Davout stood in the Russian rear.', 'The Guard foot was the last reserve.'], notKnew: ['That Lestocq was coming.', 'When Ney would come.'],
       chose: 'He keeps the Guard.', why: 'The centre is thin, and Ney is not there.',
-      options: [
+      guess: true, options: [
         { what: 'Send the Guard to Davout.', for: 'It may finish the Russian left before dark.', against: 'The centre would be held by guns and wrecks.' },
         { what: 'Send a part of it.', for: 'Fresh battalions steady Davout\'s tired men.', against: 'It may be too little there and too much here.' },
         { what: 'Keep it.', for: 'Nothing can go quite wrong.', against: 'Nothing will be quite won.' }],
@@ -93,14 +93,14 @@ STUDY.add('eylau-1807', {
     { side: 'B', who: 'tuchkov', t: '14:00', title: 'Your wing is idle, and a staff officer begs for help',
       knew: ['His men were resting beside their muskets.', 'The left was being broken.', 'He had no order from Bennigsen.'], notKnew: ['That Bennigsen was away looking for Lestocq.', 'That the French before him were weak.'],
       chose: 'He neither attacks nor lends his second line. He sends three companies of horse guns.', why: 'He had no order, and he thought that his own front might be attacked.',
-      options: [
+      guess: true, options: [
         { what: 'Attack the town\'s left side.', for: 'The French have their weakest troops there.', against: 'If it fails, the road to Königsberg is open.' },
         { what: 'Send the second line to the left.', for: 'It is near and fresh.', against: 'It needs more than an hour through the snow.' },
         { what: 'Send only the horse guns.', for: 'They are the fastest help.', against: 'Guns without foot may be taken.' }],
       lesson: 'The 36 guns did great work. The idle wing was still the worst Russian omission of the day.', src: ['b', 'e', 'note'] },
     { side: 'B', who: 'lestocq', t: '14:00', title: 'Which way from Althof?',
       knew: ['Ney was behind him.', 'Steinheil sent him to the left wing by Schmoditten.', 'Broken men were streaming past.'], notKnew: ['How many French held Kutschitten.'],
-      chose: 'He leaves a rearguard to draw Ney off and marches behind the whole army to the left.', why: 'There the battle was being lost.',
+      chose: 'He leaves a rearguard to draw Ney off and marches behind the whole army to the left.', why: 'He was told to, for there the battle was being lost.',
       options: [
         { what: 'Attack the French left from Althof.', for: 'It is near, and the enemy is thin.', against: 'The Russian left falls in the meantime.' },
         { what: 'Turn on Ney.', for: 'He cannot join Napoleon.', against: 'It is a fight far from the place that decides.' },
