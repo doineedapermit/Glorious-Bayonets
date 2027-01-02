@@ -5,7 +5,7 @@
 // Seen from low down a wash on the ground is no use; there it stands up into a thin stroke just over the heads. It lies behind hills and under smoke like everything else.
 (() => {
 const F = FIELD, T = THREE, { clamp, lerp } = F, { cos, sin, min, max, hypot, round, PI } = Math;
-const TINT = { fr: '#3560b8', ru: '#2a8550', at: '#f2e3ae', uk: '#d02c24', pr: '#22242c', pt: '#7d4a25', es: '#dd8a22', pl: '#c2486f', tr: '#1b8d8c', it: '#4f9a3c', ba: '#6fa6d8', sa: '#9aa06a', de: '#8a7fb0', nl: '#d8702a', se: '#d9c22e' }, KIND = { foot: 0, light: 1, horse: 2, guns: 3, limbered: 4, staff: 5 };
+const TINT = { fr: '#2c69b0', ru: '#2a8550', at: '#f2e3ae', uk: '#d02c24', pr: '#22242c', pt: '#7d4a25', es: '#dd8a22', pl: '#c2486f', tr: '#1b8d8c', it: '#4f9a3c', ba: '#6fa6d8', sa: '#9aa06a', de: '#8a7fb0', nl: '#d8702a', se: '#d9c22e' }, KIND = { foot: 0, light: 1, horse: 2, guns: 3, limbered: 4, staff: 5 };
 F.pictureSigns = (field, own) => {
   const N = 14, M = 3, pos = [], idx = []; for (let j = 0; j <= M; j++) for (let i = 0; i <= N; i++) pos.push(i / N * 2 - 1, j / M * 2 - 1, 0); for (let j = 0; j < M; j++) for (let i = 0; i < N; i++) { const a = j * (N + 1) + i; idx.push(a, a + 1, a + N + 2, a, a + N + 2, a + N + 1); }
   const g = new T.InstancedBufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(pos), 3)); g.setIndex(idx); let cap = 0, A = [];
