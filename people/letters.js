@@ -391,7 +391,7 @@ const clause = (c, who, id, n, used) => {
   const pool = own.concat(own.length ? own : [], set[voice] || set.any, land).filter(w => !/\{where\}/.test(w) || wayIn('{where}', f));
   const last = used.get(c.id) || []; let free = pool.filter(w => !last.includes(w)); if (!free.length) free = pool.filter(w => w !== last[0]); if (!free.length) free = pool;
   const way = free[mix(id, `${c.id}${n}`) % free.length]; used.set(c.id, [way, last[0]]);
-  return fill(way, f);
+  return fill(way, f).replace(/([^.])\.\.$/, '$1.');
 };
 const address = (text, sir, h) => {
   if (!sir) return text; const end = text[text.length - 1];
@@ -416,7 +416,8 @@ const letter = (report, o, used, bare) => {
   if (report.kind === 'sheet') return sheet(report, o, used);
   const parts = parse(plain); if (!parts) return plain;
   const who = writer(report, o), id = report.id ?? plain, h = mix(id, 'sir'), key = `last ${report.from}`; let text = '';
-  for (let k = 0; k < 4; k++) { text = parts.map((c, i) => clause(c, who, id, i + k * 20, used)).join(' '); if (text !== used.get(key)) break; } used.set(key, text);
+  if (bare && used.has(`bare ${id}`)) return used.get(`bare ${id}`);                         // he has read it already: on the sheet it says the same
+  for (let k = 0; k < 4; k++) { text = parts.map((c, i) => clause(c, who, id, i + k * 20, used)).join(' '); if (text !== used.get(key)) break; } used.set(key, text); used.set(`bare ${id}`, text);
   return bare || (h >>> 8) % 1000 / 1000 > (OFTEN[who.voice] ?? 0.2) * (who.rank === 'brigade' ? 1.3 : 1) ? text : address(text, who.sir, h);
 };
 // several letters on one sheet: each in the words of its man, if the letters are at hand
