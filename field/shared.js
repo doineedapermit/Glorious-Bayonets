@@ -13,6 +13,7 @@ F.standin = (name, make) => { F.standins[name] = make; };
 const asked = {};
 F.asset = (key, value) => { F.assets[key] = value; };
 F.need = url => asked[url] || (asked[url] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = F.base + url; s.onload = ok; s.onerror = () => { delete asked[url]; no(Error('missing ' + url)); }; document.head.append(s); }));
+F.forget = url => { delete asked[url]; };      // after the assets of a file have been used and dropped: the next field that needs it loads it again
 F.base = (document.currentScript && document.currentScript.src || '').replace(/[^/]*$/, '');
 F.bytes = b64 => { const s = atob(b64), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; };
 F.unzip = async b64 => new Uint8Array(await new Response(new Blob([F.bytes(b64)]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
