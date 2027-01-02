@@ -1,8 +1,14 @@
 (() => {
-const NORTH = { x: 0, y: 650, r: 330 }, SOUTH = { x: 0, y: -650, r: 330 };
+const hid = (a, id) => a.orders(id, 'hold').some(o => o.task.behind);
+// has this man an order towards the north (1) or the south (-1) end of the ridge?
+const to = (a, id, side) => a.orders(id).some(o => o.task.who === (side > 0 ? 'ashby' : 'lockhart') || (o.task.y ?? 0) * side > 250);
 LESSONS.add('ridge', {
   number: 2, title: 'The far slope', idea: 'Hold a ridge and use its far slope', year: 1810, minutes: [10, 18],
-  invented: '', before: [], goal: '',
+  invented: 'This action is invented. The regiments served in such divisions in 1811; strengths and ranges are those of the time.',
+  before: ['You are General Penrose, with a British and Portuguese division on a bare ridge. The French have brought up 36 guns in the night, and behind them stand two columns of foot.',
+    'Your front brigades, under Ashby and Lockhart, stand on the open slope and are under fire already. Barros and his Portuguese wait behind, on the road.',
+    'A cannon ball does not reach men behind a crest.'],
+  goal: 'At 10:30 both heights must be yours, and you must not have lost more than 700 men, one in eight.',
   battle: () => ({
     name: 'The far slope', year: 1811, day: 250, start: '08:00', end: '10:35', sun: ['05:40', '18:30'], weather: [{ t: '06:00', cloud: 0.2, wind: [1, 2] }],
     about: 'A bare ridge, and many French guns before it. Invented.',
@@ -30,18 +36,46 @@ F-2|2nd Light|Lacombe|light|2|880||2100|800|180
 F-3|47th Line|Vernet|line|2|1080||2000|-900|180
 F-4|70th Line|Vernet|line|1|500||2100|-900|180` }] },
     sides: [{ id: 'A', name: 'Your division', nation: 'uk', facing: 0, base: { x: -4000, y: 300 }, aim: { text: 'Keep the ridge.', places: [], keep: ['north', 'south'] },
-      commanders: [['harcourt', 'army', null, 'General Harcourt', '', { at: [-120, 0] }], ['ashby', 'division', 'harcourt', 'General Ashby', 'B-1 B-2 B-3 B-A1'], ['lockhart', 'division', 'harcourt', 'General Lockhart', 'B-4 B-5 B-6 B-A2'], ['barros', 'division', 'harcourt', 'General Barros', 'B-7 B-8']],
+      commanders: [['penrose', 'army', null, 'General Penrose', '', { at: [-120, 0] }], ['ashby', 'division', 'penrose', 'General Ashby', 'B-1 B-2 B-3 B-A1'], ['lockhart', 'division', 'penrose', 'General Lockhart', 'B-4 B-5 B-6 B-A2'], ['barros', 'division', 'penrose', 'General Barros', 'B-7 B-8']],
       units: { nation: [['pt', 'B-7 B-8']], grade: [['trained', '*', 'armies.js']] },
-      plans: { historical: { name: 'On the ridge', text: '', orders: [] } } },
+      plans: { historical: { name: 'On the open slope', text: 'Your men stand where the night found them.', orders: [] } } },
     { id: 'B', name: 'The French', nation: 'fr', facing: 180, base: { x: 4000, y: -500 }, aim: { text: 'Take the ridge.', places: ['north', 'south'] },
-      commanders: [['montbrun', 'army', null, 'General Castel', '', { at: [2000, 0] }], ['sorel', 'division', 'montbrun', 'General Sorel', 'F-A1 F-A2 F-A3 F-G'], ['lacombe', 'division', 'montbrun', 'General Lacombe', 'F-1 F-2'], ['vernet', 'division', 'montbrun', 'General Vernet', 'F-3 F-4']],
+      commanders: [['castel', 'army', null, 'General Castel', '', { at: [2000, 0] }], ['sorel', 'division', 'castel', 'General Sorel', 'F-A1 F-A2 F-A3 F-G'], ['lacombe', 'division', 'castel', 'General Lacombe', 'F-1 F-2'], ['vernet', 'division', 'castel', 'General Vernet', 'F-3 F-4']],
       units: { set: { 'F-A1': { form: 'battery' }, 'F-A2': { form: 'battery' }, 'F-A3': { form: 'battery' } }, grade: [['trained', '*', 'armies.js']] },
-      plans: { historical: { name: 'Guns, then columns', text: '', orders: [
+      plans: { historical: { name: 'Guns, then columns', text: 'First the guns, then one height after the other.', orders: [
         { to: 'sorel', task: { do: 'hold', x: 780, y: 0, facing: 180, width: 900 } }, { to: 'lacombe', task: { do: 'go', x: 1350, y: 700, facing: 180 } }, { to: 'vernet', task: { do: 'go', x: 1400, y: -750, facing: 180 } },
         { to: 'lacombe', when: { kind: 'at', t: '08:45' }, task: { do: 'attack', place: 'north', effort: 0.7 } }, { to: 'vernet', when: { kind: 'at', t: '09:20' }, task: { do: 'attack', place: 'south', effort: 0.7 } }] } } }],
   }),
-  hints: [], watch: () => {},
+  hints: [
+    { id: 'hide', when: a => !hid(a, 'ashby') || !hid(a, 'lockhart'), done: a => hid(a, 'ashby') && hid(a, 'lockhart'), most: 1200,
+      text: a => hid(a, 'ashby') ? 'And Lockhart too: behind the crest of the south height.' : 'Your men stand in the open under 36 guns. Take Ashby and Lockhart out of sight, behind the crest. They come up again by themselves when the French foot is near.',
+      how: 'Tap Ashby, then the north height, then "More" and "Hide behind the crest". Lockhart the same, on the south height.' },
+    { id: 'barros', when: a => a.t > a.v0 + 240 && !a.orders('barros').length, done: a => a.orders('barros').length > 0,
+      text: 'Barros is too far back to help anybody. Bring him up close behind the middle of the ridge, out of sight.', how: 'Tap Barros, then the ground just behind the ridge, near you, then "March there".' },
+    { id: 'north', when: a => a.t > a.v0 + 1500 && a.foes(600, 650, 620, { arm: 'foot' }).length > 0, done: a => to(a, 'barros', 1), most: 900,
+      text: 'French columns are coming at the north height. Now you know where: send Barros there, but behind the crest as well.' },
+    { id: 'south', when: a => a.t > a.v0 + 3000 && a.foes(600, -650, 620, { arm: 'foot' }).length > 0, done: a => to(a, 'barros', -1), most: 900,
+      text: 'A second attack, at the south height. Is the north safe enough? Then Barros should go over, behind the ridge, where nobody sees him.' },
+    { id: 'stay', when: a => a.told('enemy-breaks', null, a.t - 200).length > 0, done: (a, from) => a.t - from > 360, most: 400,
+      text: 'They are running down the slope. Let them go: down there the guns are waiting for you.' },
+  ],
+  watch: (k, f) => {
+    const b = k.b, lost = k.lost(k.side).n, hidden = ['ashby', 'lockhart'].filter(id => { const t = b.commanders.get(id).task; return t && t.behind; }).length;
+    if (hidden === 2 && !f.hid) { f.hid = b.now; f.before = lost; } if (!f.met && k.count(350, 650, 380, k.foe, 'foot') + k.count(350, -650, 380, k.foe, 'foot') > 300) { f.met = b.now; f.guns = lost; }
+    if (!f.down && ['ashby', 'lockhart', 'barros'].some(id => { const m = k.middle(id); return m && m.x > 450; })) f.down = b.now;
+  },
   ends: (k, f, last) => { if (!last && k.b.now < WAR.clockTime('10:30')) return null; const a = k.keeps(0, 650, 340), c = k.keeps(0, -650, 340); const cost = k.lost(k.side).n; return { won: (k.b.sides[1].state !== 'fighting' || a && c) && cost <= 700, cost, a, c, firm: k.firm(0), lost: k.lost(0).share }; },
-  judge: (k, f, e) => ({ title: '', well: [], badly: [] }), why: '', history: { text: '', source: '' },
+  judge: (k, f, e, w) => {
+    const well = [], badly = [], guns = f.guns ?? k.lost(k.side).n;
+    if (f.hid && f.hid < k.b.start + 2100) well.push(`By ${w.clock(f.hid)} your front stood behind the crest. In the whole cannonade you lost only ${w.men(guns)} men.`); else if (f.hid) badly.push(`Your front went behind the crest only at ${w.clock(f.hid)}. Until then the guns had cost you ${w.men(f.before)} men.`);
+    else badly.push(`Your front stayed on the open slope. The guns alone cost you ${w.men(guns)} men before the French foot had fired a shot.`);
+    if (f.down) badly.push(`At ${w.clock(f.down)} your men were down on the plain, in front of the guns, and no longer on the ridge.`);
+    if (e.a && e.c) well.push('Both heights are yours.'); else badly.push(e.a ? 'The south height was lost.' : e.c ? 'The north height was lost.' : 'Both heights were lost.');
+    if (e.cost > 700) badly.push(`You lost ${w.men(e.cost)} men, more than you could spare.`); else well.push(`It cost you ${w.men(e.cost)} men.`);
+    return { title: e.won ? f.hid ? 'The ridge is yours, and your division is whole' : 'The ridge is yours, but it was luck' : e.a && e.c ? 'The ridge is held, at too high a price' : 'The ridge is lost', well, badly };
+  },
+  why: 'Guns kill what they see. A line behind the crest is fresh when the enemy arrives out of breath at the top, and he does not know where it stands until it fires.',
+  history: { text: 'At Bussaco, on 27 September 1810, two battalions of Craufurd\'s Light Division lay in a hollow road behind the edge of the slope. The French saw only skirmishers and guns. When their columns were twenty yards from the top, Craufurd waved his hat; the line stood up and fired at ten paces. The columns broke and went down the hill. Near the bottom the French guns began to play on the pursuers.',
+    source: 'Oman, A History of the Peninsular War, vol. III', url: 'https://www.gutenberg.org/ebooks/55231' },
 });
 })();

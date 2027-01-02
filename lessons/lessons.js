@@ -32,15 +32,15 @@ const make = WAR => {
 
   // ---------- small words for the lesson files ----------
   // what hints may ask of a view. `v` is know.view and nothing else
-  const ask = v => {
+  const ask = (v, start = 0) => {
     const own = id => v.own.find(c => c.id === id), rest = o => !o.evening && !['strike', 'report', 'look', 'signal', 'back'].includes(o.task.do);
     return {
-      v, t: v.now, own,
+      v, t: v.now, v0: start, own,
       orders: (to, ...does) => v.orders.filter(o => rest(o) && (!to || [].concat(to).includes(o.to)) && (!does.length || does.includes(o.task.do))),
       near: (o, x, y, r) => !!o && M.len((o.x ?? 1e9) - x, (o.y ?? 1e9) - y) < r,
       // enemy bodies he knows of within r of a place and not older than `age` s; his own belief, right or wrong
       foes: (x, y, r, { arm, age = 900 } = {}) => v.contacts.filter(c => c.x !== null && c.x !== undefined && M.len(c.x - x, c.y - y) < r && v.now - c.at < age && (!arm || !c.arm || c.arm === arm) && c.state !== 'routing'),
-      told: (kind, from, since = 0) => v.reports.filter(r => [].concat(kind).includes(r.kind) && (!from || r.from === from) && r.arrived >= since),
+      told: (kind, from, since = 0) => v.reports.filter(r => [].concat(kind).includes(r.kind) && (!from || [].concat(from).includes(r.from)) && r.arrived >= since),
       aim: o => { const t = o && o.task; return t && t.x !== undefined ? t : null; },
     };
   };
@@ -64,10 +64,14 @@ const make = WAR => {
   };
   const words = {
     clock: t => `${String(Math.floor(t / 3600)).padStart(2, '0')}:${String(Math.floor(t / 60 + 1e-6) % 60).padStart(2, '0')}`,
-    men: n => n >= 950 ? `${Math.floor(round(n / 100) / 10)},${String(round(n / 100) % 10)}00` : String(n >= 100 ? round(n / 50) * 50 : n >= 20 ? round(n / 10) * 10 : n),
+    men: n => n < 1 ? 'no' : n >= 950 ? `${Math.floor(round(n / 100) / 10)},${String(round(n / 100) % 10)}00` : String(n >= 100 ? round(n / 50) * 50 : n >= 20 ? round(n / 10) * 10 : n),
     minutes: s => { const n = max(1, round(s / 60)); return n === 1 ? 'one minute' : `${n} minutes`; },
     share: q => q < 0.05 ? 'hardly anybody' : q < 0.15 ? 'one man in ten' : q < 0.225 ? 'one man in five' : q < 0.29 ? 'one man in four' : q < 0.4 ? 'one man in three' : 'about half of his men',
   };
+
+  // for every lesson: one rider in thirty does not arrive, and nobody tells the sender
+  const silent = a => a.orders().find(o => o.overdue && !['replaced', 'refused', 'done', 'acting'].includes(o.state) && !a.orders(o.to).some(q => q.given > o.given));
+  const COMMON = [{ id: 'silent', when: a => !!silent(a), done: a => !silent(a), most: 900, text: a => `${(a.own((silent(a) || {}).to) || { name: 'He' }).name} has not answered your order, and it is long overdue. Riders fall, lose their way or are caught. Send it once more.` }];
 
   const add = (key, lesson) => {
     const full = `lesson-${key}`; books.set(full, { key: full, side: 'A', speed: 10, ...lesson });
@@ -82,10 +86,10 @@ const make = WAR => {
   const sideOf = (b, l) => b.sides.findIndex(s => s.id === l.side);
   const memory = b => b.mind.lesson ||= { on: null, past: {}, free: b.start, facts: {}, end: null, kept: false };
   const think = (b, l, m, side) => {                         // one hint at a time; what has gone does not come back; what he has understood by himself is never said
-    const a = ask(b.mods.know.view(b, side, 'reports')), now = b.now, h = l.hints.find(q => q.id === m.on);
+    const a = ask(b.mods.know.view(b, side, 'reports'), b.start), now = b.now, all = l.hints.concat(COMMON), h = all.find(q => q.id === m.on);
     if (h) { const from = m.past[h.id].from; if (h.done(a, from)) { m.past[h.id].how = 'understood'; m.on = null; m.free = now + 30; } else if (now - from >= (h.most || 900)) { m.past[h.id].how = 'late'; m.on = null; m.free = now + 120; } if (m.on) return; m.past[h.id].to = now; }
     if (now < m.free) return;
-    for (const q of l.hints) { if (m.past[q.id] || !q.when(a)) continue; if (q.done(a, now)) { m.past[q.id] = { from: now, to: now, how: 'known' }; continue; } m.past[q.id] = { from: now }; m.on = q.id; return; }
+    for (const q of all) { if (m.past[q.id] || !q.when(a)) continue; if (q.done(a, now)) { m.past[q.id] = { from: now, to: now, how: 'known' }; continue; } m.past[q.id] = { from: now }; m.on = q.id; return; }
   };
   const observe = (b, l) => {
     const m = memory(b), side = sideOf(b, l), tick = s => b.tick % max(1, round(s / b.dt)) === 0;
@@ -100,8 +104,8 @@ const make = WAR => {
     if (!b.mind.lesson) observe(b, l); return b;
   };
   const hints = (b, side) => {
-    const l = of(b); if (!l || side !== undefined && side !== sideOf(b, l)) return []; const m = memory(b), h = !m.end && l.hints.find(q => q.id === m.on); if (!h) return [];
-    const a = ask(b.mods.know.view(b, sideOf(b, l), 'reports')); return h.done(a, m.past[h.id].from) ? [] : [{ id: h.id, text: typeof h.text === 'function' ? h.text(a) : h.text, since: m.past[h.id].from, at: h.at || null }];
+    const l = of(b); if (!l || side !== undefined && side !== sideOf(b, l)) return []; const m = memory(b), h = !m.end && l.hints.concat(COMMON).find(q => q.id === m.on); if (!h) return [];
+    const a = ask(b.mods.know.view(b, sideOf(b, l), 'reports'), b.start); return h.done(a, m.past[h.id].from) ? [] : [{ id: h.id, text: typeof h.text === 'function' ? h.text(a) : h.text, how: h.how || null, since: m.past[h.id].from }];
   };
   const verdict = (b, side) => {
     const l = of(b); if (!l) return null; const m = memory(b), me = sideOf(b, l); if (side !== undefined && side !== me) return null;

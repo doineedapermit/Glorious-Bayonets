@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glorious Bayonets: practice</title>
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../war/play.css">
+<link rel="stylesheet" href="../battle.css">
+<link rel="stylesheet" href="test.css">
+</head>
+<body>
+<div id="table">
+  <header id="bar">
+    <span id="time" class="name">--:--</span><span id="air"></span>
+    <span class="group" id="clockbar"><button id="play" class="main">Begin</button><span id="speeds" class="group seg"></span></span>
+    <span class="group" id="turnbar"><button data-turn="10" class="main">Next 10 minutes</button><button data-turn="5">5</button></span>
+    <button id="skip">Until something happens</button>
+    <span id="still" role="status"></span>
+    <button id="menu" class="push">Menu</button>
+  </header>
+  <div id="trouble" hidden></div>
+  <main id="map"><canvas></canvas>
+    <canvas id="land" hidden></canvas><div id="names" hidden></div><div id="wait" hidden role="status"></div>
+    <div id="eyes" class="seg group" hidden><button data-eye="land">Field</button><button data-eye="map" class="on">Map</button></div>
+    <div id="lesson" hidden><p id="goal"></p><div id="tip" hidden role="status"><p></p><small></small></div></div>
+    <div id="hint"></div>
+    <div id="toast" hidden role="status"></div>
+    <div id="key" hidden><canvas></canvas></div>
+    <div id="scale"><button id="plus" aria-label="Closer">+</button><button id="minus" aria-label="Farther">−</button><button id="whole" aria-label="Whole field">All</button><button id="plan" aria-label="What is to come of your plan">Plan</button><button id="keys" aria-label="What the signs mean">Key</button></div>
+  </main>
+  <aside id="side"><div id="tabs"><button data-tab="news" class="on">News</button><button data-tab="army">Your army</button><button data-tab="orders">Orders</button></div><div id="list"></div></aside>
+</div>
+<div id="sheet" hidden><div></div></div>
+<div id="school" hidden><div></div></div>
+<script src="../war/load.js"></script>
+<script src="lessons.js"></script>
+<script>
+  LESSONS.join();                                            // before the page that opens battles
+  // the landscape, only when asked for with view=land: its files, then the ground of the lessons
+  if (new URLSearchParams(location.search).get('view') === 'land') for (const f of ['lib/three', 'shared', 'maps', 'core', 'standin', 'land', 'sky', 'water', 'weather', 'plants', 'buildings', 'uniforms', 'men', 'horses', 'guns', 'formations', 'crowd', 'smoke', 'fire', 'camera', 'picture'])
+    document.write(`<script charset="utf-8" src="../field/${f}.js"><\/script>${f === 'maps' ? '<script charset="utf-8" src="field.js"><\/script>' : ''}`);
+</script>
+<script src="../war/play.js"></script>
+<script>if (globalThis.FIELD) document.write('<script src="../battle.js"><\/script>');</script>
+<script src="test.js"></script>
+</body>
+</html>
