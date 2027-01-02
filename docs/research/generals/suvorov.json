@@ -1,0 +1,428 @@
+{
+ "generals": [
+  {
+   "name": "Alexander Suvorov",
+   "traits": {
+    "aggression": 10,
+    "patience": 4,
+    "reserveShare": "15-35%",
+    "risk": 8,
+    "delegation": 7,
+    "pursuit": 9,
+    "artilleryMassing": 4
+   },
+   "rules": [
+    {
+     "when": "The enemy is still gathering or has not finished his works",
+     "does": "Attacks at once, after a quick personal look",
+     "because": "Delay adds enemies faster than friends and wastes surprise. Counter-example: he waited for reinforcements before Praga and for the Fanagoria regiment before Izmail",
+     "grade": "A",
+     "source": "http://az.lib.ru/s/suworow_a_w/text_1791_russko-turetzkaya_voina.shtml ; http://az.lib.ru/s/suworow_a_w/text_1794_polskaya_kampania.shtml ; https://ru.wikisource.org/wiki/РБС/ВТ/Суворов,_Александр_Васильевич"
+    },
+    {
+     "when": "Two enemy armies may unite",
+     "does": "Masks one with a corps and force-marches against the nearer danger",
+     "because": "Each can be beaten before the other acts. Counter-example: Novi, where guarding against two supposed groups scattered his force",
+     "grade": "A",
+     "source": "http://az.lib.ru/s/suworow_a_w/text_1799_italianskiy_pohod.shtml ; https://ru.wikisource.org/wiki/РБС/ВТ/Суворов,_Александр_Васильевич ; https://archive.org/download/11282083bsb/11282083bsb_djvu.txt"
+    },
+    {
+     "when": "Enemy lands on a narrow spit under his fleet's guns",
+     "does": "Lets him come close, then attacks in lines",
+     "because": "Ships' fire should be masked and the landed force trapped; motive partly from the biographer. Ships still hurt him badly",
+     "grade": "B",
+     "source": "http://az.lib.ru/s/suworow_a_w/text_1791_russko-turetzkaya_voina.shtml ; https://ru.wikisource.org/wiki/РБС/ВТ/Суворов,_Александр_Васильевич"
+    },
+    {
+     "when": "Enemy lies in several separate camps",
+     "does": "Attacks them one after another, securing the gap with an ally or light horse",
+     "because": "Local superiority against a larger total",
+     "grade": "A",
+     "source": "http://az.lib.ru/s/suworow_a_w/text_1791_russko-turetzkaya_voina.shtml ; https://ru.wikisource.org/wiki/РБС/ВТ/Суворов,_Александр_Васильевич"
+    },
+    {
+     "when": "An equal-rank ally hesitates",
+     "does": "Sends a short plan late or says he will attack alone",
+     "because": "Argument wastes the hour of surprise. Fails where the ally controls supply, as in Italy",
+     "grade": "B",
+     "source": "https://ru.wikisource.org/wiki/РБС/ВТ/Суворов,_Александр_Васильевич ; https://archive.org/download/taktikasuvorova35/taktikasuvorova35_djvu.txt"
+    },
+    {
+     "when": "A strong fortress must fall and the season or politics is short",
+     "does": "Summons it, rehearses, bombards briefly, storms before dawn from many sides",
+     "because": "'The bloodiest storm costs less than a siege.' Counter-example: Mantua, Turin and Tortona were formally besieged",
+     "grade": "A",
+     "source": "http://az.lib.ru/s/suworow_a_w/text_1799_italianskiy_pohod.shtml ; http://az.lib.ru/s/suworow_a_w/text_1791_russko-turetzkaya_voina.shtml"
+    },
+    {
+     "when": "He intends to storm",
+     "does": "Builds siege batteries or gives routine signals to suggest something else",
+     "because": "The garrison relaxes and sends troops away",
+     "grade": "A",
+     "source": "http://az.lib.ru/s/suworow_a_w/text_1794_polskaya_kampania.shtml ; https://archive.org/download/taktikasuvorova35/taktikasuvorova35_djvu.txt"
+    },
+    {
+     "when": "Enemy has mass cavalry",
+     "does": "Forms 5-6 chequered squares in two lines with cavalry behind",
+     "because": "Crossing fire stops horse and reserve cavalry finishes it",
+     "grade": "A",
+     "source": "http://az.lib.ru/s/suworow_a_w/text_1791_russko-turetzkaya_voina.shtml"
+    },
+    {
+     "when": "Enemy is steady European infantry",
+     "does": "Approaches in columns, forms two lines, fires 6-8 platoon volleys at about 300 paces, quickens at 200, runs in from 100 (Austrian drill); Russian manual: short dashes through canister lines, final charge from 60 paces",
+     "because": "Crosses the deadly zone fast and strikes while the enemy is shaken",
+     "grade": "A",
+     "source": "http://az.lib.ru/s/suworow_a_w/text_1799_italianskiy_pohod.shtml ; http://az.lib.ru/s/suworow_a_w/text_1799_nauka_podezhdat.shtml"
+    },
+    {
+     "when": "Enemy infantry wavers or field works are unfinished",
+     "does": "Launches cavalry through the intervals, infantry close behind",
+     "because": "Shock before they recover; done at Rymnik",
+     "grade": "A",
+     "source": "http://az.lib.ru/s/suworow_a_w/text_1791_russko-turetzkaya_voina.shtml ; https://ru.wikisource.org/wiki/РБС/ВТ/Суворов,_Александр_Васильевич"
+    },
+    {
+     "when": "An attack fails",
+     "does": "Goes to the spot, rallies, renews with any fresh body",
+     "because": "A last fresh push may find the enemy spent. Won at Kinburn; cost dear at Ochakov and Novi",
+     "grade": "A",
+     "source": "http://az.lib.ru/s/suworow_a_w/text_1791_russko-turetzkaya_voina.shtml ; https://ru.wikisource.org/wiki/РБС/ВТ/Суворов,_Александр_Васильевич"
+    },
+    {
+     "when": "Frontal attacks stall and an uncommitted corps remains",
+     "does": "Calls in the uncommitted corps and renews the attack along the whole front",
+     "because": "A fresh body decides an exhausted fight. At Novi his order was for Melas to attack Novi in front; the decisive flank march was mainly Melas's own decision (Clausewitz, Jomini, Macready). Only the Russian biographer credits Suvorov",
+     "grade": "A",
+     "source": "https://archive.org/download/11282083bsb/11282083bsb_djvu.txt ; https://ru.wikisource.org/wiki/РБС/ВТ/Суворов,_Александр_Васильевич ; https://archive.org/download/histoirecritiqu18jomigoog/histoirecritiqu18jomigoog_djvu.txt ; https://distantreader.org/stacks/trust/uc2/uc2_ark+=13960=t9h41v84j.txt"
+    },
+    {
+     "when": "An advance guard is being broken",
+     "does": "Rides ahead with Cossacks and dragoons, puts infantry in as it arrives",
+     "because": "Time matters more than mass in an encounter",
+     "grade": "B",
+     "source": "https://ru.wikisource.org/wiki/РБС/ВТ/Суворов,_Александр_Васильевич"
+    },
+    {
+     "when": "The enemy breaks",
+     "does": "Orders pursuit day and night, light horse first",
+     "because": "A beaten enemy left alone must be beaten again. Stops for exhaustion, a threat behind, or no supply. Counter-example: at Rymnik he gave one beaten body a 'golden bridge' because his main direction mattered more",
+     "grade": "A",
+     "source": "http://az.lib.ru/s/suworow_a_w/text_1799_italianskiy_pohod.shtml ; http://az.lib.ru/s/suworow_a_w/text_1791_russko-turetzkaya_voina.shtml"
+    },
+    {
+     "when": "Heights must be forced in mountains",
+     "does": "Skirmishers spread over the width of the hill climb for the top, formed battalions 100 paces behind; passes round the side where the ground allows",
+     "because": "Shooting uphill alone cannot take a height. At the Gotthard he still made costly frontal attacks",
+     "grade": "A",
+     "source": "http://az.lib.ru/s/suworow_a_w/text_1799_shveitzarskiy_pohod.shtml ; https://ru.wikisource.org/wiki/РБС/ВТ/Суворов,_Александр_Васильевич"
+    },
+    {
+     "when": "Allies, food and cartridges have gone",
+     "does": "Gives up the objective and saves the army",
+     "because": "Even with Korsakov he saw little hope 'unless by desperate battles', and expected nothing from the Austrians",
+     "grade": "A",
+     "source": "http://az.lib.ru/s/suworow_a_w/text_1799_shveitzarskiy_pohod.shtml"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Kinburn",
+     "time": "1 Oct (12 Oct NS) 1787, morning to about 15:00",
+     "situationAsHeKnewIt": "Turks are landing on the spit under ship fire and digging. Another party shows itself up the coast at Bienki. My small garrison is at hand; the light battalion and more cavalry are still hours away.",
+     "whatWasTrueButUnknown": "Total landed was about 5,000 by later prisoner accounts. Bienki was only a diversion.",
+     "options": [
+      "Fight at the water's edge",
+      "Stay inside the fort and wait for all reinforcements",
+      "Let them approach to about a verst, then attack with the garrison",
+      "Split the force to meet both landings equally"
+     ],
+     "chose": "Sent Rek to check Bienki, let the main force approach, then attacked with two infantry lines.",
+     "result": "Took about ten of fifteen trench lines, then was driven back by fleet canister; Rek wounded.",
+     "grade": "A",
+     "source": "http://az.lib.ru/s/suworow_a_w/text_1791_russko-turetzkaya_voina.shtml ; https://ru.wikisource.org/wiki/РБС/ВТ/Суворов,_Александр_Васильевич"
+    },
+    {
+     "battle": "Kinburn, third attack",
+     "time": "1 Oct (12 Oct NS) 1787, near sunset",
+     "situationAsHeKnewIt": "Two attacks have failed. I am wounded and the ships rake the spit. Fresh companies, the light battalion and light horse have just come up. The Turks are tired but still fighting.",
+     "whatWasTrueButUnknown": "How close the landed force was to collapse. Few could be taken off by boat.",
+     "options": [
+      "Withdraw into the fort",
+      "Hold and resume at dawn",
+      "Attack again at once with the fresh units and Cossacks through the shallows"
+     ],
+     "chose": "Attacked a third time, with cavalry and Cossacks round the flank.",
+     "result": "Turks were driven into the water behind their stakes; only some 500-700 escaped by the accounts. Russian loss was heavy and its figure is disputed.",
+     "grade": "A",
+     "source": "http://az.lib.ru/s/suworow_a_w/text_1791_russko-turetzkaya_voina.shtml ; https://ru.wikisource.org/wiki/РБС/ВТ/Суворов,_Александр_Васильевич"
+    },
+    {
+     "battle": "Ochakov sortie",
+     "time": "27 July (7 Aug NS) 1788",
+     "situationAsHeKnewIt": "A Turkish sortie has hit my wing and we have thrown it back. More Turks are coming out. The army commander has not ordered an assault and sends orders to stop.",
+     "whatWasTrueButUnknown": "Potemkin would not support a general assault with the main army.",
+     "options": [
+      "Repel the sortie and return to lines",
+      "Feed in more battalions and try to enter with the fugitives",
+      "Ask for a general attack before going further"
+     ],
+     "chose": "Fed in battalions; according to the biographer he ignored four recalls.",
+     "result": "Wounded in the neck; his men fell back in disorder with about 500 lost by the biographer. His own report gives about 150 killed and 210 wounded and says he sent repeated messengers to hold the men back. A clear failure.",
+     "grade": "B",
+     "source": "https://ru.wikisource.org/wiki/РБС/ВТ/Суворов,_Александр_Васильевич ; http://az.lib.ru/s/suworow_a_w/text_1791_russko-turetzkaya_voina.shtml"
+    },
+    {
+     "battle": "Focsani, the ally",
+     "time": "18 July (29 July NS) 1789, 23:00",
+     "situationAsHeKnewIt": "I have joined Coburg after a very fast march. He wants to confer. The Turks near Focsani may not know that Russians are here. Long talk may cost surprise.",
+     "whatWasTrueButUnknown": "Exact Turkish dispositions; later put at about 30,000.",
+     "options": [
+      "Hold a council and agree a joint plan",
+      "Serve under Coburg's plan",
+      "Send him a short marching plan for 02:00 and avoid a meeting"
+     ],
+     "chose": "Sent the short plan late at night and hid the Russians behind Austrian horse.",
+     "result": "Coburg complied. Putna was bridged by night and the Turks were beaten on 21 July (1 Aug).",
+     "grade": "B",
+     "source": "https://ru.wikisource.org/wiki/РБС/ВТ/Суворов,_Александр_Васильевич ; http://az.lib.ru/s/suworow_a_w/text_1791_russko-turetzkaya_voina.shtml"
+    },
+    {
+     "battle": "Rymnik, whether to attack",
+     "time": "10 Sept (21 Sept NS) 1789, midday",
+     "situationAsHeKnewIt": "About 18,000 allies by my count (24,000 by the biographer) face a far larger Ottoman army in separate camps. I have seen the near camps myself. They have only skirmished so far, so the Vizier is probably still gathering. Coburg thinks an attack is too risky.",
+     "whatWasTrueButUnknown": "True Turkish total; his 90-100,000 is doubtful. The Vizier's further camp across the Rymnik was not seen.",
+     "options": [
+      "Defend with Coburg behind works",
+      "Retire together",
+      "Attack next dawn with both corps",
+      "Attack with the Russians alone"
+     ],
+     "chose": "Insisted on attacking at dawn; the threat to go alone is from the biographer. Crossed during the night.",
+     "result": "Surprise at the first camp and a decisive victory on 11 (22) Sept.",
+     "grade": "B",
+     "source": "http://az.lib.ru/s/suworow_a_w/text_1791_russko-turetzkaya_voina.shtml ; https://ru.wikisource.org/wiki/РБС/ВТ/Суворов,_Александр_Васильевич ; https://archive.org/download/taktikasuvorova35/taktikasuvorova35_djvu.txt"
+    },
+    {
+     "battle": "Rymnik, the middle of the battle",
+     "time": "11 Sept (22 Sept NS) 1789, about noon",
+     "situationAsHeKnewIt": "The first camp is taken and Turkish horse has been beaten off. My men are hot and scattered and some carabiniers are still chasing. Coburg is under repeated cavalry attack. The main works at Kryngu-Meylor look unfinished.",
+     "whatWasTrueButUnknown": "How badly the Turkish attacks had failed to coordinate.",
+     "options": [
+      "Pursue the first camp's fugitives",
+      "Attack the works at once alone",
+      "Rest at the wells, close up, clear the flank village, then attack jointly"
+     ],
+     "chose": "Rested about half an hour, rejoined Coburg, silenced guns, then sent cavalry through the intervals at the works.",
+     "result": "Works overrun, panic, pursuit until dark. Report claims 80 guns and 100 colours. He reports 45 Russian dead and 133 wounded; the biographer, from Austrian data, up to 1,000 Russian casualties.",
+     "grade": "A",
+     "source": "http://az.lib.ru/s/suworow_a_w/text_1791_russko-turetzkaya_voina.shtml ; https://ru.wikisource.org/wiki/РБС/ВТ/Суворов,_Александр_Васильевич"
+    },
+    {
+     "battle": "Izmail, siege or storm",
+     "time": "2-9 Dec (13-20 Dec NS) 1790",
+     "situationAsHeKnewIt": "Some corps have begun to leave. I find 'a fortress without weak places'. Field guns have one load of ammunition each. It is late season. The garrison is reported near or above my strength and asks for a ten-day truce.",
+     "whatWasTrueButUnknown": "How the garrison would hold once the walls fell, and the scale of street fighting.",
+     "options": [
+      "Raise the siege",
+      "Blockade through winter",
+      "Wait for siege artillery",
+      "Accept the truce",
+      "Rehearse and storm within days"
+     ],
+     "chose": "Refused the truce, used the council to bind his generals, drilled on a dummy ditch, then stormed before dawn with six land and three river columns, each with a reserve.",
+     "result": "Taken on 11 (22) Dec after savage fighting; huge Turkish deaths and killing in the town despite orders to spare the unarmed. His summons had warned that women and infants could not be spared in a storm.",
+     "grade": "A",
+     "source": "http://az.lib.ru/s/suworow_a_w/text_1791_russko-turetzkaya_voina.shtml ; https://archive.org/download/taktikasuvorova35/taktikasuvorova35_djvu.txt"
+    },
+    {
+     "battle": "Kobylka",
+     "time": "15 Oct (26 Oct NS) 1794",
+     "situationAsHeKnewIt": "I expected a small mounted body of about 1,000. Patrols now meet several thousand Poles at a wood with cavalry on their wings. My infantry is still behind on the road.",
+     "whatWasTrueButUnknown": "Exact Polish strength; he later reported about 5,000.",
+     "options": [
+      "Wait for infantry",
+      "Pull the vanguard back",
+      "Attack at once with cavalry and Cossacks, dismounting some in the wood"
+     ],
+     "chose": "Attacked at once; dismounted horsemen used sabres in the wood.",
+     "result": "He claimed the whole force was killed or taken. Polish figures: 5,560 engaged, 450 killed, 850 prisoners, and the main Lithuanian force reached Praga.",
+     "grade": "A",
+     "source": "http://az.lib.ru/s/suworow_a_w/text_1794_polskaya_kampania.shtml ; https://pl.wikipedia.org/wiki/Bitwa_pod_Kobyłką"
+    },
+    {
+     "battle": "Praga",
+     "time": "22-24 Oct (2-4 Nov NS) 1794",
+     "situationAsHeKnewIt": "I now have about 25-30,000 with Derfelden and Fersen. Long works with many guns cover the suburb. Winter is near and I have little siege means. Prisoners suggest that the Poles expect a siege.",
+     "whatWasTrueButUnknown": "Polish return of 2 Nov: 19,512 men, perhaps 13,000 fit to fight; he reported 26,000. The Polish commander is said to have decided to evacuate at 02:00.",
+     "options": [
+      "Regular siege",
+      "Blockade Warsaw",
+      "Storm one point",
+      "Build sham batteries, then storm with seven staggered columns"
+     ],
+     "chose": "Built batteries to suggest a siege, then stormed at 05:00: columns 1-4 first, 5-6 once the outworks fell, the 7th sent off two hours early to get round by the river; each with a reserve.",
+     "result": "Lines fell in three to four hours, bridges were cut and Warsaw capitulated. Soldiers massacred inhabitants; totals are disputed.",
+     "grade": "A",
+     "source": "http://az.lib.ru/s/suworow_a_w/text_1794_polskaya_kampania.shtml ; https://ru.wikisource.org/wiki/РБС/ВТ/Суворов,_Александр_Васильевич ; https://marksrussianmilitaryhistory.info/KlugenOnPraga.html ; https://pl.wikipedia.org/wiki/Obrona_Pragi"
+    },
+    {
+     "battle": "Adda",
+     "time": "14-16 April (25-27 April NS) 1799",
+     "situationAsHeKnewIt": "The French hold a long river line with bridgeheads, including Lecco and Cassano. Bagration reports Lecco stronger than expected. I have superior numbers. Trezzo looks steep and lightly watched.",
+     "whatWasTrueButUnknown": "Moreau was just taking over, and the French centre was weaker than it could have been.",
+     "options": [
+      "Turn the line by crossing the Po near Cremona",
+      "Put all weight on Lecco",
+      "Assault Cassano only",
+      "Threaten widely, bridge at Trezzo by night, storm Cassano too"
+     ],
+     "chose": "Changed the plan overnight, threatened several points, bridged at Trezzo and sent Melas at Cassano.",
+     "result": "Line broken, Serurier's force captured, Milan entered. Clausewitz thought that crossing the Po at Cremona would have been better.",
+     "grade": "A",
+     "source": "http://az.lib.ru/s/suworow_a_w/text_1799_italianskiy_pohod.shtml ; https://archive.org/download/taktikasuvorova35/taktikasuvorova35_djvu.txt ; https://archive.org/download/11282083bsb/11282083bsb_djvu.txt"
+    },
+    {
+     "battle": "Before the Trebbia",
+     "time": "2-5 June (13-16 June NS) 1799",
+     "situationAsHeKnewIt": "Macdonald has beaten Hohenzollern at Modena and is moving through Parma. Moreau may come down from Genoa. Kray has not sent the troops I wanted. I have about 37,000 near Alessandria. Reports put the enemy at three columns of 8-10,000 each.",
+     "whatWasTrueButUnknown": "Macdonald had about 38,500 including Lapoype by the Soviet editors' count; he reckoned 25-30,000. Moreau would move slowly.",
+     "options": [
+      "Wait concentrated at Alessandria",
+      "Strike Moreau first",
+      "Cover Mantua behind the Po",
+      "Leave a screen under Bellegarde and march at speed against Macdonald"
+     ],
+     "chose": "Left Bellegarde to watch Moreau and marched about 80 versts in 36 hours.",
+     "result": "Arrived on the Tidone just in time to save Ott and Melas.",
+     "grade": "A",
+     "source": "http://az.lib.ru/s/suworow_a_w/text_1799_italianskiy_pohod.shtml ; https://ru.wikisource.org/wiki/РБС/ВТ/Суворов,_Александр_Васильевич ; https://archive.org/download/taktikasuvorova35/taktikasuvorova35_djvu.txt"
+    },
+    {
+     "battle": "Tidone",
+     "time": "6 June (17 June NS) 1799, afternoon",
+     "situationAsHeKnewIt": "Messengers say Ott and Melas can barely hold. My infantry is strung out and dropping from heat. I have four Cossack and two dragoon regiments at hand. Dombrowski threatens the flank.",
+     "whatWasTrueButUnknown": "Macdonald was injured and not on the field, had two divisions still behind, and later wrote that his men had engaged against orders.",
+     "options": [
+      "Form the whole army before fighting",
+      "Order Ott to fall back on the column",
+      "Ride ahead with the horse and use infantry as it arrives"
+     ],
+     "chose": "Led the horse forward, struck both flanks and put in arriving battalions.",
+     "result": "French pushed back over the Tidone by about 21:00. Too tired to pursue.",
+     "grade": "B",
+     "source": "https://ru.wikisource.org/wiki/РБС/ВТ/Суворов,_Александр_Васильевич ; https://archive.org/download/recollectionsofm00macdrich/recollectionsofm00macdrich_djvu.txt"
+    },
+    {
+     "battle": "After the Trebbia",
+     "time": "10-12 June (21-23 June NS) 1799",
+     "situationAsHeKnewIt": "Macdonald has slipped away and part of his rearguard is taken. My men are worn out. Bellegarde has been pushed back and Moreau is active near Tortona, behind me.",
+     "whatWasTrueButUnknown": "Moreau would retreat as soon as he heard of my return.",
+     "options": [
+      "Chase Macdonald to the mountains with everything",
+      "Rest at Piacenza",
+      "Leave Ott to follow and turn the main force back on Moreau"
+     ],
+     "chose": "Gave the chase to Ott and turned back.",
+     "result": "Moreau escaped to the hills. Clausewitz defends the decision.",
+     "grade": "A",
+     "source": "http://az.lib.ru/s/suworow_a_w/text_1799_italianskiy_pohod.shtml ; https://archive.org/download/11282083bsb/11282083bsb_djvu.txt ; https://ru.wikisource.org/wiki/РБС/ВТ/Суворов,_Александр_Васильевич"
+    },
+    {
+     "battle": "Novi, whether to attack the heights",
+     "time": "3 Aug (14 Aug NS) 1799, evening",
+     "situationAsHeKnewIt": "The French reached the edge of the hills but did not come down as hoped. They probably mean to relieve Tortona, perhaps with their main wing by the Scrivia. Kray proposes attacking their left at dawn. (The Scrivia theory is his biographer's reconstruction.)",
+     "whatWasTrueButUnknown": "Nearly all the French were on the Novi heights, and Joubert was considering retreat.",
+     "options": [
+      "Wait on the plain for them to descend",
+      "Attack only after concentrating all corps",
+      "Let Kray attack at dawn, follow with the Russians, keep Melas and Rosenberg guarding Tortona"
+     ],
+     "chose": "Approved Kray's attack with all his force, aimed to cut the French from Gavi; kept the other corps echeloned behind, with no common hour of attack.",
+     "result": "Joubert fell early, but the heights held and the army entered battle in pieces.",
+     "grade": "A",
+     "source": "http://az.lib.ru/s/suworow_a_w/text_1799_italianskiy_pohod.shtml ; https://ru.wikisource.org/wiki/РБС/ВТ/Суворов,_Александр_Васильевич ; https://archive.org/download/11282083bsb/11282083bsb_djvu.txt ; https://archive.org/download/histoirecritiqu18jomigoog/histoirecritiqu18jomigoog_djvu.txt"
+    },
+    {
+     "battle": "Novi, after repeated repulses",
+     "time": "4 Aug (15 Aug NS) 1799, about 11:00-15:00",
+     "situationAsHeKnewIt": "Kray, Bagration, Miloradovich and Derfelden have failed with heavy loss. All the French seem to be here, and nothing is coming by the Scrivia. Melas has a fresh corps at Rivalta.",
+     "whatWasTrueButUnknown": "French reserves were nearly used up. Melas had already started about 11:00 on his own decision, toward the French flank.",
+     "options": [
+      "Break off until tomorrow",
+      "Repeat frontal attacks alone",
+      "Bring Melas in and attack Novi in front with everyone",
+      "Send Melas round the French right"
+     ],
+     "chose": "Ordered Melas up and told him to keep right and attack Novi in front while the Russians and Kray renewed the assault to the west.",
+     "result": "Melas could only partly obey; his columns on the French right flank decided the day and the retreat became a rout. About 8,000 Allied casualties; French 6,500 to 10,000. No decisive follow-up. The biographer instead credits Suvorov with ordering the flank march.",
+     "grade": "A",
+     "source": "https://ru.wikisource.org/wiki/РБС/ВТ/Суворов,_Александр_Васильевич ; https://archive.org/download/11282083bsb/11282083bsb_djvu.txt ; https://archive.org/download/histoirecritiqu18jomigoog/histoirecritiqu18jomigoog_djvu.txt ; https://distantreader.org/stacks/trust/uc2/uc2_ark+=13960=t9h41v84j.txt"
+    },
+    {
+     "battle": "St Gotthard",
+     "time": "12-13 Sept (23-24 Sept NS) 1799",
+     "situationAsHeKnewIt": "Rosenberg is making a wide march round by Disentis, but I have no news of him. The French post ahead may be only a screen, with their main force against him. Five or more days have been lost waiting for mules and Korsakov is in danger. (Fears as reconstructed by his biographer.)",
+     "whatWasTrueButUnknown": "The Zurich attack was about to begin.",
+     "options": [
+      "Wait for Rosenberg's turning march to work",
+      "Attack in front at once with Bagration climbing round the flank",
+      "Choose another pass"
+     ],
+     "chose": "Attacked at once with Bagration on the turning side and repeated the front attack.",
+     "result": "Two frontal attacks failed with about 1,200 lost; the pass fell when Bagration appeared above the flank.",
+     "grade": "B",
+     "source": "https://ru.wikisource.org/wiki/РБС/ВТ/Суворов,_Александр_Васильевич ; http://az.lib.ru/s/suworow_a_w/text_1799_shveitzarskiy_pohod.shtml"
+    },
+    {
+     "battle": "Altdorf",
+     "time": "15-16 Sept (26-27 Sept NS) 1799",
+     "situationAsHeKnewIt": "My plan says join at Schwyz. At Altdorf I find no road along the lake and the French hold the boats. Food is short. I have promised Korsakov and Hotze to come.",
+     "whatWasTrueButUnknown": "Korsakov was beaten and Hotze dead on 14-15 (25-26) Sept. The plan issued under his own name had wrongly assumed a one-day march from Altdorf to Schwyz.",
+     "options": [
+      "Go back over the Gotthard",
+      "Turn by the Schaechen valley to the Linth",
+      "Seize boats",
+      "Cross the Kinzig pass on a footpath to Muotathal"
+     ],
+     "chose": "Crossed the Kinzig to keep faith with the rendezvous.",
+     "result": "The column took days to cross, then found Schwyz in enemy hands.",
+     "grade": "A",
+     "source": "http://az.lib.ru/s/suworow_a_w/text_1799_shveitzarskiy_pohod.shtml ; https://archive.org/download/11282084bsb/11282084bsb_djvu.txt ; https://ru.wikisource.org/wiki/РБС/ВТ/Суворов,_Александр_Васильевич"
+    },
+    {
+     "battle": "Muotathal",
+     "time": "18 Sept (29 Sept NS) 1799",
+     "situationAsHeKnewIt": "Villagers say Korsakov is beaten. Massena is at Schwyz. Bread and cartridges are low. Austrians may still be near Glarus. Half my force is needed to hold the valley behind me.",
+     "whatWasTrueButUnknown": "The Austrians under Linken were leaving the Linth valley.",
+     "options": [
+      "Attack Schwyz",
+      "Return by the Kinzig",
+      "Surrender terms",
+      "Break out by the Pragel to Glarus with Rosenberg as rearguard"
+     ],
+     "chose": "Used the council to steel his generals and marched to Glarus.",
+     "result": "Bagration opened the road; Rosenberg beat Massena in the valley on 20 Sept (1 Oct).",
+     "grade": "A",
+     "source": "http://az.lib.ru/s/suworow_a_w/text_1799_shveitzarskiy_pohod.shtml ; https://archive.org/download/11282084bsb/11282084bsb_djvu.txt ; https://archive.org/download/taktikasuvorova35/taktikasuvorova35_djvu.txt"
+    },
+    {
+     "battle": "Glarus",
+     "time": "21-23 Sept (2-4 Oct NS) 1799",
+     "situationAsHeKnewIt": "Linken has gone without word. Korsakov is perhaps 400 versts away. We have few cartridges, almost no guns and little food. The French block the lower Linth and will press on.",
+     "whatWasTrueButUnknown": "Jellachich was moving again toward Sargans and Wallenstadt, so a push through Naefels might have met help.",
+     "options": [
+      "Fight through Naefels and Mollis to Sargans",
+      "Attack Massena's army",
+      "Return to Italy",
+      "Cross the Panix pass to the Rhine"
+     ],
+     "chose": "After first thinking Sargans the nobler road, crossed the Panix.",
+     "result": "Army escaped; remaining guns, most pack animals and 200 or more men were lost in snow. Charles called the delay indecision; Clausewitz suspected late news but did not think the reproach unjust; Jomini defends the retreat.",
+     "grade": "A",
+     "source": "http://az.lib.ru/s/suworow_a_w/text_1799_shveitzarskiy_pohod.shtml ; https://archive.org/download/11282084bsb/11282084bsb_djvu.txt ; https://archive.org/download/histoirecritiqu18jomigoog/histoirecritiqu18jomigoog_djvu.txt"
+    }
+   ]
+  }
+ ]
+}

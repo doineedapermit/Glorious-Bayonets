@@ -1,0 +1,348 @@
+{
+ "generals": [
+  {
+   "name": "Archduke Charles of Austria",
+   "traits": {
+    "aggression": 5,
+    "patience": 8,
+    "reserveShare": "15-25%",
+    "risk": 3,
+    "delegation": 5,
+    "pursuit": 3,
+    "artilleryMassing": 5
+   },
+   "rules": [
+    {
+     "when": "Enemy armies are separated",
+     "does": "Screens one with a detachment and marches with superior force on the other",
+     "because": "Only superiority at one decisive point gives a decision",
+     "grade": "A",
+     "source": "https://archive.org/details/erzherzogcarlvo04carlgoog"
+    },
+    {
+     "when": "The enemy before him is weaker but his own other army is silent",
+     "does": "Makes a forced reconnaissance, sends officers for news, attacks a day later",
+     "because": "A defeat while alone could cost the retreat",
+     "grade": "A",
+     "source": "https://archive.org/details/erzherzogcarlvo04carlgoog"
+    },
+    {
+     "when": "Facing a superior enemy behind a wood and unsure that his partner column is engaged",
+     "does": "Waits until he hears the other column's guns, then attacks",
+     "because": "Avoids being beaten separately; one case only (Ursensollen 1796), and at Neumarkt he attacked without his partner",
+     "grade": "A",
+     "source": "https://archive.org/details/erzherzogcarlvo04carlgoog"
+    },
+    {
+     "when": "His cavalry is present but the infantry has not come up",
+     "does": "Uses it to threaten and hold, charges only when infantry and a cavalry reserve are behind it",
+     "because": "A lone cavalry attack is too uncertain to decide a battle",
+     "grade": "A",
+     "source": "https://archive.org/details/11282527bsb"
+    },
+    {
+     "when": "One wing is breaking",
+     "does": "Leaves the strong wing to a subordinate, rides to the break and leads fresh closed troops, usually grenadiers, in person",
+     "because": "Example and closed fresh troops restore a fight; counter-example 19 April 1809, when the grenadiers went in too late",
+     "grade": "A",
+     "source": "https://archive.org/details/erzherzogcarlvo00carlgoog"
+    },
+    {
+     "when": "Winning in front but told of enemy troops heading for his rear",
+     "does": "Presses the frontal blow while sending some squadrons to watch the rear (Stockach, his own later account); counter-example Eckmuehl, where he withdrew",
+     "because": "Victory where he stands makes the turning force harmless",
+     "grade": "A",
+     "source": "https://archive.org/details/ausgewhlteschri02karlgoog"
+    },
+    {
+     "when": "The position is entrenched and turning it would uncover his bridges",
+     "does": "Attacks frontally with one wing refused and a reserve of about 15 percent",
+     "because": "Known losses are better than an uncertain game with his line of retreat",
+     "grade": "A",
+     "source": "https://archive.org/details/erzherzogcarlvo00carlgoog"
+    },
+    {
+     "when": "His frontal attack has failed (Zurich 1799, one case, never executed)",
+     "does": "Rests, looks for himself, plans a silent night storm with loading forbidden",
+     "because": "A repeated daylight assault would cost more; the surprise replaces numbers (inference)",
+     "grade": "A",
+     "source": "https://archive.org/details/erzherzogcarlvo00carlgoog"
+    },
+    {
+     "when": "The enemy is crossing a large river in front of him",
+     "does": "Lets part cross, then attacks it before the rest arrives",
+     "because": "A half-crossed army is weak and its bridges are vulnerable; the neat statement of this plan dates from after the victory",
+     "grade": "A",
+     "source": "https://archive.org/details/erzherzogcarlvo05carlgoog"
+    },
+    {
+     "when": "The reserve is spent and help cannot arrive in time",
+     "does": "Breaks off in daylight by echelons with the army still in order",
+     "because": "Tired troops might not hold until help came, and a broken army could not be replaced (second part inference)",
+     "grade": "A",
+     "source": "https://archive.org/details/erzherzogcarlvo05carlgoog"
+    },
+    {
+     "when": "He has won the field",
+     "does": "Pursues with light cavalry and stops at dusk or at the first wood or river",
+     "because": "Fatigue, disorder, supply, fear of a reverse; contrary to his own written doctrine",
+     "grade": "A",
+     "source": "https://archive.org/details/erzherzogcarlvo04carlgoog"
+    },
+    {
+     "when": "Government or ally presses a demand he thinks unsafe",
+     "does": "Argues in writing, delays or complies in form; seldom refuses flatly",
+     "because": "No step should be more dangerous in failure than useful in success",
+     "grade": "A",
+     "source": "https://archive.org/details/erzherzogcarlvo05carlgoog"
+    },
+    {
+     "when": "Placing guns for a decisive attack",
+     "does": "Keeps some batteries back, converges several on one point, sends troops in when the enemy wavers",
+     "because": "Artillery decides only when superior at the decisive moment; an ideal stated after Aspern, poorly achieved at Wagram",
+     "grade": "A",
+     "source": "https://archive.org/details/erzherzogcarlvo02carlgoog"
+    },
+    {
+     "when": "The enemy attacks",
+     "does": "Ignores his guns and fires at his troops; when attacking himself, silences the enemy guns first",
+     "because": "Each time the target is what can hurt most",
+     "grade": "A",
+     "source": "https://archive.org/details/erzherzogcarlvo02carlgoog"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Amberg campaign: Neumarkt and Deining",
+     "time": "21 August 1796",
+     "situationAsHeKnewIt": "He has crossed the Danube and stands near Bernadotte, whom he judges weaker than himself. Gunfire was heard the day before, but Wartensleben has sent no news for two days. Jourdan's position is unclear and Moreau's next move behind him is a worry.",
+     "whatWasTrueButUnknown": "Bernadotte had only about 6,000-7,000 men (Angeli's figure). Wartensleben was still in being but would refuse to join an attack, calling it impossible or very dangerous.",
+     "options": [
+      "Attack Bernadotte at once",
+      "Forced reconnaissance and urgent messengers, attack next day",
+      "Fall back to the Danube"
+     ],
+     "chose": "Forced reconnaissance and an adjutant to Wartensleben; general attack on the 22nd despite the refusal",
+     "result": "Indecisive until dark on the 22nd because supports came late, but Bernadotte gave way and Jourdan's flank was opened",
+     "grade": "A",
+     "source": "https://archive.org/details/erzherzogcarlvo04carlgoog"
+    },
+    {
+     "battle": "Amberg: Ursensollen wood",
+     "time": "24 August 1796, late morning",
+     "situationAsHeKnewIt": "His column has come up from Altdorf by Kastl against Bonnaud's French. Wartensleben should be attacking Amberg from the other side, but no guns are heard. Hotze is moving on Lauf to cut the road.",
+     "whatWasTrueButUnknown": "Jourdan had already seen the danger and was ready to withdraw.",
+     "options": [
+      "Attack at once alone",
+      "Halt at the wood until Wartensleben's guns are heard",
+      "March round farther to cut the retreat"
+     ],
+     "chose": "Halted until the guns were heard, then attacked",
+     "result": "Jourdan withdrew with cavalry on his heels; beaten but not encircled",
+     "grade": "A",
+     "source": "https://archive.org/details/erzherzogcarlvo04carlgoog"
+    },
+    {
+     "battle": "Wuerzburg",
+     "time": "3 September 1796, about noon to 15:00",
+     "situationAsHeKnewIt": "Sztaray holds Lengfeld against growing numbers. Wartensleben's heavy cavalry has arrived near Euerfeld; the grenadiers are still marching from the single bridge over the Main. The French are deploying on open ground.",
+     "whatWasTrueButUnknown": "Jourdan had about 30,000 on the field and no proper reserve. Lefebvre, whom he hoped for, had received no order and stayed away (Jourdan's account).",
+     "options": [
+      "Charge now with the cavalry",
+      "Use the cavalry to threaten until the grenadiers arrive",
+      "Withdraw Sztaray across the Main"
+     ],
+     "chose": "Held the cavalry as a threat until the grenadiers came up at 15:00, then attacked with cavalry and grenadiers together",
+     "result": "The last 12 cuirassier squadrons broke the French horse, the line advanced and Jourdan retreated; pursuit ended at dusk by the Gramschatz wood",
+     "grade": "A",
+     "source": "https://archive.org/details/11282527bsb"
+    },
+    {
+     "battle": "The Lahn",
+     "time": "8-10 September 1796",
+     "situationAsHeKnewIt": "Jourdan is behind the Lahn with a beaten but reinforced army. Moreau is still in Bavaria, moving slowly. Time matters, since Moreau might be caught if the Main front is cleared quickly.",
+     "whatWasTrueButUnknown": "Jourdan would give up the river line once Limburg was forced.",
+     "options": [
+      "Frontal battle at Wetzlar",
+      "Demonstrate at Wetzlar and force the river at Limburg",
+      "Leave Jourdan and turn on Moreau now"
+     ],
+     "chose": "Demonstrated at Wetzlar and forced Limburg",
+     "result": "Jourdan left the Lahn without a general battle and Charles could turn south; Moreau still escaped through the Black Forest (the escape is from recollection, grade C)",
+     "grade": "A",
+     "source": "https://archive.org/details/erzherzogcarlvo04carlgoog"
+    },
+    {
+     "battle": "Stockach",
+     "time": "25 March 1799, about 14:00-17:00",
+     "situationAsHeKnewIt": "Advance guards have met Jourdan's own attack. Merveldt is thrown back at Liptingen and the right is giving way in the Grauer Wald. The left is strong. Reports say St Cyr is marching toward Messkirch behind him. Six grenadier battalions and twelve cuirassier squadrons are available.",
+     "whatWasTrueButUnknown": "Jourdan had sent St Cyr too far away to help him and had little left but cavalry behind Soult.",
+     "options": [
+      "Retreat on Messkirch to save the line of communication",
+      "Send the reserve after St Cyr",
+      "Put the whole reserve into the wood and break Soult"
+     ],
+     "chose": "Left the left wing to Staader, rode to the right and led the grenadiers himself",
+     "result": "The wood was cleared and d'Hautpoul's cavalry repulsed about 17:00; no advance into the plain at dusk; Jourdan retreated and was followed by light cavalry only",
+     "grade": "A",
+     "source": "https://archive.org/details/ausgewhlteschri02karlgoog"
+    },
+    {
+     "battle": "First Zurich: choice of attack",
+     "time": "3 June 1799",
+     "situationAsHeKnewIt": "Massena holds works and felled timber on the Zuerichberg. The tactically best line is against the French right, with his own right on the Greifensee and the Glatt, but it would uncover the roads to the Rhine. He has about 53,000 men.",
+     "whatWasTrueButUnknown": "Many paths in the wood could not take guns and the abatis was far stronger than it looked.",
+     "options": [
+      "Mass against the French right by the lake side",
+      "Attack left and centre, right refused",
+      "Manoeuvre on the lower Limmat",
+      "Wait"
+     ],
+     "chose": "Attack by left and centre on 4 June with a reserve of 8 battalions and 16 squadrons",
+     "result": "Outer posts taken, the heights held against him; about 2,500 Austrian casualties and prisoners; Oudinot's counter-stroke at Seebach repulsed",
+     "grade": "A",
+     "source": "https://archive.org/details/erzherzogcarlvo00carlgoog"
+    },
+    {
+     "battle": "First Zurich: after the failure",
+     "time": "5 June 1799",
+     "situationAsHeKnewIt": "The main works stand. His men are tired but now lie close under the French line, and he has viewed the heights in person. He has no certain word that Massena will leave.",
+     "whatWasTrueButUnknown": "Massena was about to evacuate.",
+     "options": [
+      "Withdraw behind the Glatt",
+      "Repeat the daylight attack",
+      "Night storm at 02:00 on the 6th by two columns with unloaded muskets",
+      "Starve him out"
+     ],
+     "chose": "Prepared the night storm; the grenadiers had offered to repeat the assault",
+     "result": "Massena left in the night 5/6 June; 177 guns taken in Zurich; a truce and no pursuit followed",
+     "grade": "A",
+     "source": "https://archive.org/details/erzherzogcarlvo00carlgoog"
+    },
+    {
+     "battle": "Caldiero",
+     "time": "29 October evening to 30 October 1805",
+     "situationAsHeKnewIt": "Mack's army is lost in Germany and the French may reach Austria before him. His headquarters is convinced that Massena will make a general attack very soon. His fortified line has marsh on the left and heights on the right. Retreat orders are drawn up in case of need and the heavy trains sent back. On the morning of the 30th there is thick fog.",
+     "whatWasTrueButUnknown": "Massena was forming to attack and waiting to hear Verdier's guns across the Adige. Verdier had found no bridging material and had only ferried over Brun's 6 battalions, so Massena struck the centre in the false belief that Verdier was across (Angeli; no French source opened).",
+     "options": [
+      "Retreat at once",
+      "Wait in the works for Massena's attack",
+      "Surprise him by advancing at dawn, both wings threatening his flanks",
+      "Hold back until the fog lifts"
+     ],
+     "chose": "Ordered the dawn advance at 21:30 on the 29th, held it back because of fog, then advanced when firing opened soon after 11:00 as the fog lifted",
+     "result": "Bellegarde's advance was thrown back; Charles led eight battalions (three of Regiment Esterhazy, five of grenadiers) forward and restored the centre; Colognola was held; Massena did not renew the battle and the retreat began about 16:00 on 1 November",
+     "grade": "A",
+     "source": "https://archive.org/details/erzherzogcarlvo03carlgoog"
+    },
+    {
+     "battle": "Regensburg campaign: Hausen",
+     "time": "20 April 1809, 07:30",
+     "situationAsHeKnewIt": "Yesterday Davout fought his left and centre columns hard. Prisoners say Davout is making a general attack. Much of the enemy seems to be going toward Kelheim or Abensberg. Kolowrat is beyond the Danube; Regensburg holds a French regiment. His left wing under Ludwig and Hiller is out of sight.",
+     "whatWasTrueButUnknown": "Napoleon was about to break that left wing at Abensberg, and the order to Ludwig arrived only at noon, too late to be carried out.",
+     "options": [
+      "Attack Davout again at once",
+      "Take Regensburg to join Kolowrat",
+      "Hurry to support the left wing",
+      "Retreat behind the Laaber with everything"
+     ],
+     "chose": "Tried for Regensburg, with the Laaber as fallback, and warned Ludwig to withdraw to Rottenburg",
+     "result": "Regensburg surrendered that day with 1,822 men, but the left wing was beaten and driven off to Landshut",
+     "grade": "A",
+     "source": "https://archive.org/details/erzherzogcarlvo05carlgoog"
+    },
+    {
+     "battle": "Eckmuehl",
+     "time": "22 April 1809, about 14:00",
+     "situationAsHeKnewIt": "Three columns are starting a big attack on the French left near Peising and Abbach. Between 13:00 and 14:00 news comes from Vukassovich that strong enemy columns are approaching from Landshut. He thinks Rosenberg at Eckmuehl is engaged only in front. Ground between is wooded and boggy.",
+     "whatWasTrueButUnknown": "Napoleon was there in person with the main army.",
+     "options": [
+      "Press the attack on Davout",
+      "Turn the army to fight at Eckmuehl",
+      "Cancel the attack, pull back toward Regensburg, Rosenberg covering"
+     ],
+     "chose": "Cancelled the attack about 14:00; told Rosenberg to get out as well as possible, with a route for withdrawal, and sent a grenadier brigade to receive him",
+     "result": "Rosenberg was overwhelmed in a brave rearguard fight, cavalry fight at Egglofsheim at dusk; the army crossed the Danube next morning",
+     "grade": "A",
+     "source": "https://archive.org/details/erzherzogcarlvo05carlgoog"
+    },
+    {
+     "battle": "Aspern: the council at Gerasdorf",
+     "time": "21 May 1809, 10:00",
+     "situationAsHeKnewIt": "Outposts and observers report French troops crossing by the Lobau into Aspern and Essling. More are on the far bank. The bridges are long and exposed. His army is assembled within half a day's march. The day before he had chosen a position from which he could either wait or attack.",
+     "whatWasTrueButUnknown": "Napoleon did not expect the whole Austrian army and had only part of his own over.",
+     "options": [
+      "Hold the bank and the bridgehead edge",
+      "Wait until more have crossed and fight on the plain",
+      "Converge at once in five columns and wreck the bridges"
+     ],
+     "chose": "Five columns from 12:00, infantry in battalion masses, aim to throw the enemy over the first Danube arm and destroy his bridges",
+     "result": "Aspern was fought over until night, Essling held by the French; the attack went on next day",
+     "grade": "A",
+     "source": "https://archive.org/details/erzherzogcarlvo05carlgoog"
+    },
+    {
+     "battle": "Aspern: to finish or to stop",
+     "time": "22 May 1809, about 13:00-15:00",
+     "situationAsHeKnewIt": "The great bridge has been broken since morning. The French centre attack has failed. His own troops are exhausted, ammunition is short after about 51,000 rounds and Essling has resisted every assault. A renewed French attack is possible.",
+     "whatWasTrueButUnknown": "The French were very short of ammunition and meant to leave for the Lobau in the night.",
+     "options": [
+      "Last assault with everything",
+      "Keep up gunfire and hold",
+      "Night attack on the bridgehead",
+      "Withdraw"
+     ],
+     "chose": "Broke off the assaults for want of ammunition, declined the grenadiers' offer to storm again, and held the ground",
+     "result": "The French withdrew to the Lobau at night; he learned of it about 03:00 and there was no pursuit",
+     "grade": "A",
+     "source": "https://archive.org/details/erzherzogcarlvo05carlgoog"
+    },
+    {
+     "battle": "Before Wagram",
+     "time": "2-3 July 1809",
+     "situationAsHeKnewIt": "From Stadt-Enzersdorf he sees that the crossing is being prepared east of the Lobau. His works face Aspern and Essling. Archduke John is at Pressburg. Spreading along the river would weaken him and endanger the road to Bohemia.",
+     "whatWasTrueButUnknown": "Napoleon would put over far more men in one night than in May.",
+     "options": [
+      "Fight on the river bank",
+      "Keep an advance guard forward and the main army behind the Russbach",
+      "Retreat to Bohemia"
+     ],
+     "chose": "Main army behind the Russbach, Nordmann and Klenau forward",
+     "result": "The forward troops were mauled on 5 July before help came; the Russbach line held that evening",
+     "grade": "A",
+     "source": "https://archive.org/details/erzherzogcarlvo05carlgoog"
+    },
+    {
+     "battle": "Wagram: the night order",
+     "time": "5/6 July 1809, 23:30",
+     "situationAsHeKnewIt": "The enemy's evening assaults on the Russbach have been repulsed. The enemy is stronger and massed in the centre. The Austrian right wing is hardly used and lies near the French bridges. John has been called but his hour is uncertain. Standing still against a stronger enemy seems to promise less than attacking.",
+     "whatWasTrueButUnknown": "The couriers would reach the right wing too late for its starting hour.",
+     "options": [
+      "Defend the Russbach and wait for John",
+      "Retreat in the night",
+      "Attack at 04:00 from all sides with the main weight on the right"
+     ],
+     "chose": "Concentric dawn attack in silence by masses, himself with I Corps",
+     "result": "Rosenberg attacked at 04:00, was told to slow down, held the edges of Grosshofen and Glinzendorf about 05:00 and was then thrown back by Davout and the reserves; the right arrived late but got as far as Aspern and Essling; the line was too thin to profit",
+     "grade": "A",
+     "source": "https://archive.org/details/erzherzogcarlvo05carlgoog"
+    },
+    {
+     "battle": "Wagram: breaking off",
+     "time": "6 July 1809, about 14:00-14:30",
+     "situationAsHeKnewIt": "Markgrafneusiedl is lost and the left wing is turned. The gathered cavalry has failed. No reserve remains. John writes that he cannot come before 17:00. The right still stands in order.",
+     "whatWasTrueButUnknown": "Napoleon still had some fresh troops, but few: Pelet has him say that only two Old Guard regiments remained as his last reserve.",
+     "options": [
+      "Hold until John arrives",
+      "Counter-attack with the right",
+      "Retreat in echelons now"
+     ],
+     "chose": "Gradual retreat in good order",
+     "result": "The army got away unbroken toward Znaim; an armistice followed, and his command soon ended",
+     "grade": "A",
+     "source": "https://archive.org/details/erzherzogcarlvo05carlgoog"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,545 @@
+{
+ "generals": [
+  {
+   "name": "Karl Philipp zu Schwarzenberg",
+   "traits": {
+    "aggression": 4,
+    "patience": 9,
+    "reserveShare": "10-25%",
+    "risk": 3,
+    "delegation": 7,
+    "pursuit": 3,
+    "artilleryMassing": 5
+   },
+   "rules": [
+    {
+     "when": "Napoleon advances on him in person",
+     "does": "Gives ground or calls in every corps before fighting",
+     "because": "One lost battle could break the coalition. Counter-examples: Leipzig, Arcis",
+     "grade": "A",
+     "source": "https://archive.org/details/feldmarschallkar00kerc ; https://archive.org/details/napoleonatbay18100petruoft"
+    },
+    {
+     "when": "Napoleon leaves and a marshal remains in front",
+     "does": "Turns round and attacks the marshal",
+     "because": "The odds have changed, as at Bar-sur-Aube",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonatbay18100petruoft"
+    },
+    {
+     "when": "Corps he counts on are missing",
+     "does": "Postpones the attack",
+     "because": "He expects numbers to decide. Clear case: 17 October 1813. Dresden on 25 August is disputed: Petre blames him, Kerchnawe says the Tsar forbade the attack",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonslastca00petrgoog ; https://archive.org/details/feldmarschallkar00kerc"
+    },
+    {
+     "when": "His front holds and the enemy is isolated",
+     "does": "Pins in front and sends divisions round the flanks",
+     "because": "It promises a complete result at low risk. Only case is Kulm, and Petre credits that plan to the Tsar and the King of Prussia",
+     "grade": "B",
+     "source": "https://archive.org/details/feldmarschallkar00kerc ; https://archive.org/details/napoleonslastca00petrgoog"
+    },
+    {
+     "when": "One corps of a converging ring is attacked",
+     "does": "Tells it to hold and marches the others to it",
+     "because": "The ring must not be beaten piecemeal (disposition of 13 October 1813)",
+     "grade": "A",
+     "source": "https://archive.org/details/feldmarschallkar00kerc"
+    },
+    {
+     "when": "A neighbouring allied army is under pressure",
+     "does": "Threatens Napoleon's rear or flank to draw him back",
+     "because": "The Trachenberg system relies on mutual relief",
+     "grade": "A",
+     "source": "https://archive.org/details/feldmarschallkar00kerc ; https://archive.org/details/napoleonslastca00petrgoog"
+    },
+    {
+     "when": "His supply road is threatened",
+     "does": "Detaches a corps to guard it, even before a battle",
+     "because": "He fears being cut off deep in enemy country",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonatbay18100petruoft ; https://archive.org/details/denkschriftenmi00radegoog"
+    },
+    {
+     "when": "The battle appears won",
+     "does": "Orders a parallel pursuit, then slows or cancels it if the enemy might fight again",
+     "because": "He is not certain of the retreat and his troops are exhausted. One case: 18 October 1813",
+     "grade": "A",
+     "source": "https://archive.org/details/feldmarschallkar00kerc ; https://archive.org/details/napoleonslastca00petrgoog"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Dresden",
+     "time": "25 August 1813, about 10:00-16:00",
+     "situationAsHeKnewIt": "From the Räcknitz heights the city looks weakly held, by about 20,000 men under St Cyr. Much of the Austrian army is still on the road. Napoleon is thought to be away in Silesia or Lusatia.",
+     "whatWasTrueButUnknown": "Napoleon was already at Bautzen and hurrying to Dresden with the Guard.",
+     "options": [
+      "Storm at once with the troops present",
+      "Wait one day for the Austrians",
+      "Mask Dresden and march toward Leipzig"
+     ],
+     "chose": "No assault that day. Petre says he insisted on waiting; Kerchnawe says he wanted a 16:00 attack and the Tsar, advised by Moreau, refused. Unresolved.",
+     "result": "The city was reinforced and the chance passed.",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonslastca00petrgoog ; https://archive.org/details/feldmarschallkar00kerc"
+    },
+    {
+     "battle": "Dresden",
+     "time": "26 August 1813, about 16:00",
+     "situationAsHeKnewIt": "Five columns are in place for a main attack at 16:00. Signs and reports show Napoleon has arrived. The council inclines to withdraw.",
+     "whatWasTrueButUnknown": "How many French troops had already crossed into the city and would counter-attack that evening.",
+     "options": [
+      "Cancel and withdraw to the heights",
+      "Attack as ordered",
+      "Limit the action to demonstrations"
+     ],
+     "chose": "Retreat was discussed, but the signal was fired and the attack went in. Who ordered it is unknown; Kerchnawe guesses a battery told in advance to fire at 16:00 was never countermanded.",
+     "result": "Some works were taken, then the French drove the attackers back. The next day the left beyond the Weisseritz was destroyed.",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonslastca00petrgoog ; https://archive.org/details/feldmarschallkar00kerc"
+    },
+    {
+     "battle": "Kulm",
+     "time": "29 August 1813, evening",
+     "situationAsHeKnewIt": "Ostermann's Russians have held Vandamme all day and still stand. About 50,000 men can be assembled by morning. Pursuit by the French main body seems weak. There is no news of Kleist, which causes alarm.",
+     "whatWasTrueButUnknown": "Kleist would come down behind Vandamme, and Napoleon was not closely supporting him.",
+     "options": [
+      "Continue the retreat behind the Eger",
+      "Hold the front only",
+      "Pin in front, turn the left and ask Kleist to strike the rear"
+     ],
+     "chose": "The allies pinned with Russians, turned the French left with two Austrian divisions and sent to Kleist; Barclay had tactical command. Kerchnawe gives the plan to Schwarzenberg; Petre says he left it to the Tsar and the King of Prussia.",
+     "result": "On 30 August Vandamme was captured with about 82 guns.",
+     "grade": "A",
+     "source": "https://archive.org/details/feldmarschallkar00kerc ; https://archive.org/details/napoleonslastca00petrgoog"
+    },
+    {
+     "battle": "Advance on Leipzig",
+     "time": "10 October 1813",
+     "situationAsHeKnewIt": "Murat stands between him and Leipzig with several corps, far fewer than his own 160,000. Napoleon is away to the north, facing Blücher and Bernadotte. His corps are strung along the roads from Bohemia.",
+     "whatWasTrueButUnknown": "How little Murat could have resisted a concentrated attack, estimated later at about 45,000.",
+     "options": [
+      "Attack Murat with all near corps",
+      "Concentrate around Altenburg and feel forward",
+      "Halt until Bennigsen arrives"
+     ],
+     "chose": "Concentrated at Altenburg, to attack or distract the enemy as circumstances allowed.",
+     "result": "Murat delayed him and remained in front of Leipzig, where Napoleon joined him.",
+     "grade": "A",
+     "source": "https://archive.org/details/feldmarschallkar00kerc ; https://archive.org/details/napoleonslastca00petrgoog"
+    },
+    {
+     "battle": "Leipzig",
+     "time": "15 October 1813",
+     "situationAsHeKnewIt": "Napoleon is concentrating at Leipzig. Blücher is near to the north-west; Bennigsen will be late. Langenau says the ground between Elster and Pleisse is no great obstacle. The Tsar refuses to put the Russians there.",
+     "whatWasTrueButUnknown": "The swollen Pleisse and wooded marsh made the Connewitz crossing almost impassable under fire.",
+     "options": [
+      "Main blow between the rivers",
+      "Main blow east of the Pleisse",
+      "Wait for Bennigsen"
+     ],
+     "chose": "Compromise: about 28,000-30,000 under Meerveldt between the rivers, the Russian Guard held near Rötha, the rest attacking east.",
+     "result": "Meerveldt was stuck and later captured; the eastern front lacked early reserves.",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonslastca00petrgoog ; https://archive.org/details/feldmarschallkar00kerc"
+    },
+    {
+     "battle": "Leipzig",
+     "time": "16 October 1813, about 11:00-12:00",
+     "situationAsHeKnewIt": "The eastern columns are checked and the French are massing. Meerveldt cannot cross. Kleist on the left near Markkleeberg is near exhaustion. The Austrian reserve stands on the far bank.",
+     "whatWasTrueButUnknown": "The exact hour and place of Napoleon's great counter-stroke.",
+     "options": [
+      "Keep the reserve behind Meerveldt",
+      "Move all the Austrian reserve east",
+      "Withdraw the eastern front"
+     ],
+     "chose": "Sent heavy cavalry and two infantry divisions across by Gaschwitz, Deuben and Cröbern: soon after 11 on his own decision (Kerchnawe), or only at noon after persuasion (Petre).",
+     "result": "They arrived in time to restore the left. The allied line held.",
+     "grade": "A",
+     "source": "https://archive.org/details/feldmarschallkar00kerc ; https://archive.org/details/napoleonslastca00petrgoog"
+    },
+    {
+     "battle": "Leipzig",
+     "time": "17 October 1813, about 14:00",
+     "situationAsHeKnewIt": "Gunfire is heard in the north. Colloredo has arrived tired; Bennigsen is still behind. Napoleon has not attacked or clearly retreated. An attack was ordered for 14:00.",
+     "whatWasTrueButUnknown": "Napoleon had few reinforcements to come and was considering withdrawal.",
+     "options": [
+      "Attack at 14:00",
+      "Attack next morning with everyone",
+      "Manoeuvre to close the western road"
+     ],
+     "chose": "Postponed the general attack to 18 October.",
+     "result": "About 295,000 allies attacked concentrically next day, but Napoleon gained a day to prepare.",
+     "grade": "A",
+     "source": "https://archive.org/details/feldmarschallkar00kerc ; https://archive.org/details/napoleonslastca00petrgoog"
+    },
+    {
+     "battle": "Leipzig pursuit",
+     "time": "18 October 1813, evening to midnight",
+     "situationAsHeKnewIt": "The ring has closed on the villages, but the French still hold Probstheida. Columns are seen moving west. The troops are worn out and another day's battle is possible.",
+     "whatWasTrueButUnknown": "Napoleon had ordered a full retreat through Lindenau.",
+     "options": [
+      "Send a strong force west at once",
+      "Pursue at dawn",
+      "Keep everyone for a renewed battle"
+     ],
+     "chose": "Ordered about 40,000 toward Pegau with 20,000 more to be ready, then cancelled most of it at midnight because the retreat was not certain.",
+     "result": "Napoleon's core escaped, though Leipzig and the rearguard were taken on the 19th.",
+     "grade": "A",
+     "source": "https://archive.org/details/feldmarschallkar00kerc ; https://archive.org/details/napoleonslastca00petrgoog"
+    },
+    {
+     "battle": "Troyes",
+     "time": "22-23 February 1814",
+     "situationAsHeKnewIt": "Blücher has been beaten in detail, two of his own corps have lost at Mormant and Montereau, and Napoleon is advancing. A report gives him up to 180,000 men. Augereau threatens the southern road.",
+     "whatWasTrueButUnknown": "Napoleon had only about 70,000-75,000 men.",
+     "options": [
+      "Fight at Troyes",
+      "Withdraw toward Bar-sur-Aube and Chaumont",
+      "Unite with Blücher and attack"
+     ],
+     "chose": "Refused battle and withdrew; sent troops south.",
+     "result": "The army was preserved, Blücher moved off alone, and Schwarzenberg turned on Oudinot on 27 February.",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonatbay18100petruoft ; https://archive.org/details/feldmarschallkar00kerc"
+    },
+    {
+     "battle": "Arcis-sur-Aube",
+     "time": "21 March 1814, about 10:00-15:00",
+     "situationAsHeKnewIt": "His 74,000 men are in line above Arcis by 10:00. Napoleon is in front with an unknown force and may be expecting more, or may cross the Aube and turn the right. Yesterday's fight was costly and uncoordinated.",
+     "whatWasTrueButUnknown": "Napoleon was far weaker, certainly under 50,000 (the usual 28,000-35,000 was not checked), and from about 13:30 began to slip over the river.",
+     "options": [
+      "Attack at once",
+      "Wait for the French to attack",
+      "Hold a council and watch"
+     ],
+     "chose": "Hesitated, held a council, issued attack orders at noon but kept the signal to himself, and gave it at about 15:00 when the French were seen retreating.",
+     "result": "The rearguard suffered, but Napoleon escaped over the Aube.",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonatbay18100petruoft ; https://archive.org/details/feldmarschallkar00kerc"
+    }
+   ]
+  },
+  {
+   "name": "Michael von Melas",
+   "traits": {
+    "aggression": 6,
+    "patience": 4,
+    "reserveShare": "15-25%",
+    "risk": 6,
+    "delegation": 8,
+    "pursuit": 3,
+    "artilleryMassing": 4
+   },
+   "rules": [
+    {
+     "when": "His communications are cut",
+     "does": "Concentrates and attacks to reopen them",
+     "because": "Supplies are short; on 13 June 1800 he counted six days",
+     "grade": "A",
+     "source": "https://archive.org/details/bub_gb_FxwMAAAAYAAJ ; https://www.wtj.com/articles/marengo/support_research/melas_01.htm"
+    },
+    {
+     "when": "A detachment is besieging a fortress",
+     "does": "Calls it in but accepts delay until the place falls",
+     "because": "He wants the prize and the corps. Genoa delayed the concentration. One case; one witness says Ott hid the order, another that the delay was granted",
+     "grade": "A",
+     "source": "https://archive.org/details/bub_gb_FxwMAAAAYAAJ ; https://www.wtj.com/articles/marengo/support_research/melas_01.htm"
+    },
+    {
+     "when": "The enemy's exact place is uncertain",
+     "does": "Uses side columns as blinds and keeps the mass for a flank blow",
+     "because": "The side columns' fire will show where the enemy is",
+     "grade": "A",
+     "source": "https://archive.org/details/bub_gb_FxwMAAAAYAAJ"
+    },
+    {
+     "when": "A new threat appears in his rear",
+     "does": "May detach far too much",
+     "because": "The camp and road must be safe. Cost: 2,341 hussars missing at Marengo. One case; witnesses disagree whether Melas ordered the whole brigade or General Nimptsch took it on himself",
+     "grade": "B",
+     "source": "https://archive.org/details/bub_gb_FxwMAAAAYAAJ"
+    },
+    {
+     "when": "A frontal attack stalls at an obstacle",
+     "does": "Persists, bridges it and commits grenadiers while a flank column works round",
+     "because": "He trusts the quality of his infantry",
+     "grade": "A",
+     "source": "https://www.wtj.com/articles/marengo/support_research/melas_01.htm ; https://archive.org/details/bub_gb_FxwMAAAAYAAJ"
+    },
+    {
+     "when": "The enemy gives way",
+     "does": "Treats the day as won and leaves pursuit to a subordinate",
+     "because": "He is exhausted and expects no fresh enemy. Seen once, at Marengo",
+     "grade": "A",
+     "source": "https://archive.org/details/bub_gb_FxwMAAAAYAAJ ; https://www.wtj.com/articles/marengo/support_research/melas_01.htm"
+    },
+    {
+     "when": "He is beaten and cut off",
+     "does": "Takes council and saves the army by convention",
+     "because": "Another defeat would lose both army and Italy. Seen once, at Alessandria",
+     "grade": "A",
+     "source": "https://archive.org/details/bub_gb_FxwMAAAAYAAJ"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Marengo campaign",
+     "time": "31 May - early June 1800",
+     "situationAsHeKnewIt": "Bonaparte has descended into Lombardy and Milan is lost or about to be. Genoa is starving but has not surrendered. His own troops are scattered from the Var to Piedmont.",
+     "whatWasTrueButUnknown": "Genoa would capitulate within days and the French would cross the Po before he was concentrated.",
+     "options": [
+      "Abandon the siege and concentrate at once",
+      "Finish Genoa first",
+      "Withdraw toward Genoa and the sea"
+     ],
+     "chose": "Ordered Ott to raise the siege and concentrate at Alessandria. Ott stayed to receive the surrender, with or without leave: the two versions of Stutterheim differ.",
+     "result": "Genoa was gained, but Ott was beaten at Casteggio and Montebello on 9 June.",
+     "grade": "A",
+     "source": "https://archive.org/details/bub_gb_FxwMAAAAYAAJ ; https://www.wtj.com/articles/marengo/support_research/melas_01.htm"
+    },
+    {
+     "battle": "Marengo campaign",
+     "time": "11-12 June 1800",
+     "situationAsHeKnewIt": "The French are south of the Po around Stradella and beyond the Scrivia. A crossing at Casale or Valenza could open the way by Pavia and Milan. French troops are reported on the left bank too.",
+     "whatWasTrueButUnknown": "Bonaparte's divisions were scattered as he searched for the Austrians.",
+     "options": [
+      "Cross the Po and march for Milan",
+      "Attack across the Bormida",
+      "Retire on Genoa"
+     ],
+     "chose": "Prepared the Po crossing, then dropped it and chose to attack across the Bormida.",
+     "result": "The army gathered behind one bridgehead and fought on the Marengo plain.",
+     "grade": "A",
+     "source": "https://archive.org/details/bub_gb_FxwMAAAAYAAJ"
+    },
+    {
+     "battle": "Marengo",
+     "time": "13 June 1800, evening",
+     "situationAsHeKnewIt": "A spy places 12,000-15,000 French, the main force, near Sale, with about 1,000 at San Giuliano as a blind. French troops have just driven his outposts from Marengo to the bridgehead.",
+     "whatWasTrueButUnknown": "Victor's corps stood directly in front at Marengo, and no main body was at Sale.",
+     "options": [
+      "Keep the plan",
+      "Revise for a frontal battle at Marengo",
+      "Hold Marengo first and delay the offensive"
+     ],
+     "chose": "Kept the disposition: main column by San Giuliano, then left into the supposed flank.",
+     "result": "The main column struck a defended ditch and village soon after leaving the bridgehead.",
+     "grade": "A",
+     "source": "https://archive.org/details/bub_gb_FxwMAAAAYAAJ"
+    },
+    {
+     "battle": "Marengo",
+     "time": "14 June 1800, morning",
+     "situationAsHeKnewIt": "Some hundreds of French horse have driven a squadron from Acqui and are said to be near Alessandria, behind his right. Suchet and Massena are reported coming from the coast. His own columns are still squeezing over the bridges.",
+     "whatWasTrueButUnknown": "Only a small mounted party was near, and Suchet was still far off in the mountains.",
+     "options": [
+      "Ignore the report",
+      "Send a few squadrons",
+      "Send a strong cavalry brigade"
+     ],
+     "chose": "Sent Nimptsch's hussars, 2,341 men. Two accounts say Melas signed for the whole brigade; one says he asked for a few squadrons and Nimptsch took all.",
+     "result": "They were not recalled and were missed in the pursuit and final cavalry clash.",
+     "grade": "A",
+     "source": "https://archive.org/details/bub_gb_FxwMAAAAYAAJ"
+    },
+    {
+     "battle": "Marengo",
+     "time": "14 June 1800, mid-afternoon (hour uncertain)",
+     "situationAsHeKnewIt": "Marengo is taken, Ott has turned the French right and the enemy is retreating in disorder. He has lost two horses, has a bruised knee and is tired.",
+     "whatWasTrueButUnknown": "Desaix's fresh division was approaching with Bonaparte's recall.",
+     "options": [
+      "Lead a closed-up pursuit",
+      "Halt, reorder and then advance",
+      "Hand over to Zach and go back"
+     ],
+     "chose": "Went back to Alessandria and left the pursuit to Zach.",
+     "result": "The loose column was broken near San Giuliano; Zach was captured and the army fled to the Bormida.",
+     "grade": "A",
+     "source": "https://archive.org/details/bub_gb_FxwMAAAAYAAJ ; https://www.wtj.com/articles/marengo/support_research/melas_01.htm"
+    },
+    {
+     "battle": "Alessandria",
+     "time": "15 June 1800",
+     "situationAsHeKnewIt": "The army has lost about 9,000 men. Supplies are short. The French hold the plain and Suchet is behind him. His generals are divided and discouraged.",
+     "whatWasTrueButUnknown": "The French had suffered heavily and lacked ammunition for an easy second battle (this last point from recollection).",
+     "options": [
+      "Attack again",
+      "Cross the Po",
+      "March to Genoa",
+      "Negotiate"
+     ],
+     "chose": "Called a council and negotiated.",
+     "result": "By the Convention of Alessandria the army marched out free behind the Mincio, but much of northern Italy was given up.",
+     "grade": "A",
+     "source": "https://archive.org/details/bub_gb_FxwMAAAAYAAJ"
+    }
+   ]
+  },
+  {
+   "name": "Karl Mack von Leiberich",
+   "traits": {
+    "aggression": 6,
+    "patience": 2,
+    "reserveShare": "10-15%",
+    "risk": 8,
+    "delegation": 3,
+    "pursuit": 2,
+    "artilleryMassing": 3
+   },
+   "rules": [
+    {
+     "when": "The enemy crosses a river to turn him",
+     "does": "Plans to hit him during the crossing, then drops the plan",
+     "because": "He thinks the enemy much weaker than he is. Evidence: 7 October 1805. Wertingen was a covering move, not such a blow",
+     "grade": "A",
+     "source": "https://archive.org/details/bub_gb_F_lxAAAAIAAJ ; https://archive.org/details/derkriegindeuts00schgoog"
+    },
+    {
+     "when": "An escape route meets resistance",
+     "does": "Changes route instead of forcing it with all troops present",
+     "because": "He always sees a cleverer line. Evidence: Günzburg",
+     "grade": "A",
+     "source": "https://archive.org/details/derkriegindeuts00schgoog"
+    },
+    {
+     "when": "He wins a local action",
+     "does": "Overrates it and pauses",
+     "because": "He believes he has beaten the main body. Evidence: after Haslach",
+     "grade": "A",
+     "source": "https://archive.org/details/derkriegindeuts00schgoog"
+    },
+    {
+     "when": "A report agrees with his hopes",
+     "does": "Builds army orders on it",
+     "because": "He reasons from what the enemy ought to do. Evidence: 13 October 1805",
+     "grade": "A",
+     "source": "https://archive.org/details/derkriegindeuts00schgoog"
+    },
+    {
+     "when": "New information arrives",
+     "does": "Issues a new plan and regroups the corps",
+     "because": "He values the perfect scheme above steady execution",
+     "grade": "A",
+     "source": "https://archive.org/details/derkriegindeuts00schgoog ; https://archive.org/details/bub_gb_F_lxAAAAIAAJ"
+    },
+    {
+     "when": "He is surrounded",
+     "does": "Defies, then bargains for time",
+     "because": "Each day may bring the Russians",
+     "grade": "A",
+     "source": "https://archive.org/details/derkriegindeuts00schgoog ; https://archive.org/details/lacampagnedeena02coligoog"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Ulm campaign",
+     "time": "7 October 1805",
+     "situationAsHeKnewIt": "The French are crossing the Danube at Donauwörth behind his right. His troops are strung along the Iller and around Ulm. The Russians are still far off.",
+     "whatWasTrueButUnknown": "Almost the whole Grande Armée was wheeling behind him.",
+     "options": [
+      "Retire south or east at once",
+      "Concentrate at Günzburg and hit the first column",
+      "Cross to the north bank against the French rear"
+     ],
+     "chose": "Decided to attack during the French crossing. Gathered the army at Günzburg and sent Auffenberg with about 5,000 men to Wertingen to scout and cover.",
+     "result": "Auffenberg, ordered on to Zusmarshausen, stayed to rest his men and was destroyed on 8 October. The main army marched to Burgau on the 9th and back again.",
+     "grade": "A",
+     "source": "https://archive.org/details/derkriegindeuts00schgoog ; https://archive.org/details/bub_gb_F_lxAAAAIAAJ"
+    },
+    {
+     "battle": "Günzburg",
+     "time": "9 October 1805",
+     "situationAsHeKnewIt": "Three Austrian corps are near Günzburg. He means to cross to the north bank. Ney's troops seize a bridge late in the day.",
+     "whatWasTrueButUnknown": "Only part of Ney's corps was there.",
+     "options": [
+      "Counter-attack the bridge with all three corps",
+      "Hold and cross elsewhere",
+      "Return to Ulm"
+     ],
+     "chose": "Gave up the crossing and returned to Ulm.",
+     "result": "A day was lost, the troops were tired and the ring tightened.",
+     "grade": "A",
+     "source": "https://archive.org/details/derkriegindeuts00schgoog"
+    },
+    {
+     "battle": "Haslach-Jungingen",
+     "time": "11 October 1805, afternoon",
+     "situationAsHeKnewIt": "A French division attacks his stronger force on the heights north of Ulm. Jungingen changes hands. Heavy cavalry is available on the flank.",
+     "whatWasTrueButUnknown": "It was Dupont's single division, and the north bank behind it was nearly open.",
+     "options": [
+      "Stand on the defensive",
+      "Fix in front and charge the flank",
+      "Break through at once toward Heidenheim"
+     ],
+     "chose": "Retook Jungingen and sent Schwarzenberg and Klenau's cavalry into the flank and rear.",
+     "result": "The Austrians kept the field and claimed 11 guns, two eagles and 800-900 prisoners. Murat wrote to Napoleon that Dupont had taken 4,000. He did not exploit it that night.",
+     "grade": "A",
+     "source": "https://archive.org/details/derkriegindeuts00schgoog ; https://archive.org/details/lacampagnedeena02coligoog"
+    },
+    {
+     "battle": "Ulm",
+     "time": "11-12 October 1805",
+     "situationAsHeKnewIt": "He believes he has beaten a main force. Captured orders are in his hands. Troops are tired and Werneck objects to marching. The northern road appears usable.",
+     "whatWasTrueButUnknown": "The northern gap would close within two to three days.",
+     "options": [
+      "March north with the whole army",
+      "Rest one day and march",
+      "Send corps out separately"
+     ],
+     "chose": "Lost the day, changed the plan several times and sent corps on different routes.",
+     "result": "Werneck, Jellačić and Riesch were separated from the army in Ulm.",
+     "grade": "A",
+     "source": "https://archive.org/details/derkriegindeuts00schgoog"
+    },
+    {
+     "battle": "Ulm",
+     "time": "13 October 1805",
+     "situationAsHeKnewIt": "Rumour says the English have landed at Boulogne and France is in revolt. French columns move toward Memmingen. The left bank seems quiet.",
+     "whatWasTrueButUnknown": "Napoleon was closing the ring for an assault; there was no such landing.",
+     "options": [
+      "Treat the rumour as doubtful and break out",
+      "Hold Ulm concentrated",
+      "Prepare to pursue a retreating enemy"
+     ],
+     "chose": "Concluded that Napoleon was retreating to the Rhine and prepared a pursuit.",
+     "result": "On 14 October Ney took Elchingen and the northern road was shut.",
+     "grade": "A",
+     "source": "https://archive.org/details/derkriegindeuts00schgoog"
+    },
+    {
+     "battle": "Ulm",
+     "time": "14 October 1805, evening",
+     "situationAsHeKnewIt": "Elchingen has fallen. Archduke Ferdinand urges a breakout. Provisions are low. Mack still thinks the French are in the worse position.",
+     "whatWasTrueButUnknown": "Napoleon intended to storm the heights the next day.",
+     "options": [
+      "Break out with the whole army",
+      "Let the cavalry go and hold Ulm",
+      "Negotiate at once"
+     ],
+     "chose": "Refused to leave. The Archduke rode out with cavalry, Schwarzenberg among them.",
+     "result": "The heights were stormed on 15 October; much of the cavalry escaped after a long pursuit.",
+     "grade": "A",
+     "source": "https://archive.org/details/derkriegindeuts00schgoog"
+    },
+    {
+     "battle": "Ulm",
+     "time": "17-19 October 1805",
+     "situationAsHeKnewIt": "The heights are lost, food is short and his generals want terms. He hopes the Russians may arrive within eight days. On the 19th Berthier gives his word that relief is impossible.",
+     "whatWasTrueButUnknown": "The Russians were too far away to help within the term.",
+     "options": [
+      "Hold to the last",
+      "Capitulate after eight days",
+      "Surrender at once in exchange for Ney being held near Ulm"
+     ],
+     "chose": "Signed for the 25th, then agreed on the 19th to leave on the 20th while Ney's corps stayed near Ulm until the 25th.",
+     "result": "The garrison became prisoners and Napoleon could turn on the Russians earlier.",
+     "grade": "A",
+     "source": "https://archive.org/details/derkriegindeuts00schgoog ; https://archive.org/details/lacampagnedeena02coligoog"
+    }
+   ]
+  }
+ ]
+}

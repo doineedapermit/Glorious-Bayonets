@@ -1,0 +1,1013 @@
+{
+ "battle": "The Pyramids (Embabeh)",
+ "date": "1798-07-21",
+ "start": "about 14:30 on the early clock; about 16:00-17:00 on the late clock (first contact soon after dawn)",
+ "end": "about 16:00 main fight on the early clock, about 18:00-18:30 on the late; pursuit to about 21:00",
+ "weather": "Very hot, dry. Strong wind with blown dust, from the French side according to Jabarti, a north wind dropping towards evening according to Napoleon. Mirage reported by Savary. No temperature known.",
+ "sunrise": "05:05 local sun time (calculated)",
+ "sunset": "18:54 local sun time (calculated)",
+ "field": {
+  "widthM": 6000,
+  "depthM": 6500,
+  "northUp": true,
+  "features": [
+   {
+    "name": "Nile, main channel, upper reach by Embabeh",
+    "type": "stream",
+    "xM": 5000,
+    "yM": 2100,
+    "wM": 1400,
+    "hM": 2000,
+    "heightM": null,
+    "note": "River flows north. Left bank at about x3930 y1320, x4100 y1920, x4230 y2120, x5160 y3170. Map draws it 1,000-1,400 m wide; width on the day, with the river low or just rising, is not known. Not fordable. Measured on the Furne map (about 100 m accuracy)."
+   },
+   {
+    "name": "Nile, lower reach",
+    "type": "stream",
+    "xM": 6000,
+    "yM": 4800,
+    "wM": 900,
+    "hM": 3200,
+    "heightM": null,
+    "note": "Left bank at about x5590 y3570, x5650 y4500, x5450 y5690, x5120 y6350. Measured on the Furne map (about 100 m accuracy)."
+   },
+   {
+    "name": "Embabeh (group of hamlets)",
+    "type": "village",
+    "xM": 4550,
+    "yM": 2730,
+    "wM": 900,
+    "hM": 1000,
+    "heightM": null,
+    "note": "Langlois: name given to four villages together. Mud houses, palms. Measured on the Furne map (about 100 m accuracy)."
+   },
+   {
+    "name": "Bechtil / Biktil",
+    "type": "village",
+    "xM": 2016,
+    "yM": 4396,
+    "wM": 400,
+    "hM": 450,
+    "heightM": null,
+    "note": "Large village with walled gardens and cisterns; a small mosque on the French right. Measured on the Furne map (about 100 m accuracy)."
+   },
+   {
+    "name": "Village south-west of Warraq",
+    "type": "village",
+    "xM": 3670,
+    "yM": 5590,
+    "wM": 330,
+    "hM": 300,
+    "heightM": null,
+    "note": "Unnamed on map. Measured on the Furne map (about 100 m accuracy)."
+   },
+   {
+    "name": "Village, possibly Warraq el-Hader (doubtful)",
+    "type": "village",
+    "xM": 3930,
+    "yM": 6050,
+    "wM": 350,
+    "hM": 330,
+    "heightM": null,
+    "note": "Map does not print the name. The modern Warraq el-Hadar centre plots about 1.5 km from here, near x5280 y5420 on this grid, so the identification is doubtful. Berthier halts the army at 'Weraq-el-Hader and Bechtil'. Drawn place measured on the Furne map."
+   },
+   {
+    "name": "River village north of field",
+    "type": "village",
+    "xM": 4790,
+    "yM": 6280,
+    "wM": 330,
+    "hM": 350,
+    "heightM": null,
+    "note": "Unnamed on map. Bon marched 'between two villages, the Nile on his left'. Measured on the Furne map (about 100 m accuracy)."
+   },
+   {
+    "name": "Village north of Bechtil",
+    "type": "village",
+    "xM": 2150,
+    "yM": 5585,
+    "wM": 350,
+    "hM": 350,
+    "heightM": null,
+    "note": "Unnamed on map. Measured on the Furne map (about 100 m accuracy)."
+   },
+   {
+    "name": "Village south of the camp",
+    "type": "village",
+    "xM": 2610,
+    "yM": 1322,
+    "wM": 300,
+    "hM": 300,
+    "heightM": null,
+    "note": "Unnamed on map; on the line of Murad's retreat towards Giza. Measured on the Furne map (about 100 m accuracy)."
+   },
+   {
+    "name": "Boulak",
+    "type": "village",
+    "xM": 5980,
+    "yM": 1490,
+    "wM": 750,
+    "hM": 1500,
+    "heightM": null,
+    "note": "River port of Cairo, right bank, Ibrahim Bey's camp; partly off the field to the east. Measured on the Furne map (about 100 m accuracy)."
+   },
+   {
+    "name": "Bechtil causeway",
+    "type": "road",
+    "xM": 1500,
+    "yM": 3900,
+    "wM": 1500,
+    "hM": 4500,
+    "heightM": null,
+    "note": "Raised dyke road: about x400 y7100 (off field), x2080 y4690, x2000 y4150, x600 y2400, x0 y1700. Measured on the Furne map (about 100 m accuracy)."
+   },
+   {
+    "name": "Dyke and ditch before Desaix",
+    "type": "ravine",
+    "xM": 2170,
+    "yM": 3925,
+    "wM": 400,
+    "hM": 20,
+    "heightM": null,
+    "note": "20-23 m (10-12 toises) in front of the 61st; 'petite hauteur', height not recorded; Vertray calls it a small shallow ravine within musket shot. Position map estimate; distances from Garbe, La Jonquiere II p.185."
+   },
+   {
+    "name": "Canal Bechtil to Embabeh",
+    "type": "stream",
+    "xM": 3200,
+    "yM": 3300,
+    "wM": 1650,
+    "hM": 1700,
+    "heightM": null,
+    "note": "Runs from about x2510 y4100 to x4100 y2580. Probably dry or nearly so in July (inference). Measured on the Furne map (about 100 m accuracy)."
+   },
+   {
+    "name": "Canal Warraq to north of Embabeh",
+    "type": "stream",
+    "xM": 4600,
+    "yM": 4450,
+    "wM": 1050,
+    "hM": 2550,
+    "heightM": null,
+    "note": "From about x4100 y5750 to x5120 y3200. Measured on the Furne map (about 100 m accuracy)."
+   },
+   {
+    "name": "Canal and dykes south of Embabeh",
+    "type": "ravine",
+    "xM": 3680,
+    "yM": 2160,
+    "wM": 1100,
+    "hM": 560,
+    "heightM": null,
+    "note": "Cuts Embabeh off from Giza; a poor bridge and a very narrow passage by the river (Langlois; Bertrand). Cazals's sketch shows Vial's detachment behind it. Trace is a map estimate."
+   },
+   {
+    "name": "Entrenchments of Embabeh",
+    "type": "works",
+    "xM": 4150,
+    "yM": 2850,
+    "wM": 900,
+    "hM": 1500,
+    "heightM": null,
+    "note": "Simple trench, 'mostly canals a little deepened', with embrasures and sally gaps; begun 2-3 days before. Exact trace lost to us: Bertrand's sketch is folded shut in the scan. Map estimate."
+   },
+   {
+    "name": "Mamluk camp",
+    "type": "other",
+    "xM": 3500,
+    "yM": 1900,
+    "wM": 1200,
+    "hM": 1500,
+    "heightM": null,
+    "note": "Tents south-west of and close to Embabeh. Whole position including the village 2,200-2,500 m (La Jonquiere II p.583). Placement map estimate."
+   },
+   {
+    "name": "Palm grove near Bechtil",
+    "type": "wood",
+    "xM": 1800,
+    "yM": 4750,
+    "wM": 500,
+    "hM": 300,
+    "heightM": null,
+    "note": "Reported by Napoleon and Doguereau on the right; exact place unknown, map estimate."
+   }
+  ]
+ },
+ "sides": [
+  {
+   "name": "French Army of the Orient",
+   "commander": "Bonaparte",
+   "men": 18964,
+   "guns": 42,
+   "losses": {
+    "killedWounded": [
+     120,
+     300
+    ],
+    "prisoners": [
+     null,
+     null
+    ],
+    "guns": [
+     0,
+     0
+    ]
+   },
+   "units": [
+    {
+     "id": "F-61",
+     "name": "61st demi-brigade de ligne",
+     "corps": "4th Div Desaix",
+     "kind": "line",
+     "battalionsOrSquadrons": 3,
+     "men": 1690,
+     "guns": null,
+     "quality": "veteran; tired, hungry, steady",
+     "xM": 2150,
+     "yM": 3950,
+     "facing": "SSE (toward the camp)",
+     "arrives": "on field",
+     "grade": "A strength is present under arms 18 Aug 1798, four weeks later; position map estimate; facing A",
+     "source": "La Jonquiere II p.185, 618-619, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+    },
+    {
+     "id": "F-88",
+     "name": "88th demi-brigade de ligne",
+     "corps": "4th Div Desaix",
+     "kind": "line",
+     "battalionsOrSquadrons": 3,
+     "men": 1164,
+     "guns": null,
+     "quality": "veteran; tired, hungry, steady",
+     "xM": 2150,
+     "yM": 4100,
+     "facing": "NNW (toward the village, about 58 m off)",
+     "arrives": "on field",
+     "grade": "A strength is present under arms 18 Aug 1798, four weeks later; position map estimate; facing A",
+     "source": "La Jonquiere II p.185, 618-619, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+    },
+    {
+     "id": "F-21L",
+     "name": "21st demi-brigade legere",
+     "corps": "4th Div Desaix",
+     "kind": "light",
+     "battalionsOrSquadrons": 3,
+     "men": 1629,
+     "guns": null,
+     "quality": "veteran; tired, hungry, steady",
+     "xM": 2150,
+     "yM": 4025,
+     "facing": "E and W (two flanks, 3 deep)",
+     "arrives": "on field",
+     "grade": "A strength is present under arms 18 Aug 1798, four weeks later; position map estimate; facing A",
+     "source": "La Jonquiere II p.185, 618-619, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+    },
+    {
+     "id": "F-A4",
+     "name": "Artillery, 11th coy 1st Foot and 5th coy 1st Horse",
+     "corps": "4th Div Desaix",
+     "kind": "footGun",
+     "battalionsOrSquadrons": 0,
+     "men": 80,
+     "guns": null,
+     "quality": "some gunners fought as infantry in Bechtil",
+     "xM": 2150,
+     "yM": 4025,
+     "facing": "at angles of square",
+     "arrives": "on field",
+     "grade": "A strength is present under arms 18 Aug 1798, four weeks later; position map estimate",
+     "source": "La Jonquiere II p.616-619, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+    },
+    {
+     "id": "F-S4",
+     "name": "Sapper detachment",
+     "corps": "4th Div Desaix",
+     "kind": "line",
+     "battalionsOrSquadrons": 0,
+     "men": 49,
+     "guns": null,
+     "quality": "",
+     "xM": 2016,
+     "yM": 4350,
+     "facing": "in Bechtil",
+     "arrives": "on field",
+     "grade": "A strength is present under arms 18 Aug 1798, four weeks later; position map estimate",
+     "source": "La Jonquiere II p.616-619, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+    },
+    {
+     "id": "F-9",
+     "name": "9th demi-brigade de ligne",
+     "corps": "3rd Div Reynier",
+     "kind": "line",
+     "battalionsOrSquadrons": 3,
+     "men": 1430,
+     "guns": null,
+     "quality": "veteran; tired, hungry, steady",
+     "xM": 2390,
+     "yM": 4020,
+     "facing": "1st and 3rd battalions front and rear, 2nd battalion on a side; which unit had the front is not recorded",
+     "arrives": "on field",
+     "grade": "A strength is present under arms 18 Aug 1798, four weeks later; position map estimate; 2nd battalions on the sides A (Reynier's letter, p.189)",
+     "source": "La Jonquiere II p.189, 616-617, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+    },
+    {
+     "id": "F-85",
+     "name": "85th demi-brigade de ligne",
+     "corps": "3rd Div Reynier",
+     "kind": "line",
+     "battalionsOrSquadrons": 3,
+     "men": 1488,
+     "guns": null,
+     "quality": "veteran; tired, hungry, steady",
+     "xM": 2390,
+     "yM": 4160,
+     "facing": "1st and 3rd battalions front and rear, 2nd battalion on a side; which unit had the front is not recorded",
+     "arrives": "on field",
+     "grade": "A strength is present under arms 18 Aug 1798, four weeks later; position map estimate; 2nd battalions on the sides A (Reynier's letter, p.189)",
+     "source": "La Jonquiere II p.189, 616-617, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+    },
+    {
+     "id": "F-A3",
+     "name": "Artillery, dets 4th Foot and 4th Horse",
+     "corps": "3rd Div Reynier",
+     "kind": "footGun",
+     "battalionsOrSquadrons": 0,
+     "men": 62,
+     "guns": null,
+     "quality": "",
+     "xM": 2390,
+     "yM": 4090,
+     "facing": "at angles of square",
+     "arrives": "on field",
+     "grade": "A strength is present under arms 18 Aug 1798, four weeks later; position map estimate",
+     "source": "La Jonquiere II p.616-619, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+    },
+    {
+     "id": "F-S3",
+     "name": "Sappers, 4 coys 5th Bn",
+     "corps": "3rd Div Reynier",
+     "kind": "line",
+     "battalionsOrSquadrons": 0,
+     "men": 249,
+     "guns": null,
+     "quality": "",
+     "xM": 2390,
+     "yM": 4090,
+     "facing": "inside square",
+     "arrives": "on field",
+     "grade": "A strength is present under arms 18 Aug 1798, four weeks later; position map estimate; presence with the division on 21 July not proved",
+     "source": "La Jonquiere II p.616-619, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+    },
+    {
+     "id": "F-2L",
+     "name": "2nd demi-brigade legere",
+     "corps": "1st Div (Kleber) Dugua",
+     "kind": "light",
+     "battalionsOrSquadrons": 3,
+     "men": 1194,
+     "guns": null,
+     "quality": "veteran; tired, hungry, steady",
+     "xM": 3100,
+     "yM": 4450,
+     "facing": "S",
+     "arrives": "on field",
+     "grade": "A strength is present under arms 18 Aug 1798, four weeks later; position map estimate",
+     "source": "La Jonquiere II p.616-619, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+    },
+    {
+     "id": "F-25",
+     "name": "25th demi-brigade de ligne",
+     "corps": "1st Div (Kleber) Dugua",
+     "kind": "line",
+     "battalionsOrSquadrons": 3,
+     "men": 1296,
+     "guns": null,
+     "quality": "veteran; tired, hungry, steady",
+     "xM": 3100,
+     "yM": 4520,
+     "facing": "all round",
+     "arrives": "on field",
+     "grade": "A strength is present under arms 18 Aug 1798, four weeks later; position map estimate",
+     "source": "La Jonquiere II p.616-619, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+    },
+    {
+     "id": "F-75",
+     "name": "75th demi-brigade de ligne",
+     "corps": "1st Div (Kleber) Dugua",
+     "kind": "line",
+     "battalionsOrSquadrons": 3,
+     "men": 1692,
+     "guns": null,
+     "quality": "veteran; tired, hungry, steady",
+     "xM": 3100,
+     "yM": 4590,
+     "facing": "all round",
+     "arrives": "on field",
+     "grade": "A strength is present under arms 18 Aug 1798, four weeks later; position map estimate",
+     "source": "La Jonquiere II p.616-619, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+    },
+    {
+     "id": "F-A1",
+     "name": "Artillery and howitzer",
+     "corps": "1st Div (Kleber) Dugua",
+     "kind": "footGun",
+     "battalionsOrSquadrons": 0,
+     "men": 51,
+     "guns": null,
+     "quality": "",
+     "xM": 3100,
+     "yM": 4520,
+     "facing": "at angles of square",
+     "arrives": "on field",
+     "grade": "A strength is present under arms 18 Aug 1798, four weeks later; position map estimate",
+     "source": "La Jonquiere II p.616-619, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+    },
+    {
+     "id": "F-S1",
+     "name": "Sappers",
+     "corps": "1st Div (Kleber) Dugua",
+     "kind": "line",
+     "battalionsOrSquadrons": 0,
+     "men": 41,
+     "guns": null,
+     "quality": "",
+     "xM": 3100,
+     "yM": 4520,
+     "facing": "inside square",
+     "arrives": "on field",
+     "grade": "A strength is present under arms 18 Aug 1798, four weeks later; position map estimate",
+     "source": "La Jonquiere II p.616-619, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+    },
+    {
+     "id": "F-22L",
+     "name": "22nd demi-brigade legere",
+     "corps": "5th Div (Menou) Vial",
+     "kind": "light",
+     "battalionsOrSquadrons": 3,
+     "men": 1123,
+     "guns": null,
+     "quality": "veteran; tired, hungry, steady",
+     "xM": 3850,
+     "yM": 4650,
+     "facing": "SE",
+     "arrives": "on field",
+     "grade": "A strength is present under arms 18 Aug 1798, four weeks later; position map estimate; return misprints '21'",
+     "source": "La Jonquiere II p.193, 618-619, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+    },
+    {
+     "id": "F-13",
+     "name": "13th demi-brigade de ligne",
+     "corps": "5th Div (Menou) Vial",
+     "kind": "line",
+     "battalionsOrSquadrons": 3,
+     "men": 1580,
+     "guns": null,
+     "quality": "veteran; tired, hungry, steady",
+     "xM": 3850,
+     "yM": 4750,
+     "facing": "SE",
+     "arrives": "on field",
+     "grade": "A strength is present under arms 18 Aug 1798, four weeks later; position map estimate",
+     "source": "La Jonquiere II p.193, 618-619, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+    },
+    {
+     "id": "F-A5",
+     "name": "3rd coy 4th Horse Artillery",
+     "corps": "5th Div (Menou) Vial",
+     "kind": "horseGun",
+     "battalionsOrSquadrons": 0,
+     "men": 73,
+     "guns": null,
+     "quality": "",
+     "xM": 3850,
+     "yM": 4700,
+     "facing": "at angles of square",
+     "arrives": "on field",
+     "grade": "A strength is present under arms 18 Aug 1798, four weeks later; position map estimate",
+     "source": "La Jonquiere II p.616-619, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+    },
+    {
+     "id": "F-S5",
+     "name": "Sappers, 5th coy 6th Bn",
+     "corps": "5th Div (Menou) Vial",
+     "kind": "line",
+     "battalionsOrSquadrons": 0,
+     "men": 49,
+     "guns": null,
+     "quality": "",
+     "xM": 3850,
+     "yM": 4700,
+     "facing": "inside square",
+     "arrives": "on field",
+     "grade": "A strength is present under arms 18 Aug 1798, four weeks later; position map estimate",
+     "source": "La Jonquiere II p.616-619, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+    },
+    {
+     "id": "F-32",
+     "name": "32nd demi-brigade de ligne",
+     "corps": "2nd Div Bon",
+     "kind": "line",
+     "battalionsOrSquadrons": 3,
+     "men": 1450,
+     "guns": null,
+     "quality": "veteran; tired, hungry, steady; stormers",
+     "xM": 4700,
+     "yM": 4930,
+     "facing": "S (front)",
+     "arrives": "on field",
+     "grade": "A strength is present under arms 18 Aug 1798, four weeks later; position map estimate; side A",
+     "source": "La Jonquiere II p.191-192, 616-617, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+    },
+    {
+     "id": "F-18",
+     "name": "18th demi-brigade de ligne",
+     "corps": "2nd Div Bon",
+     "kind": "line",
+     "battalionsOrSquadrons": 3,
+     "men": 1271,
+     "guns": null,
+     "quality": "veteran; tired, hungry, steady",
+     "xM": 4700,
+     "yM": 5070,
+     "facing": "N (rear)",
+     "arrives": "on field",
+     "grade": "A strength is present under arms 18 Aug 1798, four weeks later; position map estimate; side A",
+     "source": "La Jonquiere II p.191-192, 616-617, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+    },
+    {
+     "id": "F-4L",
+     "name": "4th demi-brigade legere",
+     "corps": "2nd Div Bon",
+     "kind": "light",
+     "battalionsOrSquadrons": 3,
+     "men": 973,
+     "guns": null,
+     "quality": "veteran; tired, hungry, steady",
+     "xM": 4700,
+     "yM": 5000,
+     "facing": "E and W (flanks)",
+     "arrives": "on field",
+     "grade": "A strength is present under arms 18 Aug 1798, four weeks later; position map estimate; side A",
+     "source": "La Jonquiere II p.191-192, 616-617, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+    },
+    {
+     "id": "F-A2",
+     "name": "Artillery, 6th coy 4th Foot and det 8th Horse",
+     "corps": "2nd Div Bon",
+     "kind": "footGun",
+     "battalionsOrSquadrons": 0,
+     "men": 86,
+     "guns": 6,
+     "quality": "",
+     "xM": 4700,
+     "yM": 5000,
+     "facing": "Bertrand: howitzer and one piece front right, two front left, one at each rear angle. Grobert: howitzer and 8-pdr centre, 5-pdr right angle, two 3-pdrs left angle",
+     "arrives": "on field",
+     "grade": "A for six guns (Bertrand, Marmont); five named by Grobert; position map estimate",
+     "source": "La Jonquiere II p.191, 628, 616-617, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2; Marmont, Memoires I, https://archive.org/details/mmoiresdumarchal01marm"
+    },
+    {
+     "id": "F-S2",
+     "name": "Sappers, 5th Bn",
+     "corps": "2nd Div Bon",
+     "kind": "line",
+     "battalionsOrSquadrons": 0,
+     "men": 44,
+     "guns": null,
+     "quality": "",
+     "xM": 4700,
+     "yM": 5000,
+     "facing": "inside square",
+     "arrives": "on field",
+     "grade": "A strength is present under arms 18 Aug 1798, four weeks later; position map estimate",
+     "source": "La Jonquiere II p.616-619, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+    },
+    {
+     "id": "F-CAV",
+     "name": "Mounted cavalry of the army, shared among the squares",
+     "corps": "Cavalry",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": null,
+     "men": 200,
+     "guns": null,
+     "quality": "horses worn out by the sea voyage",
+     "xM": 3100,
+     "yM": 4520,
+     "facing": "inside squares",
+     "arrives": "on field",
+     "grade": "A for 200 mounted on 13 July (Bonaparte); number on 21 July not known",
+     "source": "Correspondance de Napoleon IV no.2834, https://archive.org/details/correspondancede04napouoft"
+    },
+    {
+     "id": "F-DIS",
+     "name": "Dismounted troopers with the divisions",
+     "corps": "Cavalry",
+     "kind": "line",
+     "battalionsOrSquadrons": null,
+     "men": null,
+     "guns": null,
+     "quality": "carbines; fought from roofs",
+     "xM": 2016,
+     "yM": 4396,
+     "facing": "in Bechtil (Desaix's part)",
+     "arrives": "on field",
+     "grade": "A that they were there; number not known; position map estimate",
+     "source": "La Jonquiere II p.185, 188, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+    }
+   ],
+   "totalsNote": "men = sum of units: under arms on 18 Aug 1798 plus 200 mounted; an approximation for 21 July. Other figures: Langlois 18,000 (16,000 infantry); Napoleon 21,000 for the whole march, including about 3,000 dismounted horse partly in the Delta. guns = 42 is Napoleon's army figure for 13 July; only Bon's 6 are known exactly, so unit guns sum to 6 and 36 are unassigned; Langlois (1853) says 6 to 8 per division. No French prisoners are reported, which is not proof of none. Loss range is a judgement: Bertrand gives 101 for Bon's division alone, but Grobert gives under 40 for its infantry and Belliard 30 for the whole army."
+  },
+  {
+   "name": "Mamluk beys and Ottoman Egypt",
+   "commander": "Murad Bey (west bank); Ibrahim Bey (east bank)",
+   "men": 28750,
+   "guns": 40,
+   "losses": {
+    "killedWounded": [
+     700,
+     10000
+    ],
+    "prisoners": [
+     null,
+     null
+    ],
+    "guns": [
+     37,
+     50
+    ]
+   },
+   "units": [
+    {
+     "id": "E-MUR",
+     "name": "Mamluks of the western bank, charging body, in three columns",
+     "corps": "Murad Bey",
+     "kind": "heavyCav",
+     "battalionsOrSquadrons": null,
+     "men": 4250,
+     "guns": null,
+     "quality": "superb individual horsemen; no drill in formed shock",
+     "xM": 3300,
+     "yM": 2500,
+     "facing": "NW",
+     "arrives": "on field",
+     "grade": "A for 4,000-5,000 as La Jonquiere's estimate (we use 4,250); Boyer 4,000, Marmont 3,000, Savary's journal margin 1,500, Napoleon 7,000-8,000; position map estimate",
+     "source": "La Jonquiere II p.187, 584, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+    },
+    {
+     "id": "E-EMB",
+     "name": "Mamluks left by Embabeh",
+     "corps": "Murad Bey",
+     "kind": "heavyCav",
+     "battalionsOrSquadrons": null,
+     "men": 2000,
+     "guns": null,
+     "quality": "as above",
+     "xM": 4000,
+     "yM": 2150,
+     "facing": "N",
+     "arrives": "on field",
+     "grade": "A, 'nearly 2,000'; Bon says over 4,000; position map estimate",
+     "source": "La Jonquiere II p.584, 192, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2; Marmont, Memoires I, https://archive.org/details/mmoiresdumarchal01marm"
+    },
+    {
+     "id": "E-INF",
+     "name": "Regular infantry, janissaries and Albanians",
+     "corps": "Embabeh garrison",
+     "kind": "militia",
+     "battalionsOrSquadrons": null,
+     "men": 4000,
+     "guns": null,
+     "quality": "poor; would fight only behind works",
+     "xM": 4150,
+     "yM": 2900,
+     "facing": "N and NW",
+     "arrives": "on field",
+     "grade": "A, historian's estimate, about 4,000; position map estimate",
+     "source": "La Jonquiere II p.583-584, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+    },
+    {
+     "id": "E-AUX",
+     "name": "Fellahin and Cairo auxiliaries in the lines",
+     "corps": "Embabeh garrison",
+     "kind": "militia",
+     "battalionsOrSquadrons": null,
+     "men": 6000,
+     "guns": null,
+     "quality": "untrained, badly armed",
+     "xM": 4250,
+     "yM": 2700,
+     "facing": "N and NW",
+     "arrives": "on field",
+     "grade": "A for range 4,000-8,000 ('doubled or tripled'); 6,000 is our midpoint; position map estimate",
+     "source": "La Jonquiere II p.584, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+    },
+    {
+     "id": "E-SRV",
+     "name": "Armed servants on foot (sais)",
+     "corps": "Murad Bey",
+     "kind": "militia",
+     "battalionsOrSquadrons": null,
+     "men": 11000,
+     "guns": null,
+     "quality": "not a fighting body",
+     "xM": 3500,
+     "yM": 1900,
+     "facing": "NW",
+     "arrives": "on field",
+     "grade": "A for range 10,000-12,000; midpoint; 'not, properly speaking, an element of combat'; position map estimate",
+     "source": "La Jonquiere II p.584, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+    },
+    {
+     "id": "E-ART",
+     "name": "Guns in the entrenchments",
+     "corps": "Embabeh garrison",
+     "kind": "heavyGun",
+     "battalionsOrSquadrons": null,
+     "men": null,
+     "guns": 40,
+     "quality": "Mixed: 5 sixteen-pounders, a 6-inch mortar, 5-6 howitzers, about 12 poor small guns without carriages, the rest not described (Bertrand). Ship carriages, fixed (Napoleon). No second loading against the rush (Berthier), but better served than expected (Grobert)",
+     "xM": 4050,
+     "yM": 3150,
+     "facing": "N and NW",
+     "arrives": "on field",
+     "grade": "A for 40 taken; crews not known; position map estimate",
+     "source": "La Jonquiere II p.181, 192-193, 628, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+    },
+    {
+     "id": "E-ARB",
+     "name": "Bedouin horse",
+     "corps": "Murad Bey",
+     "kind": "irregularCav",
+     "battalionsOrSquadrons": null,
+     "men": null,
+     "guns": null,
+     "quality": "watched, did not fight",
+     "xM": 600,
+     "yM": 2500,
+     "facing": "N",
+     "arrives": "on field",
+     "grade": "C for number: Napoleon 8,000, Desvernois 3,000, no return; position map estimate, most were farther west off the field",
+     "source": "La Jonquiere II p.582-583, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+    },
+    {
+     "id": "E-FLT",
+     "name": "Nile flotilla: two brigs in action, one frigate, many boats",
+     "corps": "River",
+     "kind": "heavyGun",
+     "battalionsOrSquadrons": null,
+     "men": null,
+     "guns": null,
+     "quality": "enfiladed Bon from his left",
+     "xM": 5000,
+     "yM": 2700,
+     "facing": "W and N",
+     "arrives": "on field",
+     "grade": "A that 1-2 brigs fired; guns not known; position map estimate",
+     "source": "La Jonquiere II p.192, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+    },
+    {
+     "id": "E-IBR",
+     "name": "Ibrahim Bey's Mamluks",
+     "corps": "East bank",
+     "kind": "heavyCav",
+     "battalionsOrSquadrons": null,
+     "men": 1500,
+     "guns": null,
+     "quality": "never engaged",
+     "xM": 5950,
+     "yM": 2300,
+     "facing": "W",
+     "arrives": "never; east of the Nile",
+     "grade": "A 1,500 (Napoleon 1,200; La Jonquiere elsewhere 2,000); position map estimate",
+     "source": "La Jonquiere II p.584, 194, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+    }
+   ],
+   "totalsNote": "men = sum of known units, an estimate, not a return. Real fighters on the west bank about 16,250 without Bedouin; 11,000 are servants; 1,500 stood across the Nile. Likely loss 1,000-3,000 with the drowned. Savary says several prisoners were taken; number unknown. Flotilla and east bank guns unknown."
+  }
+ ],
+ "timeline": [
+  {
+   "time": "02:00-03:30",
+   "event": "Army leaves Omm-Dinar by divisions; Bon starts at 03:30. Desaix, already ahead at El-Qoratain, leaves at daybreak.",
+   "decidedBy": "Bonaparte",
+   "knowing": "Reports at Omm-Dinar: Mamluks entrenched at Embabeh, will fight on the left bank.",
+   "grade": "A",
+   "source": "La Jonquiere II p.178-180, 185, 191, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+  },
+  {
+   "time": "05:05",
+   "event": "Sunrise (our calculation, local sun time). Soon after, about 500-600 Mamluks are met and fall back all morning.",
+   "decidedBy": "Mamluk advance guard",
+   "knowing": "Watching; no order to fight.",
+   "grade": "A; time of sunrise calculated",
+   "source": "La Jonquiere II p.180, 185, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2; Berthier, Relation, https://archive.org/details/relationdescampa00bertuoft"
+  },
+  {
+   "time": "08:00",
+   "event": "Bon's division, in column till now, forms square. Cairo's minarets in view.",
+   "decidedBy": "Bon",
+   "knowing": "Open plain, cavalry near.",
+   "grade": "A",
+   "source": "La Jonquiere II p.191, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2; Napoleon, Guerre d'Orient I, https://archive.org/details/guerredorientcam01napouoft"
+  },
+  {
+   "time": "about 10:00 to 16:00",
+   "event": "Arrival before the position. Sources disagree: Garbe over five hours' march from dawn, Vertray 10:00, Savary 15:00-16:00, Berthier's printed Relation and Bonaparte 14:00, Berthier's letter 16:00.",
+   "decidedBy": "",
+   "knowing": "",
+   "grade": "A, disputed",
+   "source": "La Jonquiere II p.180, 185, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2; Vertray, Journal pp.56-60, https://archive.org/details/journaldunoffic00vertgoog; Correspondance de Napoleon IV no.2834, https://archive.org/details/correspondancede04napouoft"
+  },
+  {
+   "time": "before 14:00",
+   "event": "Staff study the camp: guns on fixed ship carriages, trench slight. Bonaparte sends Desaix and Reynier right to cut the road to Upper Egypt.",
+   "decidedBy": "Bonaparte",
+   "knowing": "Guns cannot follow into the plain; only the Mamluk horse is dangerous.",
+   "grade": "A for the order; reasoning about carriages is from St Helena",
+   "source": "Correspondance de Napoleon IV no.2834, https://archive.org/details/correspondancede04napouoft; Napoleon, Guerre d'Orient I, https://archive.org/details/guerredorientcam01napouoft"
+  },
+  {
+   "time": "about 14:00",
+   "event": "Desaix halts about an hour at Bechtil. Men scatter to cisterns and gardens; dismounted troopers sent to seek horses.",
+   "decidedBy": "Desaix",
+   "knowing": "Believes there is time; awaiting orders.",
+   "grade": "A",
+   "source": "La Jonquiere II p.185-188, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+  },
+  {
+   "time": "about 14:30",
+   "event": "Mamluks leave camp, feint at the centre, then wheel left on Desaix and Reynier.",
+   "decidedBy": "Murad Bey",
+   "knowing": "Sees French right moving between him and his retreat; squares not ready. Bonaparte's letter says he sent a brave bey with a picked corps, so he may not have led.",
+   "grade": "A for the event; C for the clock time; late clock about 16:00-17:00",
+   "source": "La Jonquiere II p.185-190, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2; Correspondance de Napoleon IV no.2834, https://archive.org/details/correspondancede04napouoft"
+  },
+  {
+   "time": "about 14:40",
+   "event": "Squares formed in haste; the dyke 20-23 m in front is not occupied. Reynier fires first. Opening range 200 paces (Savary), 50 paces (Bonaparte).",
+   "decidedBy": "Desaix and Reynier",
+   "knowing": "Charge already in sight.",
+   "grade": "A for the event; C for the clock time (inferred)",
+   "source": "La Jonquiere II p.185-188, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2; Correspondance de Napoleon IV no.2834, https://archive.org/details/correspondancede04napouoft"
+  },
+  {
+   "time": "about 14:40-15:10",
+   "event": "Horsemen pour through the gap of 78-97 m. Crossfire kills many; the two squares also kill 18-20 of each other's men. Others try Bechtil and are shot from roofs. 300-400 halt behind Desaix and are scattered by a howitzer and gun.",
+   "decidedBy": "Junior leaders on both sides",
+   "knowing": "",
+   "grade": "A; duration Napoleon's 'half an hour'",
+   "source": "La Jonquiere II p.186-188, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2; Napoleon, Guerre d'Orient I, https://archive.org/details/guerredorientcam01napouoft"
+  },
+  {
+   "time": "about 14:00-15:00",
+   "event": "Bonaparte orders Bon to storm the works and Vial to pass between the charging horse and the camp. Order at 14:00 (Bertrand); attack about 15:00 (Bon). Grobert has the division reach Embabeh about 17:00.",
+   "decidedBy": "Bonaparte, with Dugua's square",
+   "knowing": "Most of the enemy horse is committed far off on the right.",
+   "grade": "A, clock disputed",
+   "source": "La Jonquiere II p.191-192, 628, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2; Correspondance de Napoleon IV no.2834, https://archive.org/details/correspondancede04napouoft"
+  },
+  {
+   "time": "about 15:00",
+   "event": "Rampon leads 18 companies in three bodies; lines and brigs open; files of 5-6 men fall in the deep square.",
+   "decidedBy": "Rampon; Bon",
+   "knowing": "",
+   "grade": "A",
+   "source": "La Jonquiere II p.192, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2; Doguereau, Journal pp.62-64, https://archive.org/details/journaldelexpdit01dogu; Marmont, Memoires I, https://archive.org/details/mmoiresdumarchal01marm"
+  },
+  {
+   "time": "about 15:05",
+   "event": "Bon stops to reply with his six light guns; Marmont persuades him to go on.",
+   "decidedBy": "Marmont",
+   "knowing": "Outgunned in number and calibre; speed is the protection.",
+   "grade": "A, Marmont's own account only; Grobert says the guns replied with success",
+   "source": "Marmont, Memoires I, https://archive.org/details/mmoiresdumarchal01marm; La Jonquiere II p.628, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+  },
+  {
+   "time": "about 15:10",
+   "event": "300-400 Mamluks charge Rampon from behind; the third rank turns about and fires; they withdraw.",
+   "decidedBy": "Rampon",
+   "knowing": "",
+   "grade": "A",
+   "source": "La Jonquiere II p.192, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2; Marmont, Memoires I, https://archive.org/details/mmoiresdumarchal01marm"
+  },
+  {
+   "time": "about 15:15",
+   "event": "Works entered by the right; garrison breaks for boats and river.",
+   "decidedBy": "Rampon, Bon, Vial's detachments",
+   "knowing": "",
+   "grade": "A for the event; C for the clock time (inferred)",
+   "source": "La Jonquiere II p.192-194, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+  },
+  {
+   "time": "about 15:20",
+   "event": "Marmont runs with a battalion and a half of the 4th Light to the narrow passage between village and Nile and shuts it.",
+   "decidedBy": "Marmont",
+   "knowing": "Sees the mass fleeing upstream; about 150 already through.",
+   "grade": "A for Marmont (Bertrand agrees); Bonaparte's letter credits Vial, Napoleon later Rampon; clock time C",
+   "source": "Marmont, Memoires I, https://archive.org/details/mmoiresdumarchal01marm; La Jonquiere II p.192, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2; Correspondance de Napoleon IV no.2834, https://archive.org/details/correspondancede04napouoft"
+  },
+  {
+   "time": "about 15:20-16:00",
+   "event": "Some 1,500 Mamluk horse and garrison are shot or driven into the Nile. Jabarti: trench fight lasted about three-quarters of an hour.",
+   "decidedBy": "",
+   "knowing": "",
+   "grade": "A",
+   "source": "La Jonquiere II p.181, 184, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2; Gabarti tr. Cardin, https://archive.org/details/journaldabdurra00cardgoog"
+  },
+  {
+   "time": "during the fight",
+   "event": "Ibrahim Bey's people (Jabarti says Ibrahim himself) crowd into boats to help; the rout is complete before they land. They do not fight.",
+   "decidedBy": "Ibrahim Bey",
+   "knowing": "Hears and sees the fight across the river; head wind and dust.",
+   "grade": "A",
+   "source": "La Jonquiere II p.183, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2; Gabarti tr. Cardin, https://archive.org/details/journaldabdurra00cardgoog"
+  },
+  {
+   "time": "late afternoon",
+   "event": "Murad gives up, stops a quarter of an hour at his house in Giza, goes south; fleet set on fire.",
+   "decidedBy": "Murad Bey",
+   "knowing": "Camp lost, road about to be cut.",
+   "grade": "A",
+   "source": "Gabarti tr. Cardin, https://archive.org/details/journaldabdurra00cardgoog; Berthier, Relation, https://archive.org/details/relationdescampa00bertuoft"
+  },
+  {
+   "time": "18:54",
+   "event": "Sunset (our calculation, local sun time).",
+   "decidedBy": "",
+   "knowing": "",
+   "grade": "calculated",
+   "source": "NOAA solar formula for 30.08N 31.20E"
+  },
+  {
+   "time": "about 20:00-21:00",
+   "event": "Desaix, Reynier and headquarters reach Giza in full dark. No mounted pursuit possible.",
+   "decidedBy": "Bonaparte",
+   "knowing": "Army has marched or fought about 18-19 hours.",
+   "grade": "A",
+   "source": "La Jonquiere II p.182, 189, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2; Napoleon, Guerre d'Orient I, https://archive.org/details/guerredorientcam01napouoft"
+  },
+  {
+   "time": "night 21-22 July",
+   "event": "Ibrahim Bey and the pasha leave Cairo; part of Vial's division takes Roda island.",
+   "decidedBy": "Ibrahim Bey; Bonaparte",
+   "knowing": "",
+   "grade": "A",
+   "source": "La Jonquiere II p.182, 193-195, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+  }
+ ],
+ "checks": [
+  {
+   "what": "French killed and wounded",
+   "expected": "about 120-300; Bon's division 101 (Bertrand) or its infantry under 40 (Grobert)",
+   "tolerance": "100-400"
+  },
+  {
+   "what": "French squares broken",
+   "expected": "0",
+   "tolerance": "0; brief entry by a few horsemen allowed"
+  },
+  {
+   "what": "Mamluk and garrison loss, drowned included",
+   "expected": "1,000-3,000",
+   "tolerance": "700-5,000"
+  },
+  {
+   "what": "Share of that loss suffered at Embabeh and in the river",
+   "expected": "more than half",
+   "tolerance": "50-85%"
+  },
+  {
+   "what": "Guns taken at Embabeh",
+   "expected": "40",
+   "tolerance": "37-50"
+  },
+  {
+   "what": "Mamluk horsemen escaping south with Murad",
+   "expected": "about 3,000 or more",
+   "tolerance": "2,500-5,000"
+  },
+  {
+   "what": "Time from charge to loss of the works",
+   "expected": "45-90 minutes",
+   "tolerance": "30-120 minutes"
+  },
+  {
+   "what": "Ibrahim Bey's force engaged",
+   "expected": "0",
+   "tolerance": "0"
+  },
+  {
+   "what": "Friendly fire if squares stand 80-100 m apart with enemy between",
+   "expected": "18-20 French casualties",
+   "tolerance": "5-30"
+  },
+  {
+   "what": "If Marmont does not close the river passage",
+   "expected": "most of the 2,000 Mamluks at Embabeh escape",
+   "tolerance": "judgement, not evidence"
+  }
+ ],
+ "coordinateNote": "xM,yM are centres of features and units; wM,hM are east-west and north-south extents. Scale from the Furne map bar, checked against modern Bashtil and Giza. Rechecked against OpenStreetMap: Bechtil to Imbaba 3.0 km, in agreement; smaller villages may be off by 0.7-1.5 km.",
+ "clockNote": "Two sets of witness times exist. Early: Bonaparte 14:00 arrival, Bertrand 14:00 order, Bon 15:00 attack. Late: Savary 15:00-16:00 arrival, Berthier's letter 16:00 arrival, Grobert 17:00 attack (La Jonquiere II p.180, 187, 192, 628, https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2). The timeline uses the early clock; add about 2 hours to events from Desaix's halt to the fall of the works for the late one. Only the order of events is firm.",
+ "checked": "Second reader: strengths, sums, quotations and positions verified against page images and texts; see 'Checked' in the .md."
+}

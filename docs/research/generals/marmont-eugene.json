@@ -1,0 +1,426 @@
+{
+ "generals": [
+  {
+   "name": "Auguste de Marmont",
+   "traits": {
+    "aggression": 6,
+    "patience": 7,
+    "reserveShare": "25-35% planned; often less within reach",
+    "risk": 6,
+    "delegation": 6,
+    "pursuit": 6,
+    "artilleryMassing": 8
+   },
+   "rules": [
+    {
+     "when": "Outnumbered, with reinforcements promised",
+     "does": "Retires behind a river line and waits",
+     "because": "Time should improve the odds",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiresdumarchal33807gut"
+    },
+    {
+     "when": "Help is refused and the enemy, or hunger in a blockaded garrison, will make things worse",
+     "does": "Takes the offensive by manoeuvre",
+     "because": "Waiting now costs more than risk",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiresdumarchal33807gut",
+     "counter": "Napoleon condemned him for not waiting for 600 horse and eight guns."
+    },
+    {
+     "when": "The British hold a chosen position",
+     "does": "Turns the same flank and threatens their road instead of assaulting",
+     "because": "He rates them strongest in position and French troops better at large movements",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiresdumarchal33807gut ; https://gutenberg.org/files/62291/62291-h/62291-h.htm",
+     "counter": "Castrillo, 18 July 1812: Clausel attacked across the Guareña without asking him and was repulsed."
+    },
+    {
+     "when": "Forcing a defended river",
+     "does": "Shows columns at one crossing, counter-marches by night and crosses at another",
+     "because": "The enemy must concentrate at the wrong place",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiresdumarchal33807gut"
+    },
+    {
+     "when": "He holds a commanding edge within gun range",
+     "does": "Masses guns at once",
+     "because": "He is a gunner and can hurt the enemy without assault",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiresdumarchal33807gut"
+    },
+    {
+     "when": "The enemy appears to be preparing to leave",
+     "does": "Reinforces the wing nearest their road, to strike the rearguard late in the day",
+     "because": "Memoir: to fight a part with his whole. His letter of 19 November 1812 instead says he only completed a defensive position",
+     "grade": "B",
+     "source": "https://archive.org/details/mmoiresdumarchal33807gut ; https://gutenberg.org/files/62291/62291-h/62291-h.htm",
+     "counter": "He told Maucune it was too early to attack; the wing spread beyond his orders."
+    },
+    {
+     "when": "Enemy corps march far apart and careless",
+     "does": "Urges or makes a fast stroke between them",
+     "because": "Each can be beaten before help comes",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiresdumarchal33861gut"
+    },
+    {
+     "when": "A confident pursuer marches without scouts",
+     "does": "Falls back to chosen ground, conceals guns and a flank force, strikes the column as it emerges",
+     "because": "The column cannot deploy",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiresdumarchal33861gut ; https://archive.org/details/onmodernarmiest00marmgoog"
+    },
+    {
+     "when": "A beaten enemy settles down after dark",
+     "does": "Attacks silently by night with the bayonet",
+     "because": "Men are fetching water and straw, not on guard",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiresdumarchal33861gut ; https://archive.org/details/napoleonatbay18100petruoft",
+     "counter": "One clear case (Étoges), so a habit is not proved; the same was done to him at Athies."
+    },
+    {
+     "when": "Retreating before a much larger force",
+     "does": "Leaves by echelons with a few good guns, making the enemy deploy each time",
+     "because": "Each deployment costs the pursuer time",
+     "grade": "A",
+     "source": "https://archive.org/details/onmodernarmiest00marmgoog"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "El Bodón and Fuenteguinaldo",
+     "time": "25-27 September 1811",
+     "situationAsHeKnewIt": "British brigades stand far apart on a commanding height. He cannot see what is behind them. His own infantry is hours back and Dorsenne is not really under his orders.",
+     "whatWasTrueButUnknown": "Wellington's army was not assembled; an immediate infantry blow might have caught it divided.",
+     "options": [
+      "Wait for infantry",
+      "Attack with cavalry and guns only",
+      "Withdraw"
+     ],
+     "chose": "Cavalry and guns only; called up both armies; next day studied the entrenched position and declined battle, Dorsenne firmly opposing one",
+     "result": "The British infantry marched off in good order and Wellington concentrated, then withdrew. Limited success, chance missed.",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiresdumarchal33807gut"
+    },
+    {
+     "battle": "Passage of the Duero",
+     "time": "12-17 July 1812",
+     "situationAsHeKnewIt": "Joseph's letter offers no useful help. Hill may join Wellington. Astorga has food to 1 August. The enemy is stronger, above all in cavalry.",
+     "whatWasTrueButUnknown": "Joseph had changed his mind and was gathering about 12,000-14,000 men to join him; Wellington learned this from intercepted letters.",
+     "options": [
+      "Stay behind the Duero",
+      "Cross at Toro",
+      "Show Toro and cross at Tordesillas",
+      "Detach to relieve Astorga"
+     ],
+     "chose": "Feint to Toro, night return, crossing at Tordesillas",
+     "result": "Wellington was drawn towards Toro and the army crossed unopposed. Maucune ran ahead of his assigned place.",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiresdumarchal33807gut ; https://gutenberg.org/files/62291/62291-h/62291-h.htm"
+    },
+    {
+     "battle": "Guareña parallel march",
+     "time": "20 July 1812",
+     "situationAsHeKnewIt": "The enemy faces him across the stream and is equal or stronger. Higher up the stream is small. Beyond lies an open plateau leading to Salamanca.",
+     "whatWasTrueButUnknown": "Wellington meant to strike the first corps to cross (told to Marmont later).",
+     "options": [
+      "Attack across the Guareña",
+      "Stay",
+      "March left and cross high up in two columns ready to wheel into line"
+     ],
+     "chose": "Crossed high up with vanguard and guns first, then marched all day beside the enemy",
+     "result": "Turned the line, reached the Tormes, took stragglers; no battle.",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiresdumarchal33807gut"
+    },
+    {
+     "battle": "Salamanca",
+     "time": "22 July 1812, about 2 p.m.",
+     "situationAsHeKnewIt": "Baggage and troops are seen moving towards the enemy's rear and right, and he takes this for preparation to retreat. A plateau ahead is strong and bears on their road. Since last evening he knows 600 horse and eight guns are a day or two away. His own divisions are massed near the wood.",
+     "whatWasTrueButUnknown": "Most of Wellington's army was hidden behind ridges; part of the movement was reserves shifting right, including a division placed behind his own left. King Joseph was marching to join him with about 14,000 men.",
+     "options": [
+      "Hold the massed position until the cavalry arrives",
+      "Occupy only the near end of the plateau",
+      "Extend left to threaten the road",
+      "Withdraw to the Tormes"
+     ],
+     "chose": "Ordered a lodgement on the plateau with supports; the wing spread far beyond it",
+     "result": "Left wing destroyed in succession. Marmont wounded between 3 and 4 p.m.; about 14,000 lost by Oman's estimate against his claimed 6,000. Wellington reported 6,000-7,000 prisoners alone.",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiresdumarchal33807gut ; https://gutenberg.org/files/62291/62291-h/62291-h.htm ; https://www.wtj.com/archives/wellington/1812_07e.htm"
+    },
+    {
+     "battle": "Plan leading to Champaubert",
+     "time": "6 February 1814",
+     "situationAsHeKnewIt": "Inhabitants report Prussian and Russian columns passing separately towards La Ferté and Montmirail, unaware of any large French force nearby. Napoleon's presence at Troyes holds the main enemy army.",
+     "whatWasTrueButUnknown": "Olsufiev had only about 4,000 infantry and no cavalry; he would choose to stand.",
+     "options": [
+      "Keep covering the Seine",
+      "Strike through Sézanne with 12,000-15,000 men",
+      "Follow the enemy's tail"
+     ],
+     "chose": "Wrote three times proposing the stroke; led it on 10 February and sent cavalry behind the village",
+     "result": "Olsufiev's corps was nearly destroyed. Marmont says only his troops fought; Petre places Ney's guns in action too.",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiresdumarchal33861gut ; https://archive.org/details/napoleonatbay18100petruoft"
+    },
+    {
+     "battle": "Vauchamps and Étoges",
+     "time": "14 February 1814; Étoges about 8-9 p.m.",
+     "situationAsHeKnewIt": "Blücher follows him confidently in close columns without scouts. Napoleon has just arrived and supports an attack. By nightfall his men are scattered and the enemy is halting at Étoges.",
+     "whatWasTrueButUnknown": "Ourousov's rearguard had dispersed to find food and straw and kept no lookout.",
+     "options": [
+      "Retreat further",
+      "Defend the slope and counter-attack",
+      "Stop at Champaubert at nightfall",
+      "Attack Étoges by night"
+     ],
+     "chose": "Ambush at Vauchamps, then a silent night column into Étoges",
+     "result": "Heavy Prussian losses, Étoges surprised, Ourousov captured with 1,200 Russians by Marmont's own dispatch (his memoir says over 3,000). Initiative for the night attack is disputed.",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiresdumarchal33861gut ; https://archive.org/details/napoleonatbay18100petruoft"
+    },
+    {
+     "battle": "Laon / Athies",
+     "time": "9 March 1814, evening",
+     "situationAsHeKnewIt": "He has taken Athies. He sees most of the enemy army at rest before him. There is no word from Napoleon, and Napoleon's guns are not advancing. His men are tired recruits.",
+     "whatWasTrueButUnknown": "The Prussians were preparing a night attack on his isolated corps.",
+     "options": [
+      "Stay at Athies under strong outposts",
+      "Fall back to Eppes",
+      "Fall back at once to the Festieux defile"
+     ],
+     "chose": "Intended to withdraw later; sent Fabvier to find Napoleon; remained with weak security and left for Eppes",
+     "result": "Surprised soon after 7 p.m. and routed. Petre: 3,500 men and 45 of 55 guns lost; Marmont admits 21 guns left and 700-800 men. Müffling, on the Prussian side, says above fifty guns.",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiresdumarchal33861gut ; https://archive.org/details/napoleonatbay18100petruoft ; https://archive.org/details/napoleoncampaign00housuoft ; https://archive.org/details/passagesfrommyli00mfuoft"
+    },
+    {
+     "battle": "Paris, Romainville and Belleville",
+     "time": "30 March 1814",
+     "situationAsHeKnewIt": "An officer reports Romainville empty. He has about 7,500 infantry and 1,500 horse for a wide front. From midday he holds Joseph's permission to negotiate.",
+     "whatWasTrueButUnknown": "The officer had not gone there; the enemy already held it.",
+     "options": [
+      "Defend from the barriers",
+      "Seize Romainville before dawn",
+      "Negotiate at noon",
+      "Fight on towards night"
+     ],
+     "chose": "Attacked Romainville with 1,000-1,200 men, fell back to Belleville, fought until about 3:30 p.m., then sought a truce",
+     "result": "The sudden attack made the Allies cautious for hours; the heights fell and Paris was evacuated under agreement.",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiresdumarchal33861gut"
+    }
+   ]
+  },
+  {
+   "name": "Eugène de Beauharnais",
+   "traits": {
+    "aggression": 6,
+    "patience": 5,
+    "reserveShare": "about 5% at Sacile; 15-25% later",
+    "risk": 5,
+    "delegation": 6,
+    "pursuit": 6,
+    "artilleryMassing": 6
+   },
+   "rules": [
+    {
+     "when": "Early 1809: retreat shames him, opinion presses, and the enemy is closing",
+     "does": "Fights before his force is joined",
+     "because": "On 14 April he wrote that the enemy would attack on the 16th and was entering the Tyrol; after the defeat he added that he feared Napoleon's reproach",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiresetcorre05beauuoft",
+     "counter": "At Raab he again attacked without Macdonald, but with a real reserve, and won."
+    },
+    {
+     "when": "The enemy is approaching or crossing",
+     "does": "Tries to attack first",
+     "because": "Surprise may offset weakness",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiresetcorre05beauuoft ; https://archive.org/details/mmoiresetcorre10beauuoft"
+    },
+    {
+     "when": "He is weaker in cavalry",
+     "does": "Puts the main attack through broken or marshy ground",
+     "because": "It blunts enemy horse",
+     "grade": "B",
+     "source": "https://archive.org/details/mmoiresetcorre05beauuoft"
+    },
+    {
+     "when": "His retreat is threatened and expected help has not come",
+     "does": "Breaks off with a local counter-attack and stays with the rearguard",
+     "because": "The army is worth more than the field",
+     "grade": "B",
+     "source": "https://archive.org/details/mmoiresetcorre05beauuoft"
+    },
+    {
+     "when": "The enemy's centre still stands",
+     "does": "Gathers guns against it, then charges",
+     "because": "Fire must shake it first",
+     "grade": "B",
+     "source": "https://archive.org/details/mmoiresetcorre05beauuoft"
+    },
+    {
+     "when": "Cavalry is in contact before the infantry arrives",
+     "does": "Orders it to contest the ground step by step",
+     "because": "He needs time to seize the key height",
+     "grade": "B",
+     "source": "https://archive.org/details/mmoiresetcorre05beauuoft"
+    },
+    {
+     "when": "Front divisions are driven back",
+     "does": "Sends one reserve brigade forward and rallies the broken men in person",
+     "because": "Fresh support and his presence restore the attack",
+     "grade": "B",
+     "source": "https://archive.org/details/mmoiresetcorre05beauuoft"
+    },
+    {
+     "when": "His open flank is alarmed",
+     "does": "Suspends the main attack and goes there with the Guard",
+     "because": "Loss of the flank would undo everything",
+     "grade": "B",
+     "source": "https://archive.org/details/mmoiresetcorre08beauuoft"
+    },
+    {
+     "when": "Ordered to hold a vital town or bridge",
+     "does": "Feeds in fresh divisions as they arrive",
+     "because": "The place must not be lost while the army closes up",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiresetcorre08beauuoft ; https://ru.wikisource.org/wiki/ВЭ/ВТ/Малоярославец"
+    },
+    {
+     "when": "The enemy has done something that voids the plan",
+     "does": "Wheels towards the nearest decisive part rather than marching back",
+     "because": "There is no time to undo the movement",
+     "grade": "B",
+     "source": "https://archive.org/details/mmoiresetcorre10beauuoft"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Sacile, decision to fight",
+     "time": "14-15 April 1809",
+     "situationAsHeKnewIt": "The archduke is close and should attack on the 16th. Austrians have entered the Tyrol. Soldiers grumble at retreat. He reports his six divisions joined and believes late troops can arrive in time. He has already chosen battle when, in the night of 14-15 April, his vanguard is beaten at Pordenone; he briefly thinks of retiring behind the Livenza.",
+     "whatWasTrueButUnknown": "Lamarque and the dragoons were delayed by flood and road and would not arrive; Napoleon would have preferred the Piave line.",
+     "options": [
+      "Retire behind the Livenza",
+      "Retire to the Piave and unite",
+      "Attack on the 16th"
+     ],
+     "chose": "Attack with the right through broken ground at Porcia, left held back",
+     "result": "Porcia was won and lost several times; battle lost. About 6,500 French and Italian casualties against about 3,850-4,100 Austrian in modern works.",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiresetcorre05beauuoft ; https://en.wikipedia.org/wiki/Battle_of_Sacile"
+    },
+    {
+     "battle": "Sacile, breaking off",
+     "time": "16 April 1809, about 5 p.m.",
+     "situationAsHeKnewIt": "Fresh Austrian infantry and cavalry are passing round Broussier's left towards Sacile. No news of the dragoons or Lamarque.",
+     "whatWasTrueButUnknown": "Lamarque and Pully had got past Conegliano and could only cover the retreat.",
+     "options": [
+      "Hold until night",
+      "Throw everything at Porcia",
+      "Retreat on Sacile and Brugnera"
+     ],
+     "chose": "Ordered retreat in two parts, covered by a counter-attack, squares and cavalry charges; stayed with the rearguard",
+     "result": "The wings got away; disorder broke out at Sacile. He continued to the Piave and then the Adige.",
+     "grade": "B",
+     "source": "https://archive.org/details/mmoiresetcorre05beauuoft"
+    },
+    {
+     "battle": "Piave",
+     "time": "8 May 1809",
+     "situationAsHeKnewIt": "Reports said the enemy was retiring, but at daylight columns advance on his vanguard. The river is rising and part of the army cannot cross.",
+     "whatWasTrueButUnknown": "The Austrians had decided to dispute the passage.",
+     "options": [
+      "Recall the vanguard",
+      "Stand on the far bank only",
+      "Strike with cavalry, then attack with what has crossed"
+     ],
+     "chose": "Cavalry charge on the guns, Grenier against the left flank, 24 guns in the centre, general charge",
+     "result": "Victory. Stopped pursuit at night because nearly half the army was still behind the river.",
+     "grade": "B",
+     "source": "https://archive.org/details/mmoiresetcorre05beauuoft"
+    },
+    {
+     "battle": "Raab, attack or wait",
+     "time": "14 June 1809, 4-11:30 a.m.",
+     "situationAsHeKnewIt": "The archdukes hold a line from Szabadhegy to a fortified farm behind a stream. He holds the Csanak heights. Macdonald has been sent for but is some hours away. The troops are eager.",
+     "whatWasTrueButUnknown": "Austrian commanders did not expect an attack that day; much of their force was poorly trained insurrection troops.",
+     "options": [
+      "Wait for Macdonald",
+      "Attack at dawn",
+      "Rest and feed, then attack about noon",
+      "Mask Raab only"
+     ],
+     "chose": "Reconnoitred at 4 a.m., fed the troops, moved Montbrun before noon and infantry at noon",
+     "result": "Victory after hard fighting; Lamarque's division did not take part.",
+     "grade": "B",
+     "source": "https://archive.org/details/mmoiresetcorre05beauuoft ; https://de.wikipedia.org/wiki/Schlacht_bei_Raab"
+    },
+    {
+     "battle": "Raab, crisis at Szabadhegy",
+     "time": "14 June 1809, afternoon",
+     "situationAsHeKnewIt": "Durutte and Severoli have been driven from the village in disorder. Seras is still fighting for or just past the farm.",
+     "whatWasTrueButUnknown": "The Austrian left was giving way, which would unsettle the centre.",
+     "options": [
+      "Withdraw behind the stream",
+      "Commit the whole reserve",
+      "Send Pacthod with his first brigade and rally the others himself"
+     ],
+     "chose": "Pacthod's first brigade forward; Eugène rallied Severoli in person",
+     "result": "The heights were retaken and the line collapsed; cavalry pursued until night.",
+     "grade": "B",
+     "source": "https://archive.org/details/mmoiresetcorre05beauuoft"
+    },
+    {
+     "battle": "Borodino, alarm on the left",
+     "time": "7 September 1812, about midday",
+     "situationAsHeKnewIt": "He is ready to renew the assault on the Great Redoubt when Russian cavalry and Cossacks cross the Kolocha and press Ornano and Delzons. Their strength is unclear.",
+     "whatWasTrueButUnknown": "It was a cavalry diversion, not an infantry turning movement.",
+     "options": [
+      "Ignore it and storm the redoubt",
+      "Send a subordinate",
+      "Go back with the Italian Guard"
+     ],
+     "chose": "Recrossed the stream with the Italian Guard, steadied the flank, then returned",
+     "result": "The raid was driven off but the redoubt assault was delayed. Cavalry and infantry later took the work.",
+     "grade": "B",
+     "source": "https://archive.org/details/mmoiresetcorre08beauuoft ; https://archive.org/details/memoires1792182202griouoft ; https://archive.org/details/relationcirconst00labauoft"
+    },
+    {
+     "battle": "Maloyaroslavets",
+     "time": "24 October 1812, morning to evening",
+     "situationAsHeKnewIt": "Two battalions have been driven from the town at dawn. The road to Kaluga runs through it. The bridge is narrow, a ravine lies behind, and Napoleon orders him to take and hold the town.",
+     "whatWasTrueButUnknown": "Dokhturov had arrived just before dawn and the whole Russian army was marching there.",
+     "options": [
+      "Hold only the bridge",
+      "Commit all divisions at once across one bridge",
+      "Feed divisions in as they arrive and keep most guns on the near bank"
+     ],
+     "chose": "Delzons, then Broussier, then Pino and the Italian Guard; Guilleminot replaced the dead Delzons",
+     "result": "The town changed hands about eight times and stayed French. The Russians still barred the road and Napoleon turned back.",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiresetcorre08beauuoft ; https://archive.org/details/relationcirconst00labauoft ; https://ru.wikisource.org/wiki/ВЭ/ВТ/Малоярославец ; https://archive.org/details/zapiski00ermo"
+    },
+    {
+     "battle": "Mincio",
+     "time": "8 February 1814, about 11 a.m.",
+     "situationAsHeKnewIt": "Marching out to find the Austrians near Villafranca, he sees Austrian columns already across the river behind him and hears guns on Verdier's front. He has no news from Verdier.",
+     "whatWasTrueButUnknown": "Bellegarde believed he was retreating beyond the Po and had crossed without proper reconnaissance. Verdier had stopped his own crossing.",
+     "options": [
+      "March back over Goito to help Verdier",
+      "Continue to Villafranca",
+      "Wheel left against the Austrians still east of the river"
+     ],
+     "chose": "Wheeled on Pozzolo and Valeggio with 12,000-15,000 men and sent the Guard to hold Goito",
+     "result": "Pozzolo taken, but neither Valeggio nor the Borghetto bridge. The Austrians withdrew over the river in the night and Eugène also went back behind it. His aide says he slept on the field; Vacani, a participant, says the Austrians kept it. A check, not a victory.",
+     "grade": "B",
+     "source": "https://archive.org/details/mmoiresetcorre10beauuoft ; https://archive.org/details/batailledumincio00vaca"
+    }
+   ]
+  }
+ ]
+}

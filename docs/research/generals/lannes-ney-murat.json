@@ -1,0 +1,582 @@
+{
+ "generals": [
+  {
+   "name": "Jean Lannes",
+   "traits": {
+    "aggression": 9,
+    "patience": 6,
+    "reserveShare": "5-25%",
+    "risk": 7,
+    "delegation": 7,
+    "pursuit": 7,
+    "artilleryMassing": 4
+   },
+   "rules": [
+    {
+     "when": "He meets a force barring his ordered road",
+     "does": "Attacks at once with the leading troops",
+     "because": "Delay lets the enemy grow and his orders are to push on",
+     "grade": "A",
+     "source": "https://archive.org/details/lemarchallannes00thougoog"
+    },
+    {
+     "when": "The front is held by his leading troops",
+     "does": "Extends to a flank with skirmishers and a second body",
+     "because": "To lengthen his line past the enemy and turn guns or villages",
+     "grade": "A",
+     "source": "https://archive.org/details/DTIC_ADA284591"
+    },
+    {
+     "when": "Enemy infantry recoils from a failed counter-attack",
+     "does": "Releases light cavalry kept massed behind the centre",
+     "because": "A shaken line cannot stand a fresh charge",
+     "grade": "A",
+     "source": "https://archive.org/details/DTIC_ADA284591"
+    },
+    {
+     "when": "His task is to hold until Napoleon arrives",
+     "does": "Spreads thinly on wood, ridge and villages, hides mobile columns, sends repeated aides",
+     "because": "Time and true reports matter more than ground gained",
+     "grade": "A",
+     "source": "https://archive.org/details/lemarchallannes00thougoog"
+    },
+    {
+     "when": "An attack stalls against superior numbers",
+     "does": "Brings the second line forward to steady the fight and holds the ground won; true reserve is about two battalions. May also renew the attack with one fresh division",
+     "because": "He expects nerve to hold until help comes; at Heilsberg this cost Verdier's division for nothing",
+     "grade": "A (Petre and Everson; Thoumas differs on Pultusk)",
+     "source": "https://archive.org/details/DTIC_ADA284591 ; https://archive.org/details/napoleonscampaig00petruoft"
+    },
+    {
+     "when": "He must fall back under pressure",
+     "does": "Retires slowly, turns to strike, lets the enemy close before firing",
+     "because": "A bold face keeps the enemy cautious",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiressurlague01pelegoog"
+    },
+    {
+     "when": "Troops refuse a deadly task",
+     "does": "Offers to go first himself",
+     "because": "Example and shame move men where orders do not",
+     "grade": "A for the memoir (self-interested); one case only",
+     "source": "https://archive.org/details/memoiresdugenera02marb"
+    },
+    {
+     "when": "The enemy may be slipping away at night",
+     "does": "Marches infantry through the night to the junction ahead",
+     "because": "A road cut early saves a battle later",
+     "grade": "A (his own later letter)",
+     "source": "https://archive.org/details/campagne-de-prusse-1806-vol.-2"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Montebello",
+     "time": "9 June 1800, morning",
+     "situationAsHeKnewIt": "Ordered west on Voghera and to overthrow anything in the way. Austrians hold Casteggio with many guns. About 5,000 men at hand; Victor's troops are coming up behind.",
+     "whatWasTrueButUnknown": "Ott had joined O'Reilly after Genoa fell, so the force was far larger than Bonaparte's estimate of under 10,000.",
+     "options": [
+      "Attack at once and turn the guns",
+      "Fix the village and wait for Victor",
+      "Fall back on Stradella"
+     ],
+     "chose": "Attacked at once: two battalions to turn the guns on the right, others on the heights and the village.",
+     "result": "Casteggio changed hands several times. Near defeat until Chambarlhac's division under Victor arrived; then a general charge won.",
+     "grade": "A for the action, B for Ott's movements and Bonaparte's estimate",
+     "source": "https://archive.org/details/lemarchallannes00thougoog ; https://en.wikipedia.org/wiki/Battle_of_Montebello_(1800)"
+    },
+    {
+     "battle": "Saalfeld",
+     "time": "10 October 1806, about 7-10 a.m.",
+     "situationAsHeKnewIt": "From the heights he sees a Prussian-Saxon corps drawn up in a plain with a river and stream behind it. He has part of Suchet's division, light horse and a few guns. Gazan and Augereau are not up.",
+     "whatWasTrueButUnknown": "Prince Louis, about 9,000 strong by Thoumas, would stay in the open and not contest the exits from the woods.",
+     "options": [
+      "Hold the heights until Gazan arrives",
+      "Attack straight down the road",
+      "Fix at Garnsdorf and work round the right through the woods"
+     ],
+     "chose": "Used the advance guard's hold on Garnsdorf, which it seems to have seized without his order, sent Suchet left behind a screen of skirmishers, kept two battalions and the cavalry in hand.",
+     "result": "The Prussian counter-attack failed, the hussars charged, Louis was killed and the corps routed.",
+     "grade": "A",
+     "source": "https://archive.org/details/DTIC_ADA284591 ; https://archive.org/details/lemarchallannes00thougoog"
+    },
+    {
+     "battle": "Pultusk",
+     "time": "26 December 1806, late morning to evening",
+     "situationAsHeKnewIt": "Ordered forward to Pultusk. Cossacks and an advanced line block the view. Mud has held back nearly all his artillery. He has two divisions and some cavalry.",
+     "whatWasTrueButUnknown": "Bennigsen had about 40,000-45,000 men in all and far more guns, some 120 by Petre, 50 heavy by Thoumas. Gudin's division was approaching out of his sight.",
+     "options": [
+      "Halt and reconnoitre",
+      "Attack with one division, the other close behind",
+      "Commit both divisions"
+     ],
+     "chose": "Attacked with Suchet in three groups, with two of Gazan's regiments and the 40th in a second line 300 paces behind and two battalions in reserve; the second line went forward to the ridge.",
+     "result": "Costly and indecisive. Gudin's division under d'Aultanne relieved the left; the Russians withdrew overnight.",
+     "grade": "A (Petre and Everson preferred; Thoumas says Gazan's whole division was held back)",
+     "source": "https://archive.org/details/lemarchallannes00thougoog ; https://archive.org/details/DTIC_ADA284591 ; https://archive.org/details/napoleonscampaig00petruoft"
+    },
+    {
+     "battle": "Heilsberg",
+     "time": "10 June 1807, about 10 p.m.",
+     "situationAsHeKnewIt": "He has just reached the field. The French assault on the redoubts has been thrown back and the line is behind the Spuibach, but Lawden wood is still held. He has Verdier's fresh division.",
+     "whatWasTrueButUnknown": "A deserter had warned the Russians of the assault.",
+     "options": [
+      "Stop for the night",
+      "Attack the redoubt with Verdier alone",
+      "Wait for the rest of the corps and the turning movement"
+     ],
+     "chose": "Sent Verdier against redoubt No. 2 from Lawden wood.",
+     "result": "The division was broken by artillery fire and fell back. Petre calls it mere waste of life.",
+     "grade": "A (Petre)",
+     "source": "https://archive.org/details/napoleonscampaig00petruoft"
+    },
+    {
+     "battle": "Friedland",
+     "time": "14 June 1807, about 1-5 a.m.",
+     "situationAsHeKnewIt": "His hussars were thrown back from Friedland by strong cavalry. At dawn he sees Russians crossing the Alle. He has about 10,000 men, and the Emperor's columns are hours behind.",
+     "whatWasTrueButUnknown": "Nearly the whole Russian army would cross and stand with the river at its back.",
+     "options": [
+      "Attack the bridgehead at once",
+      "Withdraw toward Domnau",
+      "Hold the wood, ridge and villages and call the Emperor"
+     ],
+     "chose": "Held. Grenadiers and light troops in Sortlack wood and by Posthenen, Grouchy's horse free to move to Heinrichsdorf, aides sent repeatedly.",
+     "result": "Held until Napoleon massed the army and attacked about 5 p.m.",
+     "grade": "A",
+     "source": "https://archive.org/details/lemarchallannes00thougoog ; https://archive.org/details/mmoiresdugn01marbuoft"
+    },
+    {
+     "battle": "Aspern-Essling",
+     "time": "22 May 1809, about 7-9 a.m.",
+     "situationAsHeKnewIt": "Ordered to break the Austrian centre, which is known to be partly militia. Davout is said to be about to cross the Danube bridge and support the right.",
+     "whatWasTrueButUnknown": "The great bridge was about to be broken beyond quick repair.",
+     "options": [
+      "Advance in one block between the villages",
+      "Advance in echelons with the right leading",
+      "Wait until Davout is across"
+     ],
+     "chose": "Advanced three divisions in regimental columns, echeloned right forward, with cavalry behind and Boudet left in Essling.",
+     "result": "The Austrian centre gave way. Napoleon halted the attack when the bridge broke, and Charles rebuilt his line.",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiressurlague01pelegoog"
+    },
+    {
+     "battle": "Aspern-Essling",
+     "time": "22 May 1809, after about 9 a.m.",
+     "situationAsHeKnewIt": "The bridge is gone, ammunition is short and Saint-Hilaire has been hit. The order is to fall back gradually and hold between the villages until the army can cross to Lobau.",
+     "whatWasTrueButUnknown": "How many more Austrian reserves would be thrown at the centre and Essling.",
+     "options": [
+      "Retire quickly to the villages",
+      "Retire slowly with counter-strokes",
+      "Ask to renew the attack"
+     ],
+     "chose": "Led Saint-Hilaire's division back slowly, then let the Austrians come close before opening fire, with Bessieres' horse charging.",
+     "result": "The centre held. Lannes was mortally wounded in the afternoon.",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiressurlague01pelegoog ; https://archive.org/details/lemarchallannes00thougoog"
+    },
+    {
+     "battle": "Ratisbon",
+     "time": "23 April 1809, assault",
+     "situationAsHeKnewIt": "A breach needs ladders across a ditch under fire. Two parties of fifty volunteers have been shot down and a third call is met with silence.",
+     "whatWasTrueButUnknown": "Whether the garrison would hold once the first ladders were up.",
+     "options": [
+      "Order named companies forward",
+      "Wait for more bombardment",
+      "Take a ladder himself"
+     ],
+     "chose": "Seized a ladder; his aides took it from him and the men followed.",
+     "result": "The wall was climbed and the town taken.",
+     "grade": "A (Marbot, who stars in the story)",
+     "source": "https://archive.org/details/memoiresdugenera02marb"
+    }
+   ]
+  },
+  {
+   "name": "Michel Ney",
+   "traits": {
+    "aggression": 9,
+    "patience": 4,
+    "reserveShare": "0-50%",
+    "risk": 9,
+    "delegation": 4,
+    "pursuit": 6,
+    "artilleryMassing": 4
+   },
+   "rules": [
+    {
+     "when": "He has one clear objective",
+     "does": "Attacks immediately and goes with the leading troops",
+     "because": "Speed and example carry troops over bad ground",
+     "grade": "A",
+     "source": "https://archive.org/details/laviemilitairedu02bonn"
+    },
+    {
+     "when": "He is over the obstacle and the enemy wavers",
+     "does": "Presses the flank that covers the enemy retreat",
+     "because": "A threatened road makes a shaken enemy fall back",
+     "grade": "A",
+     "source": "https://archive.org/details/laviemilitairedu02bonn"
+    },
+    {
+     "when": "A battle has begun without his corps",
+     "does": "Brings up his advance guard and attacks before his divisions arrive",
+     "because": "He burns to share in the action",
+     "grade": "A",
+     "source": "https://archive.org/details/laviemilitairedu02bonn"
+    },
+    {
+     "when": "Superior numbers turn both flanks",
+     "does": "Retires by divisions passing behind each other, with guns covering",
+     "because": "No part is ever left without support",
+     "grade": "A",
+     "source": "https://archive.org/details/laviemilitairedu02bonn"
+    },
+    {
+     "when": "He is cut off",
+     "does": "Decides fast, feigns a camp and moves by night to an unexpected crossing",
+     "because": "Surprise is the only strength left",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/30363"
+    },
+    {
+     "when": "He commands several corps in action",
+     "does": "Goes to the hottest sector and draws other corps toward it",
+     "because": "He judges the battle by what is in front of him",
+     "grade": "B",
+     "source": "https://www.historyofwar.org/articles/battles_dennewitz.html"
+    },
+    {
+     "when": "He is angry or anxious and thinks the enemy is yielding",
+     "does": "Launches cavalry without arranging infantry and guns",
+     "because": "He takes movement for retreat and wants the decision now",
+     "grade": "A",
+     "source": "https://archive.org/details/1815waterloo00housuoft"
+    },
+    {
+     "when": "He is asked about an assault on a very strong position after the good moment has passed",
+     "does": "May argue against it and propose withdrawal, yet attacks if ordered",
+     "because": "He thinks surprise and weak enemy numbers were the chance; at Bussaco he had wanted to attack that same morning",
+     "grade": "A for the report of his words (Koch in Bonnal, partisan)",
+     "source": "https://archive.org/details/laviemilitairedu03bonn"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Elchingen",
+     "time": "14 October 1805, dawn",
+     "situationAsHeKnewIt": "Ordered to retake the half-stripped bridge and the heights, and attack the enemy toward Albeck. Austrian guns and infantry hold the far bank and abbey. Earlier fights show poor Austrian morale.",
+     "whatWasTrueButUnknown": "How far the Austrian army had already split between Ulm and the road north.",
+     "options": [
+      "Bombard and wait for full repair",
+      "Rush the beams while planks are laid",
+      "Seek another crossing"
+     ],
+     "chose": "Guns covered the repair, picked companies crossed the beams, Loison's division attacked in columns, Malher followed.",
+     "result": "Bridge, abbey and plateau taken; the enemy right was pressed and much of the force went back on Ulm.",
+     "grade": "A",
+     "source": "https://archive.org/details/laviemilitairedu02bonn ; https://www.gutenberg.org/ebooks/30363"
+    },
+    {
+     "battle": "Jena",
+     "time": "14 October 1806, about 9-11 a.m.",
+     "situationAsHeKnewIt": "Fog and distance have kept his divisions back. He has five battalions, two light cavalry regiments and about six guns. His order is to form on Lannes's right, but open ground lies on the left.",
+     "whatWasTrueButUnknown": "Hohenlohe's main infantry and guns were coming up around Vierzehnheiligen.",
+     "options": [
+      "Wait for his divisions",
+      "Form on Lannes's right as ordered",
+      "Attack at once on Lannes's left"
+     ],
+     "chose": "Attacked on the left, charging a battery and sending battalions at the village and woods.",
+     "result": "Early success, then a repulse. His squares held and he drew back a little until other corps arrived.",
+     "grade": "A",
+     "source": "https://archive.org/details/laviemilitairedu02bonn"
+    },
+    {
+     "battle": "Deppen",
+     "time": "6 June 1807, 5-11 a.m.",
+     "situationAsHeKnewIt": "After a day's rearguard fight, large infantry columns, cavalry and guns are passing both flanks at Ankendorf. Behind him is the Passarge defile. Time gained helps the Emperor and Davout assemble.",
+     "whatWasTrueButUnknown": "How slowly and carefully Bennigsen would manoeuvre.",
+     "options": [
+      "Stand at Ankendorf",
+      "Retreat at speed",
+      "Retire by alternate divisions to the river"
+     ],
+     "chose": "Held until nearly turned, then retired by divisions in succession, taking position three times, and defended Deppen.",
+     "result": "Crossed in good order. By his report the village was retaken six times with the bayonet and ammunition was almost gone.",
+     "grade": "A (his own report)",
+     "source": "https://archive.org/details/laviemilitairedu02bonn"
+    },
+    {
+     "battle": "Friedland",
+     "time": "14 June 1807, about 5 p.m.",
+     "situationAsHeKnewIt": "Ordered to take the town and bridges on the signal. His corps must leave a narrow wood edge under guns across the river.",
+     "whatWasTrueButUnknown": "How badly the far-bank guns would strike his echelons in flank.",
+     "options": [
+      "Deploy fully before advancing",
+      "Advance in echelons, right forward",
+      "Ask for guns to silence the far bank first"
+     ],
+     "chose": "Advanced in echelons with Marchand leading on the right.",
+     "result": "Disorder spread and the attack wavered. Dupont, Senarmont's guns and Latour-Maubourg restored it; Friedland fell.",
+     "grade": "A",
+     "source": "https://archive.org/details/laviemilitairedu02bonn ; https://www.gutenberg.org/ebooks/30363"
+    },
+    {
+     "battle": "Krasnoi and the Dnieper",
+     "time": "18 November 1812, afternoon to midnight",
+     "situationAsHeKnewIt": "The road is blocked by a large Russian force. He has under 6,000 fighting men and six guns. His frontal attack has just been shattered. A peasant says the Dnieper should be frozen nearby.",
+     "whatWasTrueButUnknown": "The ice was so thin that few horses and no guns could cross.",
+     "options": [
+      "Surrender",
+      "Attack again",
+      "Return to Smolensk",
+      "Feign a camp and cross the river by night"
+     ],
+     "chose": "Lit fires and set outposts, then marched with the peasant guide and crossed on foot.",
+     "result": "A remnant escaped. Guns, baggage and wounded who could not walk were abandoned. He had also held the Russian envoy who summoned him to surrender.",
+     "grade": "A (Fezensac, eyewitness)",
+     "source": "https://www.gutenberg.org/ebooks/30363"
+    },
+    {
+     "battle": "Dennewitz",
+     "time": "6 September 1813, mid to late afternoon",
+     "situationAsHeKnewIt": "He is with Bertrand on the hard-pressed right. He has little news from the left, where Reynier is fighting. Oudinot's corps is now available.",
+     "whatWasTrueButUnknown": "On the left Reynier and Oudinot together had a fair chance of beating Bulow. Bernadotte's other troops were still on the way.",
+     "options": [
+      "Leave Oudinot on the left",
+      "Bring Oudinot to the right",
+      "Break off while still in order"
+     ],
+     "chose": "Ordered Oudinot to the right.",
+     "result": "Oudinot obeyed literally despite Reynier's pleas; the left gave way and the army broke. Other accounts stress the corps' late arrival and Bernadotte's approach instead.",
+     "grade": "B (accounts conflict)",
+     "source": "https://www.historyofwar.org/articles/battles_dennewitz.html ; https://de.wikipedia.org/wiki/Schlacht_bei_Dennewitz ; https://archive.org/details/bravestofbravemi00atte ; https://www.gutenberg.org/ebooks/30363"
+    },
+    {
+     "battle": "Quatre Bras",
+     "time": "16 June 1815, about 6:30-11 a.m.",
+     "situationAsHeKnewIt": "He holds Frasnes. A note says his troops may be called on. Outposts report the Netherlanders reinforced and forward. He believes only a handful of Germans is ahead and expects an easy march.",
+     "whatWasTrueButUnknown": "Perponcher was gathering to hold at all costs, with about 7,800 men, and allied reinforcements were ordered in.",
+     "options": [
+      "Concentrate Reille and call up d'Erlon now",
+      "Reconnoitre in force",
+      "Wait for precise orders"
+     ],
+     "chose": "Waited, without concentrating or probing.",
+     "result": "The attack began about 2 p.m. and could not clear the crossroads before reinforcements arrived.",
+     "grade": "A",
+     "source": "https://archive.org/details/1815waterloo00housuoft"
+    },
+    {
+     "battle": "Waterloo",
+     "time": "18 June 1815, about 4 p.m.",
+     "situationAsHeKnewIt": "La Haye Sainte has just resisted. Through smoke he sees allied battalions step back and wagons and wounded going to the rear. Napoleon has spoken earlier of a great cavalry blow.",
+     "whatWasTrueButUnknown": "The battalions were only sheltering behind the crest and the line was intact.",
+     "options": [
+      "Renew the attack on La Haye Sainte",
+      "Send one cuirassier brigade to gain a footing",
+      "Send the cavalry mass with Bachelu and Foy behind",
+      "Send the cavalry mass alone"
+     ],
+     "chose": "Asked for a brigade, then led about 5,000 horse without infantry.",
+     "result": "Repeated charges failed against squares. Infantry was used only after the fourth and was shot down.",
+     "grade": "A",
+     "source": "https://archive.org/details/1815waterloo00housuoft"
+    }
+   ]
+  },
+  {
+   "name": "Joachim Murat",
+   "traits": {
+    "aggression": 10,
+    "patience": 2,
+    "reserveShare": "20-50% of cavalry",
+    "risk": 9,
+    "delegation": 5,
+    "pursuit": 10,
+    "artilleryMassing": 2
+   },
+   "rules": [
+    {
+     "when": "The enemy is retreating",
+     "does": "Rides for the next junction, bridge or town ahead of him",
+     "because": "Cutting the road captures an army; following it does not",
+     "grade": "A",
+     "source": "https://archive.org/details/lettresetdocumen04mura"
+    },
+    {
+     "when": "A column is cut and frightened",
+     "does": "Charges, brings up guns, then summons surrender and exaggerates his numbers",
+     "because": "Shock and surprise make small numbers look large",
+     "grade": "A for the summons; B for the exaggeration",
+     "source": "https://archive.org/details/campagne-de-prusse-1806-vol.-2 ; https://en.wikipedia.org/wiki/Battle_of_Prenzlau"
+    },
+    {
+     "when": "A first charge is driven back",
+     "does": "Feeds in the next regiment or division, heavy horse last, often leading it",
+     "because": "Fresh ordered squadrons beat blown ones",
+     "grade": "A",
+     "source": "https://archive.org/details/lettresetdocumen05mura"
+    },
+    {
+     "when": "Ordered to save a broken centre",
+     "does": "Commits the whole cavalry in waves",
+     "because": "Only mass can stop infantry already advancing",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonscampaig00petruoft"
+    },
+    {
+     "when": "He needs infantry to win",
+     "does": "Calls for it urgently but moves before it arrives",
+     "because": "He fears the enemy will escape",
+     "grade": "A",
+     "source": "https://archive.org/details/lettresetdocumen04mura"
+    },
+    {
+     "when": "He lacks infantry to attack and a courteous enemy is ready to talk",
+     "does": "Talks, or opens talks himself, and accepts terms subject to approval",
+     "because": "He wants time for infantry to come up and hopes to be the man who brings peace",
+     "grade": "A for the act and his stated reasons; B that he began the talks",
+     "source": "https://archive.org/details/lettresetdocumen04mura ; https://ru.wikisource.org/wiki/Страница:Русский_биографический_словарь._Том_9_(1903).djvu/611"
+    },
+    {
+     "when": "The horses are failing",
+     "does": "Makes a few remarks to Napoleon, drops them when rebuffed, and keeps pushing",
+     "because": "He wishes to please and to be seen in front",
+     "grade": "A (critical memoir)",
+     "source": "https://archive.org/details/in.ernet.dli.2015.58850"
+    },
+    {
+     "when": "He sees enemy movement that fits his hopes",
+     "does": "Often reports retreat or battle with too much certainty",
+     "because": "He reads intention from surface signs",
+     "grade": "A (critical witnesses); counter-cases: his letter of 27 October 1806 and his evening advice at Borodino",
+     "source": "https://archive.org/details/in.ernet.dli.2015.58850"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Hollabrunn",
+     "time": "15 November 1805, evening",
+     "situationAsHeKnewIt": "He has caught a Russian force. Suchet is only forming at six and Soult is two leagues back. Wintzingerode offers capitulation and Russian departure from Austria. He knows Napoleon wants peace.",
+     "whatWasTrueButUnknown": "Kutuzov was buying time to slip past and had no intention of ending the campaign.",
+     "options": [
+      "Attack at night with what he has",
+      "Refuse terms and hold contact until Soult is up",
+      "Accept subject to Napoleon's approval"
+     ],
+     "chose": "Accepted, with four hours' notice if refused.",
+     "result": "Kutuzov's army got away. Napoleon condemned the truce and ordered an attack.",
+     "grade": "A",
+     "source": "https://archive.org/details/lettresetdocumen04mura"
+    },
+    {
+     "battle": "Boitzenburg and the road to Prenzlau",
+     "time": "Night of 27-28 October 1806",
+     "situationAsHeKnewIt": "Cavalry has met Prussians at Boitzenburg. His infantry is late. At 11 p.m. he writes that he will attack at dawn if the enemy has not retreated, and that they are probably marching on Prenzlau. Lannes says he told him nobody would be left by daybreak.",
+     "whatWasTrueButUnknown": "Hohenlohe was marching on Prenzlau during the night.",
+     "options": [
+      "Attack Boitzenburg at daybreak",
+      "March everything on Prenzlau in the dark",
+      "Send Lasalle to Prenzlau and wait for light with the rest"
+     ],
+     "chose": "Sent Lasalle toward Prenzlau but thought it prudent to wait for day before moving the main body.",
+     "result": "Boitzenburg was empty. He still caught the column at Prenzlau. He and Lannes later disputed who had foreseen it.",
+     "grade": "A (Murat's letter of that night; two later interested letters)",
+     "source": "https://archive.org/details/campagne-de-prusse-1806-vol.-2 ; https://archive.org/details/lettresetdocumen04mura"
+    },
+    {
+     "battle": "Prenzlau",
+     "time": "28 October 1806, morning",
+     "situationAsHeKnewIt": "From the heights he sees the Prussian column hurrying into the town. He has Grouchy's and Beaumont's dragoons, hussars and horse guns. Lannes is near with a vanguard.",
+     "whatWasTrueButUnknown": "How exhausted the Prussians were and how ready Hohenlohe was to believe himself surrounded.",
+     "options": [
+      "Follow the column through the town",
+      "Cut it before the town",
+      "Wait for Lannes's infantry"
+     ],
+     "chose": "Feinted with guns at the suburb, sent a brigade over a marsh passage to cut the column, then summoned Hohenlohe.",
+     "result": "Hohenlohe surrendered; Murat reported 16,000 infantry and six cavalry regiments, historians about 10,000 men. Prince Auguste's rearguard was taken later.",
+     "grade": "A for the victors' reports, B for the lower figure",
+     "source": "https://archive.org/details/campagne-de-prusse-1806-vol.-2 ; https://en.wikipedia.org/wiki/Battle_of_Prenzlau"
+    },
+    {
+     "battle": "Hof",
+     "time": "6 February 1807, afternoon",
+     "situationAsHeKnewIt": "A Russian rearguard with guns, cavalry and infantry stands beyond a defile. His regiments can come out only in turn. The Emperor is watching.",
+     "whatWasTrueButUnknown": "How strongly the rearguard would be reinforced.",
+     "options": [
+      "Wait for Soult's infantry",
+      "Feed regiments through one by one",
+      "Hold them until d'Hautpoul's division can charge together"
+     ],
+     "chose": "Fed light horse, dragoons and one cuirassier regiment; when they were driven back he led all d'Hautpoul's division.",
+     "result": "The mass charge broke the position; guns were won, lost and retaken with infantry help. He claimed nine guns.",
+     "grade": "A (his own report)",
+     "source": "https://archive.org/details/lettresetdocumen05mura"
+    },
+    {
+     "battle": "Eylau",
+     "time": "8 February 1807, late morning",
+     "situationAsHeKnewIt": "Augereau's corps has been wrecked and Russians are pressing the centre. Napoleon orders the cavalry reserve forward. Davout's flank attack is still developing.",
+     "whatWasTrueButUnknown": "The Russian infantry would re-form behind the horsemen.",
+     "options": [
+      "Charge in limited counter-strokes",
+      "Commit everything in waves",
+      "Ask for infantry to follow"
+     ],
+     "chose": "Led dragoons and cuirassiers in successive waves, with Bessieres and the Guard cavalry behind.",
+     "result": "Two lines and guns were ridden through; the riders had to cut their way back. The Russian centre was checked and time gained.",
+     "grade": "A (Petre, using archive reports)",
+     "source": "https://archive.org/details/napoleonscampaig00petruoft"
+    },
+    {
+     "battle": "Heilsberg",
+     "time": "10 June 1807, afternoon",
+     "situationAsHeKnewIt": "Bagration's cavalry has been beaten through Langwiese. The French are advancing on a fortified camp. His squadrons are disordered after passing the village.",
+     "whatWasTrueButUnknown": "Uvarov had been sent with 25 more squadrons.",
+     "options": [
+      "Rally behind the village",
+      "Deploy beyond it at once",
+      "Wait for Savary's infantry and guns"
+     ],
+     "chose": "Deployed beyond the village before he had fully re-formed.",
+     "result": "He was struck while deploying and driven back on Savary, whose fire saved him. He rallied and returned with help.",
+     "grade": "A (Petre, partly after the hostile Savary)",
+     "source": "https://archive.org/details/napoleonscampaig00petruoft"
+    },
+    {
+     "battle": "Borodino",
+     "time": "7 September 1812, about midday",
+     "situationAsHeKnewIt": "With Ney, and with Friant's division of Davout's corps, he has gained the heights by Semenovskaya. From there fugitives, wounded and carriages can be seen going to the rear. His cavalry is worn and infantry is short.",
+     "whatWasTrueButUnknown": "Kutuzov was moving reserves to the open flank.",
+     "options": [
+      "Charge on with cavalry alone",
+      "Hold and ask for the Guard",
+      "Withdraw to re-form"
+     ],
+     "chose": "Held, steadied shaken infantry in person, and sent repeatedly for the Young Guard.",
+     "result": "The Guard did not come. Artillery stopped the Russian counter-attack, and the day ended without a rout.",
+     "grade": "A (Segur, literary and not at Murat's side)",
+     "source": "https://archive.org/details/vol1historyofexp00segu"
+    },
+    {
+     "battle": "Camp before Vinkovo (Woronovo in Caulaincourt)",
+     "time": "About 14-18 October 1812",
+     "situationAsHeKnewIt": "A tacit truce has held for days and Cossack officers are courteous. His horses are failing. Napoleon permits a move back to Voronovo to be covered by infantry.",
+     "whatWasTrueButUnknown": "The Russian attack had been put off by a day and would come on the 18th through the wood.",
+     "options": [
+      "Move to Voronovo",
+      "Stay but guard the woods strongly",
+      "Stay as he is"
+     ],
+     "chose": "Stayed. The wood beside Sebastiani was not properly watched. Russian accounts say he had warning, stood to arms the night before and was about to send guns away.",
+     "result": "He was surprised on the 18th and defeated, but fought his way out.",
+     "grade": "A (critical memoir); B for the Russian details",
+     "source": "https://archive.org/details/in.ernet.dli.2015.58850 ; https://ru.wikipedia.org/wiki/Тарутинский_бой"
+    }
+   ]
+  }
+ ]
+}

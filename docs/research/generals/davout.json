@@ -1,0 +1,407 @@
+{
+ "generals": [
+  {
+   "name": "Louis-Nicolas Davout",
+   "traits": {
+    "aggression": 7,
+    "patience": 7,
+    "reserveShare": "15-30%",
+    "risk": 6,
+    "delegation": 6,
+    "pursuit": 5,
+    "artilleryMassing": 6
+   },
+   "rules": [
+    {
+     "when": "A river or defile lies between him and the enemy",
+     "does": "Seizes the far exit beforehand and guards it",
+     "because": "A corps caught in a defile cannot use its numbers",
+     "grade": "A",
+     "source": "https://archive.org/details/oprationsdu3ecor00davo"
+    },
+    {
+     "when": "Fog or conflicting reports hide the enemy",
+     "does": "Sends a small detachment to provoke contact and take prisoners",
+     "because": "A small fight is cheaper than a large surprise",
+     "grade": "A",
+     "source": "https://archive.org/details/oprationsdu3ecor00davo"
+    },
+    {
+     "when": "A friendly post near his line of march is hard pressed",
+     "does": "Abandons the planned route and marches to it with his whole force, cavalry first",
+     "because": "Its loss would open the army's flank (one case only: Telnitz 1805)",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondanced03davogoog"
+    },
+    {
+     "when": "One of his flanks is threatened",
+     "does": "Sends the next complete regiment or division there in echelon, with guns",
+     "because": "An echelon meets a turning move without re-facing the whole line",
+     "grade": "A",
+     "source": "https://archive.org/details/oprationsdu3ecor00davo"
+    },
+    {
+     "when": "Surprised, or about to be enveloped, before his own troops are all up",
+     "does": "Strikes at once with the leading troops and feeds in the rest as they arrive",
+     "because": "He will not let the enemy form and take the ground first (inferred). Not a taste for bad odds: at Teugn he ended with about 25,000 against 17,000",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondanced03davogoog ; https://archive.org/details/napoleon-the-archduke-charles"
+    },
+    {
+     "when": "Massed cavalry charges",
+     "does": "Forms battalion squares with guns and stands in them himself",
+     "because": "He is weak in horse and cannot answer a charge with a charge",
+     "grade": "A",
+     "source": "https://archive.org/details/oprationsdu3ecor00davo"
+    },
+    {
+     "when": "The enemy front is strong",
+     "does": "Fixes it and works round one or both wings, with guns on an enfilading height",
+     "because": "Flank fire breaks a line that frontal attack would only wear down",
+     "grade": "A",
+     "source": "https://archive.org/details/oprationsdu3ecor00davo ; https://archive.org/details/napoleon-the-archduke-charles"
+    },
+    {
+     "when": "Both his wings have gained ground",
+     "does": "Only then advances the centre",
+     "because": "Enemy reserves have been drawn outward",
+     "grade": "A",
+     "source": "https://archive.org/details/oprationsdu3ecor00davo"
+    },
+    {
+     "when": "His superior's picture contradicts what he sees",
+     "does": "Repeats the facts in writing, sends an eyewitness, and holds his ground",
+     "because": "The chief must decide on the truth",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondanced01davogoog ; https://archive.org/details/napoleon-the-archduke-charles"
+    },
+    {
+     "when": "Orders do not arrive",
+     "does": "Keeps to the last known intention and stays concentrated",
+     "because": "Dispersed troops cannot answer a surprise; cost: lost time, as on 20 April 1809",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondanced01davogoog"
+    },
+    {
+     "when": "Infantry is exhausted after a victory",
+     "does": "Halts it, sends light cavalry on, refills cartridges overnight",
+     "because": "Spent troops cannot pursue and may have to fight next day",
+     "grade": "A",
+     "source": "https://archive.org/details/oprationsdu3ecor00davo"
+    },
+    {
+     "when": "Fatigue, ammunition or odds make an assault unsound but the enemy must be held",
+     "does": "Skirmishes and pins without storming",
+     "because": "Holding the enemy serves the army's manoeuvre",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondanced01davogoog"
+    },
+    {
+     "when": "Snow or fog cuts sight to a few paces",
+     "does": "Closes intervals below regulation",
+     "because": "Units otherwise lose one another",
+     "grade": "A",
+     "source": "https://archive.org/details/oprationsdu3ecor00davo"
+    },
+    {
+     "when": "The enemy has more horse and guns",
+     "does": "Chooses a narrow, broken front with barricades and loopholed houses",
+     "because": "It nullifies his superior arms",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondanced00davogoog"
+    },
+    {
+     "when": "Night falls on a confused fight",
+     "does": "Takes position and stops, unless the night attack was planned",
+     "because": "Night clashes are uselessly bloody",
+     "grade": "A",
+     "source": "https://archive.org/details/oprationsdu3ecor00davo"
+    },
+    {
+     "when": "An enemy offers a convenient armistice",
+     "does": "Demands written confirmation from the highest level",
+     "because": "It may be a ruse to escape",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondanced03davogoog"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Austerlitz",
+     "time": "2 December 1805, about 8:00",
+     "situationAsHeKnewIt": "Marching by Turas on Sokolnitz with Friant's division, fewer than 4,000 bayonets after the march from Vienna. An officer from General Margaron reports the 3e de ligne hard pressed at Telnitz; Margaron thinks he can hold Sokolnitz, not yet attacked. Fog.",
+     "whatWasTrueButUnknown": "The Allied main effort was coming through both villages in much greater strength; Sokolnitz would soon fall too.",
+     "options": [
+      "Continue to Sokolnitz as ordered",
+      "Divert the whole division to Telnitz, dragoons first",
+      "Split between both villages",
+      "Wait for the fog to lift"
+     ],
+     "chose": "Diverted the whole division to Telnitz, with the 1st Dragoons sent fast ahead.",
+     "result": "Telnitz was retaken, then lost after friendly fire from the 26e leger in fog. He then had to fight for Sokolnitz as well. The right flank held all day; his loss was about 1,400.",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondanced03davogoog"
+    },
+    {
+     "battle": "Austerlitz",
+     "time": "2 December 1805, morning, after the loss of Telnitz",
+     "situationAsHeKnewIt": "The enemy is coming out of Sokolnitz with guns and can envelop him. His five regiments are in echelon and tired.",
+     "whatWasTrueButUnknown": "The Allied columns were crowded and poorly coordinated, and the decisive French blow was falling on the Pratzen heights.",
+     "options": [
+      "Fall back behind the Goldbach",
+      "Form and receive the attack",
+      "Attack at once by echelons"
+     ],
+     "chose": "Attacked at once with the five regiments by echelons, brigade after brigade.",
+     "result": "Sokolnitz changed hands several times; a final joint charge of three brigades broke the enemy there. His fuller report shows one of the brigades still holding at Telnitz when this attack began.",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondanced03davogoog"
+    },
+    {
+     "battle": "Auerstedt",
+     "time": "14 October 1806, 3:00 to 6:30",
+     "situationAsHeKnewIt": "Orders from Jena: march on Apolda by any road that brings him into the battle; if Bernadotte is with him they may march together. Prisoners, mail and patrols put the Prussian army and the King nearby, with forces toward Eckartsberga. One bridge at Kosen and a steep defile. Bernadotte, shown the order, goes another way.",
+     "whatWasTrueButUnknown": "The Prussian main army, not a detachment, was on the plateau beyond the defile, and it did not expect a whole corps either.",
+     "options": [
+      "Hold the Kosen bridge defensively",
+      "Wait for all three divisions, then cross",
+      "Push one division through at once and seize the head of the defile",
+      "Follow Bernadotte toward Dornburg"
+     ],
+     "chose": "Passed Gudin through at once over the bridge already seized; Morand later left a battalion to guard it.",
+     "result": "Gudin gained room to deploy before the Prussians formed in strength. He fought alone until Friant arrived about 8:30.",
+     "grade": "A",
+     "source": "https://archive.org/details/oprationsdu3ecor00davo"
+    },
+    {
+     "battle": "Auerstedt",
+     "time": "14 October 1806, about 7:00",
+     "situationAsHeKnewIt": "Thick fog, sight at pistol range. Unknown troops ahead on the plateau. Only the leading regiments are up.",
+     "whatWasTrueButUnknown": "Cavalry under Blucher and a battery were close by, with the infantry of the main army behind.",
+     "options": [
+      "Halt until it clears",
+      "Advance the whole division blind",
+      "Send a small party to provoke a scuffle and take prisoners"
+     ],
+     "chose": "Sent Colonel Burcke with a detachment to start a scuffle and bring back certain information.",
+     "result": "Prisoners were taken and the enemy identified. The first cavalry charge met a square and guns, and six guns were captured.",
+     "grade": "A",
+     "source": "https://archive.org/details/oprationsdu3ecor00davo"
+    },
+    {
+     "battle": "Auerstedt",
+     "time": "14 October 1806, about 8:30 to 10:30",
+     "situationAsHeKnewIt": "Friant is arriving. Cavalry has been turning his right; large masses stand in front. The 85e holds the left with two guns. Morand is still on the road.",
+     "whatWasTrueButUnknown": "The Prussian command was about to lose its chief, Brunswick, and its attacks would be disjointed. The left was soon nearly crushed.",
+     "options": [
+      "Split Friant between both wings",
+      "Keep Friant in central reserve",
+      "Send all Friant to the right, accept risk on the left until Morand comes",
+      "Withdraw on Kosen"
+     ],
+     "chose": "Sent Friant to the right with the cavalry on the extreme flank, moved the 12e and 21e to shore up Hassenhausen and the left, and later led Morand there himself.",
+     "result": "The right was secured and Poppel taken. The left nearly broke but held until Morand came up at the run.",
+     "grade": "A",
+     "source": "https://archive.org/details/oprationsdu3ecor00davo"
+    },
+    {
+     "battle": "Auerstedt",
+     "time": "14 October 1806, about midday",
+     "situationAsHeKnewIt": "Morand has beaten off cavalry and his guns rake the Prussians from the Emsenmuhle spur; Friant's guns do the same from Poppel. Gudin is badly worn. Fresh enemy reserves are seen.",
+     "whatWasTrueButUnknown": "Much of the Prussian army had never been engaged, and its command had broken down.",
+     "options": [
+      "Stand on the gains",
+      "Advance the centre while both wings enfilade",
+      "Throw everything into one wing"
+     ],
+     "chose": "Advanced the centre after both wings had succeeded, then turned Kalckreuth's reserve from both flanks.",
+     "result": "A general retreat from about 12:30 to 1 pm. The Eckartsberga height was stormed in the afternoon and 115 guns were claimed.",
+     "grade": "A",
+     "source": "https://archive.org/details/oprationsdu3ecor00davo"
+    },
+    {
+     "battle": "Auerstedt",
+     "time": "14 October 1806, about 16:30",
+     "situationAsHeKnewIt": "Victory, but every man has fought and cartridges are low. Three weakened chasseur regiments. Bernadotte has been asked for help through Captain Trobriand.",
+     "whatWasTrueButUnknown": "Napoleon had destroyed the other Prussian force at Jena the same day; the retreating columns would soon mix in disorder. Bernadotte would not come in time.",
+     "options": [
+      "Pursue with exhausted infantry",
+      "Halt everything",
+      "Halt the infantry, send the light horse, cut bridges",
+      "March on to Apolda"
+     ],
+     "chose": "Halted the infantry, sent Vialannes's cavalry toward Buttstadt pressing the enemy's side, and sent Lochet at 2 am to destroy the Unstrut bridges.",
+     "result": "The enemy was pushed off his best line, but there was no annihilating pursuit by his corps. General Kalckreuth, defending his own conduct, says Davout told him the orderly retreat deterred him.",
+     "grade": "A",
+     "source": "https://archive.org/details/oprationsdu3ecor00davo ; https://archive.org/details/deruntergangdesa00unse"
+    },
+    {
+     "battle": "Eylau",
+     "time": "8 February 1807, morning to early afternoon",
+     "situationAsHeKnewIt": "Ordered to attack the Russian left. Friant faces a strong force toward Klein-Sausgarten, Morand is at Serpallen, and Gudin's division has not arrived. Snow squalls.",
+     "whatWasTrueButUnknown": "A Russian reserve stood hidden by snow near Serpallen, and Lestocq's Prussians were marching to the field.",
+     "options": [
+      "Commit every battalion now",
+      "Wait for Gudin before attacking",
+      "Attack, but keep one brigade able to go to either wing"
+     ],
+     "chose": "Attacked while keeping the 51e and 61e in reserve, and released them only when Gudin came into sight.",
+     "result": "Morand was thrown back 200 to 300 paces but the line held. The enlarged attack later took Anklappen and Kutschitten.",
+     "grade": "A",
+     "source": "https://archive.org/details/oprationsdu3ecor00davo ; https://archive.org/details/napoleonscampaig00petruoft"
+    },
+    {
+     "battle": "Eylau",
+     "time": "8 February 1807, dusk to 22:00",
+     "situationAsHeKnewIt": "His right has been struck at Kutschitten by fresh troops and the 51e is wrecked. The men are exhausted. The ground prevents the dragoons from helping.",
+     "whatWasTrueButUnknown": "The Russian command was itself close to retreat and would leave during the night.",
+     "options": [
+      "Withdraw to Serpallen",
+      "Counter-attack Kutschitten",
+      "Mass all guns on the knolls near Anklappen and stand"
+     ],
+     "chose": "Massed the artillery on the knolls, rode the ranks and stood.",
+     "result": "By his report three assaults were beaten. Petre, using Prussian accounts, holds that Anklappen and the birch wood were lost. The Russians left overnight. Corps loss 5,007.",
+     "grade": "A",
+     "source": "https://archive.org/details/oprationsdu3ecor00davo ; https://archive.org/details/napoleonscampaig00petruoft"
+    },
+    {
+     "battle": "Teugn-Hausen (Thann)",
+     "time": "19 April 1809, about 11:00",
+     "situationAsHeKnewIt": "Flank march from Ratisbon to join the army, the Danube at his back, trains in the Saal defile. Morand and Gudin are ahead. Strong Austrian troops appear in the woods above Teugn; St-Hilaire is just arriving.",
+     "whatWasTrueButUnknown": "He met Hohenzollern's corps, a little over 17,000, not the 80,000 he later reported. Charles held nearly 12,000 more close by and barely used them.",
+     "options": [
+      "Hurry on and leave a rearguard",
+      "Recall Morand and Gudin and fight with everyone",
+      "Send Morand, Gudin and the trains on, attack with St-Hilaire and Friant",
+      "Defend Teugn village"
+     ],
+     "chose": "Attacked uphill with each regiment as it arrived. He rode off to bring Morand and Gudin back against the Austrian flank, but returned when St-Hilaire called for help; the trains and most of those two divisions went on.",
+     "result": "About 4,000 French against nearly 6,000 at first, about 25,000 against 17,000 by the end. French loss about 4,376, Austrian about 3,846, by Petre's source. The ridge was won by afternoon and the junction with the army was made.",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleon-the-archduke-charles ; https://archive.org/details/correspondanced01davogoog"
+    },
+    {
+     "battle": "Laichling, before Eckmuhl",
+     "time": "21 April 1809, 05:00 to 23:00",
+     "situationAsHeKnewIt": "Napoleon writes at 5 am that only a screen of three regiments faces him. Davout has driven the enemy back from Hausen but now sees strong lines and many guns; fires show no retreat. By evening ammunition is gone and the park is not expected until the next evening.",
+     "whatWasTrueButUnknown": "Charles had most of his army there, and Ratisbon and its bridge had fallen, giving him a second line of retreat.",
+     "options": [
+      "Obey the picture and storm the position",
+      "Retire toward Napoleon",
+      "Hold, probe the enemy right, and insist on the facts"
+     ],
+     "chose": "Attacked in the morning and pushed to the Laichling heights, then held and probed through the woods on his left. Wrote at about 7:30 am and 5 pm, sent General Pire as an eyewitness at 7 pm, and wrote again at 11 pm.",
+     "result": "Pire arrived about 2 am. Napoleon changed his plan and marched on Eckmuhl. He kept the ground won, at a loss of about 1,500 by his own count.",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondanced01davogoog ; https://archive.org/details/napoleon-the-archduke-charles"
+    },
+    {
+     "battle": "Eckmuhl",
+     "time": "22 April 1809, morning to about 14:00",
+     "situationAsHeKnewIt": "Napoleon has promised to arrive about noon and attack by 3 pm, with salvoes as a signal. Austrians still hold the Laichling villages and woods with superior guns.",
+     "whatWasTrueButUnknown": "Charles was moving much of his strength toward Abbach, leaving Rosenberg thinly supported.",
+     "options": [
+      "Attack early alone",
+      "Stay passive until ordered",
+      "Skirmish to pin, attack when Napoleon's guns and columns appear"
+     ],
+     "chose": "Stayed in position through a quiet morning, then attacked the Laichling villages in the early afternoon as Napoleon's columns appeared; he was already moving when the order was issued.",
+     "result": "Rosenberg was struck in front and flank and the position collapsed. He became Prince of Eckmuhl.",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondanced01davogoog ; https://archive.org/details/napoleon-the-archduke-charles"
+    },
+    {
+     "battle": "Wagram",
+     "time": "5 July 1809, evening",
+     "situationAsHeKnewIt": "Late orders to attack Markgrafneusiedl across the Russbach. His cavalry has been checked and the infantry attack has gone no further than a gun duel. It is dark, and the firing in the centre is dying away.",
+     "whatWasTrueButUnknown": "The attacks by the other corps were uncoordinated and would fail. The Austrians planned their own attack for dawn.",
+     "options": [
+      "Press a night assault on Markgrafneusiedl",
+      "Hold at the brook",
+      "Break off and withdraw to Glinzendorf"
+     ],
+     "chose": "Broke off about 10 pm and withdrew to Glinzendorf.",
+     "result": "His corps was spared and ready at dawn, when Rosenberg attacked. Napoleon is said to have criticised the withdrawal later (secondary source only).",
+     "grade": "B",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram ; https://archive.org/details/napoleon-the-archduke-charles"
+    },
+    {
+     "battle": "Wagram",
+     "time": "6 July 1809, about 06:00 to 12:00",
+     "situationAsHeKnewIt": "Rosenberg's dawn attack is beaten. He is ordered to attack Markgrafneusiedl in front and flank. Guns and two divisions must cross the brook first.",
+     "whatWasTrueButUnknown": "The French left was about to come under severe pressure; Archduke John would arrive too late to cover the Austrian left.",
+     "options": [
+      "Attack at once in front",
+      "Take about two hours to bridge and attack from two sides",
+      "Wait for more troops"
+     ],
+     "chose": "Asked for the time, crossed beyond cannon range, then attacked with Morand and Friant from the east and Gudin and Puthod in front.",
+     "result": "The village fell by about 11, the tower by about noon, and the Austrian left was rolled back. The smoke at the tower became Napoleon's signal for the centre.",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleon-the-archduke-charles"
+    },
+    {
+     "battle": "Saltanovka (Mogilev)",
+     "time": "23 July 1812",
+     "situationAsHeKnewIt": "Bagration's army is coming up the Dnieper to break through. Only part of his corps is at hand. He expects a turning move on his right. The enemy has more horse and guns.",
+     "whatWasTrueButUnknown": "Only Raevsky's corps attacked. Bagration was preparing to cross further down, and Jerome had lost contact with him.",
+     "options": [
+      "Hold the walls of Mogilev",
+      "Meet him in open ground",
+      "Barricade a narrow front and keep a reserve behind the right"
+     ],
+     "chose": "Held the bridge, inn and mill at Saltanovka, kept the reserve on the right until scouts reported nothing there about 6 pm, then counter-attacked and afterwards prepared to fight at Mogilev.",
+     "result": "The road was held: tactical success. But Bagration crossed elsewhere and joined Barclay at Smolensk. Yermolov blames Davout's gross error; Foord defends him, with some 25,000 men against a larger army. Loss figures disagree: his 900 against a modern 1,200.",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondanced00davogoog ; http://militera.lib.ru/memo/russian/ermolov_ap/04.html ; https://en.wikipedia.org/wiki/Battle_of_Saltanovka ; https://www.gutenberg.org/ebooks/57185"
+    },
+    {
+     "battle": "Smolensk",
+     "time": "17 August 1812, evening",
+     "situationAsHeKnewIt": "The suburbs are taken and the troops shelter in buildings under the walls. Musketry is growing and losses are heavy. Napoleon, tired of it, wants to pull the troops back.",
+     "whatWasTrueButUnknown": "Barclay would abandon the city that night.",
+     "options": [
+      "Agree and withdraw from the walls",
+      "Persist in the attack",
+      "Wait for a breach before doing more"
+     ],
+     "chose": "Persuaded Napoleon to persist.",
+     "result": "The attack continued into the night; the Russians left the burning city. Segur counts five to six thousand lost and treats the assault as a mistake.",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/19972"
+    },
+    {
+     "battle": "Borodino",
+     "time": "6 September 1812",
+     "situationAsHeKnewIt": "He has examined the Russian left: earthworks in front, woods and the old Smolensk road beyond. He believes five divisions with Poniatowski, about 40,000, could march by night and fall on the left rear at dawn.",
+     "whatWasTrueButUnknown": "Part of the Russian force on the old road was under-estimated, and Kutuzov might have retreated from the threat.",
+     "options": [
+      "Accept the frontal plan silently",
+      "Propose the night turning march",
+      "Act on his own"
+     ],
+     "chose": "Proposed the turning march. Napoleon refused it as too dangerous, and he obeyed.",
+     "result": "He stormed the fleches frontally with two divisions lent elsewhere, was hit twice and stayed on the field. The works fell at enormous cost. Whether his plan would have worked is hindsight.",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/19972 ; https://www.gutenberg.org/ebooks/57185"
+    },
+    {
+     "battle": "Vyazma",
+     "time": "late October to 3 November 1812",
+     "situationAsHeKnewIt": "Commands the rearguard with stragglers, wounded, vehicles and Cossacks all round. Horses are failing. The army ahead is moving faster and complains that he is slow.",
+     "whatWasTrueButUnknown": "Miloradovich was marching parallel and would cut the road between him and Eugene.",
+     "options": [
+      "Abandon vehicles and close up fast",
+      "Retire methodically in squares, saving what he can",
+      "Ask to be relieved at once"
+     ],
+     "chose": "Retired methodically, saving wounded and vehicles where possible.",
+     "result": "A gap opened and the road was cut. Eugene and Ney helped him through, but his corps lost order. Foord doubts that his error alone explains the defeat.",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/20507 ; https://www.gutenberg.org/ebooks/57185"
+    }
+   ]
+  }
+ ]
+}

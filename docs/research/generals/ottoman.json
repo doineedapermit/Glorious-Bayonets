@@ -1,0 +1,671 @@
+{
+ "generals": [
+  {
+   "name": "Koca Yusuf Pasha",
+   "traits": {
+    "aggression": 6,
+    "patience": 7,
+    "reserveShare": "30-60%",
+    "risk": 4,
+    "delegation": 6,
+    "pursuit": 2,
+    "artilleryMassing": 6
+   },
+   "rules": [
+    {
+     "when": "Two enemies threaten on different fronts",
+     "does": "Lets a council settle the main front and leaves a deputy on the other",
+     "because": "In 1788 Austria was raising the Serbs near Belgrade and Niš, and Russia was slow to start. Splitting the alliance is only an inference",
+     "grade": "A",
+     "source": "https://dergipark.org.tr/tr/download/article-file/269195 ; https://archive.org/details/an-empire-besieged"
+    },
+    {
+     "when": "The enemy main army stands idle",
+     "does": "Takes the initiative on another sector",
+     "because": "Waiting wastes a short season and an unpaid army",
+     "grade": "A",
+     "source": "https://mek.oszk.hu/09400/09477/html/0019/1794.html"
+    },
+    {
+     "when": "A first attack by the vanguard fails",
+     "does": "Gives the assault to a deputy, brings up the mass and the guns, and bombards; then assaults a key point (this last step is grade B)",
+     "because": "A light vanguard cannot carry entrenchments",
+     "grade": "B",
+     "source": "https://dergipark.org.tr/tr/download/article-file/269195 ; https://mek.oszk.hu/09400/09477/html/0019/1794.html ; https://en.wikipedia.org/wiki/Battle_of_Mehadia"
+    },
+    {
+     "when": "A flank is uncertain after a success",
+     "does": "Halts for days until it is proved safe",
+     "because": "Austrian history says he feared a stroke through the Almăj valley; his own reasons are not recorded",
+     "grade": "A",
+     "source": "https://archive.org/details/kriegeunterkais00crisgoog"
+    },
+    {
+     "when": "The troops doubt",
+     "does": "Reads a declaration, takes written guarantees from the leaders, lets the unwilling withdraw",
+     "because": "He cannot command the contingents directly; only their own lords can",
+     "grade": "A",
+     "source": "https://dergipark.org.tr/tr/download/article-file/269195"
+    },
+    {
+     "when": "The army has broken",
+     "does": "Goes forward again, collects guns, digs in, reinforces the fortress and restrains the fleet",
+     "because": "The enemy must not learn how weak he is",
+     "grade": "A",
+     "source": "https://dergipark.org.tr/tr/download/article-file/1857752"
+    },
+    {
+     "when": "He judges the men will not stand",
+     "does": "Tells the capital so and recommends peace",
+     "because": "Better terms come before the weakness is seen",
+     "grade": "A",
+     "source": "https://dergipark.org.tr/tr/download/article-file/1857752"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Choice of front, Edirne",
+     "time": "April 1788",
+     "situationAsHeKnewIt": "Russia threatens Ochakov. Austria has joined the war and is stirring up the Serbs. Munitions, pay and grain are all short.",
+     "whatWasTrueButUnknown": "The Emperor's main army would sit near Semlin for months, losing men to disease, and Russian preparations were slow.",
+     "options": [
+      "Main army against Russia",
+      "Main army against Austria, a deputy against Russia",
+      "Stay on the defensive on both"
+     ],
+     "chose": "Main weight against Austria; Şahin Ali Pasha left to face Russia.",
+     "result": "Success in the Banat. He found only 3,000 light troops for Ochakov, and it fell before they left.",
+     "grade": "A",
+     "source": "https://archive.org/details/an-empire-besieged ; https://belleten.gov.tr/tam-metin/1361/tur ; https://dergipark.org.tr/tr/download/article-file/269195"
+    },
+    {
+     "battle": "Mehadia",
+     "time": "17-28 August 1788",
+     "situationAsHeKnewIt": "The first attack on the entrenchments south of Mehadia has cost about 500 men. The main army and its guns are now up. The Imperial left hangs on one fort.",
+     "whatWasTrueButUnknown": "Wartensleben had asked for help and had not received it.",
+     "options": [
+      "Assault the whole line again",
+      "Bombard, then concentrate on the fort on the Imperial left",
+      "Mask the position and march round through the valleys"
+     ],
+     "chose": "Sent his deputy Kethüda Hasan with reinforcements. The guns bombarded from 25 August. Two assaults on the fort on the 28th are reported by a secondary page only.",
+     "result": "The Austrians left on the night of 28-29 August. The Banat road was open.",
+     "grade": "B",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Mehadia ; https://mek.oszk.hu/09400/09477/html/0019/1794.html ; https://archive.org/details/kriegeunterkais00crisgoog ; https://dergipark.org.tr/tr/download/article-file/269195"
+    },
+    {
+     "battle": "After Mehadia: halt or follow",
+     "time": "29 August to early September 1788",
+     "situationAsHeKnewIt": "The Austrians are going back up the valley. The Emperor is marching with an army from Weisskirchen. A road through the Almăj valley leads to his own left flank. (The fear for the flank is the Austrian historian's reading.)",
+     "whatWasTrueButUnknown": "The Emperor had chosen the long road by Karánsebes and no blow was coming through the Almăj.",
+     "options": [
+      "Pursue at once",
+      "Wait until the left flank is known to be safe",
+      "Turn west along the Danube"
+     ],
+     "chose": "Waited several days, then moved up to Armeniș, with demonstrations toward the Vulcan pass and along the Danube.",
+     "result": "No decisive pursuit. The threat to both flanks nevertheless made the Emperor retreat on 20 September.",
+     "grade": "A",
+     "source": "https://archive.org/details/kriegeunterkais00crisgoog"
+    },
+    {
+     "battle": "After the Austrian retreat from Slatina",
+     "time": "21 September to October 1788",
+     "situationAsHeKnewIt": "The Emperor's army has withdrawn by night toward Lugoj. Country ahead is stripped, the season is late, and men are unpaid and laden with plunder.",
+     "whatWasTrueButUnknown": "The retreat had broken up in panic and the army was for some hours out of control.",
+     "options": [
+      "Follow to Lugoj",
+      "Hold the Banat through winter",
+      "Fall back to Mehadia and then across the Danube"
+     ],
+     "chose": "Fell back to Mehadia and then left the Banat.",
+     "result": "The Austrian army recovered. The campaign ended with prestige and plunder but no destroyed enemy. Uzunçarşılı says the weakening Russian front forced him to leave.",
+     "grade": "A",
+     "source": "https://archive.org/details/kriegeunterkais00crisgoog ; https://mek.oszk.hu/09400/09477/html/0019/1794.html ; https://belleten.gov.tr/tam-metin/1361/tur"
+    },
+    {
+     "battle": "Măcin",
+     "time": "6-9 July 1791",
+     "situationAsHeKnewIt": "Reports say the Russians are crossing from Galați and mean to attack Măcin soon. His commander there calls urgently for help. Troops and leaders are at Hârșova and have just sworn to stand.",
+     "whatWasTrueButUnknown": "The attack would come a day before it was expected, and the reed bed on the flank could be passed.",
+     "options": [
+      "Wait at Hârșova until all are assembled",
+      "Advance at once with everything",
+      "Send contingents ahead, keep a show of force at Hârșova and follow"
+     ],
+     "chose": "Sent Mustafa Pasha and others ahead, left part at Hârșova as a deception, and followed with about 10,000 to three hours from Măcin.",
+     "result": "After seven to eight hours the forward army broke before he arrived. By his count only 5,000-6,000 of 50,000 had been brought into action.",
+     "grade": "A",
+     "source": "https://dergipark.org.tr/tr/download/article-file/269195 ; https://dergipark.org.tr/tr/download/article-file/1857752"
+    },
+    {
+     "battle": "Peace letter after Măcin",
+     "time": "July-August 1791",
+     "situationAsHeKnewIt": "He is back at Măcin and digging, but has too few foot to fill half the trenches. Deserters come back only to run again. Brăila still holds.",
+     "whatWasTrueButUnknown": "The Russians also had reasons to end the war soon (my recollection, grade C).",
+     "options": [
+      "Risk another battle",
+      "Hold the trenches and hide the weakness while negotiating",
+      "Retreat to Shumla"
+     ],
+     "chose": "Held the line, restrained the fleet, and told the capital to make peace before the enemy knew.",
+     "result": "An armistice was signed in August 1791 and peace in January 1792.",
+     "grade": "A",
+     "source": "https://dergipark.org.tr/tr/download/article-file/1857752 ; https://dergipark.org.tr/tr/download/article-file/269195"
+    }
+   ]
+  },
+  {
+   "name": "Laz Aziz Ahmed Pasha",
+   "traits": {
+    "aggression": 7,
+    "patience": 6,
+    "reserveShare": "40-60%",
+    "risk": 7,
+    "delegation": 5,
+    "pursuit": 2,
+    "artilleryMassing": 7
+   },
+   "rules": [
+    {
+     "when": "He advances",
+     "does": "Entrenches every halt",
+     "because": "Turkish troops hold works far better than open ground",
+     "grade": "A",
+     "source": "https://archive.org/details/russkajastarinag411910t143kn7ijul47"
+    },
+    {
+     "when": "He intends a main blow",
+     "does": "Feints first at another point",
+     "because": "Draws the few enemy reserves away",
+     "grade": "A",
+     "source": "https://archive.org/details/petrovanvojnarossiisturtsiej18061812g32 ; https://archive.org/details/russkajastarinag411910t143kn8avgu74"
+    },
+    {
+     "when": "He attacks a line of squares",
+     "does": "Presses front and one flank, then sends picked horse round the other for the town and bridge",
+     "because": "Breaking the communications decides the day without breaking the squares",
+     "grade": "A",
+     "source": "https://archive.org/details/petrovanvojnarossiisturtsiej18061812g32 ; https://archive.org/details/russkajastarinag411910t143kn7ijul47"
+    },
+    {
+     "when": "The turning attack fails",
+     "does": "Breaks off by early afternoon, hurries back to his works and waits there to be assaulted",
+     "because": "His infantry is fresh and stronger behind a ditch than in the open",
+     "grade": "A",
+     "source": "https://archive.org/details/petrovanvojnarossiisturtsiej18061812g32"
+    },
+    {
+     "when": "He is lodged across a river",
+     "does": "Digs in, pushes batteries forward, plans further crossings and waits for a second army",
+     "because": "He expects help from Vidin and distrusts the open field",
+     "grade": "A",
+     "source": "https://archive.org/details/petrovanvojnarossiisturtsiej18061812g32 ; https://archive.org/details/russkajastarinag411910t143kn8avgu74"
+    },
+    {
+     "when": "He is surrounded",
+     "does": "Escapes in person and leaves a deputy with a promise of relief",
+     "because": "By custom a surrounded vizier could not negotiate",
+     "grade": "A",
+     "source": "https://archive.org/details/petrovanvojnarossiisturtsiej18061812g32 ; https://archive.org/details/russkajastarinag411910t143kn9sent90"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Plan of campaign",
+     "time": "May-June 1811",
+     "situationAsHeKnewIt": "About 50,000 are gathered at Shumla. İsmail Bey has some 25,000 near Vidin. The Russians hold Ruse with a reduced army.",
+     "whatWasTrueButUnknown": "Mulla Pasha of Vidin was passing his plans to Kutuzov, and the promised flotilla would not come.",
+     "options": [
+      "Attack Ruse with the main army",
+      "Feint at Ruse and cross higher up to join İsmail Bey",
+      "Stay at Shumla as his predecessor did"
+     ],
+     "chose": "Dropped his predecessor's plan to split the army. After several changes he chose a feint at Ruse and a crossing near Orsova; when the boats failed to come, turned the main army on Ruse.",
+     "result": "The Russians were forewarned, but he reached Ruse with an intact army.",
+     "grade": "A",
+     "source": "https://archive.org/details/petrovanvojnarossiisturtsiej18061812g32"
+    },
+    {
+     "battle": "Ruse",
+     "time": "4 July 1811 (22 June OS), 7 a.m.",
+     "situationAsHeKnewIt": "He believes the Russians few, about 10,000, in squares before the town, and little in Ruse itself. Gardens and ravines hide movement on their right; their left has open ground toward the bridge.",
+     "whatWasTrueButUnknown": "There were 13,000-15,000 Russians and a garrison ready to sally.",
+     "options": [
+      "Infantry and guns against the centre",
+      "Feint on their right, 10,000 picked horse round their left to Ruse",
+      "Stay entrenched and make them attack"
+     ],
+     "chose": "The feint and the turning attack, with foot and guns in support of the centre.",
+     "result": "The horse broke two cavalry regiments and rode for the bridge, but the garrison, jägers and cavalry threw it back. Langeron says much of the Russian cavalry stood idle. Most Ottoman infantry never fought.",
+     "grade": "A",
+     "source": "https://archive.org/details/petrovanvojnarossiisturtsiej18061812g32 ; https://archive.org/details/russkajastarinag411910t143kn7ijul47"
+    },
+    {
+     "battle": "Ruse: break off",
+     "time": "4 July 1811, about 2 p.m.",
+     "situationAsHeKnewIt": "The turning column has been driven back. The squares are intact. His infantry is fresh, a trench lies behind him and a fortified camp farther on.",
+     "whatWasTrueButUnknown": "Kutuzov would not assault the camp and would soon abandon Ruse.",
+     "options": [
+      "Commit the infantry",
+      "Renew the cavalry attack",
+      "Retire to the camp under cover of the horse"
+     ],
+     "chose": "Retired and hoped to be attacked there.",
+     "result": "A hurried retreat covered by the horse, tools abandoned. Ottoman loss about 4,000 by prisoners' reports, with 1,500-2,000 dead. Kutuzov did not attack the camp, then evacuated Ruse and left him the field.",
+     "grade": "A",
+     "source": "https://archive.org/details/petrovanvojnarossiisturtsiej18061812g32 ; https://archive.org/details/russkajastarinag411910t143kn7ijul47"
+    },
+    {
+     "battle": "Crossing above Ruse",
+     "time": "Night of 8-9 September 1811 (27-28 August OS)",
+     "situationAsHeKnewIt": "The Russians are thin on the left bank. Two of their divisions are rumoured to be coming back. Boats and rafts are few; the high right bank suits heavy guns.",
+     "whatWasTrueButUnknown": "Kutuzov was confident the Turks would not dare to cross in front of him and had neglected precautions.",
+     "options": [
+      "Wait for more boats and İsmail Bey",
+      "Cross at once opposite the main Russian camp",
+      "Feint near Slobozia and cross some versts upstream"
+     ],
+     "chose": "Feinted with a few hundred men and put 4,000-6,000 janissaries over upstream, covered by about 25 heavy guns. Sent the boats back.",
+     "result": "The bridgehead beat off repeated Russian assaults that cost about 1,000 men, and captured a gun. Langeron lists a colour lost too.",
+     "grade": "A",
+     "source": "https://archive.org/details/petrovanvojnarossiisturtsiej18061812g32 ; https://archive.org/details/russkajastarinag411910t143kn8avgu74"
+    },
+    {
+     "battle": "The bridgehead: advance or dig",
+     "time": "September 1811",
+     "situationAsHeKnewIt": "The first works are secure and the army is coming over, about 36,000 in time. The Russians near him are few. İsmail Bey should be crossing at Vidin.",
+     "whatWasTrueButUnknown": "Near him stood about 10,000 Russians; İsmail Bey would be contained in Little Wallachia.",
+     "options": [
+      "Attack before Russian reinforcements arrive",
+      "Dig in and wait for İsmail Bey",
+      "Recross and take winter quarters"
+     ],
+     "chose": "Dug in, built forward batteries, probed with cavalry, and planned other crossings; was lightly wounded on 22 September.",
+     "result": "Forage failed, sorties failed, Russian divisions arrived, and the initiative was gone.",
+     "grade": "A",
+     "source": "https://archive.org/details/petrovanvojnarossiisturtsiej18061812g32 ; https://archive.org/details/russkajastarinag411910t143kn8avgu74 ; https://archive.org/details/an-empire-besieged"
+    },
+    {
+     "battle": "The lost right bank",
+     "time": "14 October 1811 (2 October OS)",
+     "situationAsHeKnewIt": "News comes of Russians on his own bank. The commandant of Sistova had warned him of boats. Scouts now report only some Cossacks. The camp there holds stores, merchants and officials, and has no works.",
+     "whatWasTrueButUnknown": "Markov had crossed with about 7,500 men.",
+     "options": [
+      "Recross at once in strength",
+      "Send about 500 men",
+      "Break out northward with the whole army"
+     ],
+     "chose": "Judged 500 enough. After the camp fell he proposed an armistice, then escaped by night in a small boat.",
+     "result": "The army was blockaded, starved and surrendered piecemeal. He remained free to negotiate the Peace of Bucharest.",
+     "grade": "A",
+     "source": "https://archive.org/details/petrovanvojnarossiisturtsiej18061812g32 ; https://archive.org/details/russkajastarinag411910t143kn9sent90 ; https://archive.org/details/an-empire-besieged"
+    }
+   ]
+  },
+  {
+   "name": "Murad Bey",
+   "traits": {
+    "aggression": 8,
+    "patience": 5,
+    "reserveShare": "20-35%",
+    "risk": 6,
+    "delegation": 4,
+    "pursuit": 3,
+    "artilleryMassing": 2
+   },
+   "rules": [
+    {
+     "when": "The French advance on his position in the open",
+     "does": "Charges the exposed wing at once with his best horse",
+     "because": "Troops on the march may be caught before they form. Napoleon, writing late, adds that he saw his retreat threatened",
+     "grade": "A",
+     "source": "https://archive.org/details/relationdescampa00bertuoft ; https://archive.org/details/guerredorientcam01napouoft"
+    },
+    {
+     "when": "Squares resist the first shock",
+     "does": "Tries other faces and the gaps, and may then unmask guns",
+     "because": "Only disorder gives a horseman his chance",
+     "grade": "A",
+     "source": "https://archive.org/details/relationdescampa00bertuoft"
+    },
+    {
+     "when": "The attack has failed",
+     "does": "Leaves the field early for the desert or upriver",
+     "because": "His household troops are irreplaceable and are his political power",
+     "grade": "A",
+     "source": "https://archive.org/details/relationdescampa00bertuoft"
+    },
+    {
+     "when": "He gets weeks without pursuit",
+     "does": "Raises villages, Arabs, Hijazi volunteers and old rivals",
+     "because": "The country can wear down the French for him",
+     "grade": "A",
+     "source": "https://archive.org/details/relationdescampa00bertuoft"
+    },
+    {
+     "when": "An ally's battle is not his own",
+     "does": "Bargains beforehand with the likely winner and keeps his corps out",
+     "because": "He fights for his position in Egypt, not for the Porte",
+     "grade": "A",
+     "source": "https://archive.org/details/journaldelexpdit01dogu ; https://archive.org/details/memoiracampaign00morigoog"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Shubra Khit (Chobrakhit)",
+     "time": "13 July 1798",
+     "situationAsHeKnewIt": "The French come along the Nile with a weak flotilla. He has river gunboats, guns at the village and about 4,000 horse with many armed followers.",
+     "whatWasTrueButUnknown": "Each French division would form a square covered by its guns and by the next division.",
+     "options": [
+      "Await them in the village",
+      "Hit the flotilla and test the land force with cavalry",
+      "Fall back on Cairo at once"
+     ],
+     "chose": "Attacked on the river and circled the squares looking for an opening.",
+     "result": "The flotilla fight went well until his powder boat blew up. Horse recoiled from gunfire and he abandoned several guns and withdrew.",
+     "grade": "A",
+     "source": "https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+    },
+    {
+     "battle": "Cairo: which bank",
+     "time": "14-20 July 1798",
+     "situationAsHeKnewIt": "The French are approaching; nobody knows by which bank. He and Ibrahim distrust one another. Cairo is on the east bank.",
+     "whatWasTrueButUnknown": "The French were all on the west bank, and had no bridging train ready to force the Nile against resistance.",
+     "options": [
+      "Unite on the east bank behind the river",
+      "Unite on the west bank",
+      "Divide: himself at Embabeh, Ibrahim at Bulaq"
+     ],
+     "chose": "Divided, and dug batteries at Embabeh.",
+     "result": "Half the force watched across the Nile while the other half was beaten.",
+     "grade": "A",
+     "source": "https://archive.org/details/journaldabdurra00cardgoog ; https://archive.org/details/la-jonquiere-lexpedition-d-egypte-1798-1801-v-2"
+    },
+    {
+     "battle": "Pyramids",
+     "time": "21 July 1798, after 2 p.m.",
+     "situationAsHeKnewIt": "The French have halted in sight and are forming to advance. Two divisions are on the side away from the river, toward Giza and the road south. His works cover only the river end.",
+     "whatWasTrueButUnknown": "They could close into six-deep squares within minutes, and the crossfire of neighbours covered the gaps.",
+     "options": [
+      "Stay by the works",
+      "Charge the two turning divisions at once",
+      "Retire on Giza before they arrive"
+     ],
+     "chose": "Charged at once at the two right-hand divisions. At least 1,500 Mamluks stayed at the works. Whether he acted to stop a turning move is known only from Napoleon.",
+     "result": "Repulsed by Desaix and Reynier. Embabeh was stormed. He reached Giza briefly and went south with about 3,000.",
+     "grade": "A",
+     "source": "https://archive.org/details/relationdescampa00bertuoft ; https://archive.org/details/guerredorientcam01napouoft"
+    },
+    {
+     "battle": "Sediman",
+     "time": "7 October 1798",
+     "situationAsHeKnewIt": "Desaix has only one division, tied to barges on a canal, and has just gone back for biscuit. He has about 3,000 Mamluks and 8,000-10,000 Arabs, and guns on sand knolls.",
+     "whatWasTrueButUnknown": "Desaix could not retreat without abandoning his wounded, and would therefore attack at any cost.",
+     "options": [
+      "Keep retreating and harassing",
+      "Surround and charge every face",
+      "Stand on the knolls and use the guns first"
+     ],
+     "chose": "Charged all faces, mauled a detached flank platoon, then surrounded the square and unmasked his battery.",
+     "result": "The guns hurt the French badly (Berthier gives 340 lost; Napoleon about 400 killed, wounded and captured). They took the battery with the bayonet and his Arabs left him.",
+     "grade": "A",
+     "source": "https://archive.org/details/relationdescampa00bertuoft ; https://archive.org/details/guerredorientcam01napouoft"
+    },
+    {
+     "battle": "Samhud",
+     "time": "22 January 1799",
+     "situationAsHeKnewIt": "Three weeks of French delay at Girga have brought him Hijazi foot, Nubians, villagers and Hasan Bey's men. The French are one division with cavalry.",
+     "whatWasTrueButUnknown": "Davout had brought about 1,000 cavalry and light guns.",
+     "options": [
+      "Avoid battle and raid the flotilla",
+      "Surround the French while the Hijazi foot attack from a canal",
+      "Hold the village"
+     ],
+     "chose": "Surrounded the squares and attacked from the canal and the plain.",
+     "result": "Foot and horse were dispersed by fire. He left before Davout's charge reached him, and the coalition dissolved in the retreat to Aswan.",
+     "grade": "A",
+     "source": "https://archive.org/details/relationdescampa00bertuoft"
+    },
+    {
+     "battle": "Heliopolis: stand aside",
+     "time": "20 March 1800",
+     "situationAsHeKnewIt": "He is in the vizier's camp but does not trust the Ottomans. He has offered to join the French if they will fight, and Kléber has asked only that he take no part.",
+     "whatWasTrueButUnknown": "The vizier's army would collapse within a day, and the French would leave Egypt the following year.",
+     "options": [
+      "Fight beside the vizier",
+      "Draw off into the desert and wait",
+      "Attack the Ottomans for Kléber"
+     ],
+     "chose": "Drew off to the right and did not fight; then refused to enter Cairo and settled at Tura.",
+     "result": "Kept his force intact and obtained Girga and Upper Egypt from Kléber by treaty.",
+     "grade": "A",
+     "source": "https://archive.org/details/journaldelexpdit01dogu ; https://archive.org/details/memoiracampaign00morigoog"
+    }
+   ]
+  },
+  {
+   "name": "Cenaze (Kethüda) Hasan Pasha",
+   "traits": {
+    "aggression": 5,
+    "patience": 6,
+    "reserveShare": "30-50%",
+    "risk": 5,
+    "delegation": 7,
+    "pursuit": 2,
+    "artilleryMassing": 5
+   },
+   "rules": [
+    {
+     "when": "His council lays down how to fight behind works",
+     "does": "Keeps horse behind the trenches and holds all guns for one close discharge",
+     "because": "Horse in front masks the guns and its return looks like flight. This is doctrine on paper; at Rymnik he did the opposite",
+     "grade": "A",
+     "source": "https://dergipark.org.tr/tr/download/article-file/269195"
+    },
+    {
+     "when": "The army is shaken by a defeat",
+     "does": "Calls councils and has doctrine read aloud (probably written by Ahmed Vâsıf)",
+     "because": "Consent must replace discipline",
+     "grade": "A",
+     "source": "https://dergipark.org.tr/tr/download/article-file/269195"
+    },
+    {
+     "when": "He outnumbers a separate enemy corps",
+     "does": "Advances, but camps and prepares before attacking",
+     "because": "Works and supplies feel safer than speed",
+     "grade": "A",
+     "source": "https://archive.org/details/petrovanvtorajaturetskajavojnavtsarstv74"
+    },
+    {
+     "when": "He sees a gap between allied corps",
+     "does": "Throws massed horse into it",
+     "because": "It is the one place a square line can be split",
+     "grade": "A",
+     "source": "https://archive.org/details/petrovanvtorajaturetskajavojnavtsarstv74"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Council at Mahzenin",
+     "time": "14 September 1789",
+     "situationAsHeKnewIt": "Focșani has been lost in the summer. Gunners fled with their teams and horsemen spread panic by wheeling back. Coburg's corps is ahead with fewer men.",
+     "whatWasTrueButUnknown": "Suvorov would answer Coburg's call by forced marches.",
+     "options": [
+      "Attack Coburg at once",
+      "Agree new battle rules first, then advance",
+      "Stand at Brăila"
+     ],
+     "chose": "Adopted the rules: horse behind the trench, guns together at close range.",
+     "result": "Good doctrine and sworn promises, but days were spent and the rules did not hold in battle.",
+     "grade": "A",
+     "source": "https://dergipark.org.tr/tr/download/article-file/269195"
+    },
+    {
+     "battle": "Approach to Coburg",
+     "time": "18-21 September 1789",
+     "situationAsHeKnewIt": "He is a day's march from the Austrians with a much larger army. By the Russian account a spy places the Russians far away.",
+     "whatWasTrueButUnknown": "Suvorov joined Coburg on the 21st after forced marches.",
+     "options": [
+      "Attack Coburg immediately",
+      "Camp, dig and attack the next day",
+      "Send horse to watch the Russian road"
+     ],
+     "chose": "Spread his army in several camps, began works and planned to attack next day.",
+     "result": "The allies attacked him first, before the works were finished.",
+     "grade": "A",
+     "source": "https://archive.org/details/petrovanvtorajaturetskajavojnavtsarstv74"
+    },
+    {
+     "battle": "Rymnik: the gap",
+     "time": "22 September 1789, morning",
+     "situationAsHeKnewIt": "The forward camp is under attack. Two enemy corps are advancing with a wide space between them.",
+     "whatWasTrueButUnknown": "Both corps were formed in chequered squares with cavalry behind, and each could cover the space by fire.",
+     "options": [
+      "Hold all horse behind the works",
+      "Throw horse into the gap and at the inner flanks",
+      "Mass everything against Coburg"
+     ],
+     "chose": "By the Russian account sent about 18,000 horse from the Boksu camp into the gap and 20,000 more against Coburg's outer flank. Ottoman writers say some commanders moved without orders.",
+     "result": "Repeated attacks failed on the squares. The corps drew together.",
+     "grade": "A",
+     "source": "https://archive.org/details/petrovanvtorajaturetskajavojnavtsarstv74 ; https://dergipark.org.tr/tr/download/article-file/269195"
+    },
+    {
+     "battle": "Rymnik: the last position",
+     "time": "22 September 1789, about 4 p.m.",
+     "situationAsHeKnewIt": "The horse is beaten. The janissaries hold unfinished works at the Kryngu-Meilor wood, with the river behind and few bridges.",
+     "whatWasTrueButUnknown": "The allies were about to send cavalry over the half-dug works.",
+     "options": [
+      "Hold the wood with guns",
+      "Withdraw in order over the bridges",
+      "Ride among the troops to rally them"
+     ],
+     "chose": "Tried to hold; the line gave way when cavalry jumped the works, and he left for Buzău.",
+     "result": "Rout and loss of camp and guns. Losses are 600 dead by Vâsıf, 15,000 or more by Russian writers.",
+     "grade": "A",
+     "source": "https://archive.org/details/petrovanvtorajaturetskajavojnavtsarstv74 ; https://dergipark.org.tr/tr/download/article-file/269195"
+    }
+   ]
+  },
+  {
+   "name": "Kör Yusuf Ziya Pasha",
+   "traits": {
+    "aggression": 4,
+    "patience": 6,
+    "reserveShare": "50-70%",
+    "risk": 4,
+    "delegation": 8,
+    "pursuit": 1,
+    "artilleryMassing": 3
+   },
+   "rules": [
+    {
+     "when": "He holds a fortified mountain camp",
+     "does": "Sends strong detachments out to attack, holds the main body back, and shuts himself in again when they fail",
+     "because": "The works are safe to return to, and he will not risk the whole army on a shaken fight",
+     "grade": "A",
+     "source": "https://archive.org/details/petrovanvojnarossiisturtsiej18061812g32"
+    },
+    {
+     "when": "A hard decision is needed",
+     "does": "Takes advice patiently and delays",
+     "because": "He lacks military experience and his ministers oppose each other",
+     "grade": "A",
+     "source": "https://archive.org/details/memoiracampaign00morigoog"
+    },
+    {
+     "when": "The army must move",
+     "does": "Issues a loose order by crier",
+     "because": "It is a crowd of contingents, not a drilled army",
+     "grade": "A",
+     "source": "https://archive.org/details/memoiracampaign00morigoog"
+    },
+    {
+     "when": "He must fight in the open",
+     "does": "Comes forward with the main body, then gathers flags and horse for a general charge round the enemy",
+     "because": "Numbers and the impression they make are his only strong weapon",
+     "grade": "A",
+     "source": "https://archive.org/details/journaldelexpdit01dogu ; https://archive.org/details/memoiracampaign00morigoog"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Kléber's terms",
+     "time": "Mid-March 1800",
+     "situationAsHeKnewIt": "A signed convention gives him Egypt. The British now refuse to let the French sail home armed. Kléber halts the evacuation. His own advance guard is two hours from Cairo.",
+     "whatWasTrueButUnknown": "Kléber had decided to attack and had his army concentrated.",
+     "options": [
+      "Withdraw to Bilbeis and talk",
+      "Agree to delay and supply but insist on Cairo",
+      "Attack first"
+     ],
+     "chose": "Offered money and food, insisted on his advance and refused to step back.",
+     "result": "Kléber denounced the truce and marched within days.",
+     "grade": "A",
+     "source": "https://archive.org/details/journaldelexpdit01dogu ; https://archive.org/details/memoiracampaign00morigoog"
+    },
+    {
+     "battle": "Matarieh: the forward guard",
+     "time": "19-20 March 1800",
+     "situationAsHeKnewIt": "Nasuf Pasha with 5,000-6,000 janissaries, cavalry and 16 guns is at Matarieh. The main army is hours behind. Kléber has declared the truce ended. At dawn firing is heard from Matarieh.",
+     "whatWasTrueButUnknown": "The French would march at 3 a.m.",
+     "options": [
+      "Pull the forward guard back",
+      "Bring the main army up to it",
+      "Leave it alone"
+     ],
+     "chose": "Left the forward guard exposed overnight, then marched with the whole army at about 8 a.m. to support it.",
+     "result": "Too late. The janissaries were caught outside and inside the village and destroyed. Part of the force slipped away and raised Cairo.",
+     "grade": "A",
+     "source": "https://archive.org/details/journaldelexpdit01dogu ; https://archive.org/details/memoiracampaign00morigoog"
+    },
+    {
+     "battle": "Heliopolis: the general charge",
+     "time": "20 March 1800, morning",
+     "situationAsHeKnewIt": "Matarieh has fallen. Four French squares are on open ground. He has the largest mounted force in Egypt round El-Merg, and guns.",
+     "whatWasTrueButUnknown": "Cracked soil would slow the horse, and his guns were firing high.",
+     "options": [
+      "Charge at once",
+      "Hold the palm grove and bring guns close",
+      "Retire to El-Khanqah"
+     ],
+     "chose": "Massed the flags for a general charge and surrounded the squares.",
+     "result": "The charge stopped under grapeshot. The mass hovered and melted.",
+     "grade": "A",
+     "source": "https://archive.org/details/journaldelexpdit01dogu"
+    },
+    {
+     "battle": "After the charge",
+     "time": "20 March 1800, afternoon",
+     "situationAsHeKnewIt": "His men are streaming back. A formed body approaches that he takes for his own. Cairo has a friendly rising.",
+     "whatWasTrueButUnknown": "The approaching troops were French. Morier says 40,000 of his men had never been engaged.",
+     "options": [
+      "Stand at El-Khanqah",
+      "March on Cairo to join Nasuf",
+      "Propose a truce and retreat to Syria"
+     ],
+     "chose": "Fled once warned, tried to rally, proposed an armistice, and went back across the desert.",
+     "result": "Losses on the field were small by Morier. About half the army was lost by desertion, fatigue and hunger in the retreat to Jaffa. Cairo fought on alone.",
+     "grade": "A",
+     "source": "https://archive.org/details/memoiracampaign00morigoog ; https://archive.org/details/journaldelexpdit01dogu"
+    },
+    {
+     "battle": "Shumla",
+     "time": "July-August 1810",
+     "situationAsHeKnewIt": "Part of the Russian army has marched from Shumla to besiege Ruse. He has about 60,000 good troops and strong works. Ruse needs relief.",
+     "whatWasTrueButUnknown": "The Russians had learned his plan from a deserter. Their own assault on Ruse failed the day before his main sortie.",
+     "options": [
+      "Commit the whole army against the corps before Shumla",
+      "Send out a strong part and hold the rest ready",
+      "Stay in the works and refuse battle"
+     ],
+     "chose": "Sent 12,000 on 20 July, then over 30,000 with 28 guns on 4 August, and watched with 30,000 near the town. When the sortie gave way he did not commit them.",
+     "result": "Both sorties were beaten, the second with about 6,000 dead by the Russian count. He went back into Shumla. The Russians, short of water and forage, drew off, and he refused to follow. Ruse fell later and the Sultan replaced him.",
+     "grade": "A",
+     "source": "https://archive.org/details/petrovanvojnarossiisturtsiej18061812g32"
+    }
+   ]
+  }
+ ]
+}

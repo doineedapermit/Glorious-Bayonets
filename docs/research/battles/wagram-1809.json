@@ -1,0 +1,5336 @@
+{
+ "battle": "Wagram",
+ "date": "1809-07-05/1809-07-06",
+ "start": "1809-07-04 about 21:00 (crossing); main fight 5 July about 12:00",
+ "end": "1809-07-06 about 20:00",
+ "weather": "Night 4-5 July: violent storm, cold rain and hail, pitch dark. 5 July: clear summer weather from dawn. 6 July: very hot; men collapsed from heat; no water on most of the plain.",
+ "sunrise": "04:06 local time (Angeli for 6 July; computed 04:05-04:06)",
+ "sunset": "about 20:03 local time, useful dusk to about 20:45 (computed)",
+ "field": {
+  "widthM": 30000,
+  "depthM": 24000,
+  "northUp": true,
+  "originNote": "South-west corner at 48.160 N, 16.350 E. x = (lon-16.350)*74119 m, y = (lat-48.160)*111195 m.",
+  "features": [
+   {
+    "name": "Deutsch-Wagram",
+    "type": "village",
+    "xM": 15500,
+    "yM": 15050,
+    "wM": 900,
+    "hM": 600,
+    "heightM": 161,
+    "note": "Centre from modern OpenStreetMap coordinates; extent is a map estimate. At the bend of the Russbach; mill on its flank; several bridges. Wooden/thatched parts burned on the evening of the 5th. The OpenStreetMap town node lies at 15331, 15121, so allow about 200 m in distances from Wagram."
+   },
+   {
+    "name": "Parbasdorf (Baumersdorf)",
+    "type": "village",
+    "xM": 17801,
+    "yM": 13292,
+    "wM": 400,
+    "hM": 250,
+    "heightM": 154,
+    "note": "Centre from modern OpenStreetMap coordinates; extent is a map estimate. About 30 houses astride the Russbach, with two bridges; the bastion of the centre (Angeli, Pelet)."
+   },
+   {
+    "name": "Markgrafneusiedl",
+    "type": "village",
+    "xM": 21000,
+    "yM": 11861,
+    "wM": 600,
+    "hM": 350,
+    "heightM": 153,
+    "note": "Centre from modern OpenStreetMap coordinates; extent is a map estimate. Below the angle of the escarpment; ditches, saltpetre works and a mill around it."
+   },
+   {
+    "name": "Square tower of Markgrafneusiedl",
+    "type": "works",
+    "xM": 20990,
+    "yM": 12130,
+    "wM": 30,
+    "hM": 30,
+    "heightM": 159,
+    "note": "Tower of the ruined fortified church of St Martin (a ruin since at least 1683, turned into a windmill in 1817), on the lip above the village; old square stone tower with double ditch and Napoleon's signal mark (Angeli, Pelet). Position from OpenStreetMap and https://de.wikipedia.org/wiki/Kirchenruine_Markgrafneusiedl (grade B). That this ruin is the tower of the battle accounts is likely but inferred; Angeli puts the tower on the highest point of the projecting angle, so allow up to 300 m north. The ground goes on rising to about 165 m some 250 m north."
+   },
+   {
+    "name": "Aderklaa",
+    "type": "village",
+    "xM": 13780,
+    "yM": 13861,
+    "wM": 600,
+    "hM": 350,
+    "heightM": 160,
+    "note": "Centre from modern OpenStreetMap coordinates; extent is a map estimate. Earth wall, garden hedges and ditches; sunken road towards Wagram (Pelet, Savary)."
+   },
+   {
+    "name": "Suessenbrunn",
+    "type": "village",
+    "xM": 10750,
+    "yM": 13098,
+    "wM": 600,
+    "hM": 350,
+    "heightM": 160,
+    "note": "Centre from modern OpenStreetMap coordinates; extent is a map estimate. "
+   },
+   {
+    "name": "Breitenlee",
+    "type": "village",
+    "xM": 10940,
+    "yM": 10150,
+    "wM": 600,
+    "hM": 350,
+    "heightM": 159,
+    "note": "Centre from modern OpenStreetMap coordinates; extent is a map estimate. "
+   },
+   {
+    "name": "Gerasdorf",
+    "type": "village",
+    "xM": 8740,
+    "yM": 14970,
+    "wM": 800,
+    "hM": 450,
+    "heightM": 160,
+    "note": "Centre from modern OpenStreetMap coordinates; extent is a map estimate. Vineyards around it hampered cavalry (Angeli)."
+   },
+   {
+    "name": "Raasdorf (Raschdorf)",
+    "type": "village",
+    "xM": 15860,
+    "yM": 9690,
+    "wM": 500,
+    "hM": 300,
+    "heightM": 155,
+    "note": "Centre from modern OpenStreetMap coordinates; extent is a map estimate. Centre of Napoleon's movements on both days."
+   },
+   {
+    "name": "Aspern",
+    "type": "village",
+    "xM": 9990,
+    "yM": 6470,
+    "wM": 800,
+    "hM": 400,
+    "heightM": 160,
+    "note": "Centre from modern OpenStreetMap coordinates; extent is a map estimate. Entrenched line Aspern-Essling-Gross-Enzersdorf, facing the Lobau."
+   },
+   {
+    "name": "Essling",
+    "type": "village",
+    "xM": 12825,
+    "yM": 6082,
+    "wM": 600,
+    "hM": 300,
+    "heightM": null,
+    "note": "Centre from modern OpenStreetMap coordinates; extent is a map estimate. "
+   },
+   {
+    "name": "Gross-Enzersdorf",
+    "type": "village",
+    "xM": 14970,
+    "yM": 4648,
+    "wM": 600,
+    "hM": 450,
+    "heightM": 157,
+    "note": "Centre from modern OpenStreetMap coordinates; extent is a map estimate. Small walled town; pivot of the French wheel."
+   },
+   {
+    "name": "Grosshofen",
+    "type": "village",
+    "xM": 20015,
+    "yM": 10980,
+    "wM": 350,
+    "hM": 250,
+    "heightM": 155,
+    "note": "Centre from modern OpenStreetMap coordinates; extent is a map estimate. "
+   },
+   {
+    "name": "Glinzendorf",
+    "type": "village",
+    "xM": 21540,
+    "yM": 9615,
+    "wM": 450,
+    "hM": 300,
+    "heightM": 153,
+    "note": "Centre from modern OpenStreetMap coordinates; extent is a map estimate. "
+   },
+   {
+    "name": "Rutzendorf",
+    "type": "village",
+    "xM": 20560,
+    "yM": 5160,
+    "wM": 400,
+    "hM": 250,
+    "heightM": null,
+    "note": "Centre from modern OpenStreetMap coordinates; extent is a map estimate. "
+   },
+   {
+    "name": "Pysdorf",
+    "type": "village",
+    "xM": 17140,
+    "yM": 8673,
+    "wM": 300,
+    "hM": 200,
+    "heightM": null,
+    "note": "Centre from modern OpenStreetMap coordinates; extent is a map estimate. "
+   },
+   {
+    "name": "Wittau",
+    "type": "village",
+    "xM": 18400,
+    "yM": 2420,
+    "wM": 400,
+    "hM": 250,
+    "heightM": null,
+    "note": "Centre from modern OpenStreetMap coordinates; extent is a map estimate. "
+   },
+   {
+    "name": "Sachsengang castle",
+    "type": "works",
+    "xM": 17450,
+    "yM": 1575,
+    "wM": 150,
+    "hM": 150,
+    "heightM": null,
+    "note": "Centre from modern OpenStreetMap coordinates; extent is a map estimate. Held by two battalions; surrendered to Oudinot's howitzers on the morning of the 5th."
+   },
+   {
+    "name": "Muehlleiten",
+    "type": "village",
+    "xM": 16040,
+    "yM": 967,
+    "wM": 300,
+    "hM": 250,
+    "heightM": null,
+    "note": "Centre from modern OpenStreetMap coordinates; extent is a map estimate. "
+   },
+   {
+    "name": "Hirschstetten",
+    "type": "village",
+    "xM": 8485,
+    "yM": 8385,
+    "wM": 500,
+    "hM": 300,
+    "heightM": null,
+    "note": "Centre from modern OpenStreetMap coordinates; extent is a map estimate. "
+   },
+   {
+    "name": "Kagran",
+    "type": "village",
+    "xM": 7510,
+    "yM": 8760,
+    "wM": 500,
+    "hM": 300,
+    "heightM": null,
+    "note": "Old village green with its church (OpenStreetMap); the earlier point was the modern station, over 1 km off. Extent is a map estimate."
+   },
+   {
+    "name": "Leopoldau",
+    "type": "village",
+    "xM": 6870,
+    "yM": 11510,
+    "wM": 600,
+    "hM": 350,
+    "heightM": null,
+    "note": "Centre from modern OpenStreetMap coordinates; extent is a map estimate. "
+   },
+   {
+    "name": "Stadlau",
+    "type": "village",
+    "xM": 7380,
+    "yM": 6650,
+    "wM": 400,
+    "hM": 300,
+    "heightM": null,
+    "note": "Centre from modern OpenStreetMap coordinates; extent is a map estimate. "
+   },
+   {
+    "name": "Stammersdorf",
+    "type": "village",
+    "xM": 4430,
+    "yM": 15779,
+    "wM": 900,
+    "hM": 350,
+    "heightM": 168,
+    "note": "Centre from modern OpenStreetMap coordinates; extent is a map estimate. Foot of the Bisamberg slopes."
+   },
+   {
+    "name": "Seyring",
+    "type": "village",
+    "xM": 10010,
+    "yM": 19134,
+    "wM": 600,
+    "hM": 250,
+    "heightM": null,
+    "note": "Centre from modern OpenStreetMap coordinates; extent is a map estimate. "
+   },
+   {
+    "name": "Hagenbrunn",
+    "type": "village",
+    "xM": 4210,
+    "yM": 19207,
+    "wM": 500,
+    "hM": 300,
+    "heightM": null,
+    "note": "Centre from modern OpenStreetMap coordinates; extent is a map estimate. "
+   },
+   {
+    "name": "Helmahof",
+    "type": "village",
+    "xM": 17720,
+    "yM": 17378,
+    "wM": 200,
+    "hM": 200,
+    "heightM": null,
+    "note": "Centre from modern OpenStreetMap coordinates; extent is a map estimate. "
+   },
+   {
+    "name": "Leopoldsdorf (Loibersdorf)",
+    "type": "village",
+    "xM": 25250,
+    "yM": 7283,
+    "wM": 700,
+    "hM": 350,
+    "heightM": null,
+    "note": "Centre from modern OpenStreetMap coordinates; extent is a map estimate. "
+   },
+   {
+    "name": "Obersiebenbrunn",
+    "type": "village",
+    "xM": 26585,
+    "yM": 11696,
+    "wM": 700,
+    "hM": 400,
+    "heightM": null,
+    "note": "Centre from modern OpenStreetMap coordinates; extent is a map estimate. "
+   },
+   {
+    "name": "Untersiebenbrunn",
+    "type": "village",
+    "xM": 29135,
+    "yM": 10786,
+    "wM": 500,
+    "hM": 300,
+    "heightM": null,
+    "note": "Centre from modern OpenStreetMap coordinates; extent is a map estimate. "
+   },
+   {
+    "name": "Bockfliess",
+    "type": "village",
+    "xM": 18750,
+    "yM": 22248,
+    "wM": 700,
+    "hM": 400,
+    "heightM": null,
+    "note": "Centre from modern OpenStreetMap coordinates; extent is a map estimate. Gate of the Austrian left's retreat."
+   },
+   {
+    "name": "Siehdichfuer farm",
+    "type": "other",
+    "xM": 24890,
+    "yM": 15047,
+    "wM": 150,
+    "hM": 150,
+    "heightM": 157,
+    "note": "Modern hamlet position; the 1852 map fits a point about 600 m away. Start line of Davout's flank attack."
+   },
+   {
+    "name": "Neu-Wirtshaus (inn)",
+    "type": "other",
+    "xM": 13575,
+    "yM": 9800,
+    "wM": 100,
+    "hM": 100,
+    "heightM": null,
+    "note": "Map estimate: fitted from the 1852 Johnston map, error up to about 700 m."
+   },
+   {
+    "name": "Wagram plateau",
+    "type": "hill",
+    "xM": 18600,
+    "yM": 14300,
+    "wM": 6200,
+    "hM": 3200,
+    "heightM": 165,
+    "note": "Low table about 9 to 12 m above the plain, edge 300-450 m behind the stream; modern elevation model 152-155 m in the plain, 162-166 m on the crest. Turns north at Markgrafneusiedl. Box is a simplification; see polygon.",
+    "polygonM": [
+     [
+      15900,
+      15300
+     ],
+     [
+      16860,
+      14290
+     ],
+     [
+      17800,
+      13700
+     ],
+     [
+      19500,
+      13000
+     ],
+     [
+      20950,
+      12500
+     ],
+     [
+      21900,
+      13000
+     ],
+     [
+      23000,
+      14300
+     ],
+     [
+      24300,
+      15600
+     ],
+     [
+      22500,
+      19500
+     ],
+     [
+      19300,
+      19000
+     ],
+     [
+      17900,
+      17300
+     ]
+    ]
+   },
+   {
+    "name": "Bisamberg",
+    "type": "hill",
+    "xM": 963,
+    "yM": 17870,
+    "wM": 2500,
+    "hM": 4000,
+    "heightM": 361,
+    "note": "Summit 361 m (elevation model); V and III Corps and the line of retreat to Bohemia."
+   },
+   {
+    "name": "Russbach",
+    "type": "stream",
+    "xM": 17800,
+    "yM": 13050,
+    "wM": 10000,
+    "hM": 10,
+    "heightM": null,
+    "note": "1 m deep and at most 4 m wide (Angeli; the width digit is an OCR reading) or 3 yards wide and 2 1/2 feet deep (Petre p. 358, page image read). Willows, osiers, boggy edges. Infantry can wade; horse and guns need the bridges. Line is a map estimate.",
+    "lineM": [
+     [
+      17200,
+      20300
+     ],
+     [
+      17100,
+      17400
+     ],
+     [
+      15900,
+      15600
+     ],
+     [
+      15800,
+      14900
+     ],
+     [
+      16860,
+      13680
+     ],
+     [
+      17800,
+      13200
+     ],
+     [
+      19300,
+      12500
+     ],
+     [
+      20390,
+      12000
+     ],
+     [
+      21400,
+      11400
+     ],
+     [
+      23200,
+      9800
+     ],
+     [
+      25250,
+      7800
+     ],
+     [
+      28500,
+      8300
+     ]
+    ]
+   },
+   {
+    "name": "Russbach bridges",
+    "type": "bridge",
+    "xM": 17800,
+    "yM": 13250,
+    "wM": 10,
+    "hM": 10,
+    "heightM": null,
+    "note": "Petre counts eight bridges on this front; two at Parbasdorf, three at Wagram (Pelet). Exact sites unknown."
+   },
+   {
+    "name": "French bridges, Lobau to left bank",
+    "type": "bridge",
+    "xM": 16500,
+    "yM": 2900,
+    "wM": 2500,
+    "hM": 600,
+    "heightM": null,
+    "note": "Four bridges by 2 a.m. on the 5th (bulletin, Angeli); further ones at 11 a.m., 2 p.m. and 9 p.m. Map estimate."
+   },
+   {
+    "name": "Stadlau arm of the Danube and the Lobau",
+    "type": "stream",
+    "xM": 12500,
+    "yM": 3400,
+    "wM": 11000,
+    "hM": 2500,
+    "heightM": null,
+    "note": "French base island with about 100 heavy guns. The box only marks the area; its corners cover dry land at the Muehlau bridgehead (about 10860, 3810) and near Gross-Enzersdorf. lineM is the near arm read off the Johnston map of 6 July, fitted on Aspern, Essling, Enzersdorf and Muehlleiten: error up to about 350 m.",
+    "lineM": [
+     [
+      7993,
+      7960
+     ],
+     [
+      8178,
+      7075
+     ],
+     [
+      8637,
+      6487
+     ],
+     [
+      9424,
+      6189
+     ],
+     [
+      10372,
+      5980
+     ],
+     [
+      10041,
+      5379
+     ],
+     [
+      9281,
+      5014
+     ],
+     [
+      8856,
+      4241
+     ],
+     [
+      9551,
+      4082
+     ],
+     [
+      10221,
+      4385
+     ],
+     [
+      10419,
+      3829
+     ],
+     [
+      10677,
+      3485
+     ],
+     [
+      11346,
+      3990
+     ],
+     [
+      11986,
+      4645
+     ],
+     [
+      12609,
+      4861
+     ],
+     [
+      13323,
+      4636
+     ],
+     [
+      13987,
+      4215
+     ],
+     [
+      14285,
+      3435
+     ],
+     [
+      13875,
+      2487
+     ],
+     [
+      13441,
+      1495
+     ],
+     [
+      13449,
+      595
+     ],
+     [
+      13247,
+      -77
+     ]
+    ]
+   },
+   {
+    "name": "Austrian redoubts Aspern-Enzersdorf",
+    "type": "works",
+    "xM": 12400,
+    "yM": 5600,
+    "wM": 5600,
+    "hM": 500,
+    "heightM": null,
+    "note": "Numbered works; taken in rear. Map estimate."
+   },
+   {
+    "name": "Unfinished redoubts of the left wing",
+    "type": "works",
+    "xM": 20700,
+    "yM": 12900,
+    "wM": 700,
+    "hM": 300,
+    "heightM": null,
+    "note": "Ordered 3 July and 5.30 a.m. on the 5th; too unfinished to give real cover (Angeli)."
+   },
+   {
+    "name": "Standing grain of the Marchfeld",
+    "type": "other",
+    "xM": 15000,
+    "yM": 9500,
+    "wM": 20000,
+    "hM": 9000,
+    "heightM": null,
+    "note": "Crop tall enough to hide guns (Pelet); set alight by cannon fire on the 6th (Lejeune). Exact fields unknown."
+   },
+   {
+    "name": "Hochleithen wooded heights",
+    "type": "wood",
+    "xM": 19500,
+    "yM": 23600,
+    "wM": 6000,
+    "hM": 700,
+    "heightM": null,
+    "note": "North of Bockfliess; stopped Montbrun. Map estimate."
+   }
+  ]
+ },
+ "sides": [
+  {
+   "name": "Austria",
+   "commander": "Archduke Charles",
+   "men": 135119,
+   "guns": 446,
+   "menNote": "Sum of counted units, all infantry and cavalry; gunners are not in the returns (with them Petre has about 142,000, the first two digits cut off on the scan and inferred). Includes V Corps (7,644 men, 32 guns) that stayed on the Danube. Archduke John (12,308) is listed but not counted. Morning report of 4 July by Angeli: about 121,500 infantry and 14,700 cavalry = 136,200. Regiment figures for the Advance Guard add up to less than the corps figure of 14,365 (difference 1,049), those of I Corps to 200 more than 21,693; rounding between B and Petre/Angeli cavalry figures explains the rest. Men in an artillery entry are null where no crew figure was found. Other totals: Petre 139,500 foot + 18,600 horse = 158,100 with John, about 145,000 without; Angeli concludes 128,000 on the field; Strobl 117,600; Gill 136,000 (C, quoted in Wikipedia). Klenau: Petre 17,600 against 13,740 (Angeli) and 13,742 (B). Grenadiers: 17 battalions here as in B, 24 in Angeli.",
+   "gunsNote": "Petre 446 including V Corps, 414 without; Angeli states 410 though his corps figures add to 446; Strobl 452. By corps Angeli and Petre differ: III 52/58, IV 68/60, V 68/32, VI 74/64.",
+   "losses": {
+    "killedWounded": [
+     20000,
+     24000
+    ],
+    "prisoners": [
+     8000,
+     20000
+    ],
+    "guns": [
+     9,
+     40
+    ]
+   },
+   "lossesNote": "Total of all kinds: about 25,000 (Angeli: 7,000 on the 5th, 18,000 on the 6th; also Strobl), 31,335 plus missing (Austrian account in Petre), 37,146 (Petre after Binder). 20,000 prisoners and 40 guns are bulletin claims; Petre has 20 guns; Schneidawind (https://archive.org/details/carlerzherzogvo00schngoog) has over 20,000 killed and wounded, under 8,000 prisoners, 9 guns. Angeli: 7,000 prisoners, 9 dismounted guns lost. Gill: 38,870 men and 20 guns (C, quoted in Wikipedia).",
+   "units": [
+    {
+     "id": "A-AG-vecsey",
+     "name": "Vecsey: Beaulieu IR58 (2), 1st Jaeger, 1 Landwehr",
+     "corps": "Advance Guard (Nordmann)",
+     "kind": "line",
+     "battalionsOrSquadrons": 4,
+     "men": 1915,
+     "guns": 0,
+     "quality": "exhausted: in action since the night, half the corps lost by evening",
+     "xM": 21700,
+     "yM": 13400,
+     "facing": "E",
+     "arrives": "on field 5 July",
+     "grade": "B (regiment strengths); positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 21700,
+       "yM": 13400
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 21900,
+       "yM": 13500
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 22200,
+       "yM": 14000
+      }
+     ]
+    },
+    {
+     "id": "A-AG-h12",
+     "name": "Palatinal Hussars No. 12",
+     "corps": "Advance Guard (Nordmann)",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": 6,
+     "men": 756,
+     "guns": 0,
+     "quality": "good",
+     "xM": 22300,
+     "yM": 13700,
+     "facing": "E",
+     "arrives": "on field 5 July",
+     "grade": "B (regiment strengths); positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 22300,
+       "yM": 13700
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 22600,
+       "yM": 13600
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 23500,
+       "yM": 15000
+      }
+     ]
+    },
+    {
+     "id": "A-AG-frohlich",
+     "name": "Froehlich: 7th Jaeger, Wallach-Illyrian Grenzer (2)",
+     "corps": "Advance Guard (Nordmann)",
+     "kind": "light",
+     "battalionsOrSquadrons": 3,
+     "men": 1586,
+     "guns": 0,
+     "quality": "mixed, tired",
+     "xM": 21900,
+     "yM": 13700,
+     "facing": "E",
+     "arrives": "on field 5 July",
+     "grade": "B (regiment strengths); positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 21900,
+       "yM": 13700
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 22000,
+       "yM": 13700
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 22300,
+       "yM": 14300
+      }
+     ]
+    },
+    {
+     "id": "A-AG-h10",
+     "name": "Stipsicz Hussars No. 10 (Froehlich)",
+     "corps": "Advance Guard (Nordmann)",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": 8,
+     "men": 968,
+     "guns": 0,
+     "quality": "good; outpost on the far left",
+     "xM": 26300,
+     "yM": 11900,
+     "facing": "S",
+     "arrives": "on field 5 July",
+     "grade": "B (regiment strengths); positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 26300,
+       "yM": 11900
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 26300,
+       "yM": 11900
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 23300,
+       "yM": 15300
+      }
+     ]
+    },
+    {
+     "id": "A-AG-riese",
+     "name": "Riese: Bellegarde IR44, Chasteler IR46, 2 Landwehr",
+     "corps": "Advance Guard (Nordmann)",
+     "kind": "line",
+     "battalionsOrSquadrons": 8,
+     "men": 3935,
+     "guns": 0,
+     "quality": "good regiments, badly worn on the 5th",
+     "xM": 21400,
+     "yM": 13100,
+     "facing": "E",
+     "arrives": "on field 5 July",
+     "grade": "B (regiment strengths); positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 21400,
+       "yM": 13100
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 20800,
+       "yM": 12700
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 21900,
+       "yM": 13300
+      }
+     ]
+    },
+    {
+     "id": "A-AG-mayer",
+     "name": "Mayer: Deutschmeister IR4, Kerpen IR49, 2 Landwehr",
+     "corps": "Advance Guard (Nordmann)",
+     "kind": "line",
+     "battalionsOrSquadrons": 8,
+     "men": 3352,
+     "guns": 0,
+     "quality": "good regiments, badly worn on the 5th",
+     "xM": 21500,
+     "yM": 13600,
+     "facing": "E",
+     "arrives": "on field 5 July",
+     "grade": "B (regiment strengths); positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 21500,
+       "yM": 13600
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 21500,
+       "yM": 13300
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 22300,
+       "yM": 13900
+      }
+     ]
+    },
+    {
+     "id": "A-AG-h4",
+     "name": "Hessen-Homburg Hussars No. 4",
+     "corps": "Advance Guard (Nordmann)",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": 8,
+     "men": 804,
+     "guns": 0,
+     "quality": "good",
+     "xM": 17400,
+     "yM": 14900,
+     "facing": "S",
+     "arrives": "on field 5 July",
+     "grade": "B (regiment strengths); positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 17400,
+       "yM": 14900
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 22500,
+       "yM": 14000
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 23200,
+       "yM": 14800
+      }
+     ]
+    },
+    {
+     "id": "A-AG-art",
+     "name": "Advance Guard artillery",
+     "corps": "Advance Guard (Nordmann)",
+     "kind": "footGun",
+     "battalionsOrSquadrons": 0,
+     "men": null,
+     "guns": 48,
+     "quality": "many pieces dismounted by the evening of the 5th",
+     "xM": 21600,
+     "yM": 12900,
+     "facing": "SE",
+     "arrives": "on field 5 July",
+     "grade": "A (guns); positions: map estimate",
+     "source": "https://archive.org/details/napoleon-the-archduke-charles",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 21600,
+       "yM": 12900
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 21300,
+       "yM": 12700
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 21600,
+       "yM": 12900
+      }
+     ]
+    },
+    {
+     "id": "A-1-henne",
+     "name": "Henneberg: Reuss-Plauen IR17, Kolowrat IR36",
+     "corps": "I Corps (Bellegarde)",
+     "kind": "line",
+     "battalionsOrSquadrons": 6,
+     "men": 6271,
+     "guns": 0,
+     "quality": "solid",
+     "xM": 16000,
+     "yM": 15350,
+     "facing": "S",
+     "arrives": "on field 5 July",
+     "grade": "B (regiment strengths); positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 16000,
+       "yM": 15350
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 15000,
+       "yM": 14600
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 14900,
+       "yM": 14500
+      }
+     ]
+    },
+    {
+     "id": "A-1-wacq",
+     "name": "Wacquant: Rainer IR11, Vogelsang IR47",
+     "corps": "I Corps (Bellegarde)",
+     "kind": "line",
+     "battalionsOrSquadrons": 6,
+     "men": 5679,
+     "guns": 0,
+     "quality": "broke and rallied twice",
+     "xM": 16500,
+     "yM": 14800,
+     "facing": "SW",
+     "arrives": "on field 5 July",
+     "grade": "B (regiment strengths); positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 16500,
+       "yM": 14800
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 16500,
+       "yM": 14800
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 16400,
+       "yM": 14700
+      }
+     ]
+    },
+    {
+     "id": "A-1-clary",
+     "name": "Clary: Mitrowsky IR10, Erbach IR42, Hradisch Landwehr",
+     "corps": "I Corps (Bellegarde)",
+     "kind": "line",
+     "battalionsOrSquadrons": 5,
+     "men": 4467,
+     "guns": 0,
+     "quality": "good; Erbach won the Grenadier March",
+     "xM": 16200,
+     "yM": 15300,
+     "facing": "SW",
+     "arrives": "on field 5 July",
+     "grade": "B (regiment strengths); positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 16200,
+       "yM": 15300
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 15300,
+       "yM": 14900
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 14600,
+       "yM": 14400
+      }
+     ]
+    },
+    {
+     "id": "A-1-motzen",
+     "name": "Motzen: Argenteau IR35, 4th Archduke Charles Legion",
+     "corps": "I Corps (Bellegarde)",
+     "kind": "line",
+     "battalionsOrSquadrons": 4,
+     "men": 3932,
+     "guns": 0,
+     "quality": "solid",
+     "xM": 16900,
+     "yM": 14900,
+     "facing": "SW",
+     "arrives": "on field 5 July",
+     "grade": "B (regiment strengths); positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 16900,
+       "yM": 14900
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 15600,
+       "yM": 14900
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 14300,
+       "yM": 14300
+      }
+     ]
+    },
+    {
+     "id": "A-1-jag2",
+     "name": "2nd Jaeger (Stutterheim)",
+     "corps": "I Corps (Bellegarde)",
+     "kind": "light",
+     "battalionsOrSquadrons": 1,
+     "men": 743,
+     "guns": 0,
+     "quality": "good light infantry",
+     "xM": 15300,
+     "yM": 14900,
+     "facing": "SW",
+     "arrives": "on field 5 July",
+     "grade": "B (regiment strengths); positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 15300,
+       "yM": 14900
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 14200,
+       "yM": 14100
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 13900,
+       "yM": 14000
+      }
+     ]
+    },
+    {
+     "id": "A-1-klenau",
+     "name": "Klenau Chevaulegers No. 5 (Stutterheim)",
+     "corps": "I Corps (Bellegarde)",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": 8,
+     "men": 801,
+     "guns": 0,
+     "quality": "good",
+     "xM": 14900,
+     "yM": 15400,
+     "facing": "SW",
+     "arrives": "on field 5 July",
+     "grade": "B (regiment strengths); positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 14900,
+       "yM": 15400
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 14500,
+       "yM": 14400
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 14700,
+       "yM": 14300
+      }
+     ]
+    },
+    {
+     "id": "A-1-art",
+     "name": "I Corps artillery",
+     "corps": "I Corps (Bellegarde)",
+     "kind": "footGun",
+     "battalionsOrSquadrons": 0,
+     "men": null,
+     "guns": 68,
+     "quality": "good; outnumbered",
+     "xM": 16300,
+     "yM": 14500,
+     "facing": "SW",
+     "arrives": "on field 5 July",
+     "grade": "A (guns); positions: map estimate",
+     "source": "https://archive.org/details/napoleon-the-archduke-charles",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 16300,
+       "yM": 14500
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 15100,
+       "yM": 14400
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 14500,
+       "yM": 14000
+      }
+     ]
+    },
+    {
+     "id": "A-2-paar",
+     "name": "Paar: Froon IR54, Zedtwitz IR25, 2 Landwehr",
+     "corps": "II Corps (Hohenzollern)",
+     "kind": "line",
+     "battalionsOrSquadrons": 8,
+     "men": 7148,
+     "guns": 0,
+     "quality": "solid",
+     "xM": 17700,
+     "yM": 14100,
+     "facing": "SW",
+     "arrives": "on field 5 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 17700,
+       "yM": 14100
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 17700,
+       "yM": 14100
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 17700,
+       "yM": 14100
+      }
+     ]
+    },
+    {
+     "id": "A-2-buresch",
+     "name": "Buresch: J. Colloredo IR57, Zach IR15, 2 Landwehr",
+     "corps": "II Corps (Hohenzollern)",
+     "kind": "line",
+     "battalionsOrSquadrons": 7,
+     "men": 6255,
+     "guns": 0,
+     "quality": "good; stopped Grandjean",
+     "xM": 18600,
+     "yM": 13700,
+     "facing": "SW",
+     "arrives": "on field 5 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 18600,
+       "yM": 13700
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 18600,
+       "yM": 13700
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 18600,
+       "yM": 13700
+      }
+     ]
+    },
+    {
+     "id": "A-2-alt",
+     "name": "Altstern: Rohan IR21",
+     "corps": "II Corps (Hohenzollern)",
+     "kind": "line",
+     "battalionsOrSquadrons": 3,
+     "men": 3474,
+     "guns": 0,
+     "quality": "solid",
+     "xM": 19300,
+     "yM": 13500,
+     "facing": "SW",
+     "arrives": "on field 5 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 19300,
+       "yM": 13500
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 19300,
+       "yM": 13500
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 19300,
+       "yM": 13500
+      }
+     ]
+    },
+    {
+     "id": "A-2-wied",
+     "name": "Wied-Runkel: d'Aspre IR18, Froehlich IR28",
+     "corps": "II Corps (Hohenzollern)",
+     "kind": "line",
+     "battalionsOrSquadrons": 6,
+     "men": 6947,
+     "guns": 0,
+     "quality": "solid",
+     "xM": 18200,
+     "yM": 14400,
+     "facing": "SW",
+     "arrives": "on field 5 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 18200,
+       "yM": 14400
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 18200,
+       "yM": 14400
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 18200,
+       "yM": 14400
+      }
+     ]
+    },
+    {
+     "id": "A-2-hard",
+     "name": "Hardegg: 8th Jaeger, 2nd Archduke Charles Legion (Parbasdorf)",
+     "corps": "II Corps (Hohenzollern)",
+     "kind": "light",
+     "battalionsOrSquadrons": 2,
+     "men": 1566,
+     "guns": 0,
+     "quality": "excellent village garrison; reinforced (Petre: 10 battalions)",
+     "xM": 17801,
+     "yM": 13350,
+     "facing": "SW",
+     "arrives": "on field 5 July",
+     "grade": "B: 2,126 for brigade less 560 cavalry (Petre); positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 17801,
+       "yM": 13350
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 17801,
+       "yM": 13350
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 17801,
+       "yM": 13350
+      }
+     ]
+    },
+    {
+     "id": "A-2-vinc",
+     "name": "Vincent Chevaulegers No. 4",
+     "corps": "II Corps (Hohenzollern)",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": 6,
+     "men": 560,
+     "guns": 0,
+     "quality": "excellent; decided the evening in the centre",
+     "xM": 18100,
+     "yM": 14100,
+     "facing": "SW",
+     "arrives": "on field 5 July",
+     "grade": "A; positions: map estimate",
+     "source": "https://archive.org/details/napoleon-the-archduke-charles",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 18100,
+       "yM": 14100
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 18100,
+       "yM": 14100
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 18100,
+       "yM": 14100
+      }
+     ]
+    },
+    {
+     "id": "A-2-art",
+     "name": "II Corps artillery",
+     "corps": "II Corps (Hohenzollern)",
+     "kind": "footGun",
+     "battalionsOrSquadrons": 0,
+     "men": null,
+     "guns": 68,
+     "quality": "good",
+     "xM": 18000,
+     "yM": 13750,
+     "facing": "SW",
+     "arrives": "on field 5 July",
+     "grade": "A (guns); positions: map estimate",
+     "source": "https://archive.org/details/napoleon-the-archduke-charles",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 18000,
+       "yM": 13750
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 18000,
+       "yM": 13750
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 18000,
+       "yM": 13750
+      }
+     ]
+    },
+    {
+     "id": "A-3-lil",
+     "name": "Lilienberg: Wuerzburg IR23, Kaiser IR1, Manfredini IR12",
+     "corps": "III Corps (Kolowrat)",
+     "kind": "line",
+     "battalionsOrSquadrons": 7,
+     "men": 4878,
+     "guns": 0,
+     "quality": "fresh",
+     "xM": 4300,
+     "yM": 18600,
+     "facing": "SE",
+     "arrives": "5 July: near Hagenbrunn, not engaged; battle line 08:00 6 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 4300,
+       "yM": 18600
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 8300,
+       "yM": 14700
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 11800,
+       "yM": 12000
+      }
+     ]
+    },
+    {
+     "id": "A-3-bieb",
+     "name": "Bieber: Kaunitz IR20, Wuerttemberg IR38",
+     "corps": "III Corps (Kolowrat)",
+     "kind": "line",
+     "battalionsOrSquadrons": 5,
+     "men": 3485,
+     "guns": 0,
+     "quality": "fresh",
+     "xM": 4700,
+     "yM": 18300,
+     "facing": "SE",
+     "arrives": "battle line 08:00 6 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 4700,
+       "yM": 18300
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 8000,
+       "yM": 14400
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 11900,
+       "yM": 11300
+      }
+     ]
+    },
+    {
+     "id": "A-3-grill",
+     "name": "Grill: W. Colloredo IR56, K. Schroeder IR7",
+     "corps": "III Corps (Kolowrat)",
+     "kind": "line",
+     "battalionsOrSquadrons": 6,
+     "men": 5160,
+     "guns": 0,
+     "quality": "fresh",
+     "xM": 5000,
+     "yM": 18000,
+     "facing": "E",
+     "arrives": "battle line 08:00 6 July",
+     "grade": "B: 8,233 division less uhlans, split by battalion count (6 of 8.8); positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 5000,
+       "yM": 18000
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 7700,
+       "yM": 14100
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 11900,
+       "yM": 10500
+      }
+     ]
+    },
+    {
+     "id": "A-3-land",
+     "name": "Wratislaw and Schneller: Prague and Beraun Landwehr, Lobkowitz Jaeger",
+     "corps": "III Corps (Kolowrat)",
+     "kind": "militia",
+     "battalionsOrSquadrons": 4,
+     "men": 2406,
+     "guns": 0,
+     "quality": "militia, fresh",
+     "xM": 5200,
+     "yM": 17700,
+     "facing": "E",
+     "arrives": "about 08:00 6 July; one brigade and a battery left on the Bisamberg",
+     "grade": "B: remainder of 8,233 division; battalion count is B; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 5200,
+       "yM": 17700
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 7500,
+       "yM": 13900
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 11000,
+       "yM": 10300
+      }
+     ]
+    },
+    {
+     "id": "A-3-uhl",
+     "name": "Schwarzenberg Uhlans No. 2",
+     "corps": "III Corps (Kolowrat)",
+     "kind": "lancer",
+     "battalionsOrSquadrons": 6,
+     "men": 667,
+     "guns": 0,
+     "quality": "fresh",
+     "xM": 5400,
+     "yM": 17900,
+     "facing": "SE",
+     "arrives": "about 08:00 6 July",
+     "grade": "A; positions: map estimate",
+     "source": "https://archive.org/details/11802814bsb",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 5400,
+       "yM": 17900
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 8200,
+       "yM": 13800
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 11900,
+       "yM": 9500
+      }
+     ]
+    },
+    {
+     "id": "A-3-art",
+     "name": "III Corps artillery",
+     "corps": "III Corps (Kolowrat)",
+     "kind": "footGun",
+     "battalionsOrSquadrons": 0,
+     "men": null,
+     "guns": 58,
+     "quality": "fresh; took the French centre in flank",
+     "xM": 4700,
+     "yM": 18000,
+     "facing": "SE",
+     "arrives": "about 08:00 6 July",
+     "grade": "A (guns; Angeli says 52); positions: map estimate",
+     "source": "https://archive.org/details/napoleon-the-archduke-charles",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 4700,
+       "yM": 18000
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 8300,
+       "yM": 14300
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 12100,
+       "yM": 11300
+      }
+     ]
+    },
+    {
+     "id": "A-4-hess",
+     "name": "Hessen-Homburg: Hiller IR2, Sztaray IR33",
+     "corps": "IV Corps (Rosenberg)",
+     "kind": "line",
+     "battalionsOrSquadrons": 6,
+     "men": 4479,
+     "guns": 0,
+     "quality": "solid",
+     "xM": 20000,
+     "yM": 12900,
+     "facing": "S",
+     "arrives": "on field 5 July",
+     "grade": "B (brigade total); positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 20000,
+       "yM": 12900
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 20300,
+       "yM": 11800
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 20000,
+       "yM": 12800
+      }
+     ]
+    },
+    {
+     "id": "A-4-swin",
+     "name": "Swinburne: Archduke Louis IR8, Coburg IR22, 2 Landwehr",
+     "corps": "IV Corps (Rosenberg)",
+     "kind": "line",
+     "battalionsOrSquadrons": 8,
+     "men": 5368,
+     "guns": 0,
+     "quality": "solid",
+     "xM": 20500,
+     "yM": 12700,
+     "facing": "S",
+     "arrives": "on field 5 July",
+     "grade": "B (brigade total); positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 20500,
+       "yM": 12700
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 21100,
+       "yM": 11000
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 20500,
+       "yM": 12700
+      }
+     ]
+    },
+    {
+     "id": "A-4-weiss",
+     "name": "Weiss: Stain IR50, Archduke Charles IR3, 2 Landwehr",
+     "corps": "IV Corps (Rosenberg)",
+     "kind": "line",
+     "battalionsOrSquadrons": 8,
+     "men": 5657,
+     "guns": 0,
+     "quality": "excellent at the village",
+     "xM": 21000,
+     "yM": 12000,
+     "facing": "SE",
+     "arrives": "on field 5 July",
+     "grade": "B: division 8,177 less 749 hussars split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 21000,
+       "yM": 12000
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 21400,
+       "yM": 10800
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 21000,
+       "yM": 12000
+      }
+     ]
+    },
+    {
+     "id": "A-4-prov",
+     "name": "Provencheres: Waltrich Jaeger, 2nd Moravian Volunteers, Carneville",
+     "corps": "IV Corps (Rosenberg)",
+     "kind": "light",
+     "battalionsOrSquadrons": 2.3,
+     "men": 1771,
+     "guns": 0,
+     "quality": "good light infantry",
+     "xM": 21300,
+     "yM": 11700,
+     "facing": "SE",
+     "arrives": "on field 5 July",
+     "grade": "B: same derivation; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 21300,
+       "yM": 11700
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 20900,
+       "yM": 10700
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 21300,
+       "yM": 11700
+      }
+     ]
+    },
+    {
+     "id": "A-4-h3",
+     "name": "Archduke Ferdinand Hussars No. 3",
+     "corps": "IV Corps (Rosenberg)",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": 8,
+     "men": 749,
+     "guns": 0,
+     "quality": "good",
+     "xM": 21900,
+     "yM": 12500,
+     "facing": "E",
+     "arrives": "on field 5 July",
+     "grade": "A derived: 2,110 cavalry of I, II, IV less 801 and 560; positions: map estimate",
+     "source": "https://archive.org/details/11802814bsb",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 21900,
+       "yM": 12500
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 21500,
+       "yM": 11000
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 22600,
+       "yM": 13100
+      }
+     ]
+    },
+    {
+     "id": "A-4-hvy",
+     "name": "12-pounder position battery at the tower",
+     "corps": "IV Corps (Rosenberg)",
+     "kind": "heavyGun",
+     "battalionsOrSquadrons": 0,
+     "men": null,
+     "guns": 6,
+     "quality": "outranged and dismounted; Angeli has one 6-pounder and two 12-pounder batteries here on the 5th, one 12-pounder battery on the 6th",
+     "xM": 20990,
+     "yM": 12180,
+     "facing": "S",
+     "arrives": "on field 5 July",
+     "grade": "A (existence); six pieces is the usual battery, C; positions: map estimate",
+     "source": "https://archive.org/details/11802814bsb",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 20990,
+       "yM": 12180
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 20990,
+       "yM": 12180
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 20990,
+       "yM": 12180
+      }
+     ]
+    },
+    {
+     "id": "A-4-art",
+     "name": "IV Corps artillery, remainder",
+     "corps": "IV Corps (Rosenberg)",
+     "kind": "footGun",
+     "battalionsOrSquadrons": 0,
+     "men": null,
+     "guns": 54,
+     "quality": "mostly dismounted by 10:00 on the 6th",
+     "xM": 20500,
+     "yM": 12500,
+     "facing": "S",
+     "arrives": "on field 5 July",
+     "grade": "A (60 for the corps, less the tower battery); positions: map estimate",
+     "source": "https://archive.org/details/napoleon-the-archduke-charles",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 20500,
+       "yM": 12500
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 20700,
+       "yM": 11900
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 20500,
+       "yM": 12500
+      }
+     ]
+    },
+    {
+     "id": "A-5-corps",
+     "name": "V Corps present on the Danube and Bisamberg",
+     "corps": "V Corps (Reuss)",
+     "kind": "line",
+     "battalionsOrSquadrons": null,
+     "men": 7554,
+     "guns": 0,
+     "quality": "not engaged in the main battle",
+     "xM": 2850,
+     "yM": 15000,
+     "facing": "S",
+     "arrives": "stays at Strebersdorf",
+     "grade": "A; positions: map estimate",
+     "source": "https://archive.org/details/11802814bsb",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 2850,
+       "yM": 15000
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 2850,
+       "yM": 15000
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 2850,
+       "yM": 15000
+      }
+     ]
+    },
+    {
+     "id": "A-5-cav",
+     "name": "V Corps cavalry",
+     "corps": "V Corps (Reuss)",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": null,
+     "men": 90,
+     "guns": 0,
+     "quality": "not engaged",
+     "xM": 3300,
+     "yM": 15000,
+     "facing": "S",
+     "arrives": "stays",
+     "grade": "A; positions: map estimate",
+     "source": "https://archive.org/details/11802814bsb",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 3300,
+       "yM": 15000
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 3300,
+       "yM": 15000
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 3300,
+       "yM": 15000
+      }
+     ]
+    },
+    {
+     "id": "A-5-art",
+     "name": "V Corps artillery",
+     "corps": "V Corps (Reuss)",
+     "kind": "footGun",
+     "battalionsOrSquadrons": 0,
+     "men": null,
+     "guns": 32,
+     "quality": "not engaged (Angeli gives 68 pieces including detachments)",
+     "xM": 2850,
+     "yM": 14500,
+     "facing": "S",
+     "arrives": "stays",
+     "grade": "A (guns); positions: map estimate",
+     "source": "https://archive.org/details/napoleon-the-archduke-charles",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 2850,
+       "yM": 14500
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 2850,
+       "yM": 14500
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 2850,
+       "yM": 14500
+      }
+     ]
+    },
+    {
+     "id": "A-6-vinc",
+     "name": "Vincent: Grenzer, Vienna Volunteers 1 and 2, Landwehr",
+     "corps": "VI Corps (Klenau)",
+     "kind": "light",
+     "battalionsOrSquadrons": 5,
+     "men": 2475,
+     "guns": 0,
+     "quality": "mixed; militia and volunteers",
+     "xM": 7300,
+     "yM": 13600,
+     "facing": "SE",
+     "arrives": "on field 5 July; attack line 07:00-10:00 6 July",
+     "grade": "B: division 3,750 less 1,275 cavalry; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 7300,
+       "yM": 13600
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 5600,
+       "yM": 14900
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 8800,
+       "yM": 6900
+      }
+     ]
+    },
+    {
+     "id": "A-6-h7",
+     "name": "Liechtenstein Hussars No. 7",
+     "corps": "VI Corps (Klenau)",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": 8,
+     "men": 638,
+     "guns": 0,
+     "quality": "good; took ten guns of Boudet",
+     "xM": 7600,
+     "yM": 13300,
+     "facing": "SE",
+     "arrives": "on field 5 July",
+     "grade": "A for both regiments (1,275), halved; positions: map estimate",
+     "source": "https://archive.org/details/11802814bsb",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 7600,
+       "yM": 13300
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 5900,
+       "yM": 14700
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 10500,
+       "yM": 7500
+      }
+     ]
+    },
+    {
+     "id": "A-6-h8",
+     "name": "Kienmayer Hussars No. 8",
+     "corps": "VI Corps (Klenau)",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": 8,
+     "men": 637,
+     "guns": 0,
+     "quality": "good",
+     "xM": 7000,
+     "yM": 13300,
+     "facing": "SE",
+     "arrives": "on field 5 July",
+     "grade": "A for both regiments (1,275), halved; positions: map estimate",
+     "source": "https://archive.org/details/11802814bsb",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 7000,
+       "yM": 13300
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 5300,
+       "yM": 14600
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 9000,
+       "yM": 7600
+      }
+     ]
+    },
+    {
+     "id": "A-6-hoh",
+     "name": "Hohenfeld: Adler and Hofmeister brigades",
+     "corps": "VI Corps (Klenau)",
+     "kind": "line",
+     "battalionsOrSquadrons": 13,
+     "men": 6331,
+     "guns": 0,
+     "quality": "solid, with Landwehr",
+     "xM": 6000,
+     "yM": 14800,
+     "facing": "SE",
+     "arrives": "on field 5 July",
+     "grade": "B (division total); positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 6000,
+       "yM": 14800
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 5100,
+       "yM": 15200
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 10300,
+       "yM": 8700
+      }
+     ]
+    },
+    {
+     "id": "A-6-kott",
+     "name": "Kottulinsky: Splenyi IR51, Benjowsky IR31, 3 volunteer battalions",
+     "corps": "VI Corps (Klenau)",
+     "kind": "line",
+     "battalionsOrSquadrons": 8,
+     "men": 3661,
+     "guns": 0,
+     "quality": "worn on the 5th",
+     "xM": 6700,
+     "yM": 14600,
+     "facing": "SE",
+     "arrives": "on field 5 July",
+     "grade": "B (division total); positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 6700,
+       "yM": 14600
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 5500,
+       "yM": 15300
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 10500,
+       "yM": 9500
+      }
+     ]
+    },
+    {
+     "id": "A-6-art",
+     "name": "VI Corps artillery",
+     "corps": "VI Corps (Klenau)",
+     "kind": "footGun",
+     "battalionsOrSquadrons": 0,
+     "men": null,
+     "guns": 64,
+     "quality": "good",
+     "xM": 6700,
+     "yM": 14100,
+     "facing": "SE",
+     "arrives": "on field 5 July",
+     "grade": "A (guns); positions: map estimate",
+     "source": "https://archive.org/details/napoleon-the-archduke-charles",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 6700,
+       "yM": 14100
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 5300,
+       "yM": 14900
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 10600,
+       "yM": 8300
+      }
+     ]
+    },
+    {
+     "id": "A-R-merv",
+     "name": "Merville grenadiers (d'Aspre)",
+     "corps": "Reserve Corps (Liechtenstein)",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 4,
+     "men": 1980,
+     "guns": 0,
+     "quality": "elite",
+     "xM": 9700,
+     "yM": 17500,
+     "facing": "SE",
+     "arrives": "battle line about 07:00 6 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 9700,
+       "yM": 17500
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 9500,
+       "yM": 16200
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 13700,
+       "yM": 13800
+      }
+     ]
+    },
+    {
+     "id": "A-R-hamm",
+     "name": "Hammer grenadiers (d'Aspre)",
+     "corps": "Reserve Corps (Liechtenstein)",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 4,
+     "men": 1980,
+     "guns": 0,
+     "quality": "elite",
+     "xM": 9900,
+     "yM": 17800,
+     "facing": "SE",
+     "arrives": "about 07:00 6 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 9900,
+       "yM": 17800
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 9600,
+       "yM": 16500
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 13300,
+       "yM": 13500
+      }
+     ]
+    },
+    {
+     "id": "A-R-murr",
+     "name": "Murray grenadiers (Prochaska)",
+     "corps": "Reserve Corps (Liechtenstein)",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 4,
+     "men": 2640,
+     "guns": 0,
+     "quality": "elite; square held against cuirassiers",
+     "xM": 10100,
+     "yM": 18100,
+     "facing": "SE",
+     "arrives": "about 07:00 6 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 10100,
+       "yM": 18100
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 9700,
+       "yM": 16800
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 12800,
+       "yM": 13100
+      }
+     ]
+    },
+    {
+     "id": "A-R-stey",
+     "name": "Steyrer grenadiers (Prochaska)",
+     "corps": "Reserve Corps (Liechtenstein)",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 5,
+     "men": 3300,
+     "guns": 0,
+     "quality": "elite",
+     "xM": 10300,
+     "yM": 18400,
+     "facing": "SE",
+     "arrives": "about 07:00 6 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 10300,
+       "yM": 18400
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 9800,
+       "yM": 17100
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 12300,
+       "yM": 12600
+      }
+     ]
+    },
+    {
+     "id": "A-R-cuir",
+     "name": "Hessen-Homburg cuirassier division (Roussel, Lederer, Kroyher)",
+     "corps": "Reserve Corps (Liechtenstein)",
+     "kind": "heavyCav",
+     "battalionsOrSquadrons": 34,
+     "men": 3134,
+     "guns": 0,
+     "quality": "good heavy cavalry, scattered",
+     "xM": 12500,
+     "yM": 15500,
+     "facing": "SE",
+     "arrives": "on field 5 July",
+     "grade": "B (division total; agrees with Angeli 8,054); positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 12500,
+       "yM": 15500
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 12300,
+       "yM": 14800
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 12200,
+       "yM": 13800
+      }
+     ]
+    },
+    {
+     "id": "A-R-schw",
+     "name": "Schwarzenberg: Rosenberg Chevaulegers, Knesevich Dragoons, Neutra Hussars",
+     "corps": "Reserve Corps (Liechtenstein)",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": 20,
+     "men": 1800,
+     "guns": 0,
+     "quality": "good",
+     "xM": 13500,
+     "yM": 15700,
+     "facing": "SE",
+     "arrives": "on field 5 July",
+     "grade": "B (division total); positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 13500,
+       "yM": 15700
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 13000,
+       "yM": 15000
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 13100,
+       "yM": 14300
+      }
+     ]
+    },
+    {
+     "id": "A-R-nost",
+     "name": "Nostitz: O'Reilly Chev., Blankenstein Hus., Archduke John and Riesch Drag.",
+     "corps": "Reserve Corps (Liechtenstein)",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": 28,
+     "men": 3120,
+     "guns": 0,
+     "quality": "good; guarded the left",
+     "xM": 22500,
+     "yM": 14200,
+     "facing": "E",
+     "arrives": "on field 5 July",
+     "grade": "B (division total); positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 22500,
+       "yM": 14200
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 23000,
+       "yM": 11500
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 23800,
+       "yM": 15600
+      }
+     ]
+    },
+    {
+     "id": "A-R-art",
+     "name": "Reserve Corps artillery",
+     "corps": "Reserve Corps (Liechtenstein)",
+     "kind": "horseGun",
+     "battalionsOrSquadrons": 0,
+     "men": null,
+     "guns": 48,
+     "quality": "good; cavalry and brigade batteries",
+     "xM": 12800,
+     "yM": 15200,
+     "facing": "SE",
+     "arrives": "on field 5 July",
+     "grade": "A (guns); positions: map estimate",
+     "source": "https://archive.org/details/napoleon-the-archduke-charles",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 12800,
+       "yM": 15200
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 12600,
+       "yM": 14600
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 12900,
+       "yM": 13000
+      }
+     ]
+    },
+    {
+     "id": "A-J-corps",
+     "name": "Archduke John: line, Landwehr, Insurrection extra",
+     "corps": "Army of Inner Austria (Archduke John)",
+     "kind": "line",
+     "battalionsOrSquadrons": null,
+     "men": 12308,
+     "guns": 34,
+     "quality": "tired; 10 hours on the road to Marchegg",
+     "xM": null,
+     "yM": null,
+     "facing": "W",
+     "arrives": "vanguard east of Untersiebenbrunn about 16:00, Obersiebenbrunn 17:00 (Petre) or 18:00 (Angeli) 6 July; no effect",
+     "grade": "A (men); guns A Petre",
+     "source": "https://archive.org/details/11802814bsb",
+     "countedInSideTotal": false,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": null,
+       "yM": null
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": null,
+       "yM": null
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": null,
+       "yM": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "France and allies",
+   "commander": "Napoleon I",
+   "men": 181375,
+   "guns": 554,
+   "menNote": "Sum of counted units, gunners included, with everything that came up on 6 July. Corps returns in B total 175,589; Petre has 154,100 infantry and cavalry without gunners and about 180,000 with them; Angeli quotes 172,552 from French records and 189,535 as the ration strength. Differences here: Army of Italy taken from Petre (23,200 plus gunners) instead of B (16,659), III Corps units add to 39,709 against 42,541 for the corps, Guard to 13,609 against 12,625, II Corps to 30,507 against 30,469. Reynier's 6,000 on the Lobau are listed but not counted. In two days Petre gives only 18,000 infantry to II Corps where B has about 27,000: unresolved. Further totals: Angeli concludes 180,000; Strobl 202,000 of whom about 30,000 detached; Schneidawind 160,000; Gill 171,939 (C, quoted in Wikipedia).",
+   "gunsNote": "554 field guns by Petre's corps table. Other counts: about 414 (sum of B), 433 (Rothenberg quoted in B), 395 (Strobl). Fixed guns on the Lobau extra.",
+   "losses": {
+    "killedWounded": [
+     14000,
+     27500
+    ],
+    "prisoners": [
+     7000,
+     7000
+    ],
+    "guns": [
+     11,
+     21
+    ]
+   },
+   "lossesNote": "The bulletin admitted about 1,500 killed and 3,000-4,000 wounded, which is not credible. B lists 8,946 for II Corps, about 6,065 for III, 8,315 for IV. 14,000 killed and wounded is the old Austrian-side figure in Schneidawind; 27,500 is Petre after Binder; both give 7,000 prisoners. Angeli gives about 25,000 in all (after the Massena memoirs) and 21 guns; Strobl 20,000 in all; Gill 35,060 and 21 guns (C, quoted in Wikipedia).",
+   "units": [
+    {
+     "id": "F-G-fus",
+     "name": "Fusiliers (Dumoustier)",
+     "corps": "Imperial Guard",
+     "kind": "guard",
+     "battalionsOrSquadrons": 4,
+     "men": 2088,
+     "guns": 0,
+     "quality": "elite",
+     "xM": 16600,
+     "yM": 10700,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "B (regiment strengths); positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 16600,
+       "yM": 10700
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 16900,
+       "yM": 10700
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 15300,
+       "yM": 11300
+      }
+     ]
+    },
+    {
+     "id": "F-G-tir",
+     "name": "Tirailleurs (Roguet)",
+     "corps": "Imperial Guard",
+     "kind": "guard",
+     "battalionsOrSquadrons": 4,
+     "men": 2484,
+     "guns": 0,
+     "quality": "elite, young",
+     "xM": 16900,
+     "yM": 10500,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "B (regiment strengths); positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 16900,
+       "yM": 10500
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 17200,
+       "yM": 10500
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 15500,
+       "yM": 11100
+      }
+     ]
+    },
+    {
+     "id": "F-G-old",
+     "name": "Grenadiers and Chasseurs a pied (Dorsenne)",
+     "corps": "Imperial Guard",
+     "kind": "guard",
+     "battalionsOrSquadrons": 4,
+     "men": 2656,
+     "guns": 0,
+     "quality": "elite; last reserve",
+     "xM": 16800,
+     "yM": 10200,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "B (regiment strengths); positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 16800,
+       "yM": 10200
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 17000,
+       "yM": 10200
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 15700,
+       "yM": 10900
+      }
+     ]
+    },
+    {
+     "id": "F-G-hcav",
+     "name": "Horse Grenadiers and Empress Dragoons",
+     "corps": "Imperial Guard",
+     "kind": "heavyCav",
+     "battalionsOrSquadrons": 8,
+     "men": 1796,
+     "guns": 0,
+     "quality": "elite",
+     "xM": 17300,
+     "yM": 9900,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "B: division total 3,871 shared by regiment figures that add to 4,288; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 17300,
+       "yM": 9900
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 17400,
+       "yM": 9900
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 15900,
+       "yM": 11600
+      }
+     ]
+    },
+    {
+     "id": "F-G-lcav",
+     "name": "Chasseurs a cheval and Polish Light Horse",
+     "corps": "Imperial Guard",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": 8,
+     "men": 1796,
+     "guns": 0,
+     "quality": "elite",
+     "xM": 17000,
+     "yM": 9700,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "B: same basis; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 17000,
+       "yM": 9700
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 17100,
+       "yM": 9700
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 15600,
+       "yM": 11800
+      }
+     ]
+    },
+    {
+     "id": "F-G-gend",
+     "name": "Elite Gendarmes",
+     "corps": "Imperial Guard",
+     "kind": "heavyCav",
+     "battalionsOrSquadrons": 2,
+     "men": 279,
+     "guns": 0,
+     "quality": "elite",
+     "xM": 16700,
+     "yM": 9700,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "B: same basis; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 16700,
+       "yM": 9700
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 16800,
+       "yM": 9700
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 15900,
+       "yM": 10900
+      }
+     ]
+    },
+    {
+     "id": "F-G-foot",
+     "name": "Guard foot artillery, 12-pounders (Drouot)",
+     "corps": "Imperial Guard",
+     "kind": "heavyGun",
+     "battalionsOrSquadrons": 0,
+     "men": null,
+     "guns": 24,
+     "quality": "elite",
+     "xM": 16300,
+     "yM": 11300,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "B; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 16300,
+       "yM": 11300
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 16800,
+       "yM": 11000
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 14300,
+       "yM": 12100
+      }
+     ]
+    },
+    {
+     "id": "F-G-horse",
+     "name": "Guard horse artillery and howitzers",
+     "corps": "Imperial Guard",
+     "kind": "horseGun",
+     "battalionsOrSquadrons": 0,
+     "men": null,
+     "guns": 36,
+     "quality": "elite",
+     "xM": 15700,
+     "yM": 12600,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "A total 60 (Petre), 64 by battery list (B); positions: map estimate",
+     "source": "https://archive.org/details/napoleon-the-archduke-charles",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 15700,
+       "yM": 12600
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 17200,
+       "yM": 11000
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 14100,
+       "yM": 11800
+      }
+     ]
+    },
+    {
+     "id": "F-G-crew",
+     "name": "Guard gunners, drivers and marines",
+     "corps": "Imperial Guard",
+     "kind": "footGun",
+     "battalionsOrSquadrons": 0,
+     "men": 2510,
+     "guns": 0,
+     "quality": "elite; personnel of the two entries above",
+     "xM": 16300,
+     "yM": 11200,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "B; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 16300,
+       "yM": 11200
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 16900,
+       "yM": 10900
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 14300,
+       "yM": 12000
+      }
+     ]
+    },
+    {
+     "id": "F-2-t1",
+     "name": "Tharreau: Conroux (4th battalions)",
+     "corps": "II Corps (Oudinot)",
+     "kind": "light",
+     "battalionsOrSquadrons": 6,
+     "men": 3217,
+     "guns": 0,
+     "quality": "young conscripts",
+     "xM": 17500,
+     "yM": 11500,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 17500,
+       "yM": 11500
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 17300,
+       "yM": 11500
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 17300,
+       "yM": 11500
+      }
+     ]
+    },
+    {
+     "id": "F-2-t2",
+     "name": "Tharreau: Albert (4th battalions)",
+     "corps": "II Corps (Oudinot)",
+     "kind": "line",
+     "battalionsOrSquadrons": 6,
+     "men": 3217,
+     "guns": 0,
+     "quality": "young conscripts",
+     "xM": 17900,
+     "yM": 11300,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 17900,
+       "yM": 11300
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 17700,
+       "yM": 11300
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 17700,
+       "yM": 11300
+      }
+     ]
+    },
+    {
+     "id": "F-2-t3",
+     "name": "Tharreau: Jarry (4th battalions)",
+     "corps": "II Corps (Oudinot)",
+     "kind": "line",
+     "battalionsOrSquadrons": 4,
+     "men": 2145,
+     "guns": 0,
+     "quality": "young conscripts",
+     "xM": 17700,
+     "yM": 11000,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 17700,
+       "yM": 11000
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 17500,
+       "yM": 11000
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 17500,
+       "yM": 11000
+      }
+     ]
+    },
+    {
+     "id": "F-2-f1",
+     "name": "Frere: Coehorn (4th battalions)",
+     "corps": "II Corps (Oudinot)",
+     "kind": "light",
+     "battalionsOrSquadrons": 6,
+     "men": 3313,
+     "guns": 0,
+     "quality": "young conscripts",
+     "xM": 18000,
+     "yM": 12300,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 18000,
+       "yM": 12300
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 18300,
+       "yM": 12000
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 18300,
+       "yM": 12000
+      }
+     ]
+    },
+    {
+     "id": "F-2-f2",
+     "name": "Frere: Razout (4th battalions)",
+     "corps": "II Corps (Oudinot)",
+     "kind": "line",
+     "battalionsOrSquadrons": 5,
+     "men": 2761,
+     "guns": 0,
+     "quality": "young conscripts",
+     "xM": 17600,
+     "yM": 12300,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 17600,
+       "yM": 12300
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 17900,
+       "yM": 12000
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 17900,
+       "yM": 12000
+      }
+     ]
+    },
+    {
+     "id": "F-2-f3",
+     "name": "Frere: Ficatier (4th battalions)",
+     "corps": "II Corps (Oudinot)",
+     "kind": "line",
+     "battalionsOrSquadrons": 5,
+     "men": 2760,
+     "guns": 0,
+     "quality": "young conscripts",
+     "xM": 17800,
+     "yM": 12000,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 17800,
+       "yM": 12000
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 18100,
+       "yM": 11700
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 18100,
+       "yM": 11700
+      }
+     ]
+    },
+    {
+     "id": "F-2-g1",
+     "name": "Grandjean: Marion: 10th Light",
+     "corps": "II Corps (Oudinot)",
+     "kind": "light",
+     "battalionsOrSquadrons": 3,
+     "men": 1572,
+     "guns": 0,
+     "quality": "veterans, thinned at Essling",
+     "xM": 18600,
+     "yM": 12100,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 18600,
+       "yM": 12100
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 18600,
+       "yM": 11800
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 18600,
+       "yM": 11800
+      }
+     ]
+    },
+    {
+     "id": "F-2-g2",
+     "name": "Grandjean: Lorencez: 3rd and 57th Line",
+     "corps": "II Corps (Oudinot)",
+     "kind": "line",
+     "battalionsOrSquadrons": 6,
+     "men": 3144,
+     "guns": 0,
+     "quality": "veterans, thinned at Essling",
+     "xM": 18400,
+     "yM": 11800,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 18400,
+       "yM": 11800
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 18400,
+       "yM": 11500
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 18400,
+       "yM": 11500
+      }
+     ]
+    },
+    {
+     "id": "F-2-g3",
+     "name": "Grandjean: Brun: 72nd and 105th Line",
+     "corps": "II Corps (Oudinot)",
+     "kind": "line",
+     "battalionsOrSquadrons": 6,
+     "men": 3145,
+     "guns": 0,
+     "quality": "veterans, thinned at Essling",
+     "xM": 18800,
+     "yM": 11700,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 18800,
+       "yM": 11700
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 18800,
+       "yM": 11400
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 18800,
+       "yM": 11400
+      }
+     ]
+    },
+    {
+     "id": "F-2-port",
+     "name": "Portuguese Legion",
+     "corps": "II Corps (Oudinot)",
+     "kind": "line",
+     "battalionsOrSquadrons": 3,
+     "men": 1651,
+     "guns": 0,
+     "quality": "reliable",
+     "xM": 18200,
+     "yM": 11000,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "B (includes two squadrons); positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 18200,
+       "yM": 11000
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 18200,
+       "yM": 10900
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 18200,
+       "yM": 10900
+      }
+     ]
+    },
+    {
+     "id": "F-2-colb",
+     "name": "Colbert: 9th Hussars, 7th and 20th Chasseurs",
+     "corps": "II Corps (Oudinot)",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": 9,
+     "men": 1650,
+     "guns": 0,
+     "quality": "good",
+     "xM": 18900,
+     "yM": 11000,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "B; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 18900,
+       "yM": 11000
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 18900,
+       "yM": 10800
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 18900,
+       "yM": 10800
+      }
+     ]
+    },
+    {
+     "id": "F-2-art",
+     "name": "II Corps artillery",
+     "corps": "II Corps (Oudinot)",
+     "kind": "footGun",
+     "battalionsOrSquadrons": 0,
+     "men": 1932,
+     "guns": 92,
+     "quality": "good",
+     "xM": 18100,
+     "yM": 12300,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "A guns (Petre); B says 84; men B; positions: map estimate",
+     "source": "https://archive.org/details/napoleon-the-archduke-charles",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 18100,
+       "yM": 12300
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 18000,
+       "yM": 12000
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 18000,
+       "yM": 12000
+      }
+     ]
+    },
+    {
+     "id": "F-3-m1",
+     "name": "Morand: Poncet: 13th Light, 17th Line",
+     "corps": "III Corps (Davout)",
+     "kind": "line",
+     "battalionsOrSquadrons": 6,
+     "men": 4322,
+     "guns": 0,
+     "quality": "best line infantry of the army",
+     "xM": 22000,
+     "yM": 9700,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 22000,
+       "yM": 9700
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 21200,
+       "yM": 8800
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 23600,
+       "yM": 13600
+      }
+     ]
+    },
+    {
+     "id": "F-3-m2",
+     "name": "Morand: Hoff: 30th, 61st Line",
+     "corps": "III Corps (Davout)",
+     "kind": "line",
+     "battalionsOrSquadrons": 6,
+     "men": 4321,
+     "guns": 0,
+     "quality": "best line infantry of the army",
+     "xM": 22300,
+     "yM": 9400,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 22300,
+       "yM": 9400
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 21500,
+       "yM": 8600
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 23900,
+       "yM": 13300
+      }
+     ]
+    },
+    {
+     "id": "F-3-f1",
+     "name": "Friant: Gilly: 15th Light, 33rd Line",
+     "corps": "III Corps (Davout)",
+     "kind": "line",
+     "battalionsOrSquadrons": 6,
+     "men": 3892,
+     "guns": 0,
+     "quality": "best line infantry of the army",
+     "xM": 21700,
+     "yM": 10300,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 21700,
+       "yM": 10300
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 21500,
+       "yM": 9700
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 22800,
+       "yM": 12600
+      }
+     ]
+    },
+    {
+     "id": "F-3-f2",
+     "name": "Friant: Barbanegre: 48th Line",
+     "corps": "III Corps (Davout)",
+     "kind": "line",
+     "battalionsOrSquadrons": 3,
+     "men": 1946,
+     "guns": 0,
+     "quality": "best line infantry of the army",
+     "xM": 21900,
+     "yM": 10050,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 21900,
+       "yM": 10050
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 21800,
+       "yM": 9500
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 23000,
+       "yM": 12400
+      }
+     ]
+    },
+    {
+     "id": "F-3-f3",
+     "name": "Friant: Grandeau: 108th, 111th Line",
+     "corps": "III Corps (Davout)",
+     "kind": "line",
+     "battalionsOrSquadrons": 6,
+     "men": 3892,
+     "guns": 0,
+     "quality": "best line infantry of the army",
+     "xM": 21400,
+     "yM": 10300,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 21400,
+       "yM": 10300
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 21300,
+       "yM": 9400
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 22600,
+       "yM": 12300
+      }
+     ]
+    },
+    {
+     "id": "F-3-g1",
+     "name": "Gudin: Boyer: 7th Light",
+     "corps": "III Corps (Davout)",
+     "kind": "light",
+     "battalionsOrSquadrons": 3,
+     "men": 2102,
+     "guns": 0,
+     "quality": "best line infantry of the army",
+     "xM": 20400,
+     "yM": 10500,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 20400,
+       "yM": 10500
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 21000,
+       "yM": 9500
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 21500,
+       "yM": 11100
+      }
+     ]
+    },
+    {
+     "id": "F-3-g2",
+     "name": "Gudin: Leclerc: 12th, 21st Line",
+     "corps": "III Corps (Davout)",
+     "kind": "line",
+     "battalionsOrSquadrons": 6,
+     "men": 4203,
+     "guns": 0,
+     "quality": "best line infantry of the army",
+     "xM": 20600,
+     "yM": 10200,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 20600,
+       "yM": 10200
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 20800,
+       "yM": 9200
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 21300,
+       "yM": 10900
+      }
+     ]
+    },
+    {
+     "id": "F-3-g3",
+     "name": "Gudin: Duppelin: 25th, 85th Line",
+     "corps": "III Corps (Davout)",
+     "kind": "line",
+     "battalionsOrSquadrons": 6,
+     "men": 4203,
+     "guns": 0,
+     "quality": "best line infantry of the army",
+     "xM": 20200,
+     "yM": 10200,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 20200,
+       "yM": 10200
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 20500,
+       "yM": 9300
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 21600,
+       "yM": 10800
+      }
+     ]
+    },
+    {
+     "id": "F-3-p1",
+     "name": "Puthod: Girard (4th battalions)",
+     "corps": "III Corps (Davout)",
+     "kind": "line",
+     "battalionsOrSquadrons": 5,
+     "men": 2367,
+     "guns": 0,
+     "quality": "young fourth battalions",
+     "xM": 19800,
+     "yM": 10700,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 19800,
+       "yM": 10700
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 19950,
+       "yM": 10900
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 20300,
+       "yM": 11200
+      }
+     ]
+    },
+    {
+     "id": "F-3-p2",
+     "name": "Puthod: Desailly (4th battalions)",
+     "corps": "III Corps (Davout)",
+     "kind": "line",
+     "battalionsOrSquadrons": 5,
+     "men": 2367,
+     "guns": 0,
+     "quality": "young fourth battalions",
+     "xM": 19600,
+     "yM": 10400,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 19600,
+       "yM": 10400
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 19700,
+       "yM": 10600
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 20000,
+       "yM": 11100
+      }
+     ]
+    },
+    {
+     "id": "F-3-mont",
+     "name": "Montbrun light cavalry (Jacquinot, Pajol)",
+     "corps": "III Corps (Davout)",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": 24,
+     "men": 1219,
+     "guns": 0,
+     "quality": "excellent; figure looks low for 24 squadrons",
+     "xM": 24000,
+     "yM": 8200,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "B; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 24000,
+       "yM": 8200
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 24300,
+       "yM": 7900
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 25600,
+       "yM": 13200
+      }
+     ]
+    },
+    {
+     "id": "F-3-pull",
+     "name": "Pully dragoons (23rd, 28th, 29th)",
+     "corps": "III Corps (Davout)",
+     "kind": "heavyCav",
+     "battalionsOrSquadrons": 10,
+     "men": 1182,
+     "guns": 0,
+     "quality": "good; dragoons",
+     "xM": 22900,
+     "yM": 9200,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "B; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 22900,
+       "yM": 9200
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 23600,
+       "yM": 8900
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 24900,
+       "yM": 12800
+      }
+     ]
+    },
+    {
+     "id": "F-3-grou",
+     "name": "Grouchy dragoons (7th, 30th, Regina)",
+     "corps": "III Corps (Davout)",
+     "kind": "heavyCav",
+     "battalionsOrSquadrons": 13,
+     "men": 2300,
+     "guns": 0,
+     "quality": "good; dragoons",
+     "xM": 23300,
+     "yM": 8800,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "B; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 23300,
+       "yM": 8800
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 23500,
+       "yM": 8500
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 25200,
+       "yM": 13900
+      }
+     ]
+    },
+    {
+     "id": "F-3-art",
+     "name": "III Corps artillery",
+     "corps": "III Corps (Davout)",
+     "kind": "footGun",
+     "battalionsOrSquadrons": 0,
+     "men": 1393,
+     "guns": 98,
+     "quality": "excellent; about 40 guns opened on the evening of the 5th",
+     "xM": 21300,
+     "yM": 10700,
+     "facing": "N",
+     "arrives": "on field 5 July",
+     "grade": "A guns (Petre); B says 87; men B; positions: map estimate",
+     "source": "https://archive.org/details/napoleon-the-archduke-charles",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 21300,
+       "yM": 10700
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 20900,
+       "yM": 10200
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 21800,
+       "yM": 11300
+      }
+     ]
+    },
+    {
+     "id": "F-4-l1",
+     "name": "Legrand: Ledru, 26th Light and 18th Line",
+     "corps": "IV Corps (Massena)",
+     "kind": "line",
+     "battalionsOrSquadrons": 6,
+     "men": 2542,
+     "guns": 0,
+     "quality": "veterans",
+     "xM": 11300,
+     "yM": 12500,
+     "facing": "NW",
+     "arrives": "joined from the Muehlau about 16:00 5 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 11300,
+       "yM": 12500
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 12600,
+       "yM": 12200
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 13400,
+       "yM": 11300
+      }
+     ]
+    },
+    {
+     "id": "F-4-l2",
+     "name": "Legrand: Baden brigade (Neuenstein)",
+     "corps": "IV Corps (Massena)",
+     "kind": "line",
+     "battalionsOrSquadrons": 6,
+     "men": 2541,
+     "guns": 0,
+     "quality": "good allies",
+     "xM": 11600,
+     "yM": 12200,
+     "facing": "NW",
+     "arrives": "about 16:00 5 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 11600,
+       "yM": 12200
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 12900,
+       "yM": 12000
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 13600,
+       "yM": 11000
+      }
+     ]
+    },
+    {
+     "id": "F-4-s1",
+     "name": "Carra Saint-Cyr: Cosson: 24th Light",
+     "corps": "IV Corps (Massena)",
+     "kind": "light",
+     "battalionsOrSquadrons": 3,
+     "men": 1802,
+     "guns": 0,
+     "quality": "veterans",
+     "xM": 11500,
+     "yM": 10300,
+     "facing": "NW",
+     "arrives": "on field 5 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 11500,
+       "yM": 10300
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 12400,
+       "yM": 11100
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 13500,
+       "yM": 10500
+      }
+     ]
+    },
+    {
+     "id": "F-4-s2",
+     "name": "Carra Saint-Cyr: Dalesme: 4th and 46th Line",
+     "corps": "IV Corps (Massena)",
+     "kind": "line",
+     "battalionsOrSquadrons": 6,
+     "men": 3605,
+     "guns": 0,
+     "quality": "veterans",
+     "xM": 11700,
+     "yM": 10000,
+     "facing": "NW",
+     "arrives": "on field 5 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 11700,
+       "yM": 10000
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 12600,
+       "yM": 10800
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 13500,
+       "yM": 10200
+      }
+     ]
+    },
+    {
+     "id": "F-4-s3",
+     "name": "Carra Saint-Cyr: Hesse-Darmstadt brigade",
+     "corps": "IV Corps (Massena)",
+     "kind": "line",
+     "battalionsOrSquadrons": 5,
+     "men": 3004,
+     "guns": 0,
+     "quality": "good allies",
+     "xM": 11300,
+     "yM": 9900,
+     "facing": "NW",
+     "arrives": "on field 5 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 11300,
+       "yM": 9900
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 12200,
+       "yM": 10700
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 13500,
+       "yM": 9900
+      }
+     ]
+    },
+    {
+     "id": "F-4-m1",
+     "name": "Molitor: Leguay, 2nd and 16th Line",
+     "corps": "IV Corps (Massena)",
+     "kind": "line",
+     "battalionsOrSquadrons": 6,
+     "men": 2842,
+     "guns": 0,
+     "quality": "veterans, thinned at Essling",
+     "xM": 10300,
+     "yM": 9200,
+     "facing": "NW",
+     "arrives": "on field 5 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 10300,
+       "yM": 9200
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 11900,
+       "yM": 10700
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 13700,
+       "yM": 11700
+      }
+     ]
+    },
+    {
+     "id": "F-4-m2",
+     "name": "Molitor: Vivies, 37th and 67th Line",
+     "corps": "IV Corps (Massena)",
+     "kind": "line",
+     "battalionsOrSquadrons": 6,
+     "men": 2843,
+     "guns": 0,
+     "quality": "veterans, thinned at Essling",
+     "xM": 10100,
+     "yM": 8900,
+     "facing": "NW",
+     "arrives": "on field 5 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 10100,
+       "yM": 8900
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 12100,
+       "yM": 10400
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 13800,
+       "yM": 11400
+      }
+     ]
+    },
+    {
+     "id": "F-4-b1",
+     "name": "Boudet: Fririon, 3rd Light",
+     "corps": "IV Corps (Massena)",
+     "kind": "light",
+     "battalionsOrSquadrons": 2,
+     "men": 1310,
+     "guns": 0,
+     "quality": "weak; routed about 09:00 on the 6th into the bridgehead, part through Essling to Enzersdorf",
+     "xM": 9500,
+     "yM": 7300,
+     "facing": "NW",
+     "arrives": "on field 5 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 9500,
+       "yM": 7300
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 9600,
+       "yM": 7200
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 10800,
+       "yM": 4250
+      }
+     ]
+    },
+    {
+     "id": "F-4-b2",
+     "name": "Boudet: Valory, 56th and 93rd Line",
+     "corps": "IV Corps (Massena)",
+     "kind": "line",
+     "battalionsOrSquadrons": 5,
+     "men": 3274,
+     "guns": 0,
+     "quality": "weak; routed about 09:00 on the 6th into the bridgehead, part through Essling to Enzersdorf",
+     "xM": 9700,
+     "yM": 7000,
+     "facing": "NW",
+     "arrives": "on field 5 July",
+     "grade": "men: division total B split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 9700,
+       "yM": 7000
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 9800,
+       "yM": 6900
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 11150,
+       "yM": 4450
+      }
+     ]
+    },
+    {
+     "id": "F-4-maru",
+     "name": "Marulaz light cavalry",
+     "corps": "IV Corps (Massena)",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": 15,
+     "men": 1464,
+     "guns": 0,
+     "quality": "excellent",
+     "xM": 12100,
+     "yM": 9700,
+     "facing": "NW",
+     "arrives": "on field 5 July",
+     "grade": "B; positions: map estimate; on the 5th Petre leaves it on the left, Angeli says Napoleon sent it to the right",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 12100,
+       "yM": 9700
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 12400,
+       "yM": 10900
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 12900,
+       "yM": 10000
+      }
+     ]
+    },
+    {
+     "id": "F-4-las",
+     "name": "Lasalle light cavalry (Bruyeres, Pire)",
+     "corps": "IV Corps (Massena)",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": 14,
+     "men": 1843,
+     "guns": 0,
+     "quality": "excellent",
+     "xM": 12400,
+     "yM": 9400,
+     "facing": "NW",
+     "arrives": "on field 5 July",
+     "grade": "B; positions: map estimate; same dispute",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 12400,
+       "yM": 9400
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 12700,
+       "yM": 10600
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 12900,
+       "yM": 9500
+      }
+     ]
+    },
+    {
+     "id": "F-4-bart",
+     "name": "Boudet's guns",
+     "corps": "IV Corps (Massena)",
+     "kind": "footGun",
+     "battalionsOrSquadrons": 0,
+     "men": null,
+     "guns": 10,
+     "quality": "captured about 09:00-10:00 on the 6th (ten by Angeli, most by Pelet, all by Petre and Savary); the 10:00 position is where they were lost",
+     "xM": 9400,
+     "yM": 7500,
+     "facing": "NW",
+     "arrives": "on field 5 July",
+     "grade": "A (ten taken, Angeli); positions: map estimate",
+     "source": "https://archive.org/details/11802814bsb",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 9400,
+       "yM": 7500
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 9600,
+       "yM": 7500
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 10300,
+       "yM": 7500
+      }
+     ]
+    },
+    {
+     "id": "F-4-art",
+     "name": "IV Corps artillery, remainder",
+     "corps": "IV Corps (Massena)",
+     "kind": "footGun",
+     "battalionsOrSquadrons": 0,
+     "men": 2321,
+     "guns": 80,
+     "quality": "good",
+     "xM": 11500,
+     "yM": 10800,
+     "facing": "NW",
+     "arrives": "on field 5 July",
+     "grade": "A guns (90 for corps, Petre); B says 61; men B; positions: map estimate",
+     "source": "https://archive.org/details/napoleon-the-archduke-charles",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 11500,
+       "yM": 10800
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 12800,
+       "yM": 11500
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 13500,
+       "yM": 10900
+      }
+     ]
+    },
+    {
+     "id": "F-9-zez",
+     "name": "Zezschwitz Saxon infantry (Hartitzsch, Zeschau)",
+     "corps": "IX Corps (Bernadotte)",
+     "kind": "line",
+     "battalionsOrSquadrons": 7,
+     "men": 4815,
+     "guns": 0,
+     "quality": "average; shaken by the night fight",
+     "xM": 13500,
+     "yM": 12600,
+     "facing": "N",
+     "arrives": "about 15:00 5 July; part left at the bridges that day",
+     "grade": "B: corps 18,272 less gunners and 2,200 cavalry, split by battalion count; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 13500,
+       "yM": 12600
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 14100,
+       "yM": 12900
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 15100,
+       "yM": 12300
+      }
+     ]
+    },
+    {
+     "id": "F-9-pol",
+     "name": "Polenz Saxon infantry (Lecoq, Steindel)",
+     "corps": "IX Corps (Bernadotte)",
+     "kind": "line",
+     "battalionsOrSquadrons": 7,
+     "men": 4815,
+     "guns": 0,
+     "quality": "average; routed on the 6th",
+     "xM": 13800,
+     "yM": 12400,
+     "facing": "N",
+     "arrives": "about 15:00 5 July",
+     "grade": "B: same derivation; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 13800,
+       "yM": 12400
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 14400,
+       "yM": 12700
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 15000,
+       "yM": 12000
+      }
+     ]
+    },
+    {
+     "id": "F-9-dup",
+     "name": "Dupas: 5th Light, 19th Line, 3 Saxon battalions",
+     "corps": "IX Corps (Bernadotte)",
+     "kind": "line",
+     "battalionsOrSquadrons": 8,
+     "men": 5504,
+     "guns": 0,
+     "quality": "good; nearly destroyed in two days",
+     "xM": 15700,
+     "yM": 13000,
+     "facing": "N",
+     "arrives": "about 15:00 5 July",
+     "grade": "B: same derivation; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 15700,
+       "yM": 13000
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 15100,
+       "yM": 12600
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 15300,
+       "yM": 12500
+      }
+     ]
+    },
+    {
+     "id": "F-9-cav",
+     "name": "Saxon cavalry (Gutschmid, Feilitzsch)",
+     "corps": "IX Corps (Bernadotte)",
+     "kind": "heavyCav",
+     "battalionsOrSquadrons": 18,
+     "men": 2200,
+     "guns": 0,
+     "quality": "good; beat Roussel's cuirassiers on the 5th",
+     "xM": 13100,
+     "yM": 12300,
+     "facing": "N",
+     "arrives": "about 15:00 5 July",
+     "grade": "A total (Petre); positions: map estimate",
+     "source": "https://archive.org/details/napoleon-the-archduke-charles",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 13100,
+       "yM": 12300
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 13800,
+       "yM": 12300
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 14700,
+       "yM": 11800
+      }
+     ]
+    },
+    {
+     "id": "F-9-art",
+     "name": "IX Corps artillery",
+     "corps": "IX Corps (Bernadotte)",
+     "kind": "footGun",
+     "battalionsOrSquadrons": 0,
+     "men": 938,
+     "guns": 42,
+     "quality": "average",
+     "xM": 13900,
+     "yM": 12900,
+     "facing": "N",
+     "arrives": "about 15:00 5 July",
+     "grade": "A guns (Petre), B 41; men B; positions: map estimate",
+     "source": "https://archive.org/details/napoleon-the-archduke-charles",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 13900,
+       "yM": 12900
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 14500,
+       "yM": 12900
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 15000,
+       "yM": 12500
+      }
+     ]
+    },
+    {
+     "id": "F-I-1",
+     "name": "Lamarque (Huard, Almeras)",
+     "corps": "Army of Italy (Eugene)",
+     "kind": "line",
+     "battalionsOrSquadrons": 11,
+     "men": 4400,
+     "guns": 0,
+     "quality": "good; led the attack of the 5th",
+     "xM": 16200,
+     "yM": 12700,
+     "facing": "N",
+     "arrives": "about 12:00-16:00 5 July",
+     "grade": "A total 22,000 infantry (Petre) split by battalion count; B gives 16,659 for the whole army; positions: map estimate",
+     "source": "https://archive.org/details/napoleon-the-archduke-charles",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 16200,
+       "yM": 12700
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 16200,
+       "yM": 12700
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 14400,
+       "yM": 11600
+      }
+     ]
+    },
+    {
+     "id": "F-I-2",
+     "name": "Broussier (Quetard, Dessaix)",
+     "corps": "Army of Italy (Eugene)",
+     "kind": "line",
+     "battalionsOrSquadrons": 10,
+     "men": 4000,
+     "guns": 0,
+     "quality": "good",
+     "xM": null,
+     "yM": null,
+     "facing": "N",
+     "arrives": "about 07:00 6 July after a forced march (Angeli)",
+     "grade": "A total 22,000 infantry (Petre) split by battalion count; B gives 16,659 for the whole army; positions: map estimate",
+     "source": "https://archive.org/details/napoleon-the-archduke-charles",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": null,
+       "yM": null
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": null,
+       "yM": null
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 14600,
+       "yM": 11900
+      }
+     ]
+    },
+    {
+     "id": "F-I-3",
+     "name": "Seras (Moreau, Roussel)",
+     "corps": "Army of Italy (Eugene)",
+     "kind": "line",
+     "battalionsOrSquadrons": 9,
+     "men": 3600,
+     "guns": 0,
+     "quality": "average",
+     "xM": 16500,
+     "yM": 12200,
+     "facing": "N",
+     "arrives": "5 July",
+     "grade": "A total 22,000 infantry (Petre) split by battalion count; B gives 16,659 for the whole army; positions: map estimate",
+     "source": "https://archive.org/details/napoleon-the-archduke-charles",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 16500,
+       "yM": 12200
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 16500,
+       "yM": 12200
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 14900,
+       "yM": 11500
+      }
+     ]
+    },
+    {
+     "id": "F-I-4",
+     "name": "Durutte (Valentin and second brigade)",
+     "corps": "Army of Italy (Eugene)",
+     "kind": "line",
+     "battalionsOrSquadrons": 12,
+     "men": 4800,
+     "guns": 0,
+     "quality": "average; panicked at dusk",
+     "xM": 16800,
+     "yM": 12300,
+     "facing": "N",
+     "arrives": "5 July",
+     "grade": "A total 22,000 infantry (Petre) split by battalion count; B gives 16,659 for the whole army; positions: map estimate",
+     "source": "https://archive.org/details/napoleon-the-archduke-charles",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 16800,
+       "yM": 12300
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 16800,
+       "yM": 12300
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 15300,
+       "yM": 11900
+      }
+     ]
+    },
+    {
+     "id": "F-I-5",
+     "name": "Pacthod (Abbe, Teste)",
+     "corps": "Army of Italy (Eugene)",
+     "kind": "line",
+     "battalionsOrSquadrons": 10,
+     "men": 4000,
+     "guns": 0,
+     "quality": "average",
+     "xM": null,
+     "yM": null,
+     "facing": "N",
+     "arrives": "hour not established; in action after 12:00 6 July",
+     "grade": "A total 22,000 infantry (Petre) split by battalion count; B gives 16,659 for the whole army; positions: map estimate",
+     "source": "https://archive.org/details/napoleon-the-archduke-charles",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": null,
+       "yM": null
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": null,
+       "yM": null
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 15800,
+       "yM": 12200
+      }
+     ]
+    },
+    {
+     "id": "F-I-6",
+     "name": "Italian Royal Guard (Fontanelli, Lechi)",
+     "corps": "Army of Italy (Eugene)",
+     "kind": "guard",
+     "battalionsOrSquadrons": 3,
+     "men": 1200,
+     "guns": 0,
+     "quality": "good",
+     "xM": 16300,
+     "yM": 11700,
+     "facing": "N",
+     "arrives": "5 July",
+     "grade": "A total 22,000 infantry (Petre) split by battalion count; B gives 16,659 for the whole army; positions: map estimate",
+     "source": "https://archive.org/details/napoleon-the-archduke-charles",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 16300,
+       "yM": 11700
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 16300,
+       "yM": 11700
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 16000,
+       "yM": 11700
+      }
+     ]
+    },
+    {
+     "id": "F-I-sah",
+     "name": "Sahuc light cavalry (6th, 8th, 9th Chasseurs)",
+     "corps": "Army of Italy (Eugene)",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": 11,
+     "men": 1200,
+     "guns": 0,
+     "quality": "good",
+     "xM": 16900,
+     "yM": 11900,
+     "facing": "N",
+     "arrives": "5 July",
+     "grade": "A; positions: map estimate",
+     "source": "https://archive.org/details/napoleon-the-archduke-charles",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 16900,
+       "yM": 11900
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 16400,
+       "yM": 11600
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 15900,
+       "yM": 12500
+      }
+     ]
+    },
+    {
+     "id": "F-I-art",
+     "name": "Army of Italy artillery",
+     "corps": "Army of Italy (Eugene)",
+     "kind": "footGun",
+     "battalionsOrSquadrons": 0,
+     "men": 1055,
+     "guns": 100,
+     "quality": "good; large part joined the great battery",
+     "xM": 16300,
+     "yM": 12600,
+     "facing": "N",
+     "arrives": "5-6 July",
+     "grade": "A guns (Petre); B says 36; men B; positions: map estimate",
+     "source": "https://archive.org/details/napoleon-the-archduke-charles",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 16300,
+       "yM": 12600
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 16200,
+       "yM": 11900
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 14200,
+       "yM": 11600
+      }
+     ]
+    },
+    {
+     "id": "F-7-min",
+     "name": "Minucci: 6th Light, 3rd and 13th Line",
+     "corps": "VII Corps, Wrede (Bavarians)",
+     "kind": "line",
+     "battalionsOrSquadrons": 5,
+     "men": 3003,
+     "guns": 0,
+     "quality": "good, fresh",
+     "xM": null,
+     "yM": null,
+     "facing": "N",
+     "arrives": "crossed early 6 July; Raasdorf about 10:00-11:00; engaged after 13:00",
+     "grade": "B: 6,866 less gunners and 1,000 cavalry; 460 gunners assumed inside the total; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": null,
+       "yM": null
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 15600,
+       "yM": 4200
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 15500,
+       "yM": 9000
+      }
+     ]
+    },
+    {
+     "id": "F-7-bec",
+     "name": "Beckers: 6th and 7th Line",
+     "corps": "VII Corps, Wrede (Bavarians)",
+     "kind": "line",
+     "battalionsOrSquadrons": 4,
+     "men": 2403,
+     "guns": 0,
+     "quality": "good, fresh",
+     "xM": null,
+     "yM": null,
+     "facing": "N",
+     "arrives": "as above",
+     "grade": "B: same derivation; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": null,
+       "yM": null
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 15800,
+       "yM": 4000
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 15700,
+       "yM": 8800
+      }
+     ]
+    },
+    {
+     "id": "F-7-pre",
+     "name": "Preysing Chevaulegers",
+     "corps": "VII Corps, Wrede (Bavarians)",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": 8,
+     "men": 1000,
+     "guns": 0,
+     "quality": "good, fresh",
+     "xM": null,
+     "yM": null,
+     "facing": "N",
+     "arrives": "as above",
+     "grade": "A; positions: map estimate",
+     "source": "https://archive.org/details/napoleon-the-archduke-charles",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": null,
+       "yM": null
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 15900,
+       "yM": 4300
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 15900,
+       "yM": 9000
+      }
+     ]
+    },
+    {
+     "id": "F-7-art",
+     "name": "Bavarian artillery",
+     "corps": "VII Corps, Wrede (Bavarians)",
+     "kind": "footGun",
+     "battalionsOrSquadrons": 0,
+     "men": 460,
+     "guns": 36,
+     "quality": "good, fresh",
+     "xM": null,
+     "yM": null,
+     "facing": "N",
+     "arrives": "as above",
+     "grade": "A guns (Petre), B 16; men B; positions: map estimate",
+     "source": "https://archive.org/details/napoleon-the-archduke-charles",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": null,
+       "yM": null
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 15700,
+       "yM": 4300
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 15600,
+       "yM": 9200
+      }
+     ]
+    },
+    {
+     "id": "F-11-cla",
+     "name": "Claparede: 5th, 79th, 81st Line",
+     "corps": "XI Corps (Marmont)",
+     "kind": "line",
+     "battalionsOrSquadrons": 6,
+     "men": 4642,
+     "guns": 0,
+     "quality": "excellent, fresh, footsore",
+     "xM": null,
+     "yM": null,
+     "facing": "N",
+     "arrives": "6 July; before dawn near Raasdorf by Pelet, about midday by B",
+     "grade": "B: 10,070 less gunners and cavalry, split; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": null,
+       "yM": null
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 16700,
+       "yM": 9200
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 17200,
+       "yM": 12000
+      }
+     ]
+    },
+    {
+     "id": "F-11-clau",
+     "name": "Clauzel: 8th Light, 23rd and 11th Line",
+     "corps": "XI Corps (Marmont)",
+     "kind": "line",
+     "battalionsOrSquadrons": 6,
+     "men": 4643,
+     "guns": 0,
+     "quality": "excellent, fresh, footsore",
+     "xM": null,
+     "yM": null,
+     "facing": "N",
+     "arrives": "as above",
+     "grade": "B: same derivation; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": null,
+       "yM": null
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 16900,
+       "yM": 9000
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 17400,
+       "yM": 11800
+      }
+     ]
+    },
+    {
+     "id": "F-11-cav",
+     "name": "Marmont's chasseurs",
+     "corps": "XI Corps (Marmont)",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": 2,
+     "men": 270,
+     "guns": 0,
+     "quality": "good",
+     "xM": null,
+     "yM": null,
+     "facing": "N",
+     "arrives": "as above",
+     "grade": "B; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": null,
+       "yM": null
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 17000,
+       "yM": 8800
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 17500,
+       "yM": 11600
+      }
+     ]
+    },
+    {
+     "id": "F-11-art",
+     "name": "XI Corps artillery",
+     "corps": "XI Corps (Marmont)",
+     "kind": "footGun",
+     "battalionsOrSquadrons": 0,
+     "men": 515,
+     "guns": 12,
+     "quality": "good",
+     "xM": null,
+     "yM": null,
+     "facing": "N",
+     "arrives": "as above",
+     "grade": "A guns (Petre), B 19; men B; positions: map estimate",
+     "source": "https://archive.org/details/napoleon-the-archduke-charles",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": null,
+       "yM": null
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 16800,
+       "yM": 9300
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 17300,
+       "yM": 12200
+      }
+     ]
+    },
+    {
+     "id": "F-C-nan",
+     "name": "Nansouty: Carabiniers, 2nd, 3rd, 9th, 12th Cuirassiers",
+     "corps": "Cavalry Reserve (Bessieres)",
+     "kind": "heavyCav",
+     "battalionsOrSquadrons": 24,
+     "men": 4039,
+     "guns": 0,
+     "quality": "excellent heavy cavalry",
+     "xM": 17100,
+     "yM": 9000,
+     "facing": "N",
+     "arrives": "about 16:00 5 July",
+     "grade": "B; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 17100,
+       "yM": 9000
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 17500,
+       "yM": 9400
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 14000,
+       "yM": 12300
+      }
+     ]
+    },
+    {
+     "id": "F-C-ssu",
+     "name": "Saint-Sulpice/Saint-Germain: 1st, 5th, 10th, 11th Cuirassiers",
+     "corps": "Cavalry Reserve (Bessieres)",
+     "kind": "heavyCav",
+     "battalionsOrSquadrons": 14,
+     "men": 1994,
+     "guns": 0,
+     "quality": "excellent heavy cavalry",
+     "xM": 17500,
+     "yM": 8800,
+     "facing": "N",
+     "arrives": "about 16:00 5 July",
+     "grade": "B; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 17500,
+       "yM": 8800
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 17800,
+       "yM": 9200
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 13300,
+       "yM": 9800
+      }
+     ]
+    },
+    {
+     "id": "F-C-arr",
+     "name": "Arrighi: 4th, 6th, 7th, 8th Cuirassiers",
+     "corps": "Cavalry Reserve (Bessieres)",
+     "kind": "heavyCav",
+     "battalionsOrSquadrons": 16,
+     "men": 1931,
+     "guns": 0,
+     "quality": "excellent heavy cavalry",
+     "xM": 17900,
+     "yM": 8600,
+     "facing": "N",
+     "arrives": "about 16:00 5 July",
+     "grade": "B; positions: map estimate",
+     "source": "https://en.wikipedia.org/wiki/Battle_of_Wagram_order_of_battle",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 17900,
+       "yM": 8600
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 18100,
+       "yM": 9000
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 23700,
+       "yM": 12600
+      }
+     ]
+    },
+    {
+     "id": "F-C-art",
+     "name": "Cavalry Reserve horse artillery",
+     "corps": "Cavalry Reserve (Bessieres)",
+     "kind": "horseGun",
+     "battalionsOrSquadrons": 0,
+     "men": 732,
+     "guns": 24,
+     "quality": "excellent",
+     "xM": 17500,
+     "yM": 9300,
+     "facing": "N",
+     "arrives": "about 16:00 5 July",
+     "grade": "A guns (Petre), B 10; men B; positions: map estimate",
+     "source": "https://archive.org/details/napoleon-the-archduke-charles",
+     "countedInSideTotal": true,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 17500,
+       "yM": 9300
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 18500,
+       "yM": 10000
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 14300,
+       "yM": 11500
+      }
+     ]
+    },
+    {
+     "id": "F-L-reyn",
+     "name": "Reynier: Lobau garrison",
+     "corps": "Lobau garrison",
+     "kind": "line",
+     "battalionsOrSquadrons": null,
+     "men": 6000,
+     "guns": null,
+     "quality": "garrison; over 100 fixed heavy pieces on the island not counted",
+     "xM": 11800,
+     "yM": 3600,
+     "facing": "N",
+     "arrives": "stays",
+     "grade": "A; positions: map estimate",
+     "source": "https://archive.org/details/napoleon-the-archduke-charles",
+     "countedInSideTotal": false,
+     "positions": [
+      {
+       "time": "5 July 18:30",
+       "xM": 11800,
+       "yM": 3600
+      },
+      {
+       "time": "6 July 04:00",
+       "xM": 11800,
+       "yM": 3600
+      },
+      {
+       "time": "6 July 10:00",
+       "xM": 11800,
+       "yM": 3600
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "timeline": [
+  {
+   "time": "3 July 10:00",
+   "event": "Austrian army begins to fall back from the Danube to the Russbach and Bisamberg; Klenau and Nordmann stay forward.",
+   "decidedBy": "Archduke Charles",
+   "knowing": "A battle won at the bank yields little under the Lobau guns; the French can cross in several places.",
+   "grade": "A",
+   "source": "https://archive.org/details/11802814bsb"
+  },
+  {
+   "time": "4 July afternoon",
+   "event": "Order sent to Archduke John at Pressburg: march to Marchegg.",
+   "decidedBy": "Archduke Charles",
+   "knowing": "Nearly every French corps is moving to the Lobau.",
+   "grade": "A",
+   "source": "https://archive.org/details/11802814bsb"
+  },
+  {
+   "time": "4 July 21:00-22:00",
+   "event": "Oudinot's first troops cross in storm and darkness; Lobau guns burn Enzersdorf.",
+   "decidedBy": "Napoleon",
+   "knowing": "Austrian works face the old Aspern-Essling crossing.",
+   "grade": "A",
+   "source": "https://archive.org/details/correspondancede19napouoft"
+  },
+  {
+   "time": "5 July 02:00",
+   "event": "Four bridges ready; three corps crossing.",
+   "decidedBy": "Napoleon",
+   "knowing": "Surprise kept by the storm.",
+   "grade": "A",
+   "source": "https://archive.org/details/correspondancede19napouoft"
+  },
+  {
+   "time": "5 July 05:00-05:30",
+   "event": "First reports reach Charles; he orders redoubts and tells John to close on the army's left after three hours' rest.",
+   "decidedBy": "Archduke Charles",
+   "knowing": "Believes no decisive battle will come that day.",
+   "grade": "A",
+   "source": "https://archive.org/details/11802814bsb"
+  },
+  {
+   "time": "5 July 06:00",
+   "event": "Klenau: no main attack expected today; alarm beacon not lit.",
+   "decidedBy": "Klenau",
+   "knowing": "Sees only the front of his own works.",
+   "grade": "A",
+   "source": "https://archive.org/details/11802814bsb"
+  },
+  {
+   "time": "5 July 08:00-09:30",
+   "event": "Saint-Cyr's 46th storms Gross-Enzersdorf (8 a.m. bulletin and Petre; about 9 by Angeli and Strobl).",
+   "decidedBy": "Massena",
+   "knowing": "Town gutted, garrison short of cartridges.",
+   "grade": "A",
+   "source": "https://archive.org/details/napoleon-the-archduke-charles"
+  },
+  {
+   "time": "5 July 10:00-12:00",
+   "event": "French halt and deploy, about 4,000 paces of front.",
+   "decidedBy": "Napoleon",
+   "knowing": "The Austrian main army is not where he expected it.",
+   "grade": "A",
+   "source": "https://archive.org/details/11802814bsb"
+  },
+  {
+   "time": "5 July 12:00-14:00",
+   "event": "Fan-wise French advance begins.",
+   "decidedBy": "Napoleon",
+   "knowing": "Gap seen between the Russbach and Bisamberg groups.",
+   "grade": "A (Angeli about 13:00; Petre and Pelet about 14:00)",
+   "source": "https://archive.org/details/11802814bsb"
+  },
+  {
+   "time": "5 July 13:00-17:00",
+   "event": "Nordmann driven in from Pysdorf to Glinzendorf; Liechtenstein's cavalry covers him; Klenau leaves the works for Stammersdorf.",
+   "decidedBy": "Nordmann, Liechtenstein, Klenau",
+   "knowing": "Left flank constantly turned.",
+   "grade": "A",
+   "source": "https://archive.org/details/11802814bsb"
+  },
+  {
+   "time": "5 July about 18:00-19:00",
+   "event": "Napoleon orders an immediate attack on the whole Russbach line.",
+   "decidedBy": "Napoleon",
+   "knowing": "Trees and the crest hide Austrian numbers; some think they are retiring.",
+   "grade": "A (Petre and Pelet 18:00-19:00; Angeli after 19:00)",
+   "source": "https://archive.org/details/bub_gb_dHmaN-evsjsC"
+  },
+  {
+   "time": "5 July about 19:00-21:00",
+   "event": "Frere and Grandjean attack Parbasdorf and the slope; Hardegg holds; Vincent Chevaulegers throw Oudinot back.",
+   "decidedBy": "Oudinot; Hohenzollern",
+   "knowing": "No bridge, so French guns and horse cannot follow.",
+   "grade": "A",
+   "source": "https://archive.org/details/11802814bsb"
+  },
+  {
+   "time": "5 July about 20:00",
+   "event": "Dupas and Lamarque gain the plateau, break Vogelsang; Charles rallies I Corps; Erbach hits the flank; rout to the Guard.",
+   "decidedBy": "Macdonald; Archduke Charles",
+   "knowing": "Charles is on the spot.",
+   "grade": "A",
+   "source": "https://archive.org/details/11802814bsb"
+  },
+  {
+   "time": "5 July about 21:00-23:00",
+   "event": "Saxons enter burning Wagram, fire on each other and are thrown out.",
+   "decidedBy": "Bernadotte",
+   "knowing": "Centre already beaten when he starts.",
+   "grade": "A",
+   "source": "https://archive.org/details/11802814bsb"
+  },
+  {
+   "time": "5 July 23:00-24:00",
+   "event": "Charles writes a double envelopment for 4 a.m.; Napoleon orders concentration on the centre.",
+   "decidedBy": "Both",
+   "knowing": "Charles sees French massed toward Wagram. Napoleon expects any threat on his right, not his left (Pelet's reconstruction of his reasoning).",
+   "grade": "A",
+   "source": "https://archive.org/details/bub_gb_dHmaN-evsjsC"
+  },
+  {
+   "time": "6 July 02:15",
+   "event": "Klenau receives the order that told him to march at 1 a.m.",
+   "decidedBy": "Operations office",
+   "knowing": "Courier delay.",
+   "grade": "A (Angeli, text, twice)",
+   "source": "https://archive.org/details/11802814bsb"
+  },
+  {
+   "time": "6 July 04:00",
+   "event": "Rosenberg attacks Grosshofen and Glinzendorf with 32 battalions.",
+   "decidedBy": "Rosenberg",
+   "knowing": "Does not know the right wing is late.",
+   "grade": "A",
+   "source": "https://archive.org/details/11802814bsb"
+  },
+  {
+   "time": "6 July before 04:06",
+   "event": "Saxon evacuation of Aderklaa noticed; a Klenau squadron, then Stutterheim occupy it.",
+   "decidedBy": "Bernadotte; Bellegarde",
+   "knowing": "Bernadotte thinks himself exposed (Pelet); no source opened names an order for it.",
+   "grade": "A",
+   "source": "https://archive.org/details/11802814bsb"
+  },
+  {
+   "time": "6 July about 05:00-06:00",
+   "event": "Napoleon brings Guard and cuirassiers to Davout; Charles recalls Rosenberg.",
+   "decidedBy": "Napoleon; Archduke Charles",
+   "knowing": "Napoleon fears John has arrived; Charles sees no III or VI Corps.",
+   "grade": "A",
+   "source": "https://archive.org/details/11802814bsb"
+  },
+  {
+   "time": "6 July about 07:00-09:00",
+   "event": "Saint-Cyr takes Aderklaa, overruns beyond it, is broken; Saxons collapse; Molitor repulsed.",
+   "decidedBy": "Massena; Archduke Charles",
+   "knowing": "Massena sees the Austrian right coming.",
+   "grade": "A",
+   "source": "https://archive.org/details/bub_gb_dHmaN-evsjsC"
+  },
+  {
+   "time": "6 July 08:00-10:00",
+   "event": "Kolowrat takes Breitenlee; Klenau takes Boudet's guns, Aspern and Essling.",
+   "decidedBy": "Kolowrat, Klenau",
+   "knowing": "Each waits for his neighbour to come level.",
+   "grade": "A",
+   "source": "https://archive.org/details/11802814bsb"
+  },
+  {
+   "time": "6 July about 09:00-10:00",
+   "event": "Napoleon returns to the centre, sends Massena south across the enemy front and turns Macdonald and the Guard west.",
+   "decidedBy": "Napoleon",
+   "knowing": "Austrian right has no reserve; his own is at Raasdorf.",
+   "grade": "A",
+   "source": "https://archive.org/details/bub_gb_dHmaN-evsjsC"
+  },
+  {
+   "time": "6 July about 10:00",
+   "event": "Nansouty charges Liechtenstein's grenadiers and fails, but gains time. Pelet: the battalion Georgy is broken; Angeli: the grenadiers stand.",
+   "decidedBy": "Bessieres",
+   "knowing": "Guard cavalry not yet up.",
+   "grade": "A",
+   "source": "https://archive.org/details/11802814bsb"
+  },
+  {
+   "time": "6 July about 10:00-11:00",
+   "event": "Battery of about 100 guns opens at half range on a front of 2,000 m.",
+   "decidedBy": "Napoleon; Lauriston",
+   "knowing": "Only guns can close the gap quickly.",
+   "grade": "A",
+   "source": "https://archive.org/details/11802814bsb"
+  },
+  {
+   "time": "6 July 10:00-12:00",
+   "event": "Davout storms plateau, village and tower; Nordmann and Vecsey killed.",
+   "decidedBy": "Davout",
+   "knowing": "Austrian guns there are largely dismounted.",
+   "grade": "A",
+   "source": "https://archive.org/details/napoleon-the-archduke-charles"
+  },
+  {
+   "time": "6 July about 11:00-12:00",
+   "event": "Charles comes to the left with five battalions and some cavalry of II Corps; the cavalry there charges, takes ten guns, then fails.",
+   "decidedBy": "Archduke Charles",
+   "knowing": "Cavalry is scattered.",
+   "grade": "A",
+   "source": "https://archive.org/details/11802814bsb"
+  },
+  {
+   "time": "6 July about 12:00",
+   "event": "Smoke passes the tower: Massena, Macdonald, Oudinot and Davout all ordered forward.",
+   "decidedBy": "Napoleon",
+   "knowing": "Davout has turned the left; no sign of John.",
+   "grade": "A",
+   "source": "https://archive.org/details/bub_gb_dHmaN-evsjsC"
+  },
+  {
+   "time": "6 July 12:00-14:00 and after",
+   "event": "Macdonald's block gains ground, is shot at from three sides and stops; Durutte, Pacthod, Seras, Wrede and Young Guard sent in (Petre: soon after 14:00).",
+   "decidedBy": "Macdonald; Napoleon",
+   "knowing": "Only two Old Guard regiments remain in hand.",
+   "grade": "A",
+   "source": "https://archive.org/details/napoleon-the-archduke-charles"
+  },
+  {
+   "time": "6 July about 13:00-14:00",
+   "event": "II Corps enfiladed from the tower and forced back; Wagram falls; Klenau leaves Aspern.",
+   "decidedBy": "Hohenzollern; Klenau",
+   "knowing": "Left neighbour gone.",
+   "grade": "A (bulletin and Napoleon's later letter put Wagram's fall at midday)",
+   "source": "https://archive.org/details/11802814bsb"
+  },
+  {
+   "time": "6 July about 14:00-14:30",
+   "event": "Charles learns John can only reach Leopoldsdorf about 17:00 and orders retreat.",
+   "decidedBy": "Archduke Charles",
+   "knowing": "John's note of 10:30 from Marchegg; no reserve left.",
+   "grade": "A (Angeli 14:30; Petre after about 14:00; Pelet about 13:00)",
+   "source": "https://archive.org/details/11802814bsb"
+  },
+  {
+   "time": "6 July about 16:00-18:00",
+   "event": "John's vanguard is between Schoenfeld and Untersiebenbrunn about 16:00; Obersiebenbrunn about 17:00 (Petre) or 18:00 (Angeli); patrols reach Markgrafneusiedl. Rosenberg says nothing can be done.",
+   "decidedBy": "Archduke John",
+   "knowing": "Gunfire moving away.",
+   "grade": "A",
+   "source": "https://archive.org/details/11802814bsb"
+  },
+  {
+   "time": "6 July late afternoon",
+   "event": "Cavalry charges near Gerasdorf repulsed; Lasalle killed pursuing Klenau near Leopoldau.",
+   "decidedBy": "Nansouty; Lasalle",
+   "knowing": "",
+   "grade": "A",
+   "source": "https://archive.org/details/11802814bsb"
+  },
+  {
+   "time": "6 July about 20:00",
+   "event": "Fighting ends; no night pursuit.",
+   "decidedBy": "Napoleon",
+   "knowing": "Believes John has 30,000 men; troops exhausted.",
+   "grade": "A",
+   "source": "https://archive.org/details/napoleon-the-archduke-charles"
+  }
+ ],
+ "checks": [
+  {
+   "what": "Infantry wades the Russbach; cavalry and guns cannot except at bridges",
+   "expected": "true",
+   "tolerance": "none"
+  },
+  {
+   "what": "Evening attack of 5 July, launched piecemeal with about an hour or two of light",
+   "expected": "French gain the plateau in places, then are driven back",
+   "tolerance": "Austrians hold Wagram and Parbasdorf at 23:00 in most runs"
+  },
+  {
+   "what": "Aderklaa held overnight by the French",
+   "expected": "Austrian I Corps and grenadiers must fight for their pivot at dawn",
+   "tolerance": "clear French gain over the historical course"
+  },
+  {
+   "what": "Order written 23:30 in Wagram reaches Stammersdorf",
+   "expected": "about 02:15, 2 h 45 min",
+   "tolerance": "plus or minus 45 min"
+  },
+  {
+   "what": "Austrian right wing from camp to Aspern-Aderklaa line",
+   "expected": "2 to 2.5 hours planned; in fact in line 08:00-10:00",
+   "tolerance": "plus or minus 1 h"
+  },
+  {
+   "what": "Hundred-gun battery against infantry masses at half range",
+   "expected": "stops the advance but does not by itself drive it back; heavy crew and horse loss",
+   "tolerance": "battery immobile within about 1 h"
+  },
+  {
+   "what": "Davout takes the Markgrafneusiedl tower after his attack opens about 10:00",
+   "expected": "11:00-12:00",
+   "tolerance": "plus or minus 1 h"
+  },
+  {
+   "what": "Macdonald's block alone against III Corps and grenadiers",
+   "expected": "gains some ground and stalls with crippling loss",
+   "tolerance": "from about 8,000 to as few as 1,500 in the ranks (Petre); composition 8 deployed + 13 in column + Seras (Petre, Pelet 8+13) or 5 + 20 battalions (Angeli)"
+  },
+  {
+   "what": "Retreat order",
+   "expected": "14:00-14:30 on 6 July",
+   "tolerance": "13:00-15:00"
+  },
+  {
+   "what": "Archduke John at Obersiebenbrunn",
+   "expected": "17:00-18:00 on 6 July",
+   "tolerance": "plus or minus 1 h; he alters nothing"
+  },
+  {
+   "what": "French killed and wounded",
+   "expected": "27,500 (Petre after Binder)",
+   "tolerance": "20,000-34,000"
+  },
+  {
+   "what": "Austrian losses of all kinds",
+   "expected": "37,146 (Petre), about 24,000 of them killed and wounded",
+   "tolerance": "31,000-40,000"
+  },
+  {
+   "what": "Character of the end",
+   "expected": "Austrian army leaves in order, no rout, few guns lost",
+   "tolerance": "9 to 20 guns lost by non-bulletin sources"
+  }
+ ]
+}

@@ -1,0 +1,418 @@
+{
+ "generals": [
+  {
+   "name": "André Masséna",
+   "traits": {
+    "aggression": 8,
+    "patience": 8,
+    "reserveShare": "15-30%",
+    "risk": 7,
+    "delegation": 7,
+    "pursuit": 5,
+    "artilleryMassing": 5
+   },
+   "rules": [
+    {
+     "when": "Two enemy bodies are separated",
+     "does": "Pins one with a weak force and strikes the other with nearly everything",
+     "because": "He is usually outnumbered overall",
+     "grade": "A",
+     "source": "https://archive.org/details/bub_gb_04IyGmvHHKkC ; https://archive.org/details/mmoiresdemassen04massgoog"
+    },
+    {
+     "when": "A key point falls and a reserve is at hand",
+     "does": "Retakes it at once or next morning, often leading the reserve",
+     "because": "Delay lets the enemy settle",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiresdemassen04massgoog ; https://archive.org/details/bub_gb_04IyGmvHHKkC ; https://archive.org/details/mmoiressurlague03pelegoog"
+    },
+    {
+     "when": "He has won the day but cannot expect to win the next",
+     "does": "Clears stores and hospitals, then slips out before the next blow: field force by night, rearguard later under a parley. Will abandon heavy guns",
+     "because": "The army matters more than the ground",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiresdemassen04massgoog ; https://austria-forum.org/af/AustriaWiki/Erste_Schlacht_um_Z%C3%BCrich ; https://en.wikipedia.org/wiki/First_Battle_of_Zurich"
+    },
+    {
+     "when": "He must cross a defended river",
+     "does": "Picks a bend that gives crossfire on the far bank, hides boats, feints elsewhere, then bridges behind the first wave",
+     "because": "Surprise and local superiority protect the first wave",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiresdemassen04massgoog"
+    },
+    {
+     "when": "A frontal attack has failed",
+     "does": "Stops it, reconnoitres the flank and moves there by night behind demonstrations",
+     "because": "The position may be turned more cheaply than stormed. Counter-example: he assaulted Fuentes village twice first",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/55231 ; https://www.gutenberg.org/ebooks/56812"
+    },
+    {
+     "when": "A subordinate hesitates at the decisive point",
+     "does": "Goes there in person and orders a simple direct assault",
+     "because": "Lost minutes cost more than an imperfect formation. Cost: troops may overrun and be broken, as at Aderklaa",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiresdemassen01massgoog"
+    },
+    {
+     "when": "He has seen for himself that a position is impregnable",
+     "does": "Refuses the assault and waits for reinforcement or for the enemy to come out",
+     "because": "A failed attack would compromise the army (a lesson learnt at Buçaco)",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/55231"
+    },
+    {
+     "when": "He is ordered to hold for the army's sake",
+     "does": "Holds on, feeding brigades in turn",
+     "because": "The army's retreat or relief depends on it",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiressurlague03pelegoog ; https://archive.org/details/mmoiresdemassen05massgoog"
+    },
+    {
+     "when": "Ammunition is short and the flank attack has not opened the front",
+     "does": "Withholds the remaining divisions and breaks off",
+     "because": "He will not stake the army without means to finish. Oman thinks he left too much unused",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/56812"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "First Zurich",
+     "time": "Evening, 4 June 1799",
+     "situationAsHeKnewIt": "The Austrians have pierced the abatis and been thrown back with loss. My works are unfinished, my men exhausted, and a new attack is likely. Retreat instructions are already issued.",
+     "whatWasTrueButUnknown": "Archduke Charles was preparing a second attack with two columns of about 8,000 each.",
+     "options": [
+      "Stay and fight again on the Zurichberg",
+      "Counterattack at once",
+      "Withdraw by night to the Albis"
+     ],
+     "chose": "Ordered stores and hospitals out on the evening of the 4th, held through the 5th, left the entrenched camp in the night of 5-6 June, and took the rearguard out of the town on the afternoon of the 6th under negotiated free passage",
+     "result": "Left unmolested, field army intact; the Swiss guns in the works were spiked and abandoned, and many more lay in the town. Zurich lost until September",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiresdemassen04massgoog ; https://austria-forum.org/af/AustriaWiki/Erste_Schlacht_um_Z%C3%BCrich ; https://en.wikipedia.org/wiki/First_Battle_of_Zurich"
+    },
+    {
+     "battle": "Second Zurich",
+     "time": "About 19-24 September 1799",
+     "situationAsHeKnewIt": "Archduke Charles has gone and Korsakov has replaced him. A letter from Suchet says Suvorov is marching on Switzerland from Italy. I can gather about 39,000 on the Limmat against no more than 28,000 (Koch's figures). Swiss troops for Soult may arrive late, so a day's delay is possible; Soult urges the earlier date, warns that the enemy looks ready to attack first, and says three hours matter.",
+     "whatWasTrueButUnknown": "The Allies planned to attack on 26 September; Suvorov was at the Gotthard by the 24th.",
+     "options": [
+      "Wait for more certainty",
+      "Turn first against Suvorov",
+      "Strike Korsakov and Hotze together before Suvorov arrives"
+     ],
+     "chose": "Attacked on 25 September: surprise crossing at Dietikon, feint at Brugg, Mortier holding in front of Zurich, Soult crossing the Linth",
+     "result": "Korsakov was cut off and driven out, Zurich stormed on the 26th, Hotze killed on the Linth",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiresdemassen04massgoog"
+    },
+    {
+     "battle": "Genoa, Monte Faccio",
+     "time": "Night, 6-7 April 1800",
+     "situationAsHeKnewIt": "The Austrians took Monte Faccio today and can be seen from the city. I am outnumbered and cannot replace losses. The Genoese are watching, and I must keep the field as long as possible.",
+     "whatWasTrueButUnknown": "Relief would not come in time to prevent capitulation in early June.",
+     "options": [
+      "Stay within the walls and save men",
+      "Retake the mountain next morning",
+      "Attack the western enemy body first"
+     ],
+     "chose": "Attacked on 7 April in two columns under Darnaud and Miollis, then took a reserve to the Bisagno",
+     "result": "Height retaken, about 1,500 prisoners, city encouraged",
+     "grade": "A",
+     "source": "https://archive.org/details/bub_gb_04IyGmvHHKkC"
+    },
+    {
+     "battle": "Aspern-Essling",
+     "time": "Night, 20-21 May 1809",
+     "situationAsHeKnewIt": "Cavalry outposts swear nobody is near. From Aspern I see the horizon lit by camp fires for more than a league. (By dawn:) Lannes expects a rearguard of 6,000-8,000, Bessières trusts his cavalry's report of nothing. There is one fragile bridge line behind us.",
+     "whatWasTrueButUnknown": "The bridges would be broken repeatedly, leaving the army without reinforcements and ammunition.",
+     "options": [
+      "Accept the cavalry's report",
+      "Tell the Emperor it is the whole army and prepare Aspern",
+      "Urge immediate recrossing"
+     ],
+     "chose": "Reported the whole Austrian army, then held Aspern with Molitor in front, Legrand behind and Saint-Cyr near the bridge",
+     "result": "Village lost and retaken repeatedly; the bridgehead survived and he led the rearguard out early on 23 May",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiressurlague03pelegoog"
+    },
+    {
+     "battle": "Wagram",
+     "time": "Morning, 6 July 1809",
+     "situationAsHeKnewIt": "Aderklaa is in Austrian hands. Saint-Cyr hesitates and is trying to turn the village. I am in a carriage with an injured leg.",
+     "whatWasTrueButUnknown": "Strong Austrian bodies stood close behind the village, ready to counterattack.",
+     "options": [
+      "Let Saint-Cyr turn the village",
+      "Prepare longer with artillery",
+      "Drive forward and order a direct assault"
+     ],
+     "chose": "Went to the head of the division and ordered a direct assault",
+     "result": "The village was taken, but the troops pursued too far and were broken; Molitor retook it at heavy cost. Masséna then marched left under fire to check the Austrian right",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiresdemassen01massgoog"
+    },
+    {
+     "battle": "Buçaco, the assault",
+     "time": "Evening, 26 September 1810",
+     "situationAsHeKnewIt": "A steep ridge lies ahead. At 10.30 Ney reported the enemy moving off toward Oporto behind a rearguard. Reynier's deserter puts three English and three Portuguese regiments before him, Hill still at Ponte de Murcela and the rest near the convent. My guns have no good positions. The ridge seems too long for that army to hold without gaps. The Emperor orders Lisbon. Ney, Fririon and Eblé object; Reynier is confident. The council thinks the position cannot be turned.",
+     "whatWasTrueButUnknown": "All of Wellington's army, about 50,000, including Hill, was up behind the skyline with a lateral road. A road round the north existed by Boialvo.",
+     "options": [
+      "Assault next morning",
+      "Spend a day looking for a flank road",
+      "March on Oporto",
+      "Wait for reinforcement"
+     ],
+     "chose": "Assault by Reynier first, then Ney, with Junot and the cavalry in reserve",
+     "result": "Repulsed with about 4,500 lost against about 1,250; he broke off with large fresh forces unused",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/55231 ; https://archive.org/details/bub_gb_ImgPAAAAQAAJ"
+    },
+    {
+     "battle": "Buçaco, the turning march",
+     "time": "28 September 1810",
+     "situationAsHeKnewIt": "The front cannot be carried. Cavalry questioning peasants has found a road by Boialvo round the enemy's left. The march exposes my rear and wounded.",
+     "whatWasTrueButUnknown": "Wellington had expected this move and ordered Trant's militia to Sardão, but they were sent round by Oporto and came too late. He would retire rather than strike the column in flank.",
+     "options": [
+      "Renew the assault",
+      "Retreat to Almeida",
+      "Turn by Boialvo behind demonstrations"
+     ],
+     "chose": "Demonstrated in front and marched the army by Boialvo",
+     "result": "Wellington abandoned the ridge and retreated toward Lisbon",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/55231 ; https://www.wtj.com/archives/wellington/1810_09d.htm"
+    },
+    {
+     "battle": "Lines of Torres Vedras, Sobral",
+     "time": "14 October 1810",
+     "situationAsHeKnewIt": "I expected accessible plateaux. I see scarped hills, redoubts and guns. My army is reduced and cut off from Spain. Junot wants a dash; Ney and Reynier call it madness.",
+     "whatWasTrueButUnknown": "Wellington was hoping for an attack and had strong reserves ready to converge.",
+     "options": [
+      "Assault at Sobral",
+      "Retreat at once to Spain",
+      "Stay facing the Lines and ask for reinforcement"
+     ],
+     "chose": "Refused to assault and remained, later falling back to Santarém",
+     "result": "The army was preserved from a repulse but starved, and retreated in March 1811",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/55231"
+    },
+    {
+     "battle": "Fuentes de Oñoro",
+     "time": "4 May 1811",
+     "situationAsHeKnewIt": "Two assaults on the village failed yesterday. Montbrun reports weakly held, manoeuvrable ground near Poço Velho and Nave de Haver. Almeida is starving.",
+     "whatWasTrueButUnknown": "Ammunition would prove too short for a prolonged second effort, and the Guard cavalry would not charge when asked.",
+     "options": [
+      "Assault the village again in strength",
+      "Shift by night to the enemy's right",
+      "Give up the relief of Almeida"
+     ],
+     "chose": "Moved two divisions of VI Corps, then VIII Corps and the cavalry to the left from the evening of the 4th, while IX Corps deployed thinly to imitate VI Corps on the old front",
+     "result": "The 7th Division was nearly cut off but escaped; Wellington threw back his line, the village held, and Masséna broke off",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/56812"
+    }
+   ]
+  },
+  {
+   "name": "Jean-de-Dieu Soult",
+   "traits": {
+    "aggression": 6,
+    "patience": 6,
+    "reserveShare": "20-35%",
+    "risk": 5,
+    "delegation": 5,
+    "pursuit": 4,
+    "artilleryMassing": 6
+   },
+   "rules": [
+    {
+     "when": "The enemy army is split by river, mountain or distance",
+     "does": "Masses rapidly against one part",
+     "because": "Local superiority offsets total inferiority. Counter-example: he left Beresford alone on 4-7 April 1814",
+     "grade": "A",
+     "source": "https://archive.org/details/historyofpeninsu06oman ; https://archive.org/details/historyofpenins07oman"
+    },
+    {
+     "when": "He has days to prepare an operation",
+     "does": "Rehearses it and writes orders for units, hours, silence, reserves and reports",
+     "because": "A difficult obstacle forgives no improvisation",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiresdumarcha12soulgoog"
+    },
+    {
+     "when": "He attacks a position",
+     "does": "Demonstrates at the obvious point and sends the mass round by covered ground",
+     "because": "The enemy will face the wrong way",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/56812 ; https://archive.org/details/conqutedelandal00lapgoog"
+    },
+    {
+     "when": "The enemy proves stronger than expected",
+     "does": "Reduces his aim to holding what he has won",
+     "because": "He judges the odds no longer fair",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/56812"
+    },
+    {
+     "when": "A subordinate asks to attack before the army is formed",
+     "does": "Waits for the full array",
+     "because": "He prefers a concentric blow. Cost: enemy reserves arrive. Counter-example: at Albuera his aide Saint-Chamans blames him for attacking before all troops were up",
+     "grade": "A",
+     "source": "https://archive.org/details/historyofpeninsu06oman ; https://archive.org/details/mmoiresdugn00sainuoft"
+    },
+    {
+     "when": "His first line wavers",
+     "does": "Keeps the reserve back, then commits it late",
+     "because": "He values the reserve as insurance. Disputed: Lapène says Werlé at Albuera was sent forward without delay",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/56812 ; https://archive.org/details/historyofpenins07oman ; https://archive.org/details/conqutedelandal00lapgoog"
+    },
+    {
+     "when": "He is checked in front but receives fresh troops",
+     "does": "Designs a new manoeuvre against communications",
+     "because": "He believes roads decide more than a second frontal blow. At Sorauren he had first sent guns and baggage home, then changed his mind when D'Erlon arrived",
+     "grade": "A",
+     "source": "https://archive.org/details/historyofpeninsu06oman"
+    },
+    {
+     "when": "He is weaker and has a city or river to lean on",
+     "does": "Entrenches, keeps a mobile division, and strikes an enemy marching across his front",
+     "because": "Works save men and create a counterattack force",
+     "grade": "A",
+     "source": "https://archive.org/details/historyofpenins07oman"
+    },
+    {
+     "when": "His position can no longer be held",
+     "does": "Forms a second line with guns, then leaves in order by night",
+     "because": "The army matters more than the place",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/56812 ; https://archive.org/details/historyofpenins07oman"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Linth crossing",
+     "time": "Night, 24-25 September 1799",
+     "situationAsHeKnewIt": "The Linth is swift and unfordable, with marsh and more than 40 redoubts. Austrian camps lie at Weesen, Schänis and Uznach, with a reserve at Kaltbrunn. Masséna leaves the method to me. I have trained swimmers and hidden boats.",
+     "whatWasTrueButUnknown": "General Hotze would come forward in person and be killed early.",
+     "options": [
+      "Force one crossing by daylight under guns",
+      "Cross silently at night at several points, with swimmers and a lake landing",
+      "Only demonstrate"
+     ],
+     "chose": "Silent night crossing with swimmers first and a diversionary flotilla to Schmerikon; the raiding party was to use cold steel only, and to beat every drum if attacked",
+     "result": "Crossed, Hotze killed, his corps driven back and separated from Korsakov",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiresdumarcha12soulgoog"
+    },
+    {
+     "battle": "Genoa, Monte Creto",
+     "time": "Night, 12-13 May 1800",
+     "situationAsHeKnewIt": "Masséna wants a grain raid on Portofino. Darnaud has just been pushed back to Nervi. The road is overlooked, grain uncertain, and porters could bring only half a day's food. Monte Creto is the centre of the blockade.",
+     "whatWasTrueButUnknown": "The enemy there was stronger than supposed, and a violent storm would break in mid-attack.",
+     "options": [
+      "Carry out the grain raid",
+      "Persuade Masséna to attack Monte Creto",
+      "Conserve the garrison"
+     ],
+     "chose": "Persuaded Masséna to attack Monte Creto in two columns, Soult and Gazan",
+     "result": "First redoubts taken, then the storm and Gazan's failure freed Austrian reserves; Soult was wounded and captured. Thiébault says Masséna gave way while predicting misfortune",
+     "grade": "A",
+     "source": "https://archive.org/details/mmoiresdumarcha13soulgoog ; https://archive.org/details/bub_gb_04IyGmvHHKkC"
+    },
+    {
+     "battle": "Albuera, the plan",
+     "time": "15 May 1811",
+     "situationAsHeKnewIt": "Beresford has about 20,000 at Albuera. Spies say Blake will not join until the 17th. I have about 24,000 and strong cavalry. Woods and slopes hide his right. Badajoz needs relief. If I strike his right I also cut him off from Blake.",
+     "whatWasTrueButUnknown": "Blake arrived in the night; the Allies had about 35,000.",
+     "options": [
+      "Attack the village and bridge",
+      "Turn the right by the woods, demonstrating at the village",
+      "Wait for reinforcements"
+     ],
+     "chose": "Demonstrated with Godinot at the village and sent V Corps, Werlé and the massed cavalry round the right",
+     "result": "Surprise succeeded at first; Colborne's brigade was destroyed by cavalry, but V Corps jammed in a dense mass (the column was Girard's choice)",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/56812 ; https://archive.org/details/conqutedelandal00lapgoog"
+    },
+    {
+     "battle": "Albuera, on the heights",
+     "time": "Late morning, 16 May 1811",
+     "situationAsHeKnewIt": "V Corps is locked in close musketry. I see unexpectedly many troops. A prisoner says Blake has joined, so I face about 30,000. Werlé, the grenadiers and most cavalry are fresh.",
+     "whatWasTrueButUnknown": "The British brigade opposite was nearly destroyed, and Beresford was struggling to bring up supports.",
+     "options": [
+      "Throw in Werlé and the cavalry now",
+      "Hold the ground already won",
+      "Withdraw immediately"
+     ],
+     "chose": "Gave up the original project and held, with the reserve idle",
+     "result": "Cole's advance broke Werlé's belated columns; guns and cavalry covered the retreat. His army's own return shows 5,936 lost. Lapène, a French officer and historian of that army, says instead that Werlé went in without delay and was disordered by Girard's fugitives",
+     "grade": "A",
+     "source": "https://www.gutenberg.org/ebooks/56812 ; https://archive.org/details/conqutedelandal00lapgoog"
+    },
+    {
+     "battle": "First Sorauren",
+     "time": "About 11 a.m., 27 July 1813",
+     "situationAsHeKnewIt": "Clausel says the enemy is covering a withdrawal and wants to attack at once. I doubt it. Reille is not fully up. I hear loud cheering on the hill and take it for reinforcements. I left with four days' rations; the rest must come by convoy.",
+     "whatWasTrueButUnknown": "Wellington had just arrived, and Pack's division would come next morning.",
+     "options": [
+      "Attack now with the troops present",
+      "Probe today and attack tomorrow with all",
+      "Withdraw"
+     ],
+     "chose": "Probed and prepared a general attack for the 28th",
+     "result": "Pack arrived in time, and the attack of the 28th was repulsed",
+     "grade": "A",
+     "source": "https://archive.org/details/historyofpeninsu06oman"
+    },
+    {
+     "battle": "After Sorauren",
+     "time": "29 July 1813",
+     "situationAsHeKnewIt": "The frontal attack failed and I have already started guns and baggage home. D'Erlon is now close, near Lanz and Ostiz, and gives me fresh troops. Food is nearly gone. A road toward Tolosa could cut Wellington from his left.",
+     "whatWasTrueButUnknown": "Wellington was ready to attack the divisions left in contact.",
+     "options": [
+      "Retreat directly to France",
+      "Attack the same hill again",
+      "March across the enemy's front to cut the Tolosa road"
+     ],
+     "chose": "Ordered the army to move to the communication between Pamplona and St. Estevan",
+     "result": "On 30 July the rear divisions were wrecked at Second Sorauren and the army escaped in disorder",
+     "grade": "A",
+     "source": "https://archive.org/details/historyofpeninsu06oman"
+    },
+    {
+     "battle": "Saint-Pierre",
+     "time": "About noon, 13 December 1813",
+     "situationAsHeKnewIt": "The Nive divides the enemy, and Hill is alone on this bank. Abbé has twice reached the crest. The front is narrow and muddy. I have two and a half divisions fresh.",
+     "whatWasTrueButUnknown": "Hill had put in his last reserve. Soult had never learnt that the British pontoon bridge over the Nive was being restored, so help was near.",
+     "options": [
+      "Send fresh divisions behind Abbé at once",
+      "Wait for the flank attacks",
+      "Break off"
+     ],
+     "chose": "Left Abbé unsupported and ordered a fresh brigade up only once he was falling back",
+     "result": "Hill counterattacked, the brigade would not advance, and the chance passed",
+     "grade": "A",
+     "source": "https://archive.org/details/historyofpenins07oman"
+    },
+    {
+     "battle": "Toulouse, Mont Rave",
+     "time": "Around midday, 10 April 1814",
+     "situationAsHeKnewIt": "Beresford's divisions are filing across muddy ground below my heights, far from the rest. Taupin is my mobile division. My works hold elsewhere.",
+     "whatWasTrueButUnknown": "Beresford's troops could form in time and beat the columns.",
+     "options": [
+      "Stay within the redoubts",
+      "Send Taupin down to cut the marching column",
+      "Withdraw behind the canal"
+     ],
+     "chose": "Ordered Taupin to charge at the quick step and cut the enemy line",
+     "result": "Taupin was killed and beaten; Soult formed a second line, withdrew behind the canal, and left Toulouse on the night of the 11th",
+     "grade": "A",
+     "source": "https://archive.org/details/historyofpenins07oman"
+    }
+   ]
+  }
+ ]
+}

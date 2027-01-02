@@ -1,0 +1,461 @@
+{
+ "generals": [
+  {
+   "name": "Napoleon Bonaparte",
+   "traits": {
+    "aggression": 9,
+    "patience": 7,
+    "reserveShare": "15-35% (inference; nearer 40% at Waterloo counting Guard and Lobau)",
+    "risk": 8,
+    "delegation": 4,
+    "pursuit": 8,
+    "artilleryMassing": 9
+   },
+   "rules": [
+    {
+     "when": "A battle is likely within a day or two",
+     "does": "Calls every corps within reach to the field; corps too far off, or with a separate task, stay away",
+     "because": "Even one battalion may decide the day. Limits: three corps were marching on Koenigsberg during Friedland. Counter-example: Grouchy detached with 33,000 in June 1815",
+     "grade": "A",
+     "source": "https://archive.org/details/bub_gb_ezQLTogcgfAC (Maximes, no. 29); https://archive.org/details/correspondanced13napo (no. 11003); https://archive.org/details/napoleonasagene00wartgoog (Yorck I, p.370)"
+    },
+    {
+     "when": "The enemy is moving to turn one of his wings",
+     "does": "Shows a thin wing there, hides the mass behind a rise, and attacks the weakened joint or centre",
+     "because": "A marching enemy presents his flank",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondancede11napouoft (nos. 9533, 9535); https://www.gutenberg.org/ebooks/66641 (Stutterheim)"
+    },
+    {
+     "when": "The enemy is still marching into a mistake",
+     "does": "Waits, asks how long his own stroke will take, and times it to land when the error is complete",
+     "because": "Striking early lets the enemy correct himself. Counter-example: waiting lost the chance at Vitebsk in 1812. The Soult dialogue at Austerlitz is a memoir anecdote (Thiebault), not a document",
+     "grade": "B",
+     "source": "https://archive.org/details/napoleonasagene00wartgoog (Yorck I, p.259); https://archive.org/details/napoleonasgenera02yorc (Yorck II, p.133-134); https://www.napoleon.org/en/history-of-the-two-empires/articles/the-battle-of-austerlitz-and-the-principles-of-war/"
+    },
+    {
+     "when": "The enemy stands with a river or defile behind him and the army has arrived",
+     "does": "Attacks even late in the day, aiming at the crossing",
+     "because": "Defeat there becomes destruction",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondancede15napouoft (no. 12756 and bulletin)"
+    },
+    {
+     "when": "One wing is to deliver the blow",
+     "does": "Orders the other wing to hold and not advance, acting as pivot, while all guns support the blow",
+     "because": "The enemy must be fixed and must not be pushed out of the trap",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondancede15napouoft (no. 12756)"
+    },
+    {
+     "when": "A marshal asks for reinforcement early",
+     "does": "Refuses or delays; first asks what he still has in hand",
+     "because": "The reserve is for the decision, not for relief. Counter-example: he fed regiments in himself at Jena",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonatwork00vachrich (Vachee, p.273-274, quoting Saint-Cyr; Jena p.288-292)"
+    },
+    {
+     "when": "The enemy has spent his reserves, or a key point is at the tipping moment (even one just lost, as Kaja at Lutzen)",
+     "does": "Strikes one point with massed guns, infantry columns and heavy cavalry together",
+     "because": "An unexpected mass at the critical moment creates an 'event'. Counter-example: Borodino",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonatwork00vachrich (Vachee, p.274); https://archive.org/details/napoleonasgenera02yorc (Yorck II, p.254, Lutzen)"
+    },
+    {
+     "when": "His own line is broken or has a gap",
+     "does": "Forms a great battery to fill it and brings infantry up behind",
+     "because": "Guns arrive faster than infantry and can stop an advance alone",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondancede19napouoft (p.230); https://archive.org/details/napoleonasgenera02yorc (Yorck II, p.94-95, Wagram)"
+    },
+    {
+     "when": "An infantry attack has collapsed and the centre lies open",
+     "does": "Launches massed cavalry to win time",
+     "because": "Horsemen are the only large force fast enough; it restores the line but seldom wins",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondancede14napouoft (no. 11796, Eylau)"
+    },
+    {
+     "when": "He faces two enemy armies separately weaker, or together stronger, than his own",
+     "does": "Masses on one, screens the other, then turns",
+     "because": "Interior position. Fails if the beaten army retires towards its ally",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondancede28napouoft (no. 22058); https://archive.org/details/napoleonatbay18100petruoft (Petre, p.204-206)"
+    },
+    {
+     "when": "One enemy is beaten and another threatens elsewhere",
+     "does": "Leaves a subordinate to finish and marches the same day",
+     "because": "Speed doubles the army. Counter-example: morning of 17 June 1815",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondancede02napouoft (p.256, Rivoli); https://archive.org/details/napoleonasgenera02yorc (Yorck II, p.433-436)"
+    },
+    {
+     "when": "The enemy's road of retreat is known and a corps can reach it",
+     "does": "Sends that corps to the flank or rear while he fights in front",
+     "because": "Turns a win into ruin. Cost: the corps may be isolated, as at Kulm",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondancede26napouoft (nos. 20472-20473)"
+    },
+    {
+     "when": "His troops are raw",
+     "does": "Gives them more guns and field works",
+     "because": "Artillery makes up for poor infantry",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondancede19napouoft (18 August 1809)"
+    },
+    {
+     "when": "A position can be turned as easily as attacked",
+     "does": "Prefers to turn it, more often when young",
+     "because": "Frontal assaults waste men. Counter-examples: Borodino, Waterloo",
+     "grade": "A",
+     "source": "https://archive.org/details/bub_gb_ezQLTogcgfAC (Maximes, no. 16); https://www.gutenberg.org/ebooks/18113 (Segur, Borodino chapters)"
+    },
+    {
+     "when": "The day has been drawn or lost",
+     "does": "Stays on or near the field, rallies, claims victory",
+     "because": "Opinion and morale; he wants the enemy to leave first",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondancede14napouoft (nos. 11787-11796, Eylau); https://archive.org/details/napoleonasgenera02yorc (Yorck II, p.79-80, Aspern)"
+    },
+    {
+     "when": "It is the evening before battle",
+     "does": "Places the corps and has the marshals report to him in the morning for final orders",
+     "because": "Night changes the enemy's position; fixed long orders are mediocre",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondancede11napouoft (no. 9535); https://archive.org/details/napoleonatwork00vachrich (Vachee, p.269-270)"
+    },
+    {
+     "when": "Reports conflict with a belief he already holds (mostly 1812-1815)",
+     "does": "Keeps the belief, usually that the enemy is retreating",
+     "because": "Confidence, fatigue and contempt for opponents",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonatbay18100petruoft (Petre, p.169-172, Arcis); https://archive.org/details/1815waterloo00hous (Houssaye, p.164-166)"
+    },
+    {
+     "when": "The enemy army breaks",
+     "does": "Orders general pursuit by several roads at night or dawn, if the cavalry still has strength",
+     "because": "Pursuit makes the decision. Weak after Eylau, Wagram, Borodino and Ligny",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondancede11napouoft (no. 9536); https://archive.org/details/napoleonatwork00vachrich (Vachee, p.295)"
+    },
+    {
+     "when": "A corps is out of his sight",
+     "does": "Gives its aim and lets it fight alone; beside him he commands even regiments",
+     "because": "He cannot see it; near him he trusts only himself",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonatwork00vachrich (Vachee, p.291-299)"
+    },
+    {
+     "when": "He chooses his own post",
+     "does": "Takes a central height with the Guard around him and announces where he will be",
+     "because": "He must see, be found, and hold the reserve",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonatwork00vachrich (Vachee, p.270-271); https://archive.org/details/correspondancede15napouoft (no. 12756)"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Lonato",
+     "time": "3 August 1796, morning",
+     "situationAsHeKnewIt": "Massena's advance guard has been surrounded at Lonato and three guns lost. The Austrians are stretching out to envelop the relief.",
+     "whatWasTrueButUnknown": "The Austrian columns were separated and the force in front was not supported by Wurmser's main body.",
+     "options": [
+      "Extend to match the enemy's line",
+      "Fall back",
+      "Drive close columns through the centre"
+     ],
+     "chose": "Formed two demi-brigades in close battalion columns and charged the centre, with only skirmishers on the wings",
+     "result": "Lonato retaken and the Austrian force broken up. The account is his own report.",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondancede01napouoft (p.522)"
+    },
+    {
+     "battle": "Castiglione",
+     "time": "5 August 1796, about 6 a.m.",
+     "situationAsHeKnewIt": "The Austrian army is in line on the plain. They are not attacking. Serurier's division, under Fiorella, is marching towards their left rear but has not arrived.",
+     "whatWasTrueButUnknown": "Wurmser was stretching his right, which suited the French plan.",
+     "options": [
+      "Attack at once",
+      "Wait in place",
+      "Step back to draw them on until the flank force arrives"
+     ],
+     "chose": "Made the army step back, then attacked when Fiorella appeared: first guns on the redoubt in the plain, then a general assault",
+     "result": "Austrians retired with loss; tired troops pursued only about three leagues. The account is his own report.",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondancede01napouoft (p.524-525)"
+    },
+    {
+     "battle": "Arcola",
+     "time": "17 November 1796",
+     "situationAsHeKnewIt": "The third day among causeways and marsh. Frontal attacks at the village have cost many generals. The enemy is numerous and his left rests on marsh.",
+     "whatWasTrueButUnknown": "After two days of fighting, the Austrians were near the limit of their steadiness.",
+     "options": [
+      "Renew the causeway attack",
+      "Withdraw over the Adige",
+      "Threaten the rear with small parties while pressing in front"
+     ],
+     "chose": "Hid the 32nd in ambush, sent 25 guides with trumpets round the marsh and a small column from Legnago to the rear",
+     "result": "Austrian infantry was shaken but still resisted in retreat until the Legnago column arrived behind it; Arcola taken; 4,000-5,000 prisoners by his own count",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondancede02napouoft (p.117-118)"
+    },
+    {
+     "battle": "Rivoli",
+     "time": "13-15 January 1797, night",
+     "situationAsHeKnewIt": "Attacks reported at Verona, on the lower Adige and at La Corona. Joubert now reports a large column threatening to turn his advance guard at La Corona.",
+     "whatWasTrueButUnknown": "Alvinczy's main force of about 28,000 was at Rivoli, in several columns; Provera's smaller force was crossing below.",
+     "options": [
+      "Cover the lower Adige",
+      "Hold Massena at Verona",
+      "March by night to Rivoli"
+     ],
+     "chose": "Judged Rivoli the main attack, marched Massena there by night and arrived at 2 a.m.; attacked at dawn and kept a reserve facing the rear",
+     "result": "Alvinczy beaten and the encircling column captured; then marched at once against Provera",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondancede02napouoft (p.254-256); https://archive.org/details/napoleonasagene00wartgoog (Yorck I, p.94-95)"
+    },
+    {
+     "battle": "Austerlitz",
+     "time": "2 December 1805, about 7.30 a.m.",
+     "situationAsHeKnewIt": "The allies are streaming towards his right at Tellnitz and Sokolnitz. Fog fills the valley. The Pratzen is emptying. Davout is near but not yet in line.",
+     "whatWasTrueButUnknown": "Kollowrat's column was still close to the plateau and would resist. The allied staff had not considered an attack on the heights.",
+     "options": [
+      "Attack at once",
+      "Wait longer",
+      "Reinforce the right",
+      "Fall back to a stronger line"
+     ],
+     "chose": "Delayed the attack (by a memoir anecdote, asked Soult how long he needed and waited another quarter of an hour), then sent two divisions up the plateau",
+     "result": "The allied centre was broken; the left was trapped against the ponds; the Guard infantry and Oudinot were hardly used; the Guard cavalry did charge",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonasagene00wartgoog (Yorck I, p.257-265); https://www.gutenberg.org/ebooks/66641 (Stutterheim); https://archive.org/details/correspondancede11napouoft (p.471, Guard cavalry casualties)"
+    },
+    {
+     "battle": "Jena",
+     "time": "13 October 1806, about 4 p.m. to night",
+     "situationAsHeKnewIt": "Lannes holds the edge of a plateau. An enemy put at 40,000 is between Jena and Weimar. The only ways up are steep tracks. Ney and Soult are still marching.",
+     "whatWasTrueButUnknown": "This was Hohenlohe's force and not the main army, which was moving towards Auerstedt and Davout.",
+     "options": [
+      "Wait below until all are up",
+      "Withdraw Lannes",
+      "Pack Lannes, the Guard and guns on the plateau overnight and attack at dawn"
+     ],
+     "chose": "Packed the plateau by night, reconnoitred at 1 a.m., and attacked at dawn to win room to deploy",
+     "result": "Hohenlohe and then Ruchel destroyed; Davout beat the main army separately",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondanced13napo (nos. 11000-11004); https://archive.org/details/napoleonatwork00vachrich (Vachee, p.280-297)"
+    },
+    {
+     "battle": "Jena",
+     "time": "14 October 1806, about 1 p.m.",
+     "situationAsHeKnewIt": "Ney went in early and the fight at Vierzehnheiligen is undecided. Soult is level with the village on the right. Fresh divisions of Ney and heavy cavalry are arriving. The Guard wants to attack.",
+     "whatWasTrueButUnknown": "Ruchel was still on his way from Weimar and had not joined Hohenlohe.",
+     "options": [
+      "Use the Guard",
+      "Wait for all the cavalry",
+      "Attack with Lannes's remaining regiments and advance the whole line"
+     ],
+     "chose": "Sent Lannes with two regiments against the flank of the village, then the whole line; kept the Guard back and rebuked it",
+     "result": "Prussian line collapsed at about 2 p.m.",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonatwork00vachrich (Vachee, p.288-291)"
+    },
+    {
+     "battle": "Eylau",
+     "time": "8 February 1807, about 10 a.m. to noon",
+     "situationAsHeKnewIt": "Davout is approaching the Russian left. A snowstorm has led Augereau's corps astray and it is wrecked. Russian cavalry has reached his hill. Ney has only just been sent for.",
+     "whatWasTrueButUnknown": "Lestocq's Prussians were coming and would reach the Russian left in the afternoon.",
+     "options": [
+      "Retreat",
+      "Commit the Guard infantry",
+      "Launch the cavalry mass and hold for Davout"
+     ],
+     "chose": "Kept his place behind one Guard battalion and sent in Murat's cavalry and the Guard horse",
+     "result": "Line restored. Davout gained ground until Lestocq arrived; the Russians left at night. A bloody draw claimed as a victory.",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondancede14napouoft (no. 11796); https://archive.org/details/napoleonasagene00wartgoog (Yorck I, p.338-340)"
+    },
+    {
+     "battle": "Friedland",
+     "time": "14 June 1807, about 3-5 p.m.",
+     "situationAsHeKnewIt": "Bennigsen is deployed with his back to the Alle and the bridges at the town. Lannes and Mortier have held since morning. Ney, the Guard and Victor are now up. Three hours or more of daylight remain. Murat and two corps are away towards Koenigsberg.",
+     "whatWasTrueButUnknown": "Bennigsen had begun preparing to go back across the river.",
+     "options": [
+      "Wait for Murat and attack tomorrow",
+      "Attack along the whole front",
+      "Strike with the right at the town and bridges, left immobile"
+     ],
+     "chose": "Attacked with Ney on the right at about 5 p.m.; Mortier ordered never to advance; Victor and the Guard in reserve",
+     "result": "Ney was first repulsed; Dupont and Senarmont's massed guns restored the attack; the town fell at about 8 p.m. and the Russian army was ruined",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondancede15napouoft (no. 12756 and bulletin); https://archive.org/details/napoleonasagene00wartgoog (Yorck I, p.366-369)"
+    },
+    {
+     "battle": "Aspern-Essling",
+     "time": "22 May 1809, about 8 a.m.",
+     "situationAsHeKnewIt": "Lannes is breaking into the Austrian centre. News comes that the great bridge over the Danube is broken again. Davout is still on the far bank and ammunition is running down.",
+     "whatWasTrueButUnknown": "The bridge could not be repaired in time to bring the rest over.",
+     "options": [
+      "Press the attack and trust to luck",
+      "Suspend it and hold the villages",
+      "Leave the left bank entirely"
+     ],
+     "chose": "Stopped the attack, held both villages, withdrew to Lobau by night and kept the island against his officers' advice",
+     "result": "His first major check; the island became the base for Wagram",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonasgenera02yorc (Yorck II, p.78-81)"
+    },
+    {
+     "battle": "Wagram",
+     "time": "6 July 1809, about 10-11 a.m.",
+     "situationAsHeKnewIt": "The left is broken and Austrians are moving down the Danube towards the bridges. Davout is gaining at Markgrafneusiedl. Archduke John may appear on the right.",
+     "whatWasTrueButUnknown": "John was too far away to take part in the decision.",
+     "options": [
+      "Fall back to the bridges",
+      "Recall Davout",
+      "Hold the gap with guns and cavalry and let Davout go on"
+     ],
+     "chose": "Sent Massena across to cover the bridges, used cavalry, then about 100 guns, then Macdonald; told everyone the decision lay with Davout",
+     "result": "Costly victory; the Austrians withdrew in order and pursuit was weak",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonasgenera02yorc (Yorck II, p.93-96); https://archive.org/details/correspondancede19napouoft (p.229-231)"
+    },
+    {
+     "battle": "Borodino",
+     "time": "6 September 1812, evening",
+     "situationAsHeKnewIt": "The Russian left looks weaker and has redoubts; an old road runs behind it through woods he has not been able to inspect. Davout offers a night march by 40,000 men to roll it up. The Russians have slipped away before.",
+     "whatWasTrueButUnknown": "Tuchkov's corps was being posted on the old road.",
+     "options": [
+      "Accept Davout's march",
+      "Send Poniatowski alone and attack in front",
+      "Manoeuvre them out of the position"
+     ],
+     "chose": "Refused Davout; sent Poniatowski's weak corps and prepared a massed frontal cannonade",
+     "result": "Mostly frontal slaughter; Yorck gives 28,000 French and 40,000 Russian losses, no decision",
+     "grade": "B",
+     "source": "https://www.gutenberg.org/ebooks/18113 (Segur, Borodino chapters); https://archive.org/details/correspondancede24napouoft (no. 19181); https://archive.org/details/napoleonasgenera02yorc (Yorck II, p.166-167)"
+    },
+    {
+     "battle": "Borodino",
+     "time": "7 September 1812, from about noon",
+     "situationAsHeKnewIt": "Ney, Murat and Davout ask for the Guard. Bessieres says the enemy is steady in a second position. Cavalry has appeared on the left rear. The great redoubt still holds. He is ill and far from France.",
+     "whatWasTrueButUnknown": "The raid on the left was a limited one by Uvarov and Platov. Russian fresh reserves were small, though they were ready to receive a Guard attack.",
+     "options": [
+      "Send the whole Guard",
+      "Send the Young Guard or Guard cavalry",
+      "Keep the Guard and use only artillery"
+     ],
+     "chose": "Kept the Guard; a Young Guard move was halted when the raid appeared",
+     "result": "Redoubt taken at about 3 p.m.; the Russian army withdrew unbroken",
+     "grade": "B",
+     "source": "https://www.gutenberg.org/ebooks/18113 (Segur, Borodino chapters); https://ru.wikisource.org/wiki/ВЭ/ВТ/Бородино; https://archive.org/details/napoleonasgenera02yorc (Yorck II, p.167-168)"
+    },
+    {
+     "battle": "Dresden",
+     "time": "25-26 August 1813, night, at Stolpen",
+     "situationAsHeKnewIt": "Saint-Cyr fears attack at Dresden by the whole Bohemian army. Vandamme can cross at Koenigstein into its rear. The Guard is within one march of the city.",
+     "whatWasTrueButUnknown": "The allied command was divided and would attack only late in the day.",
+     "options": [
+      "Take the whole army by Koenigstein into the rear",
+      "March everything to Dresden",
+      "Save Dresden in person and send Vandamme to the rear with about 52 battalions"
+     ],
+     "chose": "Ordered the Guard off to Dresden at 4 a.m., went there himself, and sent Vandamme across",
+     "result": "Dresden won on 26-27 August; pursuit slackened and Vandamme was destroyed at Kulm",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondancede26napouoft (nos. 20472-20475); https://archive.org/details/napoleonasgenera02yorc (Yorck II, p.299-302)"
+    },
+    {
+     "battle": "Leipzig",
+     "time": "16 October 1813, about 2-3 p.m.",
+     "situationAsHeKnewIt": "The southern allies are being driven back after morning attacks. About 150 guns are massed and the cavalry is ready. Troops expected from the north have not all come because of fighting there.",
+     "whatWasTrueButUnknown": "Austrian reserves were crossing to the threatened centre. Blucher was attacking Marmont at Moeckern.",
+     "options": [
+      "Go over to the defensive and prepare retreat",
+      "Wait for Ney's troops",
+      "Pierce the centre at Guldengossa now"
+     ],
+     "chose": "Advanced the line and threw in the massed cavalry",
+     "result": "The charge reached the centre but was spent and driven back by fresh reserves; no decision, and no bridges prepared",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonasgenera02yorc (Yorck II, p.350-354)"
+    },
+    {
+     "battle": "Champaubert-Montmirail",
+     "time": "9-10 February 1814",
+     "situationAsHeKnewIt": "Blucher is marching on Paris by the Montmirail road while Schwarzenberg is on the Seine. The crossroads are deep in mud. He has the Guard and Marmont near Sezanne.",
+     "whatWasTrueButUnknown": "The Silesian army was strung out more widely than he knew until he reached Sezanne, and the link with Schwarzenberg had been removed.",
+     "options": [
+      "Defend the Seine",
+      "Retire on Paris",
+      "Leave a screen and cut Blucher's column in the middle"
+     ],
+     "chose": "Left a screen, marched through the mud and struck Olsufiev at Champaubert, then turned on Sacken",
+     "result": "Several corps beaten in turn in five days; Blucher recovered quickly",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondancede27napouoft (nos. 21228-21231); https://archive.org/details/napoleonatbay18100petruoft (Petre, p.52-77, 204-206)"
+    },
+    {
+     "battle": "Arcis-sur-Aube",
+     "time": "20 March 1814, about 1 p.m.",
+     "situationAsHeKnewIt": "He believes Schwarzenberg is retreating. Ney, Sebastiani and villagers say large forces are near. An officer sent to look reports about 1,000 Cossacks. Folds in the ground hide everything.",
+     "whatWasTrueButUnknown": "Most of the allied army was advancing to attack.",
+     "options": [
+      "Withdraw behind the Aube",
+      "Send a stronger reconnaissance",
+      "Hold Arcis and call up Macdonald"
+     ],
+     "chose": "Believed the single officer, stayed, and called up Macdonald",
+     "result": "Cavalry panic and a narrow escape; he withdrew over the river next day",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonatbay18100petruoft (Petre, p.169-178)"
+    },
+    {
+     "battle": "Ligny",
+     "time": "16 June 1815, about 2-6 p.m.",
+     "situationAsHeKnewIt": "First he thinks about 40,000 Prussians are present, then sees an army. Ney has been told to come onto their flank. At about 6 p.m. an unidentified column appears behind his own left.",
+     "whatWasTrueButUnknown": "The Prussians had three corps up. The column was d'Erlon's, French, and Ney was calling it back.",
+     "options": [
+      "Strike at once with the Guard",
+      "Delay until the column is identified",
+      "Break off"
+     ],
+     "chose": "Delayed, identified it, then sent the Guard and cuirassiers through Ligny (about 7 p.m. in his bulletin, about 8 p.m. in Clausewitz)",
+     "result": "Centre broken, but dusk saved the Prussian wings; no pursuit that night",
+     "grade": "A",
+     "source": "https://archive.org/details/correspondancede28napouoft (nos. 22058-22061); https://archive.org/details/napoleonasgenera02yorc (Yorck II, p.430-432); https://www.clausewitzstudies.org/readings/1815/five30-39.htm"
+    },
+    {
+     "battle": "After Ligny",
+     "time": "17 June 1815, 7 a.m. to noon",
+     "situationAsHeKnewIt": "Pajol reports Prussians retreating towards Namur and Liege, with many prisoners. Ney had been checked at Quatre-Bras. He does not know whether Wellington is still there.",
+     "whatWasTrueButUnknown": "The Prussian army was going to Wavre, still in touch with Wellington, and most of it was fit to fight.",
+     "options": [
+      "Pursue at dawn with strong cavalry in every direction",
+      "March at once on Wellington with everything",
+      "Wait for reports, rest and resupply"
+     ],
+     "chose": "Waited, toured the field, then about noon sent Grouchy with 33,000 towards Gembloux and went to Quatre-Bras",
+     "result": "Contact with the Prussians lost and Wellington withdrew safely. Clausewitz holds that the troops needed rest until noon and puts the false Namur idea mainly on Grouchy.",
+     "grade": "A",
+     "source": "https://archive.org/details/1815waterloo00hous (Houssaye, p.118-129); https://archive.org/details/napoleonasgenera02yorc (Yorck II, p.433-436); https://www.clausewitzstudies.org/readings/1815/five30-39.htm"
+    },
+    {
+     "battle": "Waterloo",
+     "time": "18 June 1815, about 1-1.30 p.m.",
+     "situationAsHeKnewIt": "Troops are seen near Saint-Lambert. A captured hussar and letter show it is Buelow's corps. Grouchy's 6 a.m. letter says the Prussians are retiring on Brussels to concentrate or to fight after joining Wellington, and that he is only now starting for Corbaix and Wavre. The prisoner says the whole Prussian army spent the night around Wavre. D'Erlon's attack is ready.",
+     "whatWasTrueButUnknown": "Two more Prussian corps were following. Grouchy was too far away to intervene.",
+     "options": [
+      "Break off",
+      "Attack Wellington at once with everything",
+      "Attack as planned and detach cavalry and Lobau to the right"
+     ],
+     "chose": "Went on with the attack, sent a postscript calling Grouchy in, and detached light cavalry and then Lobau's corps",
+     "result": "D'Erlon repulsed; the reserve was drawn to Plancenoit; the last Guard attack failed and the army broke",
+     "grade": "A",
+     "source": "https://archive.org/details/1815waterloo00hous (Houssaye, p.175-178, 201-204); https://archive.org/details/correspondancede28napouoft (nos. 22060-22061)"
+    }
+   ]
+  }
+ ]
+}

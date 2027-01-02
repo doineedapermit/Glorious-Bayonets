@@ -1,0 +1,1644 @@
+{
+ "battle": "Rymnik (Austrian: Martinesti; Turkish: Boze)",
+ "date": "1789-09-22 (11 September O.S.)",
+ "start": "05:30",
+ "end": "18:00",
+ "weather": "Clear starry night, moon set early; clear hot day. Heavy storm and floods three to four days before.",
+ "sunrise": "05:47 local mean time (computed)",
+ "sunset": "17:57 local mean time (computed)",
+ "geoReference": {
+  "southWestCorner": [
+   45.465,
+   27.085
+  ],
+  "method": "Affine fit of the manuscript plan by Eng.-Maj. Voyevodsky to Bogza, Martinesti, Caiata, Dumbraveni, Vajaitoarea and Slobozia Ciorasti; residuals up to about 0.9 km. Distances tested: ford to camp 7.6 km against 7 versts (7.5 km); wood to Martinesti 6.8 km against 6 versts (6.4 km). Checker: the plan's own scale bar gives 5.9 versts ford to camp and 6.5 versts wood to Martinesti; Bogdanovich gives 5 versts ford to camp. So the relation's 7 versts is not exact and the fit is stretched by up to about 20%.",
+  "plan": "https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+  "elevations": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N45/N45E027.hgt.gz",
+  "places": "https://nominatim.openstreetmap.org"
+ },
+ "field": {
+  "widthM": 20000,
+  "depthM": 17000,
+  "northUp": true,
+  "features": [
+   {
+    "name": "Ramna (Rymna) stream",
+    "type": "stream",
+    "xM": 5000,
+    "yM": 12500,
+    "wM": 9000,
+    "hM": 7500,
+    "heightM": null,
+    "note": "Modern course, C-shaped: (967,9347)-(3549,9210)-(3999,10490)-(5367,12474)-(7054,13529)-(8035,14642)-(9163,16421)-(10660,15713)-(13171,16278)-(15108,17990). Bed then about 200 paces wide, water knee-deep, banks steep (Smitt; Bogdanovich). Box is only the envelope. Course: OpenStreetMap via overpass.private.coffee. Modern bed about 78 m at Tirgu Cucului, 51 m at the Russian crossing (DEM). Width disputed: Anthing says not more than 50 paces."
+   },
+   {
+    "name": "Russian crossing (Bogaci wood)",
+    "type": "other",
+    "xM": 7992,
+    "yM": 15179,
+    "wM": 300,
+    "hM": 300,
+    "heightM": 45,
+    "note": "Snapped to the modern stream bed 160 m from the plan reading. Centre read off the Voyevodsky plan (https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg), fitted to modern places; error about 0.6-0.9 km (map estimate). Two fords: infantry right, cavalry left; banks cut down with entrenching tools (relation)."
+   },
+   {
+    "name": "Austrian crossing (Ciorasti)",
+    "type": "bridge",
+    "xM": 10603,
+    "yM": 15729,
+    "wM": 300,
+    "hM": 300,
+    "heightM": 41,
+    "note": "Snapped to the modern stream bed 390 m from the plan reading, which fell on the north bank. Centre read off the Voyevodsky plan (https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg), fitted to modern places; error about 0.6-0.9 km (map estimate). Petrov: pontoon bridge at Zoresti; Witzleben: footbridges (Laufbruecken). Shown lower down the stream than the Russian ford."
+   },
+   {
+    "name": "Ciorasti village",
+    "type": "village",
+    "xM": 9167,
+    "yM": 16519,
+    "wM": 500,
+    "hM": 500,
+    "heightM": 50,
+    "note": "Centre read off the Voyevodsky plan (https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg), fitted to modern places; error about 0.6-0.9 km (map estimate). "
+   },
+   {
+    "name": "Bogaci wood",
+    "type": "wood",
+    "xM": 8671,
+    "yM": 15362,
+    "wM": 300,
+    "hM": 300,
+    "heightM": 50,
+    "note": "Centre read off the Voyevodsky plan (https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg), fitted to modern places; error about 0.6-0.9 km (map estimate). Small copse in a loop of the stream."
+   },
+   {
+    "name": "Ravine before Tirgu Cucului",
+    "type": "ravine",
+    "xM": 4600,
+    "yM": 10050,
+    "wM": 1700,
+    "hM": 300,
+    "heightM": null,
+    "note": "Runs WNW-ESE from about (3953,10430) to (5261,9667). Centre read off the Voyevodsky plan (https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg), fitted to modern places; error about 0.6-0.9 km (map estimate). Deep, steep, one narrow way through by which squares passed one at a time (Smitt). Depth in metres not recorded. Petrov p. 62: 1.5 versts (1.6 km) before the camp; here 1.5 km. Witzleben and Petrov have the whole first line across before the Turkish charge."
+   },
+   {
+    "name": "Tirgu Cucului camp height",
+    "type": "hill",
+    "xM": 3850,
+    "yM": 8760,
+    "wM": 1600,
+    "hM": 900,
+    "heightM": 86,
+    "note": "Centre read off the Voyevodsky plan (https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg), fitted to modern places; error about 0.6-0.9 km (map estimate). Camp drawn as a band on the slope above the Ramna. Modern ground about 76-86 m, against 50 m at the ford 7 km away."
+   },
+   {
+    "name": "Tirgu Cucului (Tyrgokukuli) village",
+    "type": "village",
+    "xM": 2235,
+    "yM": 8793,
+    "wM": 500,
+    "hM": 400,
+    "heightM": 90,
+    "note": "Centre read off the Voyevodsky plan (https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg), fitted to modern places; error about 0.6-0.9 km (map estimate). Today in the area of Dumbraveni / Candesti."
+   },
+   {
+    "name": "Caiata wood, north part",
+    "type": "wood",
+    "xM": 5200,
+    "yM": 7644,
+    "wM": 750,
+    "hM": 750,
+    "heightM": 80,
+    "note": "Centre read off the Voyevodsky plan (https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg), fitted to modern places; error about 0.6-0.9 km (map estimate). Modern Caiata village stands at (5300,6840)."
+   },
+   {
+    "name": "Caiata wood, south part",
+    "type": "wood",
+    "xM": 5111,
+    "yM": 6827,
+    "wM": 500,
+    "hM": 700,
+    "heightM": 78,
+    "note": "Centre read off the Voyevodsky plan (https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg), fitted to modern places; error about 0.6-0.9 km (map estimate). "
+   },
+   {
+    "name": "Wells / small water near Caiata",
+    "type": "other",
+    "xM": 5933,
+    "yM": 7619,
+    "wM": 300,
+    "hM": 300,
+    "heightM": null,
+    "note": "Centre read off the Voyevodsky plan (https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg), fitted to modern places; error about 0.6-0.9 km (map estimate). Russian noon halt (plan letter P). Suvorov: \"in the field by the wells\"; Smitt: bank of a small water."
+   },
+   {
+    "name": "Bogza (Boksa, Bochsa) village",
+    "type": "village",
+    "xM": 8640,
+    "yM": 5859,
+    "wM": 700,
+    "hM": 600,
+    "heightM": 61,
+    "note": "Centre read off the Voyevodsky plan (https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg), fitted to modern places; error about 0.6-0.9 km (map estimate). Turkish batteries east/north of it, letter L at about (8809,6688). Small wood at (8386,5460)."
+   },
+   {
+    "name": "Crangu Meilor (Kryngu-Meilor) wood",
+    "type": "wood",
+    "xM": 11492,
+    "yM": 7186,
+    "wM": 1300,
+    "hM": 1700,
+    "heightM": 52,
+    "note": "Centre read off the Voyevodsky plan (https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg), fitted to modern places; error about 0.6-0.9 km (map estimate). Witzleben: 1,000-2,000 paces in extent. Open (thin) timber (Smitt)."
+   },
+   {
+    "name": "Unfinished entrenchment before Crangu Meilor",
+    "type": "works",
+    "xM": 10850,
+    "yM": 7100,
+    "wM": 600,
+    "hM": 1700,
+    "heightM": 55,
+    "note": "Broken line (10710,6317)-(10797,7111)-(10986,7609)-(11341,7944), facing west and north-west. Centre read off the Voyevodsky plan (https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg), fitted to modern places; error about 0.6-0.9 km (map estimate). Low parapet, shallow ditch (Smitt); still being dug during the battle (relation). 28 guns (Witzleben, Petrov)."
+   },
+   {
+    "name": "Grand Vizier's mound (mohila)",
+    "type": "hill",
+    "xM": null,
+    "yM": null,
+    "wM": null,
+    "hM": null,
+    "heightM": null,
+    "note": "Burial-mound \"west of the Gringu-Meillor wood\" from which the Vizier directed (Witzleben). Exact spot and height unknown."
+   },
+   {
+    "name": "Thorn and tall-weed thickets, Austrian route",
+    "type": "wood",
+    "xM": 9800,
+    "yM": 11800,
+    "wM": 3500,
+    "hM": 2000,
+    "heightM": 50,
+    "note": "Austrians marched \"slowly through scrub and thorns\" (Witzleben). Extent is a map estimate."
+   },
+   {
+    "name": "Maize fields",
+    "type": "other",
+    "xM": 6400,
+    "yM": 11900,
+    "wM": 3000,
+    "hM": 3000,
+    "heightM": 62,
+    "note": "Plan: \"Поле кукурузное\". Ripe maize and grass to the belt (Smitt)."
+   },
+   {
+    "name": "Slimnic stream and marsh (Sikolnik on the plan)",
+    "type": "stream",
+    "xM": 7000,
+    "yM": 3600,
+    "wM": 9000,
+    "hM": 2500,
+    "heightM": null,
+    "note": "Modern course (3818,3040)-(5987,3286)-(7935,4817)-(9166,3357)-(9947,1413). South edge of the field; the plan shows marsh along it."
+   },
+   {
+    "name": "Martinesti (main camp and bridgehead)",
+    "type": "village",
+    "xM": 17739,
+    "yM": 4630,
+    "wM": 1200,
+    "hM": 1000,
+    "heightM": 30,
+    "note": "Centre read off the Voyevodsky plan (https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg), fitted to modern places; error about 0.6-0.9 km (map estimate). Modern village at (17150,4160). Earthworks covered the bridge over the Ramnicu Sarat (Petrov). About 6 versts from the wood (relation)."
+   },
+   {
+    "name": "Ramnicu Sarat river (Rymnik)",
+    "type": "stream",
+    "xM": 17700,
+    "yM": 2500,
+    "wM": 1200,
+    "hM": 6500,
+    "heightM": 28,
+    "note": "Modern course (17531,30)-(17473,1126)-(17354,2017)-(17668,2754)-(18157,4660)-(19472,5038)-(20032,6335). Marshy low ground (Witzleben); in flood (Petrov)."
+   },
+   {
+    "name": "Vizier's own camp at Odaia",
+    "type": "works",
+    "xM": 18152,
+    "yM": 569,
+    "wM": 700,
+    "hM": 400,
+    "heightM": 33,
+    "note": "Centre read off the Voyevodsky plan (https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg), fitted to modern places; error about 0.6-0.9 km (map estimate). Beyond the river, about 4 versts from Martinesti (relation)."
+   }
+  ]
+ },
+ "sides": [
+  {
+   "name": "Russian corps",
+   "alliance": "Allied",
+   "commander": "General-in-Chief Alexander Suvorov",
+   "men": 7042,
+   "guns": 30,
+   "losses": {
+    "killedWounded": [
+     178,
+     178
+    ],
+    "prisoners": [
+     0,
+     0
+    ],
+    "guns": [
+     0,
+     0
+    ]
+   },
+   "units": [
+    {
+     "id": "R-G2",
+     "name": "2nd Grenadier Bn (Maj. Langut)",
+     "corps": "First line (Maj.-Gen. Poznyakov), right square, Lt-Col. Hastatov",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 1,
+     "men": 468,
+     "guns": null,
+     "quality": "veteran",
+     "xM": 7942,
+     "yM": 14077,
+     "facing": "SW",
+     "arrives": "on field from about 05:00",
+     "grade": "strength A; position map estimate",
+     "source": "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 542, strength return); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "keyPositions": [
+      {
+       "time": "07:30",
+       "xM": 4731,
+       "yM": 10228,
+       "note": "first square across the ravine"
+      },
+      {
+       "time": "12:00",
+       "xM": 3900,
+       "yM": 7600,
+       "note": "stayed to cover the pursuing cavalry; rejoined late"
+      },
+      {
+       "time": "15:30",
+       "xM": 9946,
+       "yM": 5348,
+       "note": "extreme right"
+      }
+     ],
+     "positionNote": "Start moved by checker (+150,-150 m) so that the whole line stands south of the modern stream; within map error."
+    },
+    {
+     "id": "R-G3",
+     "name": "3rd Grenadier Bn (Maj. Zoege von Manteuffel)",
+     "corps": "First line (Maj.-Gen. Poznyakov), right square, Lt-Col. Hastatov",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 1,
+     "men": 428,
+     "guns": null,
+     "quality": "veteran",
+     "xM": 7942,
+     "yM": 14077,
+     "facing": "SW",
+     "arrives": "on field from about 05:00",
+     "grade": "strength A; position map estimate",
+     "source": "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 542, strength return); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "keyPositions": [
+      {
+       "time": "07:30",
+       "xM": 4731,
+       "yM": 10228,
+       "note": "same square as R-G2"
+      }
+     ],
+     "positionNote": "Start moved by checker (+150,-150 m) so that the whole line stands south of the modern stream; within map error."
+    },
+    {
+     "id": "R-J1",
+     "name": "1st Jaeger Bn (Maj. Budberg)",
+     "corps": "First line (Maj.-Gen. Poznyakov), centre square, Lt-Col. Rarog",
+     "kind": "light",
+     "battalionsOrSquadrons": 1,
+     "men": 284,
+     "guns": null,
+     "quality": "elite light infantry",
+     "xM": 8110,
+     "yM": 13910,
+     "facing": "SW",
+     "arrives": "on field from about 05:00",
+     "grade": "strength A; position map estimate",
+     "source": "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 542, strength return); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "keyPositions": [
+      {
+       "time": "08:00",
+       "xM": 4950,
+       "yM": 10120,
+       "note": "second square across; Suvorov with it"
+      },
+      {
+       "time": "11:00",
+       "xM": 5200,
+       "yM": 7644,
+       "note": "clears Caiata wood"
+      },
+      {
+       "time": "15:30",
+       "xM": 9800,
+       "yM": 5900,
+       "note": "centre of Russian line"
+      }
+     ],
+     "positionNote": "Start moved by checker (+150,-150 m) so that the whole line stands south of the modern stream; within map error."
+    },
+    {
+     "id": "R-J3",
+     "name": "3rd Jaeger Bn (Maj. Karpushchenkov)",
+     "corps": "First line (Maj.-Gen. Poznyakov), centre square, Lt-Col. Rarog",
+     "kind": "light",
+     "battalionsOrSquadrons": 1,
+     "men": 342,
+     "guns": null,
+     "quality": "elite light infantry",
+     "xM": 8110,
+     "yM": 13910,
+     "facing": "SW",
+     "arrives": "on field from about 05:00",
+     "grade": "strength A; position map estimate",
+     "source": "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 542, strength return); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "positionNote": "Start moved by checker (+150,-150 m) so that the whole line stands south of the modern stream; within map error."
+    },
+    {
+     "id": "R-G1",
+     "name": "1st Grenadier Bn (Lt-Col. Prince Shcherbatov)",
+     "corps": "First line (Maj.-Gen. Poznyakov), left square, Col. Bardakov",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 1,
+     "men": 418,
+     "guns": null,
+     "quality": "veteran",
+     "xM": 8271,
+     "yM": 13752,
+     "facing": "SW",
+     "arrives": "on field from about 05:00",
+     "grade": "strength A; position map estimate",
+     "source": "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 542, strength return); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "keyPositions": [
+      {
+       "time": "16:00",
+       "xM": 10900,
+       "yM": 7100,
+       "note": "inside the wood, takes 2 guns"
+      }
+     ],
+     "positionNote": "Start moved by checker (+150,-150 m) so that the whole line stands south of the modern stream; within map error."
+    },
+    {
+     "id": "R-G6",
+     "name": "6th Grenadier Bn (Lt-Col. Boehm)",
+     "corps": "First line (Maj.-Gen. Poznyakov), left square, Col. Bardakov",
+     "kind": "grenadier",
+     "battalionsOrSquadrons": 1,
+     "men": 375,
+     "guns": null,
+     "quality": "veteran",
+     "xM": 8271,
+     "yM": 13752,
+     "facing": "SW",
+     "arrives": "on field from about 05:00",
+     "grade": "strength A; position map estimate",
+     "source": "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 542, strength return); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "note": "Return's printed lines give 364; the drummers' figure is missing and the grand total 7,042 implies 11.",
+     "positionNote": "Start moved by checker (+150,-150 m) so that the whole line stands south of the modern stream; within map error."
+    },
+    {
+     "id": "R-LT",
+     "name": "Light battalion formed from musketeers (Lt-Col. Count Apraksin)",
+     "corps": "Second line (Brig. Westphalen), right square",
+     "kind": "line",
+     "battalionsOrSquadrons": 1,
+     "men": 541,
+     "guns": null,
+     "quality": "good; improvised unit",
+     "xM": 8144,
+     "yM": 14124,
+     "facing": "SW",
+     "arrives": "on field from about 05:00",
+     "grade": "strength A; position map estimate",
+     "source": "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 542, strength return); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "note": "Right of the line on the plan (as Bogdanovich reports it) and in Petrov; centre in the relation as read by Bogdanovich.",
+     "positionNote": "Start moved by checker (+150,-150 m) so that the whole line stands south of the modern stream; within map error."
+    },
+    {
+     "id": "R-ROS",
+     "name": "Rostov Musketeer Regt (Col. Shershnev)",
+     "corps": "Second line (Brig. Westphalen), centre square",
+     "kind": "line",
+     "battalionsOrSquadrons": 2,
+     "men": 533,
+     "guns": null,
+     "quality": "veteran",
+     "xM": 8298,
+     "yM": 13960,
+     "facing": "SW",
+     "arrives": "on field from about 05:00",
+     "grade": "strength A; position map estimate",
+     "source": "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 542, strength return); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "keyPositions": [
+      {
+       "time": "09:00",
+       "xM": 5567,
+       "yM": 9576,
+       "note": "moves to give Smolensk crossfire"
+      }
+     ],
+     "positionNote": "Start moved by checker (+150,-150 m) so that the whole line stands south of the modern stream; within map error."
+    },
+    {
+     "id": "R-SMO",
+     "name": "Smolensk Musketeer Regt (Col. Vladychin)",
+     "corps": "Second line (Brig. Westphalen), left square",
+     "kind": "line",
+     "battalionsOrSquadrons": 2,
+     "men": 503,
+     "guns": null,
+     "quality": "veteran",
+     "xM": 8473,
+     "yM": 13803,
+     "facing": "SW",
+     "arrives": "on field from about 05:00",
+     "grade": "strength A; position map estimate",
+     "source": "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 542, strength return); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "keyPositions": [
+      {
+       "time": "09:00",
+       "xM": 5651,
+       "yM": 9371,
+       "note": "attacked by Osman Pasha; holds an hour"
+      },
+      {
+       "time": "15:30",
+       "xM": 9770,
+       "yM": 6403,
+       "note": "left of Russian line"
+      }
+     ],
+     "positionNote": "Start moved by checker (+150,-150 m) so that the whole line stands south of the modern stream; within map error."
+    },
+    {
+     "id": "R-RYA",
+     "name": "Ryazan Carabiniers",
+     "corps": "Cavalry (Brig. Burnashev)",
+     "kind": "heavyCav",
+     "battalionsOrSquadrons": 4,
+     "men": 338,
+     "guns": 0,
+     "quality": "good",
+     "xM": 8297,
+     "yM": 14145,
+     "facing": "SW",
+     "arrives": "on field from about 05:00",
+     "grade": "strength A; position map estimate",
+     "source": "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 542, strength return); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "note": "12 squadrons in the relation, in Petrov's total (p. 58) and in Bogdanovich; 4 per regiment follows from Suvorov's note that the 5th and 6th squadrons stayed behind (doc. 532). Petrov's line-by-line list gives 3 per regiment (9), as at Focsani (Witzleben).",
+     "positionNote": "Start moved by checker (+150,-150 m) so that the whole line stands south of the modern stream; within map error."
+    },
+    {
+     "id": "R-STA",
+     "name": "Starodub Carabiniers (Col. Miklashevsky)",
+     "corps": "Cavalry (Brig. Burnashev)",
+     "kind": "heavyCav",
+     "battalionsOrSquadrons": 4,
+     "men": 379,
+     "guns": 0,
+     "quality": "elite on the day",
+     "xM": 8475,
+     "yM": 14170,
+     "facing": "SW",
+     "arrives": "on field from about 05:00",
+     "grade": "strength A; position map estimate",
+     "source": "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 542, strength return); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "keyPositions": [
+      {
+       "time": "15:45",
+       "xM": 10750,
+       "yM": 6900,
+       "note": "first over the entrenchment; 4 guns"
+      }
+     ],
+     "positionNote": "Start moved by checker (+150,-150 m) so that the whole line stands south of the modern stream; within map error."
+    },
+    {
+     "id": "R-CHE",
+     "name": "Chernigov Carabiniers (Col. Polivanov)",
+     "corps": "Cavalry (Brig. Burnashev)",
+     "kind": "heavyCav",
+     "battalionsOrSquadrons": 4,
+     "men": 406,
+     "guns": 0,
+     "quality": "good",
+     "xM": 8654,
+     "yM": 13990,
+     "facing": "SW",
+     "arrives": "on field from about 05:00",
+     "grade": "strength A; position map estimate",
+     "source": "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 542, strength return); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "keyPositions": [
+      {
+       "time": "09:15",
+       "xM": 5900,
+       "yM": 9300,
+       "note": "three charges beside Smolensk"
+      }
+     ],
+     "positionNote": "Start moved by checker (+150,-150 m) so that the whole line stands south of the modern stream; within map error."
+    },
+    {
+     "id": "R-KI",
+     "name": "Don Cossack Regt of Ivan Grekov",
+     "corps": "Light troops",
+     "kind": "irregularCav",
+     "battalionsOrSquadrons": null,
+     "men": 360,
+     "guns": 0,
+     "quality": "good light cavalry",
+     "xM": 8080,
+     "yM": 14372,
+     "facing": "SW",
+     "arrives": "on field from about 05:00",
+     "grade": "strength A; position map estimate",
+     "source": "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 542, strength return); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "positionNote": "Start moved by checker (+150,-150 m) so that the whole line stands south of the modern stream; within map error."
+    },
+    {
+     "id": "R-KG",
+     "name": "Don Cossack Regt of Grigory Grekov",
+     "corps": "Light troops",
+     "kind": "irregularCav",
+     "battalionsOrSquadrons": null,
+     "men": 334,
+     "guns": 0,
+     "quality": "good light cavalry",
+     "xM": 8300,
+     "yM": 14327,
+     "facing": "SW",
+     "arrives": "on field from about 05:00",
+     "grade": "strength A; position map estimate",
+     "source": "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 542, strength return); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "positionNote": "Start moved by checker (+150,-150 m) so that the whole line stands south of the modern stream; within map error."
+    },
+    {
+     "id": "R-ARN",
+     "name": "Arnauts (Maj. Sobolevsky)",
+     "corps": "Light troops",
+     "kind": "irregularCav",
+     "battalionsOrSquadrons": null,
+     "men": 956,
+     "guns": 0,
+     "quality": "irregular, active",
+     "xM": 8300,
+     "yM": 14327,
+     "facing": "SW",
+     "arrives": "on field from about 05:00",
+     "grade": "strength A; position map estimate",
+     "source": "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 542, strength return); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "positionNote": "Start moved by checker (+150,-150 m) so that the whole line stands south of the modern stream; within map error."
+    },
+    {
+     "id": "R-ART",
+     "name": "Field artillery (Maj. Helwig; Capt. Neronov)",
+     "corps": "Distributed with the squares",
+     "kind": "footGun",
+     "battalionsOrSquadrons": null,
+     "men": 377,
+     "guns": 20,
+     "quality": "very good",
+     "xM": 8110,
+     "yM": 13910,
+     "facing": "SW",
+     "arrives": "on field from about 05:00",
+     "grade": "men A; guns disputed; position map estimate",
+     "source": "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 542, strength return); https://runivers.ru/bookreader/book9657/ (Petrov 1880, II, pp. 54-74)",
+     "note": "Petrov: 20 large field guns. Bogdanovich: 10 field and 20 regimental guns. At Focsani: 8 twelve-pounders, 12 unicorns, 10 field pieces, 6 guns to a square (Witzleben pp. 287-291).",
+     "positionNote": "Start moved by checker (+150,-150 m) so that the whole line stands south of the modern stream; within map error."
+    }
+   ],
+   "note": "178 = 45 killed, 29 badly and 104 lightly wounded (relation; the itemised lines add up exactly). Anthing gives 57 killed and 110 wounded. 30 guns at the march: Bogdanovich; also the Focsani figure. Return counts no officers.",
+   "sources": [
+    "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 542, strength return)",
+    "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 536, relation)"
+   ],
+   "totalsCheck": {
+    "unitMen": 7042,
+    "sideMen": 7042,
+    "differenceMen": 0,
+    "unitsWithUnknownMen": [],
+    "unitGuns": 20,
+    "sideGuns": 30,
+    "differenceGuns": 10,
+    "explanation": "Men agree exactly. 10 guns are light battalion pieces whose allocation is unknown."
+   }
+  },
+  {
+   "name": "Austrian (Galician) corps",
+   "alliance": "Allied",
+   "commander": "General of Cavalry Prince Friedrich Josias of Saxe-Coburg",
+   "men": 16000,
+   "guns": 69,
+   "menRange": [
+    11000,
+    18000
+   ],
+   "losses": {
+    "killedWounded": [
+     230,
+     450
+    ],
+    "prisoners": [
+     null,
+     null
+    ],
+    "guns": [
+     0,
+     0
+    ]
+   },
+   "units": [
+    {
+     "id": "A-KAU",
+     "name": "Kaunitz Bn",
+     "corps": "Karaiczay detachment (right wing)",
+     "kind": "line",
+     "battalionsOrSquadrons": 1,
+     "men": null,
+     "guns": 5,
+     "quality": "regular, good",
+     "xM": 9395,
+     "yM": 14129,
+     "facing": "SE",
+     "arrives": "formed about 05:30",
+     "grade": "unit A (order carried over from Focsani); place in line inferred; position map estimate",
+     "source": "https://archive.org/details/prinzfriedrichjo01witz (Witzleben 1859, I, pp. 287-333); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "note": "Battalion strength for the day not found.",
+     "keyPositions": [
+      {
+       "time": "13:30",
+       "xM": 9000,
+       "yM": 6950,
+       "note": "with Karaiczay, plan letter M"
+      },
+      {
+       "time": "16:30",
+       "xM": 15500,
+       "yM": 5400,
+       "note": "foremost in the pursuit"
+      }
+     ],
+     "positionNote": "Start moved by checker (+0,-700 m) so that the whole line stands south of the modern stream; within map error.",
+     "menEstimate": 1120,
+     "menEstimateBasis": "ESTIMATE, not a return: strength at the opening of the 1788 campaign (Witzleben pp. 138-139), scaled by 0.95 so that the corps makes 16,000."
+    },
+    {
+     "id": "A-KAI",
+     "name": "Kaiser Bn",
+     "corps": "Karaiczay detachment (right wing)",
+     "kind": "line",
+     "battalionsOrSquadrons": 1,
+     "men": null,
+     "guns": 5,
+     "quality": "regular, good",
+     "xM": 9573,
+     "yM": 14298,
+     "facing": "SE",
+     "arrives": "formed about 05:30",
+     "grade": "unit A (order carried over from Focsani); place in line inferred; position map estimate",
+     "source": "https://archive.org/details/prinzfriedrichjo01witz (Witzleben 1859, I, pp. 287-333); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "note": "Battalion strength for the day not found.",
+     "keyPositions": [
+      {
+       "time": "13:30",
+       "xM": 9000,
+       "yM": 6950,
+       "note": "with Karaiczay"
+      }
+     ],
+     "positionNote": "Start moved by checker (+0,-700 m) so that the whole line stands south of the modern stream; within map error.",
+     "menEstimate": 1100,
+     "menEstimateBasis": "ESTIMATE, not a return: strength at the opening of the 1788 campaign (Witzleben pp. 138-139), scaled by 0.95 so that the corps makes 16,000."
+    },
+    {
+     "id": "A-SCH",
+     "name": "Schroeder Bn",
+     "corps": "Coburg, first line",
+     "kind": "line",
+     "battalionsOrSquadrons": 1,
+     "men": null,
+     "guns": 5,
+     "quality": "regular, good",
+     "xM": 9746,
+     "yM": 14469,
+     "facing": "SE",
+     "arrives": "formed about 05:30",
+     "grade": "unit A (order carried over from Focsani); place in line inferred; position map estimate",
+     "source": "https://archive.org/details/prinzfriedrichjo01witz (Witzleben 1859, I, pp. 287-333); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "note": "Battalion strength for the day not found.",
+     "keyPositions": [
+      {
+       "time": "09:30",
+       "xM": 8300,
+       "yM": 9900,
+       "note": "sent to Karaiczay"
+      }
+     ],
+     "positionNote": "Start moved by checker (+0,-700 m) so that the whole line stands south of the modern stream; within map error.",
+     "menEstimate": 1140,
+     "menEstimateBasis": "ESTIMATE, not a return: strength at the opening of the 1788 campaign (Witzleben pp. 138-139), scaled by 0.95 so that the corps makes 16,000."
+    },
+    {
+     "id": "A-COL",
+     "name": "Wenzel Colloredo Bn",
+     "corps": "Coburg, first line",
+     "kind": "line",
+     "battalionsOrSquadrons": 1,
+     "men": null,
+     "guns": 5,
+     "quality": "regular, good",
+     "xM": 9920,
+     "yM": 14647,
+     "facing": "SE",
+     "arrives": "formed about 05:30",
+     "grade": "unit A (order carried over from Focsani); place in line inferred; position map estimate",
+     "source": "https://archive.org/details/prinzfriedrichjo01witz (Witzleben 1859, I, pp. 287-333); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "note": "Battalion strength for the day not found.",
+     "positionNote": "Start moved by checker (+0,-700 m) so that the whole line stands south of the modern stream; within map error.",
+     "menEstimate": 1100,
+     "menEstimateBasis": "ESTIMATE, not a return: strength at the opening of the 1788 campaign (Witzleben pp. 138-139), scaled by 0.95 so that the corps makes 16,000."
+    },
+    {
+     "id": "A-KHE",
+     "name": "Khevenhueller Bn",
+     "corps": "Coburg, first line",
+     "kind": "line",
+     "battalionsOrSquadrons": 1,
+     "men": null,
+     "guns": 5,
+     "quality": "regular, good",
+     "xM": 10110,
+     "yM": 14841,
+     "facing": "SE",
+     "arrives": "formed about 05:30",
+     "grade": "unit A (order carried over from Focsani); place in line inferred; position map estimate",
+     "source": "https://archive.org/details/prinzfriedrichjo01witz (Witzleben 1859, I, pp. 287-333); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "note": "Battalion strength for the day not found.",
+     "positionNote": "Start moved by checker (+0,-700 m) so that the whole line stands south of the modern stream; within map error.",
+     "menEstimate": 960,
+     "menEstimateBasis": "ESTIMATE, not a return: strength at the opening of the 1788 campaign (Witzleben pp. 138-139), scaled by 0.95 so that the corps makes 16,000."
+    },
+    {
+     "id": "A-TOS",
+     "name": "Carl Toscana Bn",
+     "corps": "Coburg, first line",
+     "kind": "line",
+     "battalionsOrSquadrons": 1,
+     "men": null,
+     "guns": 5,
+     "quality": "regular, good",
+     "xM": 10301,
+     "yM": 15035,
+     "facing": "SE",
+     "arrives": "formed about 05:30",
+     "grade": "unit A (order carried over from Focsani); place in line inferred; position map estimate",
+     "source": "https://archive.org/details/prinzfriedrichjo01witz (Witzleben 1859, I, pp. 287-333); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "note": "Battalion strength for the day not found.",
+     "keyPositions": [
+      {
+       "time": "17:00",
+       "xM": 11492,
+       "yM": 7186,
+       "note": "volunteers comb the wood"
+      }
+     ],
+     "positionNote": "Start moved by checker (+0,-700 m) so that the whole line stands south of the modern stream; within map error.",
+     "menEstimate": 990,
+     "menEstimateBasis": "ESTIMATE, not a return: strength at the opening of the 1788 campaign (Witzleben pp. 138-139), scaled by 0.95 so that the corps makes 16,000."
+    },
+    {
+     "id": "A-SZ1",
+     "name": "Szekler Bn (1)",
+     "corps": "Coburg, second line",
+     "kind": "line",
+     "battalionsOrSquadrons": 1,
+     "men": null,
+     "guns": 5,
+     "quality": "regular, good",
+     "xM": 9197,
+     "yM": 14350,
+     "facing": "SE",
+     "arrives": "formed about 05:30",
+     "grade": "unit A (order carried over from Focsani); place in line inferred; position map estimate",
+     "source": "https://archive.org/details/prinzfriedrichjo01witz (Witzleben 1859, I, pp. 287-333); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "note": "Battalion strength for the day not found.",
+     "positionNote": "Start moved by checker (+0,-700 m) so that the whole line stands south of the modern stream; within map error.",
+     "menEstimate": 1060,
+     "menEstimateBasis": "ESTIMATE, not a return: mean of the eight listed battalions; Szekler battalions are not in the list, scaled by 0.95 so that the corps makes 16,000."
+    },
+    {
+     "id": "A-SZ2",
+     "name": "Szekler Bn (2)",
+     "corps": "Coburg, second line",
+     "kind": "line",
+     "battalionsOrSquadrons": 1,
+     "men": null,
+     "guns": 5,
+     "quality": "regular, good",
+     "xM": 9368,
+     "yM": 14528,
+     "facing": "SE",
+     "arrives": "formed about 05:30",
+     "grade": "unit A (order carried over from Focsani); place in line inferred; position map estimate",
+     "source": "https://archive.org/details/prinzfriedrichjo01witz (Witzleben 1859, I, pp. 287-333); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "note": "Battalion strength for the day not found.",
+     "positionNote": "Start moved by checker (+0,-700 m) so that the whole line stands south of the modern stream; within map error.",
+     "menEstimate": 1060,
+     "menEstimateBasis": "ESTIMATE, not a return: mean of the eight listed battalions; Szekler battalions are not in the list, scaled by 0.95 so that the corps makes 16,000."
+    },
+    {
+     "id": "A-PEL",
+     "name": "Pellegrini Bn",
+     "corps": "Coburg, second line",
+     "kind": "line",
+     "battalionsOrSquadrons": 1,
+     "men": null,
+     "guns": 5,
+     "quality": "regular, good",
+     "xM": 9896,
+     "yM": 14886,
+     "facing": "SE",
+     "arrives": "formed about 05:30",
+     "grade": "unit A (order carried over from Focsani); place in line inferred; position map estimate",
+     "source": "https://archive.org/details/prinzfriedrichjo01witz (Witzleben 1859, I, pp. 287-333); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "note": "Battalion strength for the day not found.",
+     "keyPositions": [
+      {
+       "time": "12:30",
+       "xM": 10400,
+       "yM": 10385,
+       "note": "turned to face the flank attack"
+      }
+     ],
+     "positionNote": "Start moved by checker (+0,-700 m) so that the whole line stands south of the modern stream; within map error.",
+     "menEstimate": 1030,
+     "menEstimateBasis": "ESTIMATE, not a return: strength at the opening of the 1788 campaign (Witzleben pp. 138-139), scaled by 0.95 so that the corps makes 16,000."
+    },
+    {
+     "id": "A-MIT",
+     "name": "Mittrowsky Bn",
+     "corps": "Coburg, second line",
+     "kind": "line",
+     "battalionsOrSquadrons": 1,
+     "men": null,
+     "guns": 5,
+     "quality": "regular, good",
+     "xM": 10104,
+     "yM": 15097,
+     "facing": "SE",
+     "arrives": "formed about 05:30",
+     "grade": "unit A (order carried over from Focsani); place in line inferred; position map estimate",
+     "source": "https://archive.org/details/prinzfriedrichjo01witz (Witzleben 1859, I, pp. 287-333); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "note": "Battalion strength for the day not found.",
+     "keyPositions": [
+      {
+       "time": "12:30",
+       "xM": 10500,
+       "yM": 10200,
+       "note": "turned to face the flank attack"
+      }
+     ],
+     "positionNote": "Start moved by checker (+0,-700 m) so that the whole line stands south of the modern stream; within map error.",
+     "menEstimate": 1050,
+     "menEstimateBasis": "ESTIMATE, not a return: strength at the opening of the 1788 campaign (Witzleben pp. 138-139), scaled by 0.95 so that the corps makes 16,000."
+    },
+    {
+     "id": "A-BA1",
+     "name": "Barco Hussars, 2 sqns (Lt-Col. Baron Greven)",
+     "corps": "Attached to Suvorov",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": 2,
+     "men": null,
+     "guns": 0,
+     "quality": "very good",
+     "xM": 8654,
+     "yM": 13990,
+     "facing": "SW",
+     "arrives": "formed about 05:30",
+     "grade": "squadrons A, allocation partly inferred; position map estimate",
+     "source": "https://archive.org/details/prinzfriedrichjo01witz (Witzleben 1859, I, pp. 287-333); https://archive.org/details/suworowundpolen00smitgoog (Smitt, I, pp. 415-445); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "note": "Squadron strength for the day not found.",
+     "positionNote": "Start moved by checker (+150,-150 m) so that the whole line stands south of the modern stream; within map error.",
+     "menEstimate": 300,
+     "menEstimateBasis": "ESTIMATE, not a return: strength at the opening of the 1788 campaign (Witzleben pp. 138-139), scaled by 0.95 so that the corps makes 16,000."
+    },
+    {
+     "id": "A-KH1",
+     "name": "Kaiser Hussars, 2 sqns (Maj. Matyashovsky)",
+     "corps": "Attached to Suvorov",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": 2,
+     "men": null,
+     "guns": 0,
+     "quality": "very good",
+     "xM": 8297,
+     "yM": 14145,
+     "facing": "SW",
+     "arrives": "formed about 05:30",
+     "grade": "squadrons A, allocation partly inferred; position map estimate",
+     "source": "https://archive.org/details/prinzfriedrichjo01witz (Witzleben 1859, I, pp. 287-333); https://archive.org/details/suworowundpolen00smitgoog (Smitt, I, pp. 415-445); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "note": "Squadron strength for the day not found.",
+     "positionNote": "Start moved by checker (+150,-150 m) so that the whole line stands south of the modern stream; within map error.",
+     "menEstimate": 270,
+     "menEstimateBasis": "ESTIMATE, not a return: strength at the opening of the 1788 campaign (Witzleben pp. 138-139), scaled by 0.95 so that the corps makes 16,000."
+    },
+    {
+     "id": "A-BA2",
+     "name": "Barco Hussars, 2 sqns (Lt-Col. Kienmayer)",
+     "corps": "Karaiczay detachment (right wing)",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": 2,
+     "men": null,
+     "guns": 0,
+     "quality": "very good",
+     "xM": 9197,
+     "yM": 14350,
+     "facing": "SE",
+     "arrives": "formed about 05:30",
+     "grade": "squadrons A, allocation partly inferred; position map estimate",
+     "source": "https://archive.org/details/prinzfriedrichjo01witz (Witzleben 1859, I, pp. 287-333); https://archive.org/details/suworowundpolen00smitgoog (Smitt, I, pp. 415-445); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "note": "Squadron strength for the day not found. Smitt: Karaiczay had 4 squadrons of hussars and dragoons; split assumed as at Focsani. Kienmayer command of these two is an inference.",
+     "positionNote": "Start moved by checker (+0,-700 m) so that the whole line stands south of the modern stream; within map error.",
+     "menEstimate": 300,
+     "menEstimateBasis": "ESTIMATE, not a return: strength at the opening of the 1788 campaign (Witzleben pp. 138-139), scaled by 0.95 so that the corps makes 16,000."
+    },
+    {
+     "id": "A-LE1",
+     "name": "Levenehr Chevau-legers, 2 sqns",
+     "corps": "Karaiczay detachment (right wing)",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": 2,
+     "men": null,
+     "guns": 0,
+     "quality": "very good",
+     "xM": 9197,
+     "yM": 14350,
+     "facing": "SE",
+     "arrives": "formed about 05:30",
+     "grade": "squadrons A, allocation partly inferred; position map estimate",
+     "source": "https://archive.org/details/prinzfriedrichjo01witz (Witzleben 1859, I, pp. 287-333); https://archive.org/details/suworowundpolen00smitgoog (Smitt, I, pp. 415-445); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "note": "Squadron strength for the day not found.",
+     "positionNote": "Start moved by checker (+0,-700 m) so that the whole line stands south of the modern stream; within map error.",
+     "menEstimate": 270,
+     "menEstimateBasis": "ESTIMATE, not a return: strength at the opening of the 1788 campaign (Witzleben pp. 138-139), scaled by 0.95 so that the corps makes 16,000."
+    },
+    {
+     "id": "A-BA3",
+     "name": "Barco Hussars, 6 sqns",
+     "corps": "Coburg, second line / third line",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": 6,
+     "men": null,
+     "guns": 0,
+     "quality": "very good",
+     "xM": 9275,
+     "yM": 14670,
+     "facing": "SE",
+     "arrives": "formed about 05:30",
+     "grade": "squadrons A, allocation partly inferred; position map estimate",
+     "source": "https://archive.org/details/prinzfriedrichjo01witz (Witzleben 1859, I, pp. 287-333); https://archive.org/details/suworowundpolen00smitgoog (Smitt, I, pp. 415-445); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "note": "Squadron strength for the day not found. Remainder of 10.",
+     "positionNote": "Start moved by checker (+0,-700 m) so that the whole line stands south of the modern stream; within map error.",
+     "menEstimate": 890,
+     "menEstimateBasis": "ESTIMATE, not a return: strength at the opening of the 1788 campaign (Witzleben pp. 138-139), scaled by 0.95 so that the corps makes 16,000."
+    },
+    {
+     "id": "A-LE2",
+     "name": "Levenehr Chevau-legers, 4 sqns",
+     "corps": "Reserve in the final attack",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": 4,
+     "men": null,
+     "guns": 0,
+     "quality": "very good",
+     "xM": 9638,
+     "yM": 14915,
+     "facing": "SE",
+     "arrives": "formed about 05:30",
+     "grade": "squadrons A, allocation partly inferred; position map estimate",
+     "source": "https://archive.org/details/prinzfriedrichjo01witz (Witzleben 1859, I, pp. 287-333); https://archive.org/details/suworowundpolen00smitgoog (Smitt, I, pp. 415-445); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "note": "Squadron strength for the day not found.",
+     "positionNote": "Start moved by checker (+0,-700 m) so that the whole line stands south of the modern stream; within map error.",
+     "menEstimate": 540,
+     "menEstimateBasis": "ESTIMATE, not a return: strength at the opening of the 1788 campaign (Witzleben pp. 138-139), scaled by 0.95 so that the corps makes 16,000."
+    },
+    {
+     "id": "A-UHL",
+     "name": "Levenehr Uhlans, 2 sqns",
+     "corps": "Coburg, second line / third line",
+     "kind": "lancer",
+     "battalionsOrSquadrons": 2,
+     "men": null,
+     "guns": 0,
+     "quality": "good",
+     "xM": 9638,
+     "yM": 14915,
+     "facing": "SE",
+     "arrives": "formed about 05:30",
+     "grade": "squadrons A, allocation partly inferred; position map estimate",
+     "source": "https://archive.org/details/prinzfriedrichjo01witz (Witzleben 1859, I, pp. 287-333); https://archive.org/details/suworowundpolen00smitgoog (Smitt, I, pp. 415-445); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "note": "Squadron strength for the day not found.",
+     "positionNote": "Start moved by checker (+0,-700 m) so that the whole line stands south of the modern stream; within map error.",
+     "menEstimate": 270,
+     "menEstimateBasis": "ESTIMATE, not a return: Levenehr squadron average assumed, scaled by 0.95 so that the corps makes 16,000."
+    },
+    {
+     "id": "A-KH2",
+     "name": "Kaiser Hussars, 8 sqns",
+     "corps": "Coburg, second line / third line",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": 8,
+     "men": null,
+     "guns": 0,
+     "quality": "very good",
+     "xM": 9934,
+     "yM": 15222,
+     "facing": "SE",
+     "arrives": "formed about 05:30",
+     "grade": "squadrons A, allocation partly inferred; position map estimate",
+     "source": "https://archive.org/details/prinzfriedrichjo01witz (Witzleben 1859, I, pp. 287-333); https://archive.org/details/suworowundpolen00smitgoog (Smitt, I, pp. 415-445); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "note": "Squadron strength for the day not found. 4 of these sent to Karaiczay about 09:30 (Witzleben).",
+     "positionNote": "Start moved by checker (+0,-700 m) so that the whole line stands south of the modern stream; within map error.",
+     "menEstimate": 1060,
+     "menEstimateBasis": "ESTIMATE, not a return: strength at the opening of the 1788 campaign (Witzleben pp. 138-139), scaled by 0.95 so that the corps makes 16,000."
+    },
+    {
+     "id": "A-SZH",
+     "name": "Szekler Hussars, 2 sqns",
+     "corps": "Coburg, second line / third line",
+     "kind": "lightCav",
+     "battalionsOrSquadrons": 2,
+     "men": null,
+     "guns": 0,
+     "quality": "very good",
+     "xM": 10074,
+     "yM": 15377,
+     "facing": "SE",
+     "arrives": "formed about 05:30",
+     "grade": "squadrons A, allocation partly inferred; position map estimate",
+     "source": "https://archive.org/details/prinzfriedrichjo01witz (Witzleben 1859, I, pp. 287-333); https://archive.org/details/suworowundpolen00smitgoog (Smitt, I, pp. 415-445); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "note": "Squadron strength for the day not found.",
+     "positionNote": "Start moved by checker (+0,-700 m) so that the whole line stands south of the modern stream; within map error.",
+     "menEstimate": 420,
+     "menEstimateBasis": "ESTIMATE, not a return: strength at the opening of the 1788 campaign (Witzleben pp. 138-139), scaled by 0.95 so that the corps makes 16,000."
+    },
+    {
+     "id": "A-ARN",
+     "name": "Arnauts, Austrian service",
+     "corps": "Light troops",
+     "kind": "irregularCav",
+     "battalionsOrSquadrons": null,
+     "men": null,
+     "guns": 0,
+     "quality": "irregular",
+     "xM": null,
+     "yM": null,
+     "facing": "SE",
+     "arrives": "formed about 05:30",
+     "grade": "A for presence; strength 800 at Focsani (Witzleben) or 600 (Bogdanovich)",
+     "source": "https://archive.org/details/prinzfriedrichjo01witz (Witzleben 1859, I, pp. 287-333); http://adjudant.ru/rtwar/bogdan11.htm",
+     "menEstimate": 760,
+     "menEstimateBasis": "ESTIMATE, not a return: Focsani figure, scaled by 0.95 so that the corps makes 16,000."
+    },
+    {
+     "id": "A-RES",
+     "name": "Reserve artillery",
+     "corps": "Between the squares",
+     "kind": "footGun",
+     "battalionsOrSquadrons": null,
+     "men": null,
+     "guns": 19,
+     "quality": "very good",
+     "xM": 9920,
+     "yM": 14647,
+     "facing": "SE",
+     "arrives": "formed about 05:30",
+     "grade": "derived: 75 guns at Focsani, less 6 left with the wagons, less 50 battalion guns",
+     "source": "https://archive.org/details/prinzfriedrichjo01witz (pp. 287, 313)",
+     "positionNote": "Start moved by checker (+0,-700 m) so that the whole line stands south of the modern stream; within map error."
+    },
+    {
+     "id": "A-SCF",
+     "name": "Sharpshooters (200) and jaegers (120)",
+     "corps": "Light troops",
+     "kind": "light",
+     "battalionsOrSquadrons": null,
+     "men": null,
+     "guns": 0,
+     "quality": "good",
+     "xM": null,
+     "yM": null,
+     "facing": "SE",
+     "arrives": "formed about 05:30",
+     "grade": "A for Focsani strength and for the presence of Szekler sharpshooters at the crossing (Witzleben pp. 287, 321); strength on the day unknown",
+     "source": "https://archive.org/details/prinzfriedrichjo01witz (pp. 287, 321)",
+     "menEstimate": 300,
+     "menEstimateBasis": "ESTIMATE, not a return: Focsani figure, scaled by 0.95 so that the corps makes 16,000."
+    }
+   ],
+   "note": "No unit return for the day was found, so \"men\" is null and \"menEstimate\" is a scaled 1788 figure. 16,000 is Witzleben, p. 313; 18,000 is Smitt, Anthing, Petrov, Bogdanovich; about 11,000 is what remains if the heading of Suvorov's relation and of the plan (18,000 for both corps) is taken literally. Potemkin, 10 Sept O.S. (doc. 533): over 20,000 under arms at Focsani together with Hohenlohe's. At Focsani the corps had 17,300 men and 6,300 horses, with 800 arnauts, 200 sharpshooters, 120 jaegers (Witzleben p. 287). Guns: 43 (Bogdanovich: 13 field, 30 regimental), 69 derived, 73 usual modern figure. Corps artillery of early 1788: 38 three-, 15 six-, 7 twelve-pounders, 6 seven-pounder howitzers = 66 (Witzleben p. 139). Losses: 230 men (Witzleben) fits the relation (\"little more than ours\"); 450 is the sum in Smitt and Anthing.",
+   "sources": [
+    "https://archive.org/details/prinzfriedrichjo01witz (Witzleben 1859, I, pp. 287-333)",
+    "https://archive.org/details/suworowundpolen00smitgoog (Smitt, I, pp. 415-445)",
+    "http://adjudant.ru/rtwar/bogdan11.htm"
+   ],
+   "totalsCheck": {
+    "unitMen": 0,
+    "sideMen": 16000,
+    "differenceMen": 16000,
+    "unitsWithUnknownMen": [
+     "A-KAU",
+     "A-KAI",
+     "A-SCH",
+     "A-COL",
+     "A-KHE",
+     "A-TOS",
+     "A-SZ1",
+     "A-SZ2",
+     "A-PEL",
+     "A-MIT",
+     "A-BA1",
+     "A-KH1",
+     "A-BA2",
+     "A-LE1",
+     "A-BA3",
+     "A-LE2",
+     "A-UHL",
+     "A-KH2",
+     "A-SZH",
+     "A-ARN",
+     "A-RES",
+     "A-SCF"
+    ],
+    "unitGuns": 69,
+    "sideGuns": 69,
+    "differenceGuns": 0,
+    "explanation": "No strengths for the day. Estimates add to about 16,000 by construction (reserve artillery crews not separated). Guns agree.",
+    "unitMenEstimate": 15990
+   }
+  },
+  {
+   "name": "Ottoman army",
+   "alliance": "Ottoman",
+   "commander": "Grand Vizier Cenaze (Kethuda) Hasan Pasha",
+   "men": 90000,
+   "guns": 80,
+   "menRange": [
+    50000,
+    120000
+   ],
+   "losses": {
+    "killedWounded": [
+     5000,
+     20000
+    ],
+    "prisoners": [
+     100,
+     400
+    ],
+    "guns": [
+     80,
+     80
+    ],
+    "colours": [
+     50,
+     100
+    ]
+   },
+   "units": [
+    {
+     "id": "T-V1",
+     "name": "Vanguard, fighting half: spahis with janissaries and \"Arabs\" mounted behind",
+     "corps": "Vanguard, Haci Soytari Pasha (two tails)",
+     "kind": "irregularCav",
+     "battalionsOrSquadrons": null,
+     "men": 7000,
+     "guns": null,
+     "quality": "brave first charge, poor fire discipline, no second-line organisation",
+     "xM": 3850,
+     "yM": 8500,
+     "facing": "NE",
+     "arrives": "present",
+     "grade": "strength A (6,000-7,000); position map estimate",
+     "source": "http://adjudant.ru/rtwar/bogdan11.htm; https://archive.org/details/suworowundpolen00smitgoog (Smitt, I, pp. 415-445); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg"
+    },
+    {
+     "id": "T-V2",
+     "name": "Vanguard, other half, with the baggage",
+     "corps": "Vanguard, Haci Soytari Pasha",
+     "kind": "militia",
+     "battalionsOrSquadrons": null,
+     "men": 5000,
+     "guns": null,
+     "quality": "poor; includes men beaten at Focsani",
+     "xM": 3600,
+     "yM": 9000,
+     "facing": "NE",
+     "arrives": "present; leaves at first contact",
+     "grade": "derived from 12,000 total (relation); position map estimate",
+     "source": "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 536, relation); https://archive.org/details/suworowundpolen00smitgoog (Smitt, I, pp. 415-445); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "positionNote": "Moved 240 m by checker: it stood 31 m from the modern stream."
+    },
+    {
+     "id": "T-VB",
+     "name": "Vanguard battery",
+     "corps": "Vanguard",
+     "kind": "footGun",
+     "battalionsOrSquadrons": null,
+     "men": null,
+     "guns": 5,
+     "quality": "slow, high fire",
+     "xM": 4214,
+     "yM": 8305,
+     "facing": "NE",
+     "arrives": "present",
+     "grade": "A (Witzleben: 5 guns); others say \"several batteries\"",
+     "source": "https://archive.org/details/prinzfriedrichjo01witz (Witzleben 1859, I, pp. 287-333)"
+    },
+    {
+     "id": "T-OS",
+     "name": "Picked horse of Osman Pasha",
+     "corps": "Second camp",
+     "kind": "irregularCav",
+     "battalionsOrSquadrons": null,
+     "men": 6000,
+     "guns": 0,
+     "quality": "best of the army",
+     "xM": 8809,
+     "yM": 6688,
+     "facing": "NW",
+     "arrives": "engages about 08:30-09:00",
+     "grade": "strength A (5,000-6,000); start position map estimate",
+     "source": "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 536, relation); https://archive.org/details/suworowundpolen00smitgoog (Smitt, I, pp. 415-445); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "note": "Relation says from Martinesti; Smitt says from the second camp; Petrov says from Bogza. Petrov: Kurt-Osman Pasha; he is Kurd Osman Pasha in Ottoman records (Unlu 2025). Petrov also has part of this mass drawn from 18,000 horse sent out from Bogza."
+    },
+    {
+     "id": "T-C1",
+     "name": "First great cavalry mass",
+     "corps": "Main army",
+     "kind": "irregularCav",
+     "battalionsOrSquadrons": null,
+     "men": 20000,
+     "guns": 0,
+     "quality": "brave first charge, poor fire discipline, no second-line organisation",
+     "xM": 12614,
+     "yM": 9714,
+     "facing": "NW",
+     "arrives": "engages about 08:30-09:00",
+     "grade": "strength A (relation 20,000; Smitt 15,000); position map estimate",
+     "source": "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 536, relation); https://archive.org/details/suworowundpolen00smitgoog (Smitt, I, pp. 415-445); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg"
+    },
+    {
+     "id": "T-C2",
+     "name": "Fresh cavalry brought up by the Vizier",
+     "corps": "Main camp, Martinesti",
+     "kind": "irregularCav",
+     "battalionsOrSquadrons": null,
+     "men": 20000,
+     "guns": 0,
+     "quality": "brave first charge, poor fire discipline, no second-line organisation",
+     "xM": 17739,
+     "yM": 4630,
+     "facing": "NW",
+     "arrives": "engages about 13:00",
+     "grade": "A (Smitt, Anthing)",
+     "source": "https://archive.org/details/suworowundpolen00smitgoog (Smitt, I, pp. 415-445); https://archive.org/details/historycampaign02anthgoog (Anthing, Eng. tr. 1799, II)",
+     "keyPositions": [
+      {
+       "time": "13:00",
+       "xM": 12600,
+       "yM": 9000,
+       "note": "map estimate: falls on Coburg's front and left"
+      }
+     ]
+    },
+    {
+     "id": "T-JA",
+     "name": "Janissaries at Crangu Meilor",
+     "corps": "Entrenched camp",
+     "kind": "guard",
+     "battalionsOrSquadrons": null,
+     "men": 15000,
+     "guns": 0,
+     "quality": "stubborn at close quarters; many with sabre and dagger only (Smitt)",
+     "xM": 11300,
+     "yM": 7186,
+     "facing": "NW",
+     "arrives": "present",
+     "grade": "A (relation 15,000); Petrov and Witzleben 40,000; position map estimate",
+     "source": "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 536, relation); https://runivers.ru/bookreader/book9657/ (Petrov 1880, II, pp. 54-74); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg",
+     "note": "Relation: 15,000, and Smitt and Anthing agree. A strength of 40,000 (Petrov, Witzleben) would change the last attack completely; treat as the largest single uncertainty."
+    },
+    {
+     "id": "T-JB",
+     "name": "Guns in the Crangu Meilor works",
+     "corps": "Entrenched camp",
+     "kind": "footGun",
+     "battalionsOrSquadrons": null,
+     "men": null,
+     "guns": 28,
+     "quality": "slow, high fire",
+     "xM": 10850,
+     "yM": 7100,
+     "facing": "NW",
+     "arrives": "present",
+     "grade": "A",
+     "source": "https://archive.org/details/prinzfriedrichjo01witz (Witzleben 1859, I, pp. 287-333); https://runivers.ru/bookreader/book9657/ (Petrov 1880, II, pp. 54-74)"
+    },
+    {
+     "id": "T-BB",
+     "name": "Bogza batteries",
+     "corps": "Second camp",
+     "kind": "footGun",
+     "battalionsOrSquadrons": null,
+     "men": null,
+     "guns": null,
+     "quality": "slow",
+     "xM": 8809,
+     "yM": 6688,
+     "facing": "NW",
+     "arrives": "present",
+     "grade": "A for existence; number unknown; position map estimate",
+     "source": "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 536, relation); https://upload.wikimedia.org/wikisource/ru/4/41/Suworow_a_w_text_1791_russko-turetzkaya_voina_s15.jpg"
+    },
+    {
+     "id": "T-RE",
+     "name": "Troops, servants and train at Martinesti and Odaia",
+     "corps": "Main and Vizier camps",
+     "kind": "militia",
+     "battalionsOrSquadrons": null,
+     "men": null,
+     "guns": null,
+     "quality": "unknown",
+     "xM": 18152,
+     "yM": 569,
+     "facing": "N",
+     "arrives": "mostly never engaged",
+     "grade": "A for existence; strength unknown",
+     "source": "https://runivers.ru/bookreader/book9657/ (Petrov 1880, II, pp. 54-74); https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 536, relation)",
+     "note": "Remainder after the located bodies. Russian Wikipedia, citing Bayov, puts 20,000 at Odaia (B)."
+    }
+   ],
+   "note": "90,000 is the low figure of Suvorov's 90,000-100,000 and of Smitt and Petrov; all are enemy estimates. Coburg's own information beforehand was \"50,000 and more\" (Witzleben p. 313). Petrov and Anthing repeat a count said to be the Turks' own, 100,000-115,000. No Ottoman return was found; Unlu 2025 names the archive files and chronicles (see md). Guns are those captured: 67 field, 7 siege, 6 mortars (relation); 77 Witzleben; 79 Raan. Ottoman papers as cited by Unlu date the defeat 23 September N.S.",
+   "sources": [
+    "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 536, relation)",
+    "https://archive.org/details/suworowundpolen00smitgoog (Smitt, I, pp. 415-445)",
+    "https://runivers.ru/bookreader/book9657/ (Petrov 1880, II, pp. 54-74)",
+    "https://belleten.gov.tr/tam-metin-pdf/3808/tur (Unlu, Belleten 316, 2025, p. 1062: crossing of the Buzau on 17 Sept N.S.; archive references)"
+   ],
+   "totalsCheck": {
+    "unitMen": 73000,
+    "sideMen": 90000,
+    "differenceMen": 17000,
+    "unitsWithUnknownMen": [
+     "T-VB",
+     "T-JB",
+     "T-BB",
+     "T-RE"
+    ],
+    "unitGuns": 33,
+    "sideGuns": 80,
+    "differenceGuns": 47,
+    "explanation": "17,000 men not located: garrison, servants and train at Martinesti and Odaia. 47 guns not located: Bogza, Martinesti and Odaia."
+   },
+   "gunRange": [
+    77,
+    80
+   ]
+  }
+ ],
+ "timeline": [
+  {
+   "time": "10 Sept O.S. 10:00",
+   "event": "Suvorov joins Coburg on the Milcov.",
+   "decidedBy": "Suvorov",
+   "knowing": "Two letters from Coburg: the Vizier is at Martinesti and will attack.",
+   "grade": "A",
+   "source": "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 536, relation)"
+  },
+  {
+   "time": "10 Sept, midday",
+   "event": "Suvorov rides to the Ramna, climbs a tree, sees the camps at Tirgu Cucului and Bogza; learns of Martinesti and Odaia.",
+   "decidedBy": "Suvorov",
+   "knowing": "Own eyes for the near camps, report for the far ones.",
+   "grade": "A",
+   "source": "https://archive.org/details/suworowundpolen00smitgoog (Smitt, I, pp. 415-445)"
+  },
+  {
+   "time": "10 Sept 19:00",
+   "event": "Both columns leave, in silence, Russians right, Austrians left. General Poznyakov, misled by his guide, first leads the Russian infantry onto the Austrian road; the error is caught in time (Anthing).",
+   "decidedBy": "Coburg and Suvorov",
+   "knowing": "Turks watch the direct road; the lower fords are unguarded.",
+   "grade": "A",
+   "source": "https://archive.org/details/prinzfriedrichjo01witz (Witzleben 1859, I, pp. 287-333)"
+  },
+  {
+   "time": "11 Sept, before dawn",
+   "event": "Banks cut down; Russians ford, Austrians cross lower down.",
+   "decidedBy": "Maj. Voyevodsky (engineer)",
+   "knowing": "Stream shallow although other rivers are in flood.",
+   "grade": "A; the two nearest accounts differ on whether Austrians crossed by pontoon (Petrov) or footbridges (Witzleben)",
+   "source": "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 536, relation)"
+  },
+  {
+   "time": "05:00",
+   "event": "Turks at Tirgu Cucului notice, strike tents and send baggage off.",
+   "decidedBy": "Haci Soytari Pasha",
+   "knowing": "Sees only the force before him.",
+   "grade": "A",
+   "source": "https://archive.org/details/prinzfriedrichjo01witz (Witzleben 1859, I, pp. 287-333)"
+  },
+  {
+   "time": "05:30-06:00",
+   "event": "Russians form facing SW, Austrians facing SE: a salient right angle. Advance begins about sunrise.",
+   "decidedBy": "Suvorov, Coburg",
+   "knowing": "Plan: small camp first. The relation says front \"to the south\" and calls the right-angled order \"accidental\", caused by Coburg forming later.",
+   "grade": "A for event; time B",
+   "source": "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 536, relation); https://runivers.ru/bookreader/book9657/ (Petrov 1880, II, pp. 54-74)"
+  },
+  {
+   "time": "about 07:30",
+   "event": "Russian first line crosses the ravine; 6,000-7,000 Turks strike cavalry and Hastatov's square.",
+   "decidedBy": "Suvorov; Haci Soytari",
+   "knowing": "Smitt and Bogdanovich: one square across, alone. Witzleben and Petrov: all three first-line squares already across.",
+   "grade": "A for event; order of crossing disputed; clock time estimated from distance",
+   "source": "https://archive.org/details/suworowundpolen00smitgoog (Smitt, I, pp. 415-445)"
+  },
+  {
+   "time": "about 08:00",
+   "event": "Jaeger square crosses, canister crossfire; Burnashev and hussars charge; camp taken by Cossacks and arnauts.",
+   "decidedBy": "Suvorov",
+   "knowing": "He is with the jaeger square.",
+   "grade": "A for event; clock time estimated; Petrov has the camp occupied only about noon",
+   "source": "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 536, relation); https://archive.org/details/suworowundpolen00smitgoog (Smitt, I, pp. 415-445)"
+  },
+  {
+   "time": "about 08:30-09:30",
+   "event": "Osman Pasha attacks Smolensk square; Rostov moves for crossfire; three cavalry charges. One hour.",
+   "decidedBy": "Suvorov",
+   "knowing": "Sees the left square pressed.",
+   "grade": "A for event; clock time estimated",
+   "source": "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 536, relation)"
+  },
+  {
+   "time": "about 08:30-10:30",
+   "event": "15,000-20,000 horse hit Coburg, over two hours; worst at Karaiczay.",
+   "decidedBy": "Grand Vizier; Coburg sends Schroeder Bn and 4 sqns",
+   "knowing": "The Vizier sees a gap of about 3,000 paces between the corps.",
+   "grade": "A for event; clock time estimated",
+   "source": "https://archive.org/details/prinzfriedrichjo01witz (Witzleben 1859, I, pp. 287-333)"
+  },
+  {
+   "time": "11:00-12:00",
+   "event": "Jaegers clear Caiata wood; pursuit called off; line turned to face east.",
+   "decidedBy": "Suvorov",
+   "knowing": "\"My direction was more important than this.\"",
+   "grade": "A for event",
+   "source": "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 536, relation); https://runivers.ru/bookreader/book9657/ (Petrov 1880, II, pp. 54-74)"
+  },
+  {
+   "time": "about 12:00-13:00",
+   "event": "Half-hour halt at the wells.",
+   "decidedBy": "Suvorov",
+   "knowing": "Turks have drawn back about 3 versts.",
+   "grade": "A",
+   "source": "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 536, relation)"
+  },
+  {
+   "time": "13:00",
+   "event": "General advance resumes. 40,000 horse fall on Coburg, whose left is nearly enveloped.",
+   "decidedBy": "Grand Vizier; Coburg turns Mittrowsky, Pellegrini and cavalry to the left",
+   "knowing": "Russians have moved off round Bogza.",
+   "grade": "A; Witzleben puts the attacks on Karaiczay and on the left before the last pause",
+   "source": "https://archive.org/details/suworowundpolen00smitgoog (Smitt, I, pp. 415-445); https://archive.org/details/prinzfriedrichjo01witz (Witzleben 1859, I, pp. 287-333)"
+  },
+  {
+   "time": "about 13:30-14:30",
+   "event": "Coburg asks repeatedly for the Russians to close on him; Suvorov instead turns Bogza and threatens the flank.",
+   "decidedBy": "Suvorov",
+   "knowing": "Judges a flank threat relieves Coburg better.",
+   "grade": "A for event; Smitt, Bogdanovich and Anthing have Bogza turned, Petrov has it stormed frontally; clock time estimated",
+   "source": "https://archive.org/details/suworowundpolen00smitgoog (Smitt, I, pp. 415-445); http://adjudant.ru/rtwar/bogdan11.htm"
+  },
+  {
+   "time": "about 15:00",
+   "event": "Corps close to form one concave line; cavalry placed between squares while marching.",
+   "decidedBy": "Suvorov; asks Coburg through Col. Zolotukhin",
+   "knowing": "Sees low unfinished works and wavering crowds.",
+   "grade": "A for event; 15:00 only from Russian Wikipedia (B), which puts the whole second phase then",
+   "source": "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 536, relation); https://ru.wikipedia.org/wiki/Сражение_при_Рымнике"
+  },
+  {
+   "time": "about 15:45",
+   "event": "From about 400 sazhens the cavalry charges over the works; infantry follows.",
+   "decidedBy": "Suvorov, signal by Coburg",
+   "knowing": "Turkish guns silenced.",
+   "grade": "A",
+   "source": "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 536, relation); https://archive.org/details/prinzfriedrichjo01witz (Witzleben 1859, I, pp. 287-333)"
+  },
+  {
+   "time": "16:00",
+   "event": "Wood taken, rout general.",
+   "decidedBy": "",
+   "knowing": "",
+   "grade": "A",
+   "source": "https://archive.org/details/suworowundpolen00smitgoog (Smitt, I, pp. 415-445); https://runivers.ru/bookreader/book9657/ (Petrov 1880, II, pp. 54-74)"
+  },
+  {
+   "time": "about 17:00-18:00",
+   "event": "Pursuit reaches the Ramnicu Sarat; bridge blocked; halt at dusk.",
+   "decidedBy": "Suvorov",
+   "knowing": "Troops have marched a night and fought a day.",
+   "grade": "A; 17:00 and dusk Witzleben, sunset Anthing and Smitt",
+   "source": "https://runivers.ru/bookreader/book9657/ (Petrov 1880, II, pp. 54-74); https://archive.org/details/prinzfriedrichjo01witz (Witzleben 1859, I, pp. 287-333)"
+  },
+  {
+   "time": "12 Sept",
+   "event": "Light troops cross, take Odaia camp; Kaunitz Bn combs the wood.",
+   "decidedBy": "Suvorov, Coburg",
+   "knowing": "",
+   "grade": "A",
+   "source": "https://ru.wikisource.org/wiki/Русско-турецкая_война_(1787-1791_гг.)_(Суворов) (doc. 536, relation)"
+  }
+ ],
+ "checks": [
+  {
+   "what": "Winner",
+   "expected": "Allied victory, Ottoman army routed",
+   "tolerance": "none"
+  },
+  {
+   "what": "Time from first contact to capture of the Crangu Meilor works",
+   "expected": "about 9 hours (07:00-16:00); Witzleben counts 11 hours of fighting to the end of the pursuit",
+   "tolerance": "+/- 1.5 h"
+  },
+  {
+   "what": "Russian killed and wounded",
+   "expected": "178",
+   "tolerance": "100-400"
+  },
+  {
+   "what": "Austrian killed and wounded",
+   "expected": "230-450",
+   "tolerance": "up to 900"
+  },
+  {
+   "what": "Ottoman dead on the field",
+   "expected": "5,000-8,000 on the field by the first reports, most after the line broke; Potemkin to the Empress: up to 6,000",
+   "tolerance": "4,000-10,000"
+  },
+  {
+   "what": "Ottoman guns taken",
+   "expected": "80",
+   "tolerance": "77-80"
+  },
+  {
+   "what": "Ottoman prisoners",
+   "expected": "a few hundred",
+   "tolerance": "0-500"
+  },
+  {
+   "what": "Square attacked by cavalry alone",
+   "expected": "holds; edges may be entered for minutes but the square is not destroyed",
+   "tolerance": "no Allied square lost"
+  },
+  {
+   "what": "Gap of over 2 km between corps",
+   "expected": "draws the Ottoman cavalry into it",
+   "tolerance": ""
+  },
+  {
+   "what": "Cavalry charge on unfinished works after guns are silenced",
+   "expected": "succeeds if infantry follows at once",
+   "tolerance": "should be costly or fail against finished, unshaken works"
+  },
+  {
+   "what": "Direct assault over the Ramna at Tirgu Cucului",
+   "expected": "much worse Allied losses than the flank march",
+   "tolerance": ""
+  }
+ ],
+ "checked": {
+  "date": "2027-01-01",
+  "note": "Second reader re-opened the sources; see section \"Checked\" in rymnik-1789.md. Positions tested against the modern Ramna course (OpenStreetMap) and SRTM heights."
+ }
+}

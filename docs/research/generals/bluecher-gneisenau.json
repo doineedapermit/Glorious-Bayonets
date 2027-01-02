@@ -1,0 +1,443 @@
+{
+ "note": "Trait scores are the author's judgement, not measurements. Grades: A primary or serious study opened, B secondary opened or inference, C recollection. Options not recorded in the source are reconstructions of what was open to him. Checked by a second reader; changes are listed under 'Checked' in the .md file.",
+ "generals": [
+  {
+   "name": "Gebhard von Blücher",
+   "traits": {
+    "aggression": 10,
+    "patience": 4,
+    "reserveShare": "15-35%",
+    "risk": 9,
+    "delegation": 8,
+    "pursuit": 9,
+    "artilleryMassing": 4
+   },
+   "rules": [
+    {
+     "when": "Several reports agree that Napoleon is present with superior force and no ally can join",
+     "does": "Headquarters declines battle, leaves a rearguard, withdraws one or two marches. In August 1813 this was Gneisenau's advice; Blücher himself wanted to fight",
+     "because": "Instructions and odds agreed, and Napoleon could not stay for ever. Counter-examples: Ligny, where he expected Wellington; Brienne, where he waited for Sacken",
+     "grade": "A",
+     "source": "https://archive.org/details/10309651bsb p.186 ; https://archive.org/details/passagesfrommyli00mfuoft pp.331-333"
+    },
+    {
+     "when": "Napoleon or his reserves leave the front",
+     "does": "Turns and attacks the remainder at once",
+     "because": "The marshal left behind could be beaten before help returned",
+     "grade": "A",
+     "source": "https://archive.org/details/11332891bsb (25 Aug 1813) ; https://archive.org/details/10309651bsb pp.198-204"
+    },
+    {
+     "when": "An enemy force has partly climbed out of a defile or crossed a stream",
+     "does": "Keeps his columns hidden, lets enough across, then attacks",
+     "because": "The obstacle behind them turns a repulse into ruin",
+     "grade": "A",
+     "source": "https://archive.org/details/10309651bsb pp.204-206 ; https://archive.org/details/napoleonslastcam00petr pp.251-258"
+    },
+    {
+     "when": "Rain silences muskets, or enemy infantry is shaken",
+     "does": "Sends closed battalion columns with the bayonet and no firing",
+     "because": "Shock decides and one's own men do not shoot each other. Counter-example: Auerstedt, unsupported cavalry shock failed against squares",
+     "grade": "A",
+     "source": "https://archive.org/details/10309651bsb pp.206-209 ; https://archive.org/details/napoleonsconque00petrgoog pp.154-157"
+    },
+    {
+     "when": "An ally is already engaged or counts on him",
+     "does": "Attacks with the troops at hand, though he would prefer to have more up",
+     "because": "Delay could lose the ally. Plancenoit: he wanted two more divisions but Wellington's messages grew pressing. Counter-example: after clearing Gohlis on 17 October 1813 he waited a day for the general attack",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonslastcam00petr pp.341-347 ; https://archive.org/details/1815waterloo00housuoft p.209 ; https://archive.org/details/10309651bsb p.465"
+    },
+    {
+     "when": "The enemy gives way",
+     "does": "Orders pursuit the same night and rebukes slow commanders",
+     "because": "Otherwise the same men must be fought again. Counter-example: Laon, when he was ill",
+     "grade": "A",
+     "source": "https://archive.org/details/10309651bsb pp.209-212, 246 ; https://archive.org/details/napoleonatbay18100petruoft pp.140-148"
+    },
+    {
+     "when": "He has been beaten but the army still holds together",
+     "does": "Seeks the next way forward within days",
+     "because": "Retreat discourages troops and allies and lets Napoleon recover",
+     "grade": "A",
+     "source": "https://archive.org/details/11332891bsb (22 Feb 1814; 17 June 1815)"
+    },
+    {
+     "when": "His line breaks and no formed reserve is near",
+     "does": "Leads the nearest cavalry himself",
+     "because": "Example is his last reserve. It usually failed and endangered the command",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonsconque00petrgoog pp.154-157, 257-287 ; https://archive.org/details/1815waterloo00housuoft bk II"
+    },
+    {
+     "when": "A wing asks for help away from the chosen point",
+     "does": "Refuses or gives grudgingly",
+     "because": "The battle will be settled elsewhere. He could not stop the Tsar and Toll from sending help at La Rothière. Counter-example: the reserve brigade sent to Langeron at the Katzbach",
+     "grade": "A",
+     "source": "https://archive.org/details/passagesfrommyli00mfuoft pp.108-110 ; https://archive.org/details/napoleonatbay18100petruoft pp.34-36 ; https://archive.org/details/10309651bsb p.208"
+    },
+    {
+     "when": "He holds strong ground, believes Napoleon strong, and one enemy wing is isolated near nightfall (one case only: Laon)",
+     "does": "Stands through the day and strikes the isolated wing at night",
+     "because": "The other wing cannot help it in the dark. Yorck proposed the same attack independently; Blücher was ill and hesitant that day",
+     "grade": "A",
+     "source": "https://archive.org/details/passagesfrommyli00mfuoft pp.160-163 ; https://archive.org/details/napoleonatbay18100petruoft pp.137-142 ; https://archive.org/details/blcheranduprisi00hendgoog pp.239-240"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Auerstedt",
+     "time": "14 Oct 1806, about 8 a.m.",
+     "situationAsHeKnewIt": "Thick fog. Some French horse and a battery met at Hassenhausen. He has worked round the French right with cavalry and sees infantry that seems exposed.",
+     "whatWasTrueButUnknown": "The infantry belonged to Davout's good divisions, ready to form square, with guns to support it. Prussian foot and guns were not close behind.",
+     "options": [
+      "Charge at once with about ten squadrons",
+      "Wait for horse artillery and infantry, then attack together",
+      "Screen the flank and report French strength"
+     ],
+     "chose": "Charged at once, several times",
+     "result": "Squares held, his horse was shot and the cavalry fled by about 8.30",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonsconque00petrgoog pp.154-157"
+    },
+    {
+     "battle": "Lübeck",
+     "time": "5-6 Nov 1806",
+     "situationAsHeKnewIt": "Three French commands are close. Men are starving. Embarking at Rostock has been proposed. Lübeck has walls, bread and money.",
+     "whatWasTrueButUnknown": "The gates could not be held against a quick storm, and crowding would stop the guns firing well.",
+     "options": [
+      "Embark from Rostock",
+      "Fight in the open before the corps unite",
+      "Enter Lübeck, feed the men and defend the gates",
+      "Capitulate at once"
+     ],
+     "chose": "Entered Lübeck and defended it",
+     "result": "Bernadotte's men stormed the Burgtor and surprised headquarters. Blücher charged in the streets, escaped and capitulated at Ratkau next day. He had drawn about 47,000 French away from the Oder",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonsconque00petrgoog pp.257-287"
+    },
+    {
+     "battle": "Löbau Water, Lusatia",
+     "time": "4 Sept 1813",
+     "situationAsHeKnewIt": "He is pursuing Macdonald. A captured orderly, a young man from Bautzen and a returning messenger all say Napoleon has arrived.",
+     "whatWasTrueButUnknown": "Napoleon could stay only briefly, because other armies threatened elsewhere.",
+     "options": [
+      "Hold and accept battle",
+      "Retire behind the Löbau Water and Neisse, leaving a screen",
+      "Attack before Napoleon deploys"
+     ],
+     "chose": "Retired behind a screen",
+     "result": "Napoleon struck air and had to turn back; the army survived to advance again",
+     "grade": "A",
+     "source": "https://archive.org/details/passagesfrommyli00mfuoft pp.331-333"
+    },
+    {
+     "battle": "Katzbach",
+     "time": "26 Aug 1813, 11 a.m. to 3 p.m.",
+     "situationAsHeKnewIt": "He meant to attack today. Heavy rain. Langeron reports cannon; then Gneisenau and Müffling find cavalry, guns and infantry climbing to the plateau.",
+     "whatWasTrueButUnknown": "Macdonald was advancing in scattered columns and only a part, at most about 27,000, would reach the plateau.",
+     "options": [
+      "Stay on the defensive behind the ravines",
+      "Attack the heads of columns immediately",
+      "Let enough across, then attack with hidden columns",
+      "Send the mass to rescue Langeron"
+     ],
+     "chose": "Let enough across, then attacked with Yorck and Sacken",
+     "result": "French thrown into the Neisse and Katzbach; about 30-36 guns on the day, far more in pursuit",
+     "grade": "A",
+     "source": "https://archive.org/details/10309651bsb pp.204-212 ; https://archive.org/details/passagesfrommyli00mfuoft pp.314-326 ; https://archive.org/details/napoleonslastcam00petr pp.251-258"
+    },
+    {
+     "battle": "Katzbach pursuit",
+     "time": "27-31 Aug 1813",
+     "situationAsHeKnewIt": "The enemy has fled. Streams are in flood, men barefoot and hungry. Yorck says the orders cannot be carried out.",
+     "whatWasTrueButUnknown": "Puthod's division was cut off from the Bober bridges.",
+     "options": [
+      "Rest and reorganise two days",
+      "Follow with cavalry only",
+      "Drive all corps on and accept stragglers"
+     ],
+     "chose": "Drove all corps on, blaming commanders who hesitated",
+     "result": "Puthod captured 29 August; 103 guns and 18,000 prisoners claimed. Some landwehr battalions had already lost over half their men fit for duty after the first night (202 of 510; 271 of 577)",
+     "grade": "A",
+     "source": "https://archive.org/details/10309651bsb pp.209-212, 245-246 ; https://archive.org/details/11332891bsb (order of 1 Sept 1813) ; https://archive.org/details/napoleonslastcam00petr pp.256-258"
+    },
+    {
+     "battle": "Wartenburg",
+     "time": "3 Oct 1813",
+     "situationAsHeKnewIt": "Two bridges are ready at Elster by 5 a.m. Bülow reports about 6,000 men marching there at noon on the 2nd; no exact strength can be had, and the far bank has not been properly scouted. The ally in the north is hesitant.",
+     "whatWasTrueButUnknown": "Bertrand's corps held a near-unassailable front behind water and dykes, but the Bleddin side was weaker.",
+     "options": [
+      "Cancel the crossing",
+      "Assault Wartenburg frontally with everyone",
+      "Let Yorck fix the front while Prince Charles of Mecklenburg takes Bleddin and turns it"
+     ],
+     "chose": "Yorck fixed the front and the prince turned it by Bleddin",
+     "result": "Bleddin fell about 2 p.m. and Wartenburg about 3.30; the army stood west of the Elbe and the northern ally followed",
+     "grade": "A",
+     "source": "https://archive.org/details/10309651bsb pp.408-411 ; https://archive.org/details/napoleonslastcam00petr pp.297-299"
+    },
+    {
+     "battle": "Möckern",
+     "time": "16 Oct 1813, dawn to 5 p.m.",
+     "situationAsHeKnewIt": "Cannon to the south mean the main army is attacking. He does not know what lies north of Leipzig and fears Napoleon on the Düben road. Bernadotte is only near Halle.",
+     "whatWasTrueButUnknown": "Only Marmont, with about 16,500-20,000, stood at Möckern; no large force was coming from Düben.",
+     "options": [
+      "Wait for Bernadotte",
+      "March straight on Leipzig and ignore the left",
+      "Attack on a broad front with Langeron on the feared left, Yorck at Möckern, Sacken in reserve"
+     ],
+     "chose": "Attacked on a broad front",
+     "result": "Yorck won but lost 7,969 of 21,779; Sacken came too late. Marmont was kept from helping Napoleon",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonslastcam00petr pp.341-347 ; https://archive.org/details/passagesfrommyli00mfuoft pp.360-370 ; https://archive.org/details/10309651bsb pp.454-458"
+    },
+    {
+     "battle": "Brienne",
+     "time": "29 Jan 1814",
+     "situationAsHeKnewIt": "A captured despatch shows Napoleon behind him with perhaps 30,000-40,000. Only Olsufiev and some cavalry are at hand. Sacken is away to the west.",
+     "whatWasTrueButUnknown": "Napoleon's troops were tired, young and arriving in parts.",
+     "options": [
+      "Retire at once and abandon Sacken to his own march",
+      "Stand until Sacken is in, then retire",
+      "Attack the French columns on the march"
+     ],
+     "chose": "Stood until Sacken was in, then retired to Trannes",
+     "result": "About 3,000 lost on each side; he was nearly captured in the chateau but joined the main army",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonatbay18100petruoft pp.18-25 ; https://archive.org/details/11332891bsb (2 Feb 1814)"
+    },
+    {
+     "battle": "La Rothière",
+     "time": "1 Feb 1814",
+     "situationAsHeKnewIt": "He has superior numbers, lent for the day, with Wrede expected on the right. Ground is soft and snow is falling. The Crown Prince on a wing asks for help, and the Tsar is watching.",
+     "whatWasTrueButUnknown": "Napoleon had only about 45,000 and was inclined to leave.",
+     "options": [
+      "Wait for better weather",
+      "Spread strength to both wings",
+      "Mass on La Rothière and refuse the wings"
+     ],
+     "chose": "Massed on La Rothière and refused the Crown Prince's request",
+     "result": "The village fell and Napoleon retreated by night, but pursuit was weak. The Tsar and Toll sent reserves to the wing despite him; Wrede's advance on the right did much to decide the day",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonatbay18100petruoft pp.28-39 ; https://archive.org/details/passagesfrommyli00mfuoft pp.108-111"
+    },
+    {
+     "battle": "Vauchamps",
+     "time": "14 Feb 1814",
+     "situationAsHeKnewIt": "He advanced believing Napoleon was returning to Paris, partly on the word of a Frenchman who was deceiving him. A prisoner now says Napoleon is here, and cavalry is passing his right. Most of his infantry is in open country, with little cavalry.",
+     "whatWasTrueButUnknown": "Grouchy's cavalry was riding round to block the road near Étoges.",
+     "options": [
+      "Stand and fight",
+      "Retreat quickly before the ring closes",
+      "Retreat slowly in squares with guns on the road"
+     ],
+     "chose": "Retreated in squares, halting Kleist to keep together",
+     "result": "Grouchy got behind. He broke through, losing about 6,000 men and 16 guns",
+     "grade": "A",
+     "source": "https://archive.org/details/passagesfrommyli00mfuoft pp.118-137 ; https://archive.org/details/napoleonatbay18100petruoft pp.69-73 ; https://archive.org/details/blcheranduprisi00hendgoog pp.222-223 ; https://archive.org/details/11332891bsb (13 Feb 1814)"
+    },
+    {
+     "battle": "Méry",
+     "time": "22 Feb 1814",
+     "situationAsHeKnewIt": "The main army means to retreat again. He has reassembled his corps a week after defeat. Winzingerode and Bülow are approaching from the north.",
+     "whatWasTrueButUnknown": "Napoleon would have to choose between two armies; the defended bridge at Soissons would matter greatly.",
+     "options": [
+      "Retreat with Schwarzenberg",
+      "Hold alone on the Seine",
+      "Separate, join the northern corps and march on Paris"
+     ],
+     "chose": "Asked to separate and marched on Paris",
+     "result": "Napoleon was drawn after him and the army grew to about 103,000 at Laon",
+     "grade": "A",
+     "source": "https://archive.org/details/11332891bsb (letter to the Tsar, 22 Feb 1814)"
+    },
+    {
+     "battle": "Laon",
+     "time": "9 Mar 1814, daylight to 7.30 p.m.",
+     "situationAsHeKnewIt": "He is feverish. He holds a hill with a large hidden reserve. A captured secretary puts Napoleon at 60,000-70,000 with 20,000 more behind. A separate French column appears on the Reims road in the afternoon.",
+     "whatWasTrueButUnknown": "Napoleon had only about 30,000; Marmont's 10,000 were isolated and careless in camp.",
+     "options": [
+      "Attack Napoleon frontally at midday",
+      "Hold all round until morning",
+      "Hold the hill and strike Marmont at night"
+     ],
+     "chose": "Held, then struck Marmont at night with Yorck and Kleist",
+     "result": "Marmont routed, losing 45 guns. The next day's pursuit was cancelled when Blücher collapsed. Yorck and Blücher each proposed the night attack; Müffling also claims a share",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonatbay18100petruoft pp.115-148 ; https://archive.org/details/passagesfrommyli00mfuoft pp.158-173 ; https://archive.org/details/blcheranduprisi00hendgoog pp.239-241 ; https://www.gutenberg.org/ebooks/33861"
+    },
+    {
+     "battle": "Ligny",
+     "time": "16 June 1815, noon",
+     "situationAsHeKnewIt": "Three corps are present and Bülow is late. Wellington offers help if not attacked himself. French columns are forming before Fleurus.",
+     "whatWasTrueButUnknown": "Wellington's troops were farther away than he had written, and Ney would hold them at Quatre Bras.",
+     "options": [
+      "Retire on Bülow and Wellington",
+      "Accept battle on the Ligne brook",
+      "Hold only with a rearguard"
+     ],
+     "chose": "Accepted battle, feeding the villages and counter-attacking on his right",
+     "result": "The Guard broke the centre at dusk. Blücher was unhorsed leading cavalry; the army escaped in order enough to fight on the 18th",
+     "grade": "A",
+     "source": "https://archive.org/details/1815waterloo00housuoft bk II ; https://archive.org/details/daslebendesfeld04delbgoog pp.363-399 ; https://archive.org/details/blcheranduprisi00hendgoog pp.287-296"
+    },
+    {
+     "battle": "Waterloo",
+     "time": "18 June 1815, 11 a.m. to 5 p.m.",
+     "situationAsHeKnewIt": "Wellington will stand if supported. Roads are mud and Bülow is at the front of the march but far away. Firing starts at Wavre behind him.",
+     "whatWasTrueButUnknown": "Grouchy had only about 33,000 and would not intercept the march.",
+     "options": [
+      "Turn back against Grouchy",
+      "Wait until the army is assembled before attacking",
+      "March on and attack with the first brigades"
+     ],
+     "chose": "Marched on and attacked toward Plancenoit with the first brigades",
+     "result": "He attacked about 4.30 p.m. with two divisions, having wished to wait for two more. Napoleon's reserve was drawn to Plancenoit, and Zieten's arrival helped break the front",
+     "grade": "A",
+     "source": "https://archive.org/details/1815waterloo00housuoft pp.162-164, 210-211, bk III ch.VI ; https://archive.org/details/11332891bsb p.149"
+    }
+   ]
+  },
+  {
+   "name": "August von Gneisenau",
+   "traits": {
+    "aggression": 8,
+    "patience": 5,
+    "reserveShare": "15-35%",
+    "risk": 8,
+    "delegation": 6,
+    "pursuit": 10,
+    "artilleryMassing": 5
+   },
+   "rules": [
+    {
+     "when": "Two plans are both possible",
+     "does": "Usually recommends the more daring one",
+     "because": "Boldness unsettles the enemy and drags hesitant allies along. Hostile witness. Counter-examples: the Bober, 21 August 1813; Laon, 10 March 1814",
+     "grade": "A",
+     "source": "https://archive.org/details/passagesfrommyli00mfuoft pp.32-34 ; https://archive.org/details/10309651bsb p.186 ; https://archive.org/details/napoleonatbay18100petruoft pp.140-148"
+    },
+    {
+     "when": "He prepares a river crossing",
+     "does": "Has both a quick crossing point and a fortified fallback surveyed, with guns specified",
+     "because": "A defeat must not end in the river",
+     "grade": "A",
+     "source": "https://archive.org/details/10309651bsb pp.382-384"
+    },
+    {
+     "when": "The battle is won",
+     "does": "Writes pursuit orders within hours: closed battalions, no smoking, no firing, cavalry behind",
+     "because": "Exhausted victors can still catch more exhausted losers",
+     "grade": "A",
+     "source": "https://archive.org/details/10309651bsb pp.209-212"
+    },
+    {
+     "when": "The line of retreat must be chosen after defeat",
+     "does": "Chooses the road that keeps the army together and near the ally, and gives up his communications",
+     "because": "A joined army can fight again; supply lines can be moved",
+     "grade": "A",
+     "source": "https://archive.org/details/1815waterloo00housuoft p.133 ; https://archive.org/details/daslebendesfeld04delbgoog pp.363-399"
+    },
+    {
+     "when": "A detached officer asks for detailed instructions",
+     "does": "Gives the aim and tells him to judge for himself",
+     "because": "Waiting for orders wastes the chance",
+     "grade": "A",
+     "source": "https://archive.org/details/10309651bsb pp.70-71, 212"
+    },
+    {
+     "when": "He must command alone without Blücher's authority",
+     "does": "Becomes cautious and concentrates on feeding and holding the army",
+     "because": "Corps commanders do not accept him as they accept Blücher (my inference from Laon)",
+     "grade": "B",
+     "source": "https://archive.org/details/napoleonatbay18100petruoft pp.140-148"
+    },
+    {
+     "when": "Napoleon in person offers battle and Blücher wants to accept it without an ally",
+     "does": "Talks him into withdrawing until the enemy is further committed",
+     "because": "Time and distance work against Napoleon",
+     "grade": "A",
+     "source": "https://archive.org/details/10309651bsb p.186"
+    }
+   ],
+   "cases": [
+    {
+     "battle": "Katzbach, night order",
+     "time": "26 Aug 1813, 9.15 p.m.",
+     "situationAsHeKnewIt": "The plateau is won. It is dark, raining, and muskets will not fire. French strength beyond the Katzbach is uncertain.",
+     "whatWasTrueButUnknown": "The beaten corps were already streaming west, and rising water would stop most of his columns.",
+     "options": [
+      "Rest until daylight",
+      "Cavalry patrols only",
+      "A brigade at 2 a.m. with bayonet only, cavalry behind, other corps on parallel roads"
+     ],
+     "chose": "Ordered the 2 a.m. advance",
+     "result": "Floods delayed it to about midday, but the pressure of the next days destroyed Macdonald's army",
+     "grade": "A",
+     "source": "https://archive.org/details/10309651bsb pp.209-210"
+    },
+    {
+     "battle": "Laon, second day",
+     "time": "10 Mar 1814, about 8 a.m.",
+     "situationAsHeKnewIt": "Blücher is ill. Marmont is routed. An enveloping pursuit is ordered but Napoleon still stands before Laon, reported very strong.",
+     "whatWasTrueButUnknown": "Napoleon had well under 40,000 and was bluffing.",
+     "options": [
+      "Let the pursuit run",
+      "Recall the left wing and stay on the hill",
+      "Attack Napoleon frontally with the whole army"
+     ],
+     "chose": "Recalled the left wing, over the protests of Grolman, Yorck and Sacken",
+     "result": "Napoleon escaped, and the army lay idle for days seeking food",
+     "grade": "A",
+     "source": "https://archive.org/details/napoleonatbay18100petruoft pp.140-148 ; https://archive.org/details/passagesfrommyli00mfuoft pp.150-173"
+    },
+    {
+     "battle": "Concentration before Ligny",
+     "time": "14-15 June 1815",
+     "situationAsHeKnewIt": "Reports say the French are massing. Bülow's corps is farthest away. Gneisenau is junior to Bülow and on poor terms with him.",
+     "whatWasTrueButUnknown": "Napoleon would attack at dawn on the 15th.",
+     "options": [
+      "Order Bülow peremptorily to march by night",
+      "Request close quarters at Hannut politely",
+      "Choose a rallying point farther back"
+     ],
+     "chose": "Sent a courteous request that did warn of a likely French attack, but not as a firm order and without headquarters' intentions",
+     "result": "Bülow put it off a day and missed Ligny",
+     "grade": "A",
+     "source": "https://archive.org/details/blcheranduprisi00hendgoog pp.285-287 ; https://archive.org/details/daslebendesfeld04delbgoog pp.361-362"
+    },
+    {
+     "battle": "After Ligny",
+     "time": "16 June 1815, nightfall",
+     "situationAsHeKnewIt": "Blücher is missing. The centre is broken, both wings hold, and the enemy is not pressing. Roads lead to Namur or north to Tilly and Wavre.",
+     "whatWasTrueButUnknown": "Napoleon would assume a retreat toward Namur and the Rhine.",
+     "options": [
+      "Namur, to keep supply",
+      "North to Tilly and Wavre, to keep the corps together and near Wellington",
+      "Hold the field until morning"
+     ],
+     "chose": "Tilly, then Wavre as the better known name on the map",
+     "result": "The army was reunited a march from Waterloo. He did not fully foresee that value at the time",
+     "grade": "A",
+     "source": "https://archive.org/details/daslebendesfeld04delbgoog p.385 ; https://archive.org/details/1815waterloo00housuoft p.133 ; https://archive.org/details/blcheranduprisi00hendgoog p.296"
+    },
+    {
+     "battle": "Waterloo pursuit",
+     "time": "18 June 1815, about 9 p.m. to dawn",
+     "situationAsHeKnewIt": "The French are in flight. His men have marched and fought since morning. There is moonlight.",
+     "whatWasTrueButUnknown": "No French rearguard existed beyond Genappe.",
+     "options": [
+      "Camp on the field",
+      "Send fresh cavalry only",
+      "Lead whatever can move, with drums to sound like infantry"
+     ],
+     "chose": "Led the hunt himself with a few squadrons and infantry, a drummer on horseback",
+     "result": "Nine bivouacs were broken up and the French could not rally that night",
+     "grade": "A",
+     "source": "https://archive.org/details/1815waterloo00housuoft pp.242-244"
+    }
+   ]
+  }
+ ]
+}
