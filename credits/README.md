@@ -14,7 +14,7 @@ One page for the whole game, and a scan that fails when a file of somebody else 
 
 ## Hook it in
 
-A link is enough, on the title page and in the menu of the battle:
+A link is enough, on the title page and in the menu of the battle (the exact places are in `REPORT.md`, point 1):
 
 ```html
 <a href="credits/credits.html" target="_blank">Credits</a>
@@ -29,11 +29,13 @@ After a picture, sound, font, library, texture or map is added, changed or taken
 1. Open its source page. Read who made it and what the licence says. Do not trust a second-hand note.
 2. Portrait: a row in `people/CREDITS.md`. Uniform or painting: a row in `pictures/CREDITS.md` (a picture of the New York Public Library also needs a line in `tools/nypl.json`). All else: an entry in `tools/book.js`. A new symbol in `icons.js`: a line in `symbols` there. A new battle with measured heights: its key in `tiles`.
 3. `node credits/tools/build.js`
-4. `node credits/tools/scan.js`. It must end with "0 without a proper entry". Lines with "look:" name files that are new or changed since a person checked them.
+4. `node credits/tools/scan.js`. It must end with "0 without a proper entry". Lines with "look:" name files that are new or changed since a person checked them; a picture, sound, font, library or packed data that was changed is a FAIL until you have looked.
 5. When you have looked at them: `node credits/tools/scan.js --accept`
 
 `--list` prints every such file with its maker, licence and source. `--root FOLDER` scans another copy of the game with the credits of this one.
 
 Run steps 3 and 4 before every release: `people/` and `pictures/` change without asking this folder.
 
-What the scan finds: pictures, sounds, fonts, models and data by their names; scripts that hold pictures or data inside; folders called `lib`; scripts that speak of copyright or licences; anything loaded from another site; credits without a file; symbols without a maker; licences whose text is missing. What it cannot find: code or text copied without a word about it, and a credit that is complete but wrong.
+What the scan finds: pictures, sounds, fonts, models and data, also of kinds it does not know or under the name of a script or text; scripts that hold pictures or data inside, also in pieces or as rows of numbers; folders called `lib`; scripts that speak of copyright or licences; some well-known pieces of code (`KNOWN` in `scan.js`; add to it); anything loaded from another site; credits without a file; symbols without a maker; licences whose text is missing.
+
+What it cannot find: code or text copied without a mark, a credit that is complete but wrong, and a foreign picture named like one of our own (`pictures/form-..`, `pictures/map-..`).

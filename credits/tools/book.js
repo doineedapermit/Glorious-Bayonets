@@ -9,18 +9,21 @@ const mit = text('lib/three-LICENSE.txt'), ofl = text('fonts/alegreya-LICENSE.tx
 const licences = {
   own: { name: 'Made for this game', url: '', plain: 'Our own work.' },
   pd: { name: 'Public domain', url: 'https://creativecommons.org/publicdomain/mark/1.0/', plain: 'Too old for copyright. Anybody may use it. We name the artist and the source all the same.' },
-  usgov: { name: 'Work of the US government', url: 'https://www.law.cornell.edu/uscode/text/17/105', plain: 'Free of copyright in the United States. The name of the band is given, as it asks. Naming it does not mean that it supports this game.' },
+  usgov: { name: 'Work of the US government', url: 'https://www.law.cornell.edu/uscode/text/17/105', plain: 'Free of copyright in the United States. Its makers ask to be named. Naming them does not mean that they support this game.' },
   cc0: { name: 'CC0 1.0', url: 'https://creativecommons.org/publicdomain/zero/1.0/', plain: 'The maker gave up all rights. No credit is asked for; we give it with thanks.' },
   by3: { name: 'CC BY 3.0', url: 'https://creativecommons.org/licenses/by/3.0/', plain: 'Free to use and to change, if the maker is named, the licence is linked and changes are told.' },
   by3at: { name: 'CC BY 3.0 Austria', url: 'https://creativecommons.org/licenses/by/3.0/at/deed.en', plain: 'As CC BY 3.0.' },
   by4: { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/', plain: 'Free to use and to change, if the maker is named, the licence is linked and changes are told.' },
   bysa4: { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/', plain: 'As CC BY. A changed copy of the picture stays under the same licence, so our cut of it may be used by everybody under CC BY-SA 4.0. It does not touch the rest of the game.' },
-  odbl: { name: 'ODbL 1.0', url: 'https://opendatacommons.org/licenses/odbl/1-0/', plain: 'Open data. The contributors must be named.' },
+  odbl: { name: 'ODbL 1.0', url: 'https://opendatacommons.org/licenses/odbl/1-0/', plain: 'Open data. OpenStreetMap and its contributors must be named. The data of OpenStreetMap can be had by everybody under this licence.' },
+  credit: { name: 'Free use with credit', url: 'https://github.com/tilezen/joerd/blob/master/docs/attribution.md', plain: 'The tiles are put together from open data of many countries. Everybody may use them if the makers of the data are named.' },
   eu: { name: 'Free use with credit (European Union)', url: 'https://github.com/tilezen/joerd/blob/master/docs/attribution.md', plain: 'The European Union lets everybody use these data if it is named as the source.' },
   mit: { name: 'MIT licence', url: 'https://github.com/mrdoob/three.js/blob/dev/LICENSE', plain: 'Free to use. This text must go with it.', text: mit },
+  mit2: { name: 'MIT licence (Dave Hoskins)', url: 'https://www.shadertoy.com/view/4djSRW', plain: 'Free to use. This text must go with it.', text: mit.replace(/Copyright .*/, 'Copyright (c) 2014 David Hoskins') },
+  formula: { name: 'A short formula', url: '', plain: 'One line of arithmetic, written anew. A formula has no copyright; we name its finder with thanks.' },
   isc: { name: 'ISC licence', url: 'https://github.com/mapbox/earcut/blob/main/LICENSE', plain: 'Free to use. This text must go with it.', text: `ISC License
 
-Copyright (c) 2026, Mapbox
+Copyright (c) 2024, Mapbox
 
 Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
 
@@ -39,7 +42,7 @@ const symbolItems = Object.entries(WHO).map(([k, [by, dir]]) => { const names = 
   return { what: names.join(', '), by, at: 'game-icons.net', from: `https://game-icons.net/tags/${dir}.html`, links: names.map(n => [n, `https://game-icons.net/1x1/${dir}/${n}.html`]), licence: 'by3', changed: 'the black ground taken away, the colour of the page given', files: ['icons.js'] }; });
 for (const i of symbolItems) i.from = i.links[0][1];
 
-const march = (what, by, year, at, from, file, licence = 'pd', note) => ({ what, by, year, at, from, licence, changed: 'cut to about a minute, faded, made smaller', note, files: [`music/${file}.mp3`] });
+const march = (what, by, year, at, from, file, licence = 'pd', note) => ({ what, by, year, at, from, licence, changed: 'cut to about a minute, faded, packed smaller', note, files: [`music/${file}.mp3`] });
 const jukebox = n => `https://www.loc.gov/item/jukebox-${n}/`, LOC = 'Library of Congress, National Jukebox, courtesy of Sony Music Entertainment';
 const heaven = (names, what, files) => names.map(([id, name, by]) => ({ what: `${name} (${id})`, by, at: 'Poly Haven', from: `https://polyhaven.com/a/${id}`, licence: 'cc0', changed: what, files }));
 const ground = 'made smaller, toned, packed into the file of the field';
@@ -48,7 +51,7 @@ const tiles = ['aspern-1809', 'auerstedt-1806', 'austerlitz', 'bailen-1808', 'bo
 const heights = ['field/data/austerlitz-heights.js', 'field/data/borodino-heights.js', 'field/data/salamanca-heights.js', ...tiles];
 
 const groups = {
-  music: { title: 'Marches', short: 'Old recordings of old music, and two bands of the US forces.', items: [
+  music: { title: 'Marches', short: 'Recordings of 1903 to 1923, and two by bands of the US forces. From the Library of Congress, the Internet Archive and Phonobase.', items: [
     march('Le chant du départ, by Étienne-Nicolas Méhul (1794)', 'Pathé Military Band', '1920', 'Internet Archive, transfer by George Blood, L.P.', 'https://archive.org/details/78_chant-du-dpart_path-military-band-mhul_gbia0298180b', 'fr'),
     march('Garryowen, Irish tune of the 18th century', 'United States Air Force Heritage of America Band', '', 'Internet Archive', 'https://archive.org/details/Garryowen', 'gb', 'usgov'),
     march('March of the Preobrazhensky Regiment', 'Garde républicaine, Paris', '1903', 'Phonobase, transfer by Henri Chamoux', 'https://www.phonobase.org/en/fiche/15657', 'ru'),
@@ -64,17 +67,17 @@ const groups = {
     { what: 'The British Grenadiers, The Girl I Left Behind Me, Hohenfriedberger, Prinz Eugen, Haydn\'s hymn: the melodies', by: 'old tunes, compared with the notes in Wikipedia', year: '18th century', at: 'the drums and lower parts are ours', from: 'https://en.wikipedia.org/wiki/The_British_Grenadiers', licence: 'pd', files: ['sound/scores.js'] },
     { what: 'First notes of French calls of 1791 to 1806 and British calls of 1798', by: 'David Buhl, James Hyde and others', year: '1791 to 1806', at: 'after the index Early American Secular Music and its European Sources (EASMES)', from: 'https://cdss.org/', licence: 'pd', note: 'Only the facts of the index are used; lengths and endings are ours.', files: ['sound/scores.js'] },
   ] },
-  land: { title: 'Land and maps', short: 'Heights measured from space, places from open maps, roads and woods after old plans.', items: [
-    { what: 'Terrain Tiles: the heights of fifteen battlefields', by: 'Mapzen, Tilezen and the Linux Foundation', year: '2017', at: 'Terrain Tiles was accessed in December 2026 and January 2027 from https://registry.opendata.aws/terrain-tiles', from: 'https://registry.opendata.aws/terrain-tiles/', licence: 'eu', changed: 'cut out, laid on a new grid, smoothed; stream beds, ponds and mounds added', note: 'The makers of the data are named in the next three lines. At Kagul and the Pyramids the ground is drawn without measured heights.', files: heights },
-    { what: 'SRTM, GMTED2010', by: 'SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey', year: '2000 to 2014', at: 'U.S. Geological Survey, NASA', from: 'https://github.com/tilezen/joerd/blob/master/docs/attribution.md', licence: 'usgov', files: heights },
-    { what: 'EU-DEM', by: 'Produced using Copernicus data and information funded by the European Union - EU-DEM layers', at: 'European Environment Agency', from: 'https://github.com/tilezen/joerd/blob/master/docs/attribution.md', licence: 'eu', files: heights },
-    { what: 'Austria, for Aspern and Wagram', by: 'Austria terrain data © offene Daten Österreichs - Digitales Geländemodell (DGM) Österreich', at: 'data.gv.at', from: 'https://www.data.gv.at/katalog/dataset/b5de6975-417b-4320-afdb-eb2a9e2a1dbf', licence: 'by3at', changed: 'cut out, laid on a new grid, smoothed', files: ['war/battles/aspern-1809.js', 'war/battles/wagram-1809.js'] },
-    { what: 'Heights of the villages on the Trebbia', by: 'Open-Meteo.com, from the Copernicus elevation model GLO-90. © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved', at: 'Open-Meteo', from: 'https://open-meteo.com/en/docs/elevation-api', licence: 'by4', changed: 'heights of the villages read, the ground between them drawn by the game', files: ['war/battles/trebbia-1799.js'] },
+  land: { title: 'Land and maps', short: 'Heights from Terrain Tiles (US Geological Survey, Copernicus, Austria) and Open-Meteo, places from © OpenStreetMap contributors, roads and woods after old plans.', items: [
+    { what: 'Terrain Tiles: the heights of fifteen battlefields', by: 'Mapzen, Tilezen and the Linux Foundation', year: '2017', at: 'Terrain Tiles was accessed in December 2026 and January 2027 from https://registry.opendata.aws/terrain-tiles', from: 'https://registry.opendata.aws/terrain-tiles/', licence: 'credit', changed: 'cut out, laid on a new grid, smoothed; stream beds, ponds and mounds added', note: 'The makers of the data are named in the next three lines. At Kagul and the Pyramids the ground is drawn without measured heights.', files: heights },
+    { what: 'SRTM, GMTED2010', by: 'Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey', year: '2000 to 2014', at: 'U.S. Geological Survey, NASA', from: 'https://github.com/tilezen/joerd/blob/master/docs/attribution.md', licence: 'usgov', files: heights },
+    { what: 'EU-DEM', by: 'Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers', at: 'European Environment Agency', from: 'https://github.com/tilezen/joerd/blob/master/docs/attribution.md', licence: 'eu', files: heights },
+    { what: 'Austria, for Aspern and Wagram', by: 'Austria terrain data © offene Daten Österreichs – Digitales Geländemodell (DGM) Österreich', at: 'data.gv.at', from: 'https://www.data.gv.at/katalog/dataset/b5de6975-417b-4320-afdb-eb2a9e2a1dbf', licence: 'by3at', changed: 'cut out, laid on a new grid, smoothed', files: ['war/battles/aspern-1809.js', 'war/battles/wagram-1809.js'] },
+    { what: 'Heights of the villages on the Trebbia', by: 'Open-Meteo.com. Produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved', at: 'Open-Meteo', from: 'https://open-meteo.com/en/docs/elevation-api', licence: 'by4', note: 'The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of these data.', changed: 'heights of the villages read, the ground between them drawn by the game', files: ['war/battles/trebbia-1799.js'] },
     { what: 'OpenStreetMap: places of villages and some streams', by: '© OpenStreetMap contributors', at: 'OpenStreetMap', from: 'https://www.openstreetmap.org/copyright', licence: 'odbl', changed: 'single points looked up and moved to the ground of the time', files: ['war/battles/', 'field/maps.js'] },
     { what: 'Wikidata: places of villages and monuments', by: 'Wikidata contributors', at: 'Wikidata', from: 'https://www.wikidata.org/', licence: 'cc0', files: ['field/maps.js'] },
     { what: 'Plans of the battles, looked at for roads, woods and lines', by: 'Buturlin and Darmet (Borodino, 1824), A. K. Johnston (Salamanca, 1850), A. N. Petrov (Kagul, 1866) and others', year: '19th century', at: 'Wikimedia Commons', note: 'The chapters of the study name the plan of each battle.', from: 'https://commons.wikimedia.org/wiki/Category:Maps_of_the_Battle_of_Borodino', licence: 'pd', changed: 'drawn anew, nothing copied', files: ['field/maps.js', 'field/data/austerlitz-plan.js', 'field/data/borodino-plan.js', 'field/data/salamanca-plan.js', 'field/data/plain-plan.js'] },
   ] },
-  field: { title: 'Grass, bark and walls', short: 'Photographs of ground, leaves and walls that their makers gave to everybody.', items: [
+  field: { title: 'Grass, bark and walls', short: 'Pictures of ground, leaves and walls from Poly Haven and ambientCG, who give them to everybody.', items: [
     ...heaven([['grass_ground', 'Grass Ground', 'Charlotte Baglioni'], ['withered_grass', 'Withered Grass', 'Charlotte Baglioni'], ['brown_mud_dry', 'Brown Mud Dry', 'Rob Tuytel'], ['brown_mud_02', 'Brown Mud 02', 'Rob Tuytel'], ['park_dirt', 'Park Dirt', 'Christopher Melani'], ['forest_leaves_03', 'Forest Leaves 03', 'Rob Tuytel, Dimitrios Savva'], ['snow_02', 'Snow 02', 'Rob Tuytel']], ground, ['field/data/land-colour.js', 'field/data/land-form.js']),
     { what: 'Grass 004 (Grass004)', by: 'ambientCG', at: 'ambientCG', from: 'https://ambientcg.com/a/Grass004', licence: 'cc0', changed: ground, files: ['field/data/land-colour.js', 'field/data/land-form.js'] },
     ...['004', '014', '016', '019', '024', '025', '030'].map(n => ({ what: `Leaf Set ${n} (LeafSet${n})`, by: 'ambientCG', at: 'ambientCG', from: `https://ambientcg.com/a/LeafSet${n}`, licence: 'cc0', changed: 'single leaves cut out and put together to branches', files: ['field/data/plants-cards.js'] })),
@@ -82,15 +85,19 @@ const groups = {
     ...heaven([['bark_willow_02', 'Bark Willow 02', 'Charlotte Baglioni'], ['pine_bark', 'Pine Bark', 'Dimitrios Savva'], ['bark_willow', 'Bark Willow', 'Dario Barresi, Dimitrios Savva']], ground, ['field/data/plants-bark.js']),
     ...heaven([['reed_roof_04', 'Reed Roof 04', 'Rob Tuytel'], ['roof_slates_02', 'Roof Slates 02', 'Rob Tuytel'], ['clay_roof_tiles_02', 'Clay Roof Tiles 02', 'Amal Kumar'], ['roof_09', 'Roof 09', 'Rob Tuytel'], ['roof_slates_03', 'Roof Slates 03', 'Rob Tuytel'], ['white_rough_plaster', 'White Rough Plaster', 'Rob Tuytel'], ['clay_plaster', 'Clay Plaster', 'Amal Kumar'], ['red_brick_plaster_patch_02', 'Red Brick Plaster Patch 02', 'Rob Tuytel'], ['wood_trunk_wall', 'Wood Trunk Wall', 'Amal Kumar'], ['wood_planks_grey', 'Wood Planks Grey', 'Rob Tuytel'], ['old_stone_wall', 'Old Stone Wall', 'Charlotte Baglioni'], ['sandstone_blocks_05', 'Sandstone Blocks 05', 'Rob Tuytel'], ['brown_mud_dry', 'Brown Mud Dry', 'Rob Tuytel']], ground, ['field/data/buildings-textures.js']),
   ] },
-  symbols: { title: 'Symbols', short: 'Small signs from game-icons.net.', items: symbolItems },
-  letters: { title: 'Letters', short: 'The fonts Forum, Alegreya and Alegreya Sans.', items: [
+  symbols: { title: 'Symbols', short: 'Small signs from game-icons.net, by Lorc, Delapouite, Skoll, Sbed and Quoting. CC BY 3.0.', items: symbolItems },
+  letters: { title: 'Fonts', short: 'Forum by Denis Masharov, Alegreya and Alegreya Sans by Juan Pablo del Peral.', items: [
     { what: 'Alegreya, medium and italic', by: 'Juan Pablo del Peral, Huerta Tipográfica; The Alegreya Project Authors', year: '2011', at: 'Alegreya, by way of Fontsource', from: 'https://github.com/huertatipografica/Alegreya', licence: 'ofl', changed: 'only the Latin letters', files: ['fonts/alegreya-latin-400-italic.woff2', 'fonts/alegreya-latin-500-normal.woff2', 'fonts/alegreya-LICENSE.txt'] },
     { what: 'Alegreya Sans, medium and bold', by: 'Juan Pablo del Peral, Huerta Tipográfica; The Alegreya Sans Project Authors', year: '2013', at: 'Alegreya Sans, by way of Fontsource', from: 'https://github.com/huertatipografica/Alegreya-Sans', licence: 'ofl', changed: 'only the Latin letters', files: ['fonts/alegreya-sans-latin-500-normal.woff2', 'fonts/alegreya-sans-latin-700-normal.woff2', 'fonts/alegreya-sans-LICENSE.txt'] },
     { what: 'Forum', by: 'Denis Masharov', year: '2011', at: 'Google Fonts, by way of Fontsource', from: 'https://fonts.google.com/specimen/Forum', licence: 'ofl', changed: 'only the Latin letters', files: ['fonts/forum-latin-400-normal.woff2', 'fonts/forum-LICENSE.txt'] },
   ] },
-  code: { title: 'Program', short: 'The rules, the field and the sounds are written for this game. One library draws in three dimensions.', items: [
+  code: { title: 'Program', short: 'The rules, the field and the sounds are written for this game. One library draws in three dimensions; a few short formulas come from others.', items: [
     { what: 'three.js, releases 180 and 188', by: 'three.js authors', year: '2010 to 2026', at: 'threejs.org', from: 'https://github.com/mrdoob/three.js', licence: 'mit', changed: 'packed into one file', files: ['lib/three.js', 'lib/three-LICENSE.txt', 'field/lib/three.js', 'field/lib/three-LICENSE.txt'] },
     { what: 'earcut, a part of three.js', by: 'Mapbox', at: 'GitHub', from: 'https://github.com/mapbox/earcut', licence: 'isc', files: ['lib/three.js', 'field/lib/three.js'] },
+    { what: 'Hash without Sine: chance numbers on the graphics card', by: 'Dave Hoskins', year: '2014', at: 'Shadertoy', from: 'https://www.shadertoy.com/view/4djSRW', licence: 'mit2', changed: 'names of the variables', files: ['field/shared.js', 'art/shade.js'] },
+    { what: 'Mulberry32: chance numbers', by: 'Tommy Ettinger', year: '2017', at: 'GitHub Gist', from: 'https://gist.github.com/tommyettinger/46a874533244883189143505d203312c', licence: 'cc0', changed: 'put into JavaScript', files: ['field/shared.js', 'sound/forge.js', 'war/core.js', 'art/kit.js', 'ai.js'] },
+    { what: 'Interleaved gradient noise: a fine grain that hides steps of light', by: 'Jorge Jimenez', year: '2014', at: 'talk "Next Generation Post Processing in Call of Duty: Advanced Warfare"', from: 'https://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare/', licence: 'formula', files: ['field/sky.js', 'field/buildings.js', 'field/plants.js', 'field/plants-trees.js'] },
+    { what: 'Chance numbers for the corners of a grid', by: 'an answer on Stack Overflow, with numbers of xxHash by Yann Collet', year: '2016', at: 'Stack Overflow', from: 'https://stackoverflow.com/a/37221804', licence: 'formula', changed: 'joined in another way, a seed added', files: ['field/maps.js', 'art/kit.js'] },
   ] },
   study: { title: 'Books and quotations', short: 'Every chapter of the study names its sources. Every quotation in the game is older than 1903.', items: [
     { what: 'Words of Napoleon, Davout, Macdonald, Wellington, Grattan, Suvorov, Yermolov, Serov and Alimqul', by: 'from their letters, orders, reports and memoirs', year: '1789 to 1902', at: 'the book and page stand beside each quotation', from: 'https://archive.org/details/correspondancede11napouoft', licence: 'pd', changed: 'put into English for this game where no old translation is named', files: ['battles.js'] },
@@ -115,9 +122,11 @@ const made = [
 const BNF = 'Source gallica.bnf.fr / Bibliothèque nationale de France, by way of the Internet Archive';
 const better = {
   frGuide: { by: 'Eugène Lami (1800-1890), signed E.L.' }, frVolt: { by: 'R. de Moraine' }, frLancer: { by: 'R. de Moraine' },
-  frLine: { by: 'Signed E.T., most likely Eugène Titeux (1838-1904)' }, frGren: { by: 'Signed E.T., most likely Eugène Titeux (1838-1904)' }, frHus: { by: 'Signed E.T., most likely Eugène Titeux (1838-1904)' },
+  frLine: { by: 'Signed E.T., perhaps Eugène Titeux' }, frGren: { by: 'Signed E.T., perhaps Eugène Titeux' }, frHus: { by: 'Signed E.T., perhaps Eugène Titeux' },
   fr4L: { by: 'M. Hugo Fichtner' }, gbHorse: { by: 'Captain Reginald James Macdonald, Royal Artillery' },
   atGrenz: { by: 'Artist not named; published by Franz Karl Wolf (1764-1836)' }, prFrei: { by: 'Signed C.K.' },
+  ...Object.fromEntries(['esGuard', 'esWal', 'esGren', 'esSwiss', 'esHorse'].map(k => [k, { year: 'printed about 1910' }])),
+  'art-hanau': { by: 'After Horace Vernet (1789-1863), copied by Francisque Grenier de Saint-Martin (1793-1867) and J. P. Quénot; lithograph by Charles Motte (1785-1836)' },
   esCav: { what: 'Spanish cavalry, 1807. The library calls it light cavalry' }, esSan: { what: 'Spanish horseman with a lance. The library calls him a hussar' }, esGuer: { by: 'Alphonse Charles Masson (1814-1898)' },
   plVol: { by: 'Artist not named; drawing in pencil and watercolour' },
   frPol: { at: BNF }, gbBrun: { at: BNF },
@@ -125,7 +134,6 @@ const better = {
 };
 // the same for people/CREDITS.md. of: a piece of the address of the picture that is meant; another picture of the man does not get these words
 const betterPeople = {
-  gazan: { of: 'Charles_N', licence: 'bysa4', note: 'The painting is in the public domain. The photograph is by the Wikimedia user Rvalette, who gives it under CC BY-SA 4.0. Our cut is under the same licence.' },
   verdier: { of: 'AduC_118', note: 'Photograph of the print by the Wikimedia user Havang(nl), free for everybody.' },
   wacquant: { of: 'Wacquant', note: 'Photograph of the painting by the Wikimedia user Jebulon.' },
 };

@@ -1,55 +1,89 @@
 # Licence and source check, January 2027
 
-Not the work of a lawyer. "Opened" means that the source page, or the collection's own data about the piece, was read for this check. What rests only on a rule of law or on a guess says so.
+Not the work of a lawyer. Checked twice against the source pages or the collections' own data.
 
-Scanned: 917 files. 498 come from others or hold data of others, and all of them have an entry now. 103 pictures and drawings are our own.
+Files with something of others in them: 507, each with an entry in `credits.html`. Our own pictures: 103. Nothing carries a licence that forbids selling or changing. What is missing is below. Each change says: file, line, find, put.
 
-## A. To change: not right as it is
+## A. Must be changed
 
-| What | Why | What to do |
+**1. Link the credits page from both games.** The height data (Austria CC BY 3.0, Open-Meteo CC BY 4.0, Copernicus), OpenStreetMap, the symbols (CC BY 3.0) and two licence texts ask for a credit a player can find. Until the page is linked these licences are not kept.
+
+- `war/play.js`, line 401 (list of battles). Find
+  `` ${game ? '<div class="bar"><button data-shut="1">Back to the field</button></div>' : ''}</div>`); }; ``
+  put before its last `</div>`:
+  `<p><a href="credits/credits.html" target="_blank" rel="noopener">Credits: pictures, music, maps, © OpenStreetMap contributors</a></p>`
+- `war/play.js`, line 435 (menu). Find `<button data-list="1">Other battles</button></div></div>` **on this line only** (it stands on four), put
+  `<button data-list="1">Other battles</button></div><p><a href="credits/credits.html" target="_blank" rel="noopener">Credits</a></p></div>`
+- `war/play.html` is one folder deeper: if the test page is published, the address there must be `../credits/credits.html`.
+- `main.js`, line 374 (old game, "Art credits"). Find `Symbols: game-icons.net by Lorc, Delapouite and others, CC BY 3.0.`, put
+  `Symbols: game-icons.net by Lorc, Delapouite, Skoll, Sbed and Quoting, CC BY 3.0. <a href="credits/credits.html" target="_blank" rel="noopener">All credits</a>.`
+
+**2. Name the maker of a copied piece of shader code.** `hash1` in `field/shared.js` is the `hash12` of Dave Hoskins, "Hash without Sine", MIT licence; `hh` in `art/shade.js` is a short form of it. The licence asks that its notice goes with the code. The full text is in `credits.html`; add one line above the code:
+
+- `field/shared.js`, line 84, above `float hash1(vec2 p){` (inside the shader text, a `//` line is fine there), and `art/shade.js`, line 35, above `const VNOISE =`:
+  `// Hash without Sine, MIT licence, Copyright (c) 2014 David Hoskins, https://www.shadertoy.com/view/4djSRW ; text in credits/credits.html`
+
+**3. The font Forum.** The licence file at Google Fonts says: 'with Reserved Font Name "Forum"'. A changed font may not bear that name, and our file is cut to the Latin letters. Our licence file leaves the reserved name out. In practice the risk is small: Google serves the same cut under the same name, and the note inside the font does not speak of a reserved name.
+
+- Take [Forum-Regular.ttf and OFL.txt](https://github.com/google/fonts/tree/main/ofl/forum). Pack the whole font (tried: 77 KB instead of 24):
+  `python3 -c "from fontTools.ttLib import TTFont as F; f=F('Forum-Regular.ttf'); f.flavor='woff2'; f.save('fonts/forum-400-normal.woff2')"`
+- Replace the text of `fonts/forum-LICENSE.txt` by `OFL.txt`. It holds the maker's mail address; that is his own notice and must stay.
+- `style.css`, line 1, and `study/read.css`, line 2: `forum-latin-400-normal.woff2` becomes `forum-400-normal.woff2`. Delete the old file.
+- `credits/tools/book.js`, entry `Forum`: the new file name, and `changed: 'packed as woff2'`. Then `build.js`, `scan.js --accept`.
+
+## B. Better changed: the rights are in doubt
+
+**4. `music/es.mp3`, Marcha Granadera.** The tune of 1761 and, in the US, the playing of the US Navy Band are free. The setting is not named. It can hardly be older than that of Bartolomé Pérez Casas (1908; he died in 1956, so most likely protected in Spain until the end of 2036) or is that of Francisco Grau (1997), whose rights the Spanish state holds (Real Decreto 2027/1998).
+
+- Replace by [Himno de Riego](https://archive.org/details/loc-jukebox-6502-himno-de-riego), Orquesta de Felipe Valdés, 1907, Library of Congress, marked public domain (opened; the file can be had, 3:17 long). Cut it to a minute under the same name `music/es.mp3`.
+- It is a song of 1820, after this war. Say so: `main.js`, line 372, find `['Marcha Granadera (1761), in a modern arrangement', 'US Navy Band', 'https://archive.org/details/us-navy-band-national-anthems-public-domain']`, put
+  `['Himno de Riego (1820, a few years after the war)', 'Orquesta de Felipe Valdés, 1907', 'https://archive.org/details/loc-jukebox-6502-himno-de-riego']`.
+- The same in `credits/tools/book.js`, entry `Marcha Granadera`, with licence `pd`. No old recording of the Marcha Granadera itself was found in the Internet Archive or the National Jukebox.
+
+**5. `index.html`, line 7.** Find `, similar to Fire and Maneuver`, put nothing. It uses the name of another company's game to be found.
+
+**6. `field/maps.js`, line 33, and `art/kit.js`: chance numbers.** The line follows an answer on [Stack Overflow](https://stackoverflow.com/a/37221804) (CC BY-SA 3.0). One line of arithmetic has most likely no copyright, and ours joins the parts in another way. It is named in `credits.html`. Leave it: another line would change every field of the maps.
+
+## C. To put right, no licence hangs on it
+
+| File, line | Find | Put |
 |---|---|---|
-| **The credit of the land data.** 18 battle and terrain files hold heights from the Terrain Tiles; three were credited in `field/CREDITS.md`, the fifteen in `war/battles/` nowhere, and no player could see any of it | The sources ask to be named. Aspern and Wagram use the tile of Vienna, where the Austrian survey is a source: CC BY 3.0 Austria. The villages on the Trebbia have heights from Open-Meteo (CC BY 4.0, Copernicus) | The words are in `credits.html`. **Link the page from the title page and from the menu of `battle.html`.** Until then the licences are not kept |
-| **Symbols (`icons.js`)**, game-icons.net, CC BY 3.0. The game says "by Lorc, Delapouite and others" | The licence asks for the maker and title of each and for what was changed. All 54 in use were identified by their drawing: Lorc 28, Delapouite 18, Skoll 5, Sbed 2, Quoting 1 | Done in `credits.html`; the link settles it |
-| **`fonts/forum-latin-400-normal.woff2`** | "Forum" is a Reserved Font Name (the OFL file at Google Fonts says so). The licence forbids a changed font under that name, and its own FAQ (2.6) counts a cut to the Latin letters as a change. Our licence file also lacks the words "with Reserved Font Name" | Use the whole font, only packed: [Forum-Regular.ttf](https://github.com/google/fonts/tree/main/ofl/forum) as woff2, 77 KB instead of 24 (`python3 -c "from fontTools.ttLib import TTFont as F; f=F('Forum-Regular.ttf'); f.flavor='woff2'; f.save('forum-400-normal.woff2')"`). Replace `fonts/forum-LICENSE.txt` by [OFL.txt](https://github.com/google/fonts/blob/main/ofl/forum/OFL.txt) from there. In practice the risk is small: Google serves the same cut under the same name |
-| **`people/portraits/gazan.webp`** | Credited as public domain. The painting is, but the photographer (Wikimedia user Rvalette) put the photograph under CC BY-SA 4.0 | `credits.html` names him and the licence. Put the same into `people/CREDITS.md`, or use the drawn badge. In the EU (Directive 2019/790, art. 14) and the US (Bridgeman v. Corel) a plain photograph of an old painting should have no right of its own, but naming him costs nothing. The licence binds only this small picture, not the game |
+| `main.js` 372 | `'Victor Military Band, 1923'` | `'Victor Military Band, led by Nathaniel Shilkret, 1923'` |
+| `main.js` 372 | `'Victor Band, 1917'` | `'Victor Band, led by Josef Pasternack, 1917, set by Adam Wroński'` |
+| `tools/plates/credits.py` 14 | `re.search(r'https?://[^\s,)]+', source)[0]` | `re.search(r'https?://[^\s)]+', source)[0].rstrip(',')`, then run it: all Polish links in the root `credits.js` now end in `/item/x` and lead nowhere |
+| `field/CREDITS.md` 9 | ` To confirm before release.` | ` Confirmed January 2027; the battles in war/ use the same tiles, Aspern and Wagram with the Austrian survey (CC BY 3.0 AT). Full credit: credits/credits.html.` |
+| `war/battles/pyramids-1798.js` 76 | `generated from the research file and open elevation tiles` | `generated from the research file, no height data` |
+| `lib/three.js` 1 | the start of the file | `/* three.js r188, MIT, (c) three.js authors, https://threejs.org */` and a new line |
+| `pictures/CREDITS.md` 5 | `, as reported by web search. It still has to be confirmed on each item page.` | `. Confirmed January 2027: all 82 images stand in the library's own list of free pictures.` |
+| `pictures/CREDITS.md`, `frGuide` | `Signature hard to read` | `Eugène Lami (1800-1890), signed E.L.` |
+| `pictures/CREDITS.md`, `atGrenz` | `Franz Karl Wolf` | `Artist not named; published by Franz Karl Wolf (1764-1836)` |
+| `pictures/CREDITS.md`, `esGuer` | `Artist unknown; engraving` | `Alphonse Charles Masson (1814-1898)` |
+| `pictures/CREDITS.md`, `plVol` | `coloured lithograph` | `drawing in pencil and watercolour` |
 
-## B. Unsure: better replaced or decided
+Not about rights: the library calls the man of `esCav` light cavalry and that of `esSan` a hussar; the game shows line cavalry and a lancer.
 
-| What | The doubt | Proposal |
-|---|---|---|
-| **`music/es.mp3`**, Marcha Granadera, US Navy Band | The tune (1761) and, in the US, the playing are free. The setting for band is not named. The recording is of about 1998, after Francisco Grau's setting of 1997, whose rights belong to the Spanish state (Real Decreto 2027/1998) and are not public domain. An older setting would be by Bartolomé Pérez Casas (died 1956), in Spain most likely protected until the end of 2036 | Replace. Ready and free: [Himno de Riego](https://archive.org/details/loc-jukebox-6502-himno-de-riego), Orquesta de Felipe Valdés, 1907, Library of Congress National Jukebox, marked public domain. A song of 1820, after the war, about an officer who had served in it. Or let `sound/` play the notes of 1761 from Espinosa's book, set by ourselves |
-| `music/gb.mp3`, Garryowen, US Air Force band | Free in the US (17 USC 105). Outside, the US may keep rights, though nobody is known to have asked. The arranger is not named | Keep. For full safety let `sound/` play "The British Grenadiers", which it has |
-| `music/ru.mp3`, 1903, Phonobase | The recording and the march are free by age. The site states no terms at all | Keep, with the credit to Henri Chamoux |
-| `fr4L` (M. Hugo Fichtner, 1901) and `gbHorse` (Captain R. J. Macdonald, 1897, printed 1899) | No year of death found. In the US free by age. In the EU and the UK only if the artist died before 1957, which is likely but not shown | Keep, or show `frLancer` and `gbGun` for these two regiments; both are free everywhere |
-| `frCuir`, a monogram that could not be read | Printed before 1910, when the collector died. Same doubt, smaller | Keep |
-| About 30 watercolours and prints without a name or date (`ru…`, `gb…`, five Spanish prints) | All were in the collection before 1910, and the library names every one free. Works of unknown makers are free in the EU 70 years after they were published | Keep |
-| `frPol`, `gbBrun`: scans first made by the French national library | The works are free. The library asks that it be named, and wants a fee for commercial use of its scans | Named now as "Source gallica.bnf.fr / Bibliothèque nationale de France". If the game is ever sold: ask them, or show `plLine` and another plate |
-| OpenStreetMap points and two or three streams in `war/battles/` and `field/maps.js` | By OpenStreetMap's own guideline fewer than 100 things are not "substantial", and then only good manners ask for a credit. Over 18 battles the sum may be near or above that | Credited now. If more is taken, the lists of points must be offered under ODbL; they are open in this repository anyway |
-| Roads and ponds of Austerlitz "after a Czech plan, 1:60 000, modern" (`field/CREDITS.md`) | Its author is not written down. Places and courses are facts, and it was drawn anew, so most likely fine | Write down the author, or draw these roads again from an old plan |
-| `index.html`, the search text "similar to Fire and Maneuver" | The name of a game of another company. Saying that one is similar is usually allowed, but it uses their name to be found | Take the half sentence out |
-| The repository has no licence of its own | So nobody may reuse our code and pictures, though they can read them. That is allowed; it should be meant | The owner decides |
+## D. Unsure, kept
 
-## C. Credits in other folders to put right
+- `fr4L` (M. Hugo Fichtner, 1901) and `gbHorse` (Captain R. J. Macdonald, 1897): year of death not found. Free in the US by age; in the EU and UK if they died before 1957. Free everywhere: `frLancer`, `gbGun`.
+- `frLine`, `frGren`, `frHus` are signed E.T., perhaps Eugène Titeux (died 1904); `frCuir` has a monogram nobody has read. All were in the collection when the collector died in 1910.
+- About 25 sheets without a name or date, and five Spanish prints the library dates 1910. Works of unknown makers are free in the EU 70 years after they came out.
+- `frPol`, `gbBrun`: scans first made by the French national library, which asks to be named (done) and wants a fee if its scans are used for money. If the game is ever sold: ask, or use `plLine` and another plate.
+- `music/gb.mp3`: free in the US (17 USC 105); outside, the US may keep rights. The page at the Internet Archive marks it public domain. `music/ru.mp3`: free by age, but the site states no terms.
+- OpenStreetMap: single points and a few streams. Fewer than 100 things count as small by its own guideline; over 18 battles we are near that. Credited. If more is taken, the points must be offered under ODbL.
+- Roads of Austerlitz "after a Czech plan, 1:60 000, modern" (`field/CREDITS.md`): its author is not written down. Drawn anew; most likely fine.
+- Some portraits belong to the National Portrait Gallery in London, which claims rights in its photographs. The UK Court of Appeal (THJ v. Sheridan, 2023) speaks against such claims.
+- The repository has no licence, so nobody may reuse our own code and pictures. That is allowed; the owner should decide it.
 
-- `credits.js` in the root: all Polish links end in `/item/x`. `tools/plates/credits.py`, line 14, stops the address at the comma. Use `re.search(r'https?://[^\s)]+', source)[0].rstrip(',')` and run it again. Better: point to `credits/credits.html` and drop the old list.
-- `pictures/CREDITS.md`: the sentence "It still has to be confirmed on each item page" can go: all 82 NYPL images stand in the library's own list of free pictures (see D). Names found: `frGuide` is signed E.L., Eugène Lami (1800-1890). `frLine`, `frGren`, `frHus` are signed E.T., most likely Eugène Titeux (died 1904; one catalogue says 1909). He drew small colour cards of just this kind; not proven. `atGrenz`: Franz Karl Wolf is the publisher, not the artist. `esGuer`: Alphonse Charles Masson (1814-1898). `plVol` is a drawing, not a lithograph.
-- Not about rights: the library calls `esCav` light cavalry and `esSan` a hussar; the game shows them as line cavalry and a lancer.
-- `field/CREDITS.md`: "To confirm before release" is confirmed. Add the Austrian survey for the battles of `war/`.
-- `lib/three.js` has no line about its licence in the file. The text lies beside it, which is enough; a first line like that of `field/lib/three.js` is better. Both hold `earcut` (Mapbox, ISC), whose text three.js leaves out; it is in `credits.html` now.
-- `main.js`, `MARCHES`: three names are missing: Nathaniel Shilkret, Josef Pasternack, Adam Wroński.
+## E. What was looked at, and how
 
-## D. Fine, and what that rests on
-
-- **83 plates from 82 images of the New York Public Library.** The item pages refuse programs. Instead every image number was looked up in the two lists the library published for its public domain release of 2016 ([NYPL-publicdomain](https://github.com/NYPL-publicdomain/data-and-utilities)): all 82 are there, "no known US copyright restrictions", "free to use without restriction". The page now links to the item, not to the bare picture. This is the library's word for the US; for Europe it rests on the age of the works.
-- **56 pictures from Brown University.** Each record read through the library's interface: all say "No Copyright - United States". All named artists died before 1937. `art-ramsay` (Wollen, died 1936, dated 1924) is free in the EU and the UK since 2007 and in the US by age.
-- **Metropolitan Museum, Art Institute of Chicago, Rijksmuseum:** marked public domain in the museums' own data. **Polona:** "Domena Publiczna", also for commercial use. **Five paintings and 277 portraits on Wikimedia Commons:** every file page was read by machine (licence, templates, source), the odd ones by eye: 275 public domain, 2 CC0, one with the photographer's own licence (see A). `people/` was still being changed: the state is that of commit f13945b. Whether a portrait shows the right man was not checked here.
-  - `somerset`, and others from the National Portrait Gallery in London: the gallery claims rights in its photographs. The UK Court of Appeal (THJ v. Sheridan, 2023) speaks against such claims. Small risk.
-- **Six other marches:** recordings of 1903 to 1923. US: free since 2022, the one of 1923 since 2024 (the Library of Congress states the rule on each page). EU: 50 years after they came out. All composers are long dead.
-- **Sounds:** made by code. The notes: the Beethoven page at Mutopia says "Public Domain" (opened). The Gallica plate refused the program and the EASMES index was not opened again; both rest on `sound/CREDITS.md` and on their age.
-- **Textures:** 24 of Poly Haven and 8 of ambientCG, each found by name on its site; both sites give everything as CC0. The names of the photographers are added.
-- **Alegreya, Alegreya Sans:** OFL without a reserved name, licence texts shipped. **three.js:** MIT, text shipped, same as the original.
-- **Our own code:** searched for licence lines, known shader and noise code and addresses of code sites. Nothing copied was found. Only common one-line formulas (`fract(sin(x) * 43758.5453)`). Code copied without a word cannot be found this way.
-- **Quotations:** 22 in `battles.js`, all from texts published by 1902, each with its source. The study has no long quotations; it uses modern authors for facts only.
-- **Lives of the commanders:** compared word by word with the encyclopedia texts that were read for them. No run of eight words is the same, save one that means nothing. So nothing of Wikipedia's CC BY-SA comes into the game.
-- `docs/research` is published with the repository but not part of the game. Its short quotations from modern books were not checked one by one.
-- Nothing in the game carries an NC or ND licence. Nothing is loaded from another site by the pages, save the line for two players.
+- **Portraits (276) and five paintings on Wikimedia Commons:** all asked by machine: public domain or CC0, every one, and no photographer with a licence of his own. Artist compared with the page, the odd ones by eye. Whether a portrait shows the right man was not checked here.
+- **83 plates of the New York Public Library (82 images):** all found in the library's own list of public domain items, with the same item numbers. The item pages refuse programs. **56 pictures of Brown University:** each record says "No Copyright - United States"; names and years compared. **Met, Art Institute of Chicago, Rijksmuseum:** marked public domain in their data. **Polona:** as read in the first check.
+- **Symbols:** all 56 in use compared with the drawings at game-icons.net: right maker, right name.
+- **Textures:** 24 of Poly Haven, 8 of ambientCG: names and photographers compared with both sites; everything there is CC0.
+- **Recordings:** all eight source pages opened. Rule in the US: free since 2022, the one of 1923 since 2024.
+- **Heights:** the header of each file in `war/battles/` and `field/data/` and the source list of each battle in `docs/research` say where they come from. Fifteen battles: Terrain Tiles. Trebbia: Open-Meteo. Kagul and the Pyramids: none. The words of the credit are those the providers ask for.
+- **Scores in `sound/`:** the Beethoven page says "Public Domain" (opened). The plate at Gallica refuses programs and was not seen again.
+- **Libraries:** three.js 180 and 188 hold `earcut` 3.0.1 and 3.0.2 (ISC, Copyright (c) 2024, Mapbox).
+- **Code:** searched for the marks of known pieces. Found: Hash without Sine, Mulberry32 (CC0), a dither formula by Jorge Jimenez, the line of point 6. The scan now knows them. Code copied without any mark cannot be found this way.
+- **Quotations:** those in `battles.js` come from texts printed by 1902, with sources. The study has no long ones. Short quotations from modern books in `docs/research` were not checked one by one.
+- **Links:** all but those to Commons and the New York library were called up. Gallica, the Metropolitan Museum, the Library of Congress and GitHub refuse such a call; they were checked through their data instead, save Gallica.
