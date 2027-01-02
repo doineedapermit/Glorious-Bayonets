@@ -39,6 +39,7 @@ All pictures are CC0 (public domain dedication); nothing else was taken from out
 - `data/plants-cards.js` (made by `tools/plants-bake.py`): branch ends composed from single leaves of ambientCG (https://ambientcg.com) LeafSet004, LeafSet014, LeafSet016, LeafSet019, LeafSet024, LeafSet025, LeafSet030, and of Poly Haven (https://polyhaven.com) models `shrub_02` and `shrub_04`. Pine needles, bare twigs, grass, wheat, rye, oats, barley, stubble and weeds are drawn in code.
 - `data/plants-bark.js` (made by `tools/plants-bark.py`): Poly Haven textures `bark_willow_02`, `pine_bark`, `bark_willow`; birch bark drawn in code.
 - All trees, bushes, shocks of corn, fields of corn and their far pictures are grown in code (`plants-trees.js`, `plants-crops.js`) when the field opens.
+- Wheat, rye, oats, barley, birch boughs and winter vine stocks were drawn anew in true measure by the same script (birch leaves from LeafSet004 and LeafSet014). Hedges and birches are grown in code. That vines in Lower Austria stood as low stocks with a stake each, close to the ground, until the 1950s: museum village Niedersulz, "Weinbau im Weinviertel anno dazumal" (read only, nothing copied).
 - Looked at, not used: Lejeune, Battle of Borodino and Battle of Marengo; Vernet, Battle of Valmy; Shishkin, A Rye Field (all on Wikimedia Commons, public domain). Photograph "Dehesa1.jpg" on Wikimedia Commons, for the shape and tone of holm oaks.
 
 ## Buildings and works (buildings-works)
@@ -54,3 +55,6 @@ All pictures are CC0 (public domain dedication); nothing else was taken from out
 ## Camera and picture (camera.js, picture.js, picture-signs.js, picture-proof.js)
 - Everything is made in code; nothing downloaded.
 - Measured and looked at only, nothing copied: the values (light, middle, dark) of Lejeune, "Bataille de la Moskowa" and "Bataille de Marengo", and Gros, "Napoleon sur le champ de bataille d'Eylau" (Wikimedia Commons, public domain). The coloured plan follows the manner of hand-coloured battle plans of the time.
+
+## Infantry, second pass (men*.js, uniforms.js)
+- Everything is still made in code; nothing downloaded. Read only, through search summaries and not the pages themselves: for the Russian greatcoat rolled over the left shoulder (order of July 1808) and linen trousers in one piece with their gaiters, Viskovatov as quoted on marksrussianmilitaryhistory.info, vonpeterhimself.com and scribd.com; for British plumes by company, britishempire.co.uk and theminiaturespage.com.

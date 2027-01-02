@@ -16,9 +16,9 @@ const mixV = (a, b, t) => a.map((v, i) => lerp(v, b[i], t)), G2 = (x, w) => Math
 // A figure uses one set only, so a colour bearer, a drummer and an officer are right in every clip and the crowd need not know who they are:
 // 0 musket (rider: sabre)   1 colour or spontoon (rider: lance)   2 drum (rider: trumpet)   3 sword (rider: both hands on the reins)
 const B = { hip: 0, chest: 1, head: 2, tail: 3, thL: 4, shL: 5, ftL: 6, thR: 7, shR: 8, ftR: 9, rod: 10 }, NB = 31, AR = k => ({ uaL: 11 + k * 5, laL: 12 + k * 5, uaR: 13 + k * 5, laR: 14 + k * 5, item: 15 + k * 5 }), AN = 1.5, TOP = 24, HAND = 1.25;
-const J = { hip: [0, 15.6, 0], waist: [0, 18.2, 0], neck: [-.1, 25.2, 0], sh: s => [-.1, 24, 3.05 * s], el: s => [-.35, 18.5, 4.15 * s], wr: s => [.5, 14, 4.45 * s], th: s => [0, 15.2, 1.4 * s], kn: s => [.35, 8.4, 1.55 * s], an: s => [-.3, AN, 1.65 * s] };   // s: 1 right, -1 left
+const J = { hip: [0, 15.6, 0], waist: [0, 18.2, 0], neck: [-.1, 25.2, 0], sh: s => [-.1, 24.1, 3.32 * s], el: s => [-.35, 18.5, 4.3 * s], wr: s => [.5, 14, 4.55 * s], th: s => [0, 15.2, 1.4 * s], kn: s => [.35, 8.4, 1.55 * s], an: s => [-.3, AN, 1.65 * s] };   // s: 1 right, -1 left
 const LEN = { ua: hyp(...sub(J.el(1), J.sh(1))), la: hyp(...sub(J.wr(1), J.el(1))), th: hyp(...sub(J.kn(1), J.th(1))), sh: hyp(...sub(J.an(1), J.kn(1))) };
-const TRUNK = [[15.4, -.1, 1.78, 2.35], [16.8, -.1, 1.7, 2.24], [18.3, 0, 1.62, 2.08], [20, .12, 1.84, 2.42], [22, .2, 2.06, 2.78], [23.3, .08, 1.86, 2.9], [24.2, -.08, 1.46, 2.62], [24.8, -.14, 1.12, 1.7], [25.15, -.15, .95, 1.1]];
+const TRUNK = [[15.4, -.1, 1.78, 2.35], [16.8, -.1, 1.7, 2.24], [18.3, 0, 1.62, 2.08], [20, .12, 1.84, 2.42], [22, .2, 2.06, 2.86], [23.3, .08, 1.9, 3.1], [24.3, -.08, 1.48, 2.86], [24.85, -.14, 1.12, 1.8], [25.15, -.15, .95, 1.1]];
 const oval = y => { let i = 0; while (i < TRUNK.length - 2 && TRUNK[i + 1][0] < y) i++; const a = TRUNK[i], b = TRUNK[i + 1], t = clamp((y - a[0]) / (b[0] - a[0])); return [1, 2, 3].map(k => lerp(a[k], b[k], t)); };
 const SQ = 2.35, on = (a, y, off = 0) => { const [x, d, w] = oval(y), c = cos(a), s = sin(a), f = 1 / pow(pow(abs(c), SQ) + pow(abs(s), SQ), 1 / SQ), n = norm([c / d, 0, s / w]); return [[x + d * c * f + n[0] * off, y, w * s * f + n[2] * off], n]; };
 
@@ -33,7 +33,7 @@ class Sew {
   // a net of points f(u, v). Normals come from its own faces, so folds and noses shade truly. out: a point inside, or a direction, that the face must look away from / along
   net(f, nu, nv, { bn, inside, along, back, thick = 0, slots, one } = {}) {
     const P = []; for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) P.push(f(i / nu, j / nv)); const id = (i, j) => i * (nv + 1) + j, key = p => ((Math.round(p[0] * 400) + 65536) * 131072 + Math.round(p[1] * 400) + 65536) * 131072 + Math.round(p[2] * 400) + 65536, N = new Map(), put = (p, n) => { const k = key(p), o = N.get(k); if (o) { o[0] += n[0]; o[1] += n[1]; o[2] += n[2]; } else N.set(k, n.slice()); }; let w = 0;
-    const faces = []; for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const q = [id(i, j), id(i, j + 1), id(i + 1, j + 1), id(i + 1, j)], s = slots ? SLOT[slots((i + .5) / nu, (j + .5) / nv)] ?? this.s : this.s; for (const t of [[q[0], q[1], q[2]], [q[0], q[2], q[3]]]) { const [a, b, c] = t.map(k => P[k]), n = cross(sub(b, a), sub(c, a)); if (hyp(...n) < 1e-7) continue; for (const k of t) put(P[k], n); faces.push([t, s]); const m = [(a[0] + b[0] + c[0]) / 3, (a[1] + b[1] + c[1]) / 3, (a[2] + b[2] + c[2]) / 3]; w += along ? dot(n, along) : inside ? dot(n, sub(m, typeof inside === 'function' ? inside(m) : inside)) : 0; } }
+    const faces = []; for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const q = [id(i, j), id(i, j + 1), id(i + 1, j + 1), id(i + 1, j)], sn = slots ? slots((i + .5) / nu, (j + .5) / nv) : null, s = sn ? SLOT[sn] : this.s; if (sn === '') continue; for (const t of [[q[0], q[1], q[2]], [q[0], q[2], q[3]]]) { const [a, b, c] = t.map(k => P[k]), n = cross(sub(b, a), sub(c, a)); if (hyp(...n) < 1e-7) continue; for (const k of t) put(P[k], n); faces.push([t, s]); const m = [(a[0] + b[0] + c[0]) / 3, (a[1] + b[1] + c[1]) / 3, (a[2] + b[2] + c[2]) / 3]; w += along ? dot(n, along) : inside ? dot(n, sub(m, typeof inside === 'function' ? inside(m) : inside)) : 0; } }
     const flip = (inside || along) && w < 0, bones = typeof bn === 'function' ? bn : () => bn || this.b;
     for (const side of back || thick ? [1, -1] : [1]) { const seen = new Map(), k = flip ? -side : side, V = (e, s) => { const kk = e * 64 + s; let r = seen.get(kk); if (r === undefined) { const n = norm(N.get(key(P[e])) || [0, 1, 0]).map(x => x * k); let b = bones(P[e], (e / (nv + 1) | 0) / nu, e % (nv + 1) / nv); if (typeof b === 'function') b = b(P[e]); r = this.v(add(P[e], n, thick / 2), n, b, s); seen.set(kk, r); } return r; };
       for (const [t, s0] of faces) { const s = side < 0 && back && back !== true ? SLOT[back] : s0, [a, b, c] = t.map(e => V(e, s)); k > 0 ? this.i.push(a, b, c) : this.i.push(a, c, b); } }
@@ -73,34 +73,41 @@ const surface = `float menFade(vec3 at){ return 1. - smoothstep(3., 16., distanc
 // noise without the steps of the texel grid, so that relief made from it is smooth under the nose
 vec4 menNoise(vec2 q){ q = q * 256. - .5; vec2 i = floor(q), f = q - i; f = f * f * (3. - 2. * f); return textureLod(uNoise, (i + f + .5) / 256., 0.); }
 float menFur(vec3 l, float seed){ float a = atan(l.z, l.x); return menNoise(vec2(a * .8 + sin(l.y * 1.3) * .02, l.y * .05) + seed).b; }
+// what is stamped on the plate of the shako: a spread bird over a ball, which at arm's length is an eagle, a grenade or a crowned cipher alike
+float menBadge(vec3 l){ if (l.x < 1.2 || abs(l.z) > 1. || l.y < 29.2 || l.y > 31.4) return 0.; vec2 q = vec2(abs(l.z), l.y - 30.32); float body = 1. - smoothstep(.1, .2, length(q * vec2(1., .5))), head = 1. - smoothstep(.06, .13, length(q - vec2(.03, .46))), wing = (1. - smoothstep(.05, .13, abs(q.y - .12 - q.x * .75 + q.x * q.x * .7))) * (1. - smoothstep(.5, .6, q.x)) * (.75 + .25 * sin(q.x * 42.)), ball = 1. - smoothstep(.17, .25, length(q + vec2(0., .46))); return max(max(body, head), max(wing, ball)); }
 // height of the surface in metres: 0 cloth in folds, 1 felt, 2 bearskin, 3 calfskin of the pack, 4 feathers, 5 stamped brass
 float menRelief(vec3 l, int m, float seed){ vec4 a = menNoise(vec2(l.z + l.x * .7, l.y) * vec2(.019, .031) + seed * 3.7);
   if (m == 0) { float joint = exp(-pow((l.y - 18.5) / 1.8, 2.)) * step(2.9, abs(l.z)) + exp(-pow((l.y - 8.4) / 2., 2.)) * .8 + exp(-pow((l.y - 15.2) / 1.6, 2.)) * .5; float s = seed * 40., w = sin(l.y * .83 + l.z * 1.1 + s) + .6 * sin(l.z * 1.9 - l.y * .47 + l.x * .8 + s * 1.7); float run = sin((l.y + .45 * abs(l.z) - .3 * l.x) * 2.3 + w * 1.5 + s * .5) * .5 + .3 * sin(l.y * 4.9 - l.z * 1.7 + w * 2.1 + s); return run * (.0009 + .0085 * joint) + w * .0011 + (a.g - .5) * .0022; }      // folds from sines: eight bits of noise would show as ribs
   if (m == 1) return (a.r - .5) * .006 + (a.g - .5) * .0015; if (m == 2) return (menFur(l, seed) - .5) * .009 + (a.r - .5) * .012; if (m == 3) return (menNoise(vec2(l.z + l.x, l.y * .22) * .09 + seed).b - .5) * .003 + (a.r - .5) * .01; if (m == 4) return (menNoise(vec2(l.z + l.x, l.y * .3) * .12 + seed).b - .5) * .006;
-  return (menNoise(l.zy * .06).b - .5) * .0016; }
+  return (menNoise(l.zy * .06).b - .5) * .0012 + menBadge(l) * .0045; }
 void dressed(inout Surf s, vec3 local, int slot, float seed){
   vec3 l = local / ${U.toFixed(4)}, lx = dFdx(l), ly = dFdy(l), px = dFdx(s.at), py = dFdy(s.at); float r1 = fract(seed * 91.7 + .13), r2 = fract(seed * 57.3 + .71), r3 = fract(seed * 23.9 + .37), r4 = fract(seed * 311.1), k = menFade(s.at); vec3 c = s.albedo;
   bool cloth = slot == ${SLOT.coat} || slot == ${SLOT.facing} || slot == ${SLOT.lining} || slot == ${SLOT.lapel} || slot == ${SLOT.breeches} || slot == ${SLOT.gaiter} || slot == ${SLOT.collar} || slot == ${SLOT.greatcoat} || slot == ${SLOT.cloth} || slot == ${SLOT.clothtrim} || slot == ${SLOT.spareA};
   // no two coats came from one vat or saw the same summers
   if (slot == ${SLOT.coat}) { float lum = dot(c, vec3(.3, .6, .1)); c = mix(c, vec3(lum) * vec3(1.12, 1., .84) + .012, .22 * r1) * (.8 + .46 * r2); }
-  else if (slot == ${SLOT.breeches}) c *= mix(vec3(1.04, 1.03, 1.02), vec3(.72, .69, .63), r3 * r3);
+  else if (slot == ${SLOT.breeches}) { c *= mix(vec3(1.02, .99, .94), vec3(.7, .65, .57), r3 * r3);
+    // one man in eight has a knee patched with what there was
+    if (r2 > .88 && l.x > .2 && (r1 > .5) == (l.z > 0.)) { vec2 q = vec2(abs(l.z) - 1.55 + .2 * sin(l.y * 1.7), l.y - 9.9 + r1 * .8); float e = max(abs(q.x) - .62, abs(q.y) - .95); c = mix(c, r3 > .5 ? vec3(.2, .17, .13) : c * vec3(.72, .7, .74), k * (1. - smoothstep(-.03, .03, e))); c *= 1. - .35 * k * (1. - smoothstep(.02, .1, abs(e + .05))); } }
   else if (slot == ${SLOT.skin}) { c *= mix(vec3(1.12, 1.1, 1.06), vec3(.74, .66, .6), r1); c.r *= 1. + .12 * r2; }
   else if (slot == ${SLOT.hair}) c = mix(c, r3 < .2 ? vec3(.24, .15, .07) : r3 < .3 ? vec3(.2, .19, .18) : r3 < .6 ? vec3(.018, .014, .012) : c, .75) * (.7 + .6 * r1);
   else if (slot == ${SLOT.pack}) c *= mix(vec3(1.5, 1.35, 1.2), vec3(.6, .55, .5), r2);
-  else if (slot == ${SLOT.greatcoat}) c *= .78 + .4 * r1; else if (slot == ${SLOT.belt} || slot == ${SLOT.spareA}) c *= mix(vec3(1.05), vec3(.78, .74, .66), r4); else if (slot == ${SLOT.plume}) c *= .8 + .35 * r3;
+  else if (slot == ${SLOT.greatcoat}) c *= .78 + .4 * r1; else if (slot == ${SLOT.belt}) c *= mix(vec3(1.05, 1.06, 1.08), vec3(.85, .83, .79), r4 * r4); else if (slot == ${SLOT.spareA}) c *= mix(vec3(1., .99, .97), vec3(.7, .67, .6), r4);      // pipeclay, wool and linen are three different whites else if (slot == ${SLOT.plume}) c *= .8 + .35 * r3;
+  // greasy cuffs, a shako gone brown in the sun or under its oilcloth
+  if ((slot == ${SLOT.facing} || slot == ${SLOT.coat}) && abs(l.z) > 3.2 && l.y < 16.) c *= 1. - .38 * r3 * (1. - smoothstep(13.6, 16., l.y + .5 * sin(l.x * 3. + seed * 30.)));
+  bool oil = false; if (slot == ${SLOT.hat}) { oil = r3 > .86 && dot(c, vec3(1.)) < .15; c = oil ? vec3(.022, .02, .016) : mix(c, c * vec3(1.7, 1.35, 1.), r1 * r1 * .8); if (oil) s.gloss = .5; }
   // the road: dust and mud from the shoes upwards
-  float low = clamp(1. - l.y / 11., 0., 1.); if (slot != ${SLOT.steel} && slot != ${SLOT.wood} && slot != ${SLOT.brass}) c = mix(c, mix(vec3(.2, .155, .1), vec3(.07, .05, .034), uWet), low * low * (slot == ${SLOT.shoe} || slot == ${SLOT.gaiter} ? .04 + .3 * r4 * r4 : .08 + .42 * r4));
+  float low = clamp(1. - l.y / 11., 0., 1.); if (slot != ${SLOT.steel} && slot != ${SLOT.wood} && slot != ${SLOT.brass}) c = mix(c, mix(vec3(.2, .155, .1), vec3(.07, .05, .034), uWet), low * low * (slot == ${SLOT.shoe} || slot == ${SLOT.gaiter} ? .1 + .42 * r4 : .1 + .45 * r4));
   if (slot == ${SLOT.hatmetal} || slot == ${SLOT.brass}) { s.metal = .72; c *= 1.12; }
   if (k > .01) { vec2 q = vec2(l.z + l.x * .7, l.y); vec4 a = menNoise(q * vec2(.019, .031) + seed * 3.7), b = textureGrad(uNoise, q * .17 + seed, (lx.zy + vec2(lx.x * .7, 0.)) * .17, (ly.zy + vec2(ly.x * .7, 0.)) * .17); int m = -1;
     if (cloth) { m = 0; c *= 1. + (a.r - .5) * .2 * k + (b.b - .5) * .07 * k * (1. - uLook); c *= 1. - .3 * k * (1. - clamp((s.ao - .3) * 1.9, 0., 1.)); }
     else if (slot == ${SLOT.belt}) { c *= 1. + (a.r - .5) * .16 * k + (b.b - .5) * .1 * k; c *= 1. - .34 * k * (1. - clamp((s.ao - .3) * 1.9, 0., 1.)); }
     else if (slot == ${SLOT.hair}) c *= .55 + .9 * menNoise(vec2(atan(l.z, l.x) * 1.3 + l.y * .04, l.y * .05) + seed).b;
-    else if (slot == ${SLOT.hat}) { m = 1; c *= 1. + ((a.r - .5) * .35 + (b.b - .5) * .12) * k; s.gloss = clamp(s.gloss - .1 * b.g, .03, .4); }
+    else if (slot == ${SLOT.hat}) { m = 1; c *= 1. + ((a.r - .5) * .35 + (b.b - .5) * .12) * k; if (!oil) s.gloss = clamp(s.gloss - .1 * b.g, .03, .4); }
     else if (slot == ${SLOT.mane}) { m = 2; float f = menFur(l, seed), g = menNoise(vec2(atan(l.z, l.x) * .33, l.y * .05) + seed).g; c *= (.5 + 1. * f) * (.75 + .5 * g); c += vec3(.012, .009, .006) * smoothstep(.55, .85, f) * k; }
     else if (slot == ${SLOT.pack}) { m = 3; float f = menNoise(vec2(l.z + l.x, l.y * .22) * .09 + seed).b; c *= 1. + (f - .5) * .7 * k + (a.r - .5) * .5; }
     else if (slot == ${SLOT.plume}) { m = 4; c *= .72 + .56 * menNoise(vec2(l.z + l.x, l.y * .3) * .12 + seed).b; }
     else if (slot == ${SLOT.epaulette}) { c *= .55 + .75 * smoothstep(.3, .6, texture(uNoise, vec2(atan(l.x + .1, abs(l.z) - 2.95) * 1.2, l.y * .02)).b); } else if (slot == ${SLOT.wood}) c *= 1. + (menNoise(l.xy * vec2(.02, .3)).b - .5) * .7 * k;
-    else if (slot == ${SLOT.hatmetal} || slot == ${SLOT.brass}) { m = 5; s.gloss = clamp(s.gloss + (b.g - .5) * .25, .5, .95); c *= .8 + .4 * a.r; }
+    else if (slot == ${SLOT.hatmetal} || slot == ${SLOT.brass}) { m = 5; s.gloss = clamp(s.gloss + (b.g - .5) * .25, .5, .95); c *= (.8 + .4 * a.r) * (slot == ${SLOT.hatmetal} && l.y > 29.2 ? mix(.72, 1.12, menBadge(l)) : 1.); }
     else if (slot == ${SLOT.steel}) { s.gloss = clamp(s.gloss + (b.g - .5) * .2, .5, .95); c *= (.86 + .28 * a.g) * vec3(1.07, 1., .9); }
     if (m >= 0) { vec3 n = s.normal, g1 = cross(py, n), g2 = cross(n, px); float det = dot(px, g1), h = menRelief(l, m, seed), hx = menRelief(l + lx, m, seed) - h, hy = menRelief(l + ly, m, seed) - h; vec3 gr = sign(det) * k * (hx * g1 + hy * g2), v = abs(det) * n - gr; if (dot(v, v) > 1e-20) { v = normalize(v); s.normal = normalize(mix(n, v, step(.3, dot(v, n)) * .9)); } }
     if (slot == ${SLOT.skin} && l.y > 25.8 && l.y < 29. && l.x > .55 && abs(l.z) < 1.3) { // a face: eyes under their brows, the red of cheeks and lips, yesterday's beard
@@ -111,12 +118,49 @@ void dressed(inout Surf s, vec3 local, int slot, float seed){
       c = mix(c, c * vec3(.32, .28, .26), f * .8 * (1. - smoothstep(.05, .13, abs(l.y - 28.42 - .1 * sin((z - .15) * 3.)))) * smoothstep(.12, .25, z) * (1. - smoothstep(.75, .98, z))); } }
   c *= 1. - .35 * uWet * (s.metal > .5 ? 0. : 1.); s.albedo = clamp(c, 0., .8); if (cloth) s.gloss = .03 + .12 * uWet; }
 `;
+// ---------- no two men alike. The crowd gives every man of a class the same movement and every man of a kind the same body; these few lines, run on the card for each of them, make him himself. They cost no draw call.
+// They are put into the crowd's figure shader where it is made (see 'each' below), because what they say belongs to the men and not to the crowd: F.tailor.man holds them for anyone who would rather call them by name
+const manGLSL = C => { const at = n => (C[n] || C.stand).start + '.', hat = [SLOT.skin, SLOT.hair].map(k => `slot != ${k}`).join(' && '); return {
+// who does what. c: first frame, frames, phase; own: the movement texel of his class; front: that of the front rank. cls: 0 in the ranks, 1 front rank, 2 third rank, 3 leader, 11 12 13 16 dead
+clip: `vec3 menClip(vec3 c, int cls, float seed, vec4 own, vec4 front, bool thin){ if (abs(c.x - ${at('dead')}) < 3.5 && (cls == 11 || cls == 12 || cls == 13 || cls == 16)) { c.x = ${at('dead')} + floor(hash1(vec2(seed * 71., 12.)) * 7.999); return c; }      // eight ways of lying, as many of each
+  if (cls > 2) return c; float r = hash1(vec2(seed * 67., 11.));
+  if (c.x == ${at('flee')} || c.x == ${at('flee2')}) { if (r < .3) c.x = ${at('flee2')}; else if (r > .96) c.xy = vec2(${at('limp')}, ${C.limp.frames}.); else c.x = ${at('flee')}; return c; }      // three in ten have thrown the musket away, one in twenty-five limps
+  bool square = front.x == ${at('kneel')}; if (c.x == ${at('fire')}) { if (square) { if (r < .5) c = vec3(${at('guard')}, ${C.guard.frames}., fract(uWall / ${C.guard.seconds.toFixed(1)} + r * 7.)); return c; }
+    if (own.w > 0. && own.w < .03) { c.z += (r - .5) * .2 * smoothstep(.135, .3, c.z) * (1. - smoothstep(.78, .96, c.z)); if (cls == 1 && !thin) c.x = ${at('fire1')}; }      // a volley goes off as one, but every man loads at his own pace, and they close up again at the ready
+    if (cls == 2) c.x = ${at('fire3')}; }
+  return c; }
+`,
+// his build and his face: p and n as the figure is cut, in metres. slot, b: what it is made of and which bone carries it
+shape: `vec3 menShape(vec3 p, int slot, int b, float seed, bool dead, bool near){ vec3 l = p * ${(1 / U).toFixed(4)}; float a = hash1(vec2(seed * 43., 21.)) - .5, e = hash1(vec2(seed * 59., 22.)) - .5, c = hash1(vec2(seed * 73., 23.)) - .5, d = hash1(vec2(seed * 97., 24.)) - .5;
+  if (b == ${B.head}) { if (dead && ${hat} && hash1(vec2(seed * 31., 25.)) < .5) return vec3(0., ${(27.6 * U).toFixed(3)}, 0.); if (!near) return p; float f = smoothstep(.2, 1.3, l.x), low = 1. - smoothstep(26., 27.9, l.y);
+    if (slot == ${SLOT.hair} && l.x > 1.02 && l.y > 26.6 && l.y < 27.15 && d > .12) return vec3(.9, 26.9, 0.) * ${U};                                              // shaved, though his company wears moustaches
+    l.z *= 1. + low * a * .3 + .1 * e; l.y -= low * low * c * .75; l.x += f * (low * d * .5 + exp(-pow((l.y - 27.35) / .55, 2.)) * exp(-pow(l.z / .34, 2.)) * (e * .62 + .05) + exp(-pow((l.y - 28.4) / .22, 2.)) * a * .3 - exp(-pow((l.y - 27.1) / .5, 2.)) * exp(-pow((abs(l.z) - .95) / .4, 2.)) * (c + .5) * .32); return l * ${U}; }
+  if (!near || b == 15) return p; float arm = b >= 11 && b <= 14 ? smoothstep(16., 22.5, l.y) : 0.;
+  if (b >= 11 && b <= 14) { l.z += sign(l.z) * arm * a * .5; return l * ${U}; }
+  if (b > 3 && b < 10) { float k = step(5., l.y), z0 = 1.5 * sign(l.z); l.z = z0 + (l.z - z0) * (1. + k * c * .2); l.x *= 1. + k * c * .16; return l * ${U}; }
+  if (b == ${B.chest} || b == ${B.hip}) { float belly = exp(-pow((l.y - 18.4) / 2., 2.)); l.z *= 1. + (e * .09 + belly * d * .1) * smoothstep(0., 2., abs(l.z)) + a * .12 * smoothstep(20., 23.5, l.y); l.x += belly * (d * 1.1 + .1) * smoothstep(.2, 1.4, l.x); return l * ${U}; }
+  return p; }
+// how he stands: a few degrees of turn and of lean above the hips, so that levelled muskets are a hedge and not a comb
+vec3 menStance(vec3 e, float seed, float loose){ float k = smoothstep(.8, 1.15, e.y), t = (hash1(vec2(seed * 53., 26.)) - .5) * .2 * k * loose, r = (hash1(vec2(seed * 79., 27.)) - .5) * .1 * k * loose; e.xz = vec2(cos(t) * e.x - sin(t) * e.z, sin(t) * e.x + cos(t) * e.z); vec2 q = vec2(e.x, e.y - 1.02); e.xy = vec2(cos(r) * q.x - sin(r) * q.y, sin(r) * q.x + cos(r) * q.y + 1.02); return e; }
+`,
+// what distance does to cloth. A dark coat in its own shade goes grey in a renderer long before it does so to the eye, which weighs it against its neighbours; and a man is round, so light of sky and sun creeps about him. away: metres as the glass shows them
+far: `void menFar(inout Surf s, float away){ float k = smoothstep(18., 150., away); if (s.metal > .5 || k <= 0.) return; float l = dot(s.albedo, vec3(.3, .6, .1)) + .002; s.albedo = clamp(mix(vec3(l), s.albedo, 1. + .5 * k) * mix(1., pow(l, -.28), k * .5), 0., .8); s.ao = mix(s.ao, max(s.ao, .7) + .5, k); s.thin = max(s.thin, .25 * k); }
+` }; };
+// the crowd makes its figures with F.material; here that call is given the lines above. Should crowd.js change so that the places are not found, its men go on exactly as they would without them, and this says so once
+let told = false; const each = C => { const g = manGLSL(C); F.tailor.man = g; if (F.material.men) { F.material.men(g); return; } const plain = F.material; let G = g;
+  const into = (s, list) => { for (const [a, b] of list) { if (!s.includes(a)) { if (!told) { told = true; console.warn('men: the crowd has changed, its men have lost what tells them apart: ' + a); } return null; } s = s.replace(a, () => b); } return s; };
+  F.material = o => { const n = o.name || ''; if (!n.startsWith('crowd-') || !o.place || o.place.includes('menShape')) return plain(o); let { place, surface, uniforms } = o;
+    if (o.defines && o.defines.HEAD) { const p = into(place, [['vec3 clip(Man m){', G.clip + G.shape + 'uniform sampler2D uPalette;\nvec3 clip0(Man m){'], ['void place(', 'vec3 clip(Man m){ return menClip(clip0(m), m.cls, m.seed, unit(m.row, 4 + m.cls * 2), unit(m.row, 6), texelFetch(uPalette, ivec2(' + SLOT.iron + ', m.tag), 0).a > .9); }\nvoid place('],
+        ['int fr = int(c.x', 'at = menShape(at, int(part.x + .5), int((part.w < .5 ? part.z : part.y) + .5), m.seed, m.cls > 10 && m.cls != 15, NEAR);\n  int fr = int(c.x'], ['vec3 e = (b * vec4(at, 1.)).xyz * m.scale;', 'vec3 e = (b * vec4(at, 1.)).xyz * m.scale; if (m.cls < 3) e = menStance(e, m.seed, 1.);']]);
+      if (p) { place = p.replace(/NEAR\)/, (o.defines.SMOOTH ? 'true' : 'false') + ')'); surface = G.far + 'uniform float uZoom;\n' + surface.replace(/\}\s*$/, ' menFar(s, distance(s.at, uEye) * uZoom); }'); } }
+    else if (n === 'crowd-far') { const p = into(place, [['smoothstep(180., 600., l * uZoom)', '(.34 + .4 * smoothstep(160., 600., l * uZoom))']]), q = into(surface, [['s.thin = .55 + .5 * clear;', 's.thin = .22;'], ['s.ao = 1. + .55 * clear;', 's.ao = 1. + 1.1 * clear;'],      // the light that saves a coat's colour is that of the sky: the sun behind him would dye every man orange
+        ['s.albedo = c.rgb / max(c.a, .01); }', 's.albedo = mix(c.rgb / max(c.a, .01), band((vUv.y / vec2(textureSize(uAtlas, 0)).x * ' + (4 * 16) + '. - .04) / .74 * 10.), .55); }']]); if (p && q) { place = p; surface = q; } }
+    return plain({ ...o, place, surface, uniforms }); }; F.material.men = v => { G = v; }; };
 F.module('men', async () => { for (const f of ['men-kit.js', 'men-body.js', 'men-moves.js']) await F.need(f); const A = F.tailor, baked = F.bake(NB, A.clips), cache = new Map(), cuts = F.wardrobe ? F.wardrobe.cuts : new Map(), same = new Map();
   const mesh = (kind, lod) => { const key = kind + '|' + lod; let g = cache.get(key); if (g) return g; const cut = cuts.get(kind) || cuts.get(kind === 'rider' ? 'rider' : 'foot') || { hat: 'shako', lapel: 1, belts: 2, pack: 1 };
     const k2 = lod < 3 ? key : outline(cut); if (lod === 3) { const old = same.get(k2); if (old) { cache.set(key, old); return old; } } g = A.figure(cut, lod); cache.set(key, g); if (lod === 3) same.set(k2, g); return g; };
   const outline = c => JSON.stringify([c.hat, (c.hatO || {}).h > 4.5, (c.hatO || {}).tall > 3, c.skirt || 0, !!c.kilt, !!c.pack, c.plate ? 1 : c.lapel ? 2 : c.braid ? 3 : 0, c.item || 'musket', c.set || 0, !!c.drum, c.legs === 'baggy']);
-  // which clip a man plays for what his unit is doing. k: a number of his own, 0..1; rank: 0 front. So gunners serve, drummers stand when others load, and a beaten man has his own way of running
-  const clip = (kind, act, { rank = 0, k = 0, form = '', dead = false, mounted = false } = {}) => { const c = cuts.get(kind) || {}, n = Math.floor(k * 4) % 4; if (c.mounted || mounted) return dead ? 'ride_dead' : 'ride_' + ({ stand: 'stand', walk: 'walk', march: 'walk', trot: 'trot', gallop: 'gallop', charge: 'charge', rout: 'gallop', melee: 'melee' }[act] || 'stand'); if (dead) return 'dead' + (n ? n + 1 : ''); if (act === 'rout') return k < .3 ? 'flee2' : k > .96 ? 'limp' : 'flee'; if (form === 'square' && act !== 'march' && !c.set) return rank === 0 ? 'kneel' : act === 'fire' ? rank === 1 ? 'guard' : 'fire' : 'guard'; if (act === 'fire') return c.item === 'rammer' ? 'ram' : c.item === 'none' && !c.drum ? 'serve' : c.set === 1 || c.set === 2 ? 'stand' : 'fire'; return baked.clips[act] ? act : 'stand'; };
-  return { ...baked, mesh, surface, clip, flag: { bone: A.AR(1).item, at: [30.4 * A.U, 0, 0], stem: [1, 0, 0], size: [.95, .9] }, kinds: () => [...cuts.keys()], shot: A.SHOT, dispose() { baked.bones.dispose(); for (const g of cache.values()) g.dispose(); } }; });
+  each(baked.clips);
+  return { ...baked, mesh, surface, man: F.tailor.man, flag: { bone: A.AR(1).item, at: [30.4 * A.U, 0, 0], stem: [1, 0, 0], size: [.95, .9] }, kinds: () => [...cuts.keys()], shot: A.SHOT, dispose() { baked.bones.dispose(); for (const g of cache.values()) g.dispose(); } }; });
 if (typeof location !== 'undefined' && /[?&]drill=/.test(location.search)) document.write('<script src="' + F.base + 'men-proof.js"><\/script>');      // only for looking: see men-proof.js
 })();

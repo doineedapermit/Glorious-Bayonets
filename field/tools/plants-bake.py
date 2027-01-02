@@ -105,10 +105,10 @@ def way(x, y, a, L, bend, n=10, wob=0.):      # a: lean from upright; bend: adde
     for i in range(n): a += bend[i] if hasattr(bend, '__len__') else bend / n; a += R.normal(0, wob) if wob else 0; x += math.sin(a) * L / n; y += math.cos(a) * L / n; p.append((x, y))
     return p, a
 def standing(kind, n, H, seed):      # a slice of standing corn a metre wide: thin stalks below, and in the top fifth a mass of bowed ears
-    global R; R = np.random.default_rng(seed); im = Image.new('RGBA', (N, N)); d = ImageDraw.Draw(im); T = plot(1., H); ST, EAR, AWN = (150, 128, 80), (226, 180, 100), (232, 192, 120); side = R.choice((-1, 1))
+    global R; R = np.random.default_rng(seed); im = Image.new('RGBA', (N, N)); d = ImageDraw.Draw(im); T = plot(1., H); ST, EAR, AWN = (150, 128, 80), (206, 164, 92), (212, 176, 110); side = R.choice((-1, 1))
     ear, wide, nod, awn = {'rye': (.15, .023, 1.5, .045), 'wheat': (.115, .022, .95, .012), 'barley': (.105, .021, 1.7, .12), 'oats': (.2, 0, .5, 0)}[kind]      # ears half as large again as in nature, or they are lost in the small picture
     for i in range(n):
-        z = i / n; k = .68 + .34 * z; x = R.uniform(-.5, .5); tall = H * R.uniform(.72, .9) * (1.03 - .12 * z); s = side if R.random() < .68 else -side; lean = R.normal(.03, .07) * side; m = 14; top = R.uniform(.35, 1.1) * nod
+        z = i / n; k = .5 + .56 * z; x = R.uniform(-.5, .5); tall = H * R.uniform(.72, .9) * (1.03 - .12 * z); s = side if R.random() < .68 else -side; lean = R.normal(.03, .07) * side; m = 14; top = R.uniform(.35, 1.1) * nod
         bend = [0.02 * s] * 9 + [s * top * v for v in (.03, .05, .09, .13, .17)]; p, a = way(x, -.02, lean, tall, bend, m); c = tone(ST, k, .1); ribbon(d, T, p, .0056, .004, c)
         for _ in range(R.integers(0, 3) if R.random() < .6 else 0): q = p[R.integers(2, 9)]; t = R.choice((-1, 1)); l, _a = way(*q, t * R.uniform(.25, .6), R.uniform(.14, .26), t * R.uniform(1., 2.2), 8); ribbon(d, T, l, .008, .001, tone((158, 136, 86), k * .9, .1))
         if kind == 'oats':
@@ -118,7 +118,7 @@ def standing(kind, n, H, seed):      # a slice of standing corn a metre wide: th
         for j in range(12):
             g = math.atan2(e[j + 1][0] - e[j][0], e[j + 1][1] - e[j][1]); w = wide * (1 - .8 * abs(j / 11 - .35))
             for t in (-1, 1):
-                q = (e[j][0] + math.cos(g) * t * w * .3, e[j][1] - math.sin(g) * t * w * .3); l, _a = way(*q, g + t * .35, .015, -t * .3, 3); ribbon(d, T, l, w * .62, w * .2, tone(EAR, k * (1.05 if t == s else .9), .06))
+                q = (e[j][0] + math.cos(g) * t * w * .3, e[j][1] - math.sin(g) * t * w * .3); l, _a = way(*q, g + t * .35, .015, -t * .3, 3); ribbon(d, T, l, w * .62, w * .2, tone(EAR, k * (1.1 if t == s else .72) * (1.06 if j % 2 else .88), .07))
                 if awn: l, _a = way(*l[-1], g + t * .16 + R.normal(0, .07), awn * R.uniform(.7, 1.2), t * .1, 2); ribbon(d, T, l, .0024, .0012, tone(AWN, k, .1))
     a = np.asarray(im).astype(float); y = (1 - np.arange(N) / N)[:, None]; a[..., :3] *= (.5 + .5 * np.clip((y - .2) / .55, 0, 1))[..., None]; return Image.fromarray(np.clip(a, 0, 255).astype('uint8'))      # the light does not reach the foot
 def strand(leaves, seed, size=.052, lines=7, per=24):      # the end of a birch bough: thin strings of small leaves, sky between them
