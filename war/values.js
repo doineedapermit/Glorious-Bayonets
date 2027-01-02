@@ -501,7 +501,7 @@ WAR.values = {
     goes: 0.54,                // share of the joint will from which the defender goes; estimate
     fails: 0.44,               // share below which the attacker recoils; between the two he stops and fires; estimate
     again: [600, 180],         // s until he may try again after recoiling, after stopping; estimate
-    recoil: 0.35,              // fright of a repulse; estimate
+    recoil: 0.2,               // fright of a repulse; estimate, was 0.35: with it the first battalion broke at 0.10 lost, sources say 0.15-0.35
     disorder: 0.55,            // of the winner, who must re-form before he can do it again; blind/09 1.6, figure estimate
     loose: 0.8,                // will lost in full disorder; estimate after blind/09 1.6, 6 (the last formed reserve usually wins)
     street: [0.012, 0.009],    // share lost a minute hand to hand in a village by attacker and defender; aware/09 2 (15% and 17-20% in 10-20 min)
