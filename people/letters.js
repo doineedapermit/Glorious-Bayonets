@@ -368,9 +368,9 @@ const fill = (way, f) => way.replace(/\{([Ww]hat)\} \{at\}/, '{$1,} {at}').repla
   const big = /^[A-Z]/.test(key), k = key.toLowerCase(), v = k === 'what,' ? /, /.test(f.what) && /mass/.test(f.what) ? `${f.what},` : f.what : k === 'where' ? f.at.replace(/^(at|near|on) /, '') : f[k] ?? ''; return big ? cap(v) : v; });
 const wayIn = (k, f) => k !== '{where}' || /^(at|near) /.test(f.at);
 const state = (f, voice, h) => {                             // the return of a command: figures first, whatever his temper
-  const short = voice === 'terse' || voice === 'dry' || h % 3 === 0, road = f.road ? short ? `; ${f.road} still on the road` : `, and ${f.road} still on the road` : '', guns = f.guns ? `, ${f.guns}` : '';
+  const short = voice === 'terse' || voice === 'dry' || h % 3 === 0, road = f.road ? short ? `; ${f.road} still on the road` : `, and ${f.road} still on the road` : '', guns = f.guns ? `${short ? ',' : ', and'} ${f.guns}` : '';
   const shots = { 'Cartridges are plenty': 'cartridges plenty', 'About half the cartridges are left': 'about half the cartridges left', 'Cartridges are few': 'cartridges few' }[f.shots], legs = f.legs && (short ? `men ${f.legs}` : `my men are ${f.legs}`);
-  const head = short ? `About ${f.men} men of ${f.of}${guns}${road}` : h % 3 === 1 ? `I have about ${f.men} men of ${f.of}${guns}${road}` : `With me are about ${f.men} men of ${f.of}${guns}${road}`, body = [shots, legs].filter(Boolean).join(', ');
+  const head = short ? `About ${f.men} men of ${f.of}${guns}${road}` : h % 3 === 1 ? `I have about ${f.men} men of ${f.of}${guns}${road}` : `With me: about ${f.men} men of ${f.of}${guns}${road}`, body = [shots, legs].filter(Boolean).join(', ');
   return `${head}.${body ? ` ${cap(body)}.` : ''}${f.took ? ` ${short ? 'Taken:' : 'We have taken'} ${f.took}.` : ''}`;
 };
 const memory = new Map();                                    // what was said last, so that the same turn of phrase does not come twice running
