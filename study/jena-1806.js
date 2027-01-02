@@ -6,7 +6,7 @@ STUDY.add('jena-1806', {
     note: { author: 'Research note of this project', title: 'Jena, with a grade for every source', year: 2026, file: 'docs/research/battles/jena-1806.md' },
     hop: { author: 'Eduard von Höpfner', title: 'Der Krieg von 1806 und 1807, volume 1', year: 1850, url: 'https://archive.org/details/derkriegvonundi00hpgoog' },
     fou: { author: 'P.-J. Foucart', title: 'Campagne de Prusse 1806: Iéna, with the orders and reports', year: 1887, url: 'https://archive.org/details/campagne-de-prusse-1806-vol.-1-iena' },
-    pet: { author: 'F. Loraine Petre', title: 'Napoleon\'s Conquest of Prussia 1806', year: 1907, url: 'https://archive.org/details/napoleonsconque00petrgoog' },
+    pet: { author: 'F. Loraine Petre', before: 'A study of the campaign of 1806', title: 'Napoleon\'s Conquest of Prussia 1806', year: 1907, url: 'https://archive.org/details/napoleonsconque00petrgoog' },
     mon: { author: 'A. von Montbé', title: 'Die Chursächsischen Truppen im Feldzuge 1806', year: 1860, url: 'https://archive.org/details/diechurschsisch00montgoog' },
     ber: { author: 'An officer of Hohenlohe\'s staff, perhaps Rühle von Lilienstern', title: 'Bericht eines Augenzeugen (also quotes Jomini)', year: 1809, url: 'https://archive.org/details/10408331bsb' },
     wi: { author: 'English and German Wikipedia', title: 'Battle of Jena-Auerstedt (after Bodart, Smith and others)', year: 2026, url: 'https://en.wikipedia.org/wiki/Battle_of_Jena%E2%80%93Auerstedt' },

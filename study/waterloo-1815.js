@@ -7,7 +7,7 @@ STUDY.add('waterloo-1815', {
     hou: { author: 'Henry Houssaye', title: '1815: Waterloo (English translation)', year: 1900, url: 'https://archive.org/stream/1815waterloo00housuoft/1815waterloo00housuoft_djvu.txt' },
     sib: { author: 'William Siborne', title: 'The Waterloo Campaign', year: 1844, url: 'https://www.gutenberg.org/cache/epub/58268/pg58268.txt' },
     rop: { author: 'John C. Ropes', title: 'The Campaign of Waterloo, with the French orders', year: 1892, url: 'https://archive.org/stream/campaignofwaterl00ropeuoft/campaignofwaterl00ropeuoft_djvu.txt' },
-    let: { author: 'Oscar von Lettow-Vorbeck', title: 'Napoleons Untergang 1815', year: 1904, url: 'https://archive.org/stream/napoleonsunterg00lettgoog/napoleonsunterg00lettgoog_djvu.txt' },
+    let: { author: 'Oscar von Lettow-Vorbeck', title: 'Napoleons Untergang 1815', before: 'A German staff study of 1815', year: 1904, url: 'https://archive.org/stream/napoleonsunterg00lettgoog/napoleonsunterg00lettgoog_djvu.txt' },
     wel: { author: 'The Duke of Wellington', title: 'Dispatch to Lord Bathurst, 19 June 1815', year: 1815, url: 'https://en.wikisource.org/wiki/Wellington%27s_Waterloo_dispatch_to_Lord_Bathurst,_19_June_1815' },
     cot: { author: 'Edward Cotton', title: 'A Voice from Waterloo, with the Prussian and French official accounts', year: 1849, url: 'https://www.gutenberg.org/cache/epub/69670/pg69670.txt' },
     wlt: { author: 'H. T. Siborne (editor)', title: 'Waterloo Letters', year: 1891, url: 'https://archive.org/stream/waterlooletterss00sibo/waterlooletterss00sibo_djvu.txt' },

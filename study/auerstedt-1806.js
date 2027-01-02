@@ -9,7 +9,7 @@ STUDY.add('auerstedt-1806', {
     h: { author: 'Eduard von Höpfner', title: 'Der Krieg von 1806 und 1807, volume 1', year: 1850, url: 'https://archive.org/details/derkriegvonundi00hpgoog' },
     k: { author: 'Krippendorf, guide to the Duke of Brunswick', title: 'Account of 1808 (in German)', year: 1808, url: 'https://archive.org/details/10728992bsb' },
     m: { author: 'F. N. Maude', title: 'The Jena Campaign 1806', year: 1909, url: 'https://archive.org/details/jenacampaign180600maud' },
-    p: { author: 'F. Loraine Petre', title: 'Napoleon\'s Conquest of Prussia 1806 (after Lettow-Vorbeck)', year: 1907, url: 'https://archive.org/details/napoleonsconque00petrgoog' },
+    p: { author: 'F. Loraine Petre', before: 'A study of the campaign of 1806', title: 'Napoleon\'s Conquest of Prussia 1806 (after Lettow-Vorbeck)', year: 1907, url: 'https://archive.org/details/napoleonsconque00petrgoog' },
     w: { author: 'Wikipedia, English and German', title: 'Battle of Jena-Auerstedt: order of battle and losses', year: 2026, url: 'https://en.wikipedia.org/wiki/Battle_of_Jena%E2%80%93Auerstedt_order_of_battle' },
   },
   setting: [

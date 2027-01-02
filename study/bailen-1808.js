@@ -6,7 +6,7 @@ STUDY.add('bailen-1808', {
     note: { author: 'Research note of this project', title: 'Bailén, with a grade for every source', year: 2026, file: 'docs/research/battles/bailen-1808.md' },
     ar: { author: 'José Gómez de Arteche', title: 'Guerra de la Independencia, volume 2, with returns and Castaños\'s report', year: 1868, url: 'https://archive.org/details/gomez-de-arteche-y-moro-guerra-de-la-independencia-v-2' },
     ti: { author: 'Eugène Titeux', title: 'Le général Dupont, volume 2, with reports of both sides', year: 1903, url: 'https://archive.org/details/legnraldupontune02tite' },
-    cl: { author: 'Lieutenant-Colonel Clerc', title: 'Guerre d\'Espagne: capitulation de Baylen', year: 1903, url: 'https://archive.org/details/guerredespagneca00cleruoft' },
+    cl: { author: 'Lieutenant-Colonel Clerc', title: 'Guerre d\'Espagne: capitulation de Baylen', before: 'Guerre d\'Espagne: a French staff study', year: 1903, url: 'https://archive.org/details/guerredespagneca00cleruoft' },
     fo: { author: 'General Foy', title: 'Histoire de la guerre de la Péninsule, volume 4', year: 1827, url: 'https://archive.org/details/histoiredelaguer04foym' },
     om: { author: 'Charles Oman', title: 'A History of the Peninsular War, volume 1', year: 1902, url: 'https://www.gutenberg.org/ebooks/53264' },
     mo: { author: 'Mohorte', title: 'La batalla de Bailén (museoliber)', year: 'no date', url: 'https://www.museoliber.org/wp-content/uploads/publicaciones/mohorte-bailen-1808.pdf' },

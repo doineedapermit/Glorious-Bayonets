@@ -26,6 +26,7 @@ Or simply link to the page: `study/read.html#waterloo-1815/A` (before the battle
 `STUDY.add(KEY, { title, date, oldDate, start, end, names: { A, B }, sources, setting, hours, why, decisions, disputes, numbers, questions })`
 
 - `sources`: `{ id: { author, title, year, url | file } }`. Every claim has `src: [ids]`. `note` is the project's own research file, which grades each source. A Wikipedia year is the year it was read.
+- A source may have `before`: a title to show before the battle when the real one tells the end. `STUDY.view` then gives that one without a link, and before the battle only the sources of what it shows.
 - `setting`: `{ text, src, see }`. How things stood before the battle.
 - `hours`: `{ t: 'HH:MM', day, till, places, who, units, text, src, see, sure }`. `places`, `who`, `units` are ids of the engine (`ground.places`, `commanders`, `units[].mark` or `units[].id`). `day: -1` is the day before.
 - `decisions`: `{ side, who, t, day, title, knew, notKnew, chose, why, options: [{ what, for, against }], lesson, src, see }`. For and against are judgements of this book, built on the sources named. `by`: the man's name where the game has no commander for him (Joubert at Novi); show it instead of the name of `who`. `guess: true`: the man left no reason that we found, so `why` is our reading; say so wherever it is shown.

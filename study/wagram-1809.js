@@ -91,7 +91,7 @@ STUDY.add('wagram-1809', {
       chose: 'He gathers the army in the centre and leaves one division at Aspern.', why: 'From the middle he can go to either side. He fears only the right.',
       options: [
         { what: 'Leave Masséna\'s whole corps by the Danube.', for: 'The bridges are safe.', against: 'The centre is weaker by 25,000 men.' },
-        { what: 'Leave two divisions and guns in Aspern and Essling.', for: 'The villages are strong and cost few men.', against: 'Little, if no blow comes there.' },
+        { what: 'Leave two divisions and guns in Aspern and Essling.', for: 'The villages are strong and cost few men.', against: 'If no blow comes there, two divisions stand idle all day.' },
         { what: 'Leave one division.', for: 'Nearly everything is in one hand.', against: 'If he comes along the river, one division meets a corps.' }],
       lesson: 'The heavy guns on the Lobau had to do what Boudet could not.', src: ['pe', 'pt', 'an'] },
     { side: 'B', who: 'bernadotte', t: '03:30', title: 'Alone in Aderklaa in the dark',

@@ -19,6 +19,7 @@ const fetchFile = (name, ready, done) => {             // one script tag for eac
 };
 const clock = t => { const p = /^(\d+):(\d\d)$/.exec(t); return p ? p[1] * 3600 + p[2] * 60 : NaN; };
 const plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, "'").trim();
+const sourcesOf = e => [e, ...(e.options || []), ...(e.views || []), ...(e.values || [])].flatMap(x => x.src || []).map(r => String(r).split(':')[0]);
 // who may read an entry: 'all' before the battle; 'A' or 'B' = only that side before the battle; 'after' = it tells what happened
 const seeOf = (list, e) => e.see || (list === 'numbers' && (e.what === 'men' || e.what === 'guns') ? e.side : 'after');
 
@@ -26,6 +27,8 @@ const view = (chapter, { side = null, after = false } = {}) => {
   const out = Object.assign({}, chapter);
   for (const list of LISTS) out[list] = (chapter[list] || []).filter(e => { const see = seeOf(list, e); return after || see === 'all' || side !== null && see === side; })
     .map(e => { e = Object.assign({}, e); if (!after && list === 'decisions') { delete e.notKnew; delete e.lesson; } if (!after && list === 'numbers') delete e.note; return e; });
+  if (!after) { const used = new Set(LISTS.flatMap(list => out[list].flatMap(sourcesOf))); out.sources = {};      // only the books behind what is shown, and no title that tells the end
+    for (const [id, s] of Object.entries(chapter.sources)) if (used.has(id)) out.sources[id] = s.before ? { author: s.author, title: s.before, year: s.year } : s; }
   return out;
 };
 const index = () => { if (byName) return; byName = new Map(); for (const t of words) for (const n of [t.id, t.word, ...(t.forms || [])]) byName.set(plain(n), t);

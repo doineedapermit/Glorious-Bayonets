@@ -2,16 +2,16 @@
 (() => {
 const $ = s => document.querySelector(s), page = $('#page'), word = $('#word'), LIST = [['kagul-1770', 'Kagul, 1770'], ['rymnik-1789', 'Rymnik, 1789'], ['pyramids-1798', 'The Pyramids, 1798'], ['trebbia-1799', 'The Trebbia, 1799'], ['novi-1799', 'Novi, 1799'], ['marengo-1800', 'Marengo, 1800'], ['austerlitz', 'Austerlitz, 1805'], ['jena-1806', 'Jena, 1806'], ['auerstedt-1806', 'Auerstedt, 1806'], ['eylau-1807', 'Eylau, 1807'], ['friedland-1807', 'Friedland, 1807'], ['bailen-1808', 'Bailén, 1808'], ['aspern-1809', 'Aspern-Essling, 1809'], ['wagram-1809', 'Wagram, 1809'], ['salamanca', 'Salamanca, 1812'], ['borodino', 'Borodino, 1812'], ['katzbach-1813', 'The Katzbach, 1813'], ['waterloo-1815', 'Waterloo, 1815']];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), number = n => String(n).replace(/\B(?=(\d{3})+$)/g, ','), range = n => Array.isArray(n) ? n.map(number).join(' to ') : number(n);
-let chapter = null, side = 'A', after = false, told = new Set();
+let chapter = null, books = {}, side = 'A', after = false, told = new Set();
 
 const text = s => { let out = '', from = 0; for (const t of STUDY.find(s)) { if (told.has(t.id)) continue; told.add(t.id); out += esc(s.slice(from, t.at)) + `<button class="term" data-term="${esc(t.id)}">${esc(s.slice(t.at, t.at + t.length))}</button>`; from = t.at + t.length; } return out + esc(s.slice(from)); };
 const sure = e => e.sure ? ` <span class="doubt">${e.sure === 'doubt' ? 'uncertain' : 'not quite certain'}</span>` : '';
-const refs = src => { const ids = Object.keys(chapter.sources); return `<span class="ref">${(src || []).map(r => { const id = String(r).split(':')[0], s = chapter.sources[id]; return `<a href="#s-${id}" title="${esc(`${s.author}, ${s.title}`)}">${ids.indexOf(id) + 1}</a>`; }).join(' ')}</span>`; };
+const refs = src => { const ids = Object.keys(books); return `<span class="ref">${(src || []).map(r => { const id = String(r).split(':')[0], s = books[id]; return `<a href="#s-${id}" title="${esc(`${s.author}, ${s.title}`)}">${ids.indexOf(id) + 1}</a>`; }).join(' ')}</span>`; };
 const day = e => !e.day ? '' : e.day === -1 ? 'the day before' : e.day === 1 ? 'the next day' : e.day < 0 ? `${-e.day} days before` : `${e.day} days later`;
 const section = (id, title, body) => body ? { id, title, html: `<section id="${id}"><h2>${title}</h2>${body}</section>` } : null;
 
 const draw = () => {
-  const c = STUDY.view(chapter, { side, after }), names = STUDY.names[chapter.key] || { places: {}, who: {}, units: {} }, start = STUDY.clock(chapter.start); told = new Set();
+  const c = STUDY.view(chapter, { side, after }), names = STUDY.names[chapter.key] || { places: {}, who: {}, units: {} }, start = STUDY.clock(chapter.start); told = new Set(); books = c.sources;
   const names_ = e => [...(e.places || []).map(id => names.places[id] || id), ...(e.who || []).map(id => names.who[id] || id), ...(e.units || []).map(id => names.units[id] || id)].map(esc).join(' · ');
   let begun = false;
   const hours = c.hours.map(e => { const now = (e.day || 0) * 86400 + STUDY.clock(e.t) >= start, mark = now && !begun ? '<p class="start">The game begins here.</p>' : ''; begun = begun || now;
@@ -28,7 +28,7 @@ const draw = () => {
     section('disputes', 'What historians dispute', c.disputes.map(e => `<h3>${esc(e.text)}</h3><ul>${e.views.map(v => `<li><b>${esc(v.who)}:</b> ${text(v.says)}${refs(v.src)}</li>`).join('')}</ul>`).join('')),
     section('numbers', 'Numbers', numbers),
     section('questions', 'Questions to think about', c.questions.length ? `<ol class="q">${c.questions.map(e => `<li>${text(e.q)}<details><summary>A hint</summary><p>${text(e.hint)}${refs(e.src)}</p></details></li>`).join('')}</ol>` : ''),
-    section('sources', 'Sources', `<ol class="src">${Object.entries(chapter.sources).map(([id, s]) => `<li id="s-${id}">${esc(s.author)}, <i>${esc(s.title)}</i>, ${esc(s.year)}. ${s.url ? `<a href="${esc(s.url)}" rel="noopener">${esc(decodeURI(s.url).replace(/^https?:\/\/(www\.)?/, ''))}</a>` : esc(s.file)}</li>`).join('')}</ol>`)].filter(Boolean);
+    section('sources', 'Sources', `<ol class="src">${Object.entries(books).map(([id, s]) => `<li id="s-${id}">${esc(s.author)}, <i>${esc(s.title)}</i>, ${esc(s.year)}. ${s.url ? `<a href="${esc(s.url)}" rel="noopener">${esc(decodeURI(s.url).replace(/^https?:\/\/(www\.)?/, ''))}</a>` : esc(s.file || '')}</li>`).join('')}</ol>`)].filter(Boolean);
   document.title = `${chapter.title}: the textbook`;
   page.innerHTML = `<h1>${esc(chapter.title)}</h1><p class="sub">${esc(chapter.date)}${chapter.oldDate ? `, ${esc(chapter.oldDate)} by the old calendar` : ''}. <span class="A who">${esc(chapter.names.A)}</span> against <span class="B who">${esc(chapter.names.B)}</span></p>${after ? '' : '<p class="note">You see only what your side knew before the battle. Tick “Show what happened” to read the whole chapter.</p>'}<nav>${parts.map(p => `<a href="#${p.id}">${p.title}</a>`).join('')}</nav>${parts.map(p => p.html).join('')}`;
 };

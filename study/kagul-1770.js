@@ -78,7 +78,7 @@ STUDY.add('kagul-1770', {
         { what: 'Everything at once.', for: 'They are out of order and can be hit from four sides.', against: 'No reserve is left.' }],
       lesson: 'His word stopped the men. By his own report the charge and the guns did the rest.', src: ['d', 'p'] },
     { see: 'B', side: 'B', who: 'halil', day: -1, t: '20:00', title: 'Where to camp, and behind what',
-      knew: ['The Russians were few and hungry.', 'He had agreed with the khan to attack together a day later.', 'His men were tired from ten hours on bad roads.'], notKnew: ['That the Russians could see his camp.', 'That they would come this night.'],
+      knew: ['The Russians were few and hungry.', 'He had agreed on a day with the khan, and that day had not come yet.', 'His men were tired from ten hours on bad roads.'], notKnew: ['That the Russians could see his camp.', 'That they would come this night.'],
       chose: 'He camps in the low ground, digs in and leaves the old wall in front empty.', why: 'He thinks that the Russians will wait or flee, and he wants to attack on his own day.',
       options: [
         { what: 'Hold Trajan\'s Wall with a strong guard.', for: 'The bank is already there and gives three kilometres of warning.', against: 'Tired men must march on and stand watch.' },
