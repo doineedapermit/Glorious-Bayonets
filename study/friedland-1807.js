@@ -19,8 +19,8 @@ STUDY.add('friedland-1807', {
   },
   setting: [
     { see: 'all', text: 'Bennigsen marches north along the Alle. Napoleon wants to cut him off from Königsberg. At Friedland their roads meet.', src: ['p'] },
-    { see: 'B', text: 'You crossed the river to crush a single French corps. Prisoners spoke of Oudinot alone and later of Lannes.', src: ['m', 'y'] },
-    { see: 'B', text: 'All your bridges lie at the town, behind your left wing. The river is thought to have no fords.', src: ['ho', 'pl', 'm'] },
+    { see: 'B', text: 'Bennigsen has crossed the river to crush a single French corps. Prisoners spoke of Oudinot alone and later of Lannes.', src: ['m', 'y'] },
+    { see: 'B', text: 'All the Russian bridges lie at the town, behind the left wing. The river is thought to have no fords.', src: ['ho', 'pl', 'm'] },
     { see: 'all', text: 'A mill stream in a deep, narrow cut divides the Russian line. Foot can scramble over, guns and formed lines cannot.', src: ['ho', 'note'] },
     { see: 'A', text: 'Before the town the ground narrows from about 1.5 km to a few hundred metres between the stream and the river.', src: ['l', 'note'] },
     { see: 'A', text: 'The Russians stand in the open. Woods, tall crops and folds hide the French.', src: ['w', 'l'] },

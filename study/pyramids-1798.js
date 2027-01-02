@@ -56,7 +56,7 @@ STUDY.add('pyramids-1798', {
       lesson: 'The move to the right drew the charge. That decided the day, though not as he had planned it.', src: ['lj', 'nap', 'cor'] },
     { see: 'A', side: 'A', who: 'desaix', t: '14:10', title: 'An hour\'s halt at the village',
       knew: ['His men were thirsty, and there were cisterns and gardens.', 'The enemy horse was in sight of the army.'], notKnew: ['That the charge would come within the hour.'],
-      chose: 'He halts and lets men go for water. The dyke in front of him stays empty.', why: 'He waits for orders and thinks that there is time.',
+      chose: 'He halts and lets men go for water. The dyke in front of him stays empty.', why: 'His engineer Garbé wrote that the division stopped to watch the enemy and to wait for orders.',
       options: [
         { what: 'Stay in square with a guard on the dyke.', for: 'The charge meets a bank as high as a man.', against: 'The men stay thirsty in great heat.' },
         { what: 'Let one half drink while the other stands.', for: 'Half a square is quickly closed.', against: 'It takes twice as long.' },
@@ -85,7 +85,7 @@ STUDY.add('pyramids-1798', {
         { what: 'Ride away to the south with all the horse.', for: 'The best troops are saved.', against: 'The foot, the guns and Cairo are lost.' },
         { what: 'Keep the horse together behind the works.', for: 'Whoever storms the trench is charged in the flank.', against: 'The road is cut within two hours.' },
         { what: 'Charge now.', for: 'Never will they be less ready.', against: 'If the squares close in time, the camp stands open.' }],
-      lesson: 'It was brave and not foolish. It failed by a few minutes.', src: ['lj', 'nap', 'cor'] },
+      lesson: 'It was brave and not foolish. A few minutes earlier it would have met men outside their ranks.', src: ['lj', 'nap', 'cor'] },
     { side: 'B', who: 'embabeh-horse', t: '15:08', title: 'Foot comes out of the square to storm',
       knew: ['Three bodies of about 300 men each ran towards the trench.', 'The great square stood some way behind.'], notKnew: ['That these men could fight to both sides.'],
       chose: 'They charge the stormers from behind.', why: 'Foot outside a square is the prey that horsemen hope for.',

@@ -17,9 +17,9 @@ STUDY.add('katzbach-1813', {
   setting: [
     { see: 'B', text: 'Napoleon has gone back to Dresden. He left Macdonald about 100,000 men and one task: push Blücher beyond Jauer, and then hold him in check.', src: ['f'] },
     { see: 'A', text: 'The French follow slowly. Blücher has guessed that Napoleon is gone, and he means to fight against the advice of his own staff.', src: ['f'] },
-    { see: 'B', text: 'You think that the enemy is still going back. So your columns are spread wide, and two divisions are far off to the right.', src: ['lf', 'f'] },
+    { see: 'B', text: 'Macdonald thinks that the enemy is still going back. So his columns are spread wide, and two divisions are far off to the right.', src: ['lf', 'f'] },
     { see: 'B', text: 'Souham got his order hours late. He has left his own road and is pushing into the same narrow way as Sebastiani\'s horse.', src: ['lf', 'j', 'f'] },
-    { see: 'A', text: 'Your order was to cross the river yourself at two. Then outposts reported that the French were already coming over.', src: ['f', 'b'] },
+    { see: 'A', text: 'Blücher\'s own order was to cross the river at two. Then outposts reported that the French were already coming over.', src: ['f', 'b'] },
     { see: 'all', text: 'It has rained without a break since the night. Hardly one musket in six will fire. Guns sink in the clay, and the brooks are rising.', src: ['f', 'j', 'mac'] },
     { see: 'all', text: 'The Neisse cuts each army in two. East of it lies an open plateau, 30 to 45 m above the water. The way up is a steep wooded slope with sunken lanes.', src: ['f', 'lf', 'note'] },
   ],

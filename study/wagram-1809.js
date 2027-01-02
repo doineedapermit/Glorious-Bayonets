@@ -20,7 +20,7 @@ STUDY.add('wagram-1809', {
     { see: 'all', text: 'On the evening of the 5th the French attacked the heights behind the Russbach in a hurry and were thrown back.', src: ['pe', 'pt', 'an'] },
     { see: 'A', text: 'In the night Charles saw the French massed towards Wagram and their left thin. He means to fall on them at dawn from all sides.', src: ['an'] },
     { see: 'A', text: 'Archduke John has been called from Pressburg. Nobody knows when he will come.', src: ['an', 'pt'] },
-    { see: 'B', text: 'You expect danger only on the right, from Archduke John. You think that he has 30,000 men.', src: ['pe', 'an'] },
+    { see: 'B', text: 'Napoleon expects danger only on the right, from Archduke John. He thinks that John has 30,000 men.', src: ['pe', 'an'] },
     { see: 'all', text: 'The heights are only 9 to 12 m above the plain. The Russbach before them is small, but guns and horse need its bridges.', src: ['an', 'pt', 'note'] },
     { see: 'all', text: 'At the tower of Markgrafneusiedl the edge turns north. Whoever passes that corner can fire along the whole line.', src: ['note', 'an'] },
   ],

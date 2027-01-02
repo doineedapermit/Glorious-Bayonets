@@ -21,7 +21,7 @@ STUDY.add('eylau-1807', {
     { see: 'A', text: 'Napoleon thinks that the Russians will be gone by morning. Murat is said to have reported a retreat.', src: ['p'] },
     { see: 'A', text: 'Davout is near, on the right. Ney has been sent away to the north after the Prussians and has no order to come.', src: ['d', 'h', 'f'] },
     { see: 'B', text: 'The men have marched by night and fought by day for a week with hardly any bread.', src: ['b'] },
-    { see: 'B', text: 'You fear for your left, for the road to Friedland and home runs out there. Lestocq\'s Prussians are called up.', src: ['h', 'b', 'note'] },
+    { see: 'B', text: 'Bennigsen fears for his left, for the road to Friedland and home runs out there. Lestocq\'s Prussians are called up.', src: ['h', 'b', 'note'] },
     { see: 'all', text: 'The field is open, rolling and deep in snow. Lakes and bogs are frozen and carry all arms. Snow squalls come and go.', src: ['l', 'h'] },
   ],
   hours: [

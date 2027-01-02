@@ -15,7 +15,7 @@ STUDY.add('bailen-1808', {
   setting: [
     { see: 'all', text: 'Bailén closes the road from Andalusia to Madrid just before it climbs to the pass.', src: ['ar', 'ti'] },
     { see: 'B', text: 'Dupont has stayed too long at Andújar, 25 km west. His second half under Vedel has run off to guard the passes.', src: ['cl', 'ti'] },
-    { see: 'B', text: 'You know that Bailén is in Spanish hands. You think that it is a part of one division, and that Vedel will be on its back.', src: ['ti', 'cl'] },
+    { see: 'B', text: 'Dupont knows that Bailén is in Spanish hands. He thinks that it is a part of one division, and that Vedel will be on its back.', src: ['ti', 'cl'] },
     { see: 'A', text: 'Reding and Coupigny walked into the empty town yesterday morning. Their order is to march on Andújar at dawn and take Dupont from behind.', src: ['cl', 'ti', 'ar'] },
     { see: 'A', text: 'About 3,600 men face the road from Madrid in case Vedel comes back.', src: ['ar'] },
     { see: 'all', text: 'From the saddle the road leads down into a bare plain. The Spanish guns stand on a low swell behind it. The only good water lies behind the Spaniards.', src: ['ti', 'ar'] },

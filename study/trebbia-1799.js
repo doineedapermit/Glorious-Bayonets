@@ -17,10 +17,10 @@ STUDY.add('trebbia-1799', {
   setting: [
     { see: 'all', text: 'Macdonald has come over the Apennines to join Moreau. Suvorov lies between the two French armies and has turned on the more dangerous one.', src: ['m', 'c'] },
     { see: 'all', text: 'This is the third day. On the 17th Suvorov\'s forced march saved Ott on the Tidone. On the 18th the French were thrown back over the Trebbia.', src: ['m', 'g'] },
-    { see: 'A', text: 'Your men marched about 85 km in 36 hours and have fought for two days. Companies are down to forty men and fewer.', src: ['m'] },
+    { see: 'A', text: 'Suvorov\'s men marched about 85 km in 36 hours and have fought for two days. Companies are down to forty men and fewer.', src: ['m'] },
     { see: 'A', text: 'Suvorov\'s standing order: two lines 300 paces apart, little shooting, then the bayonet. The word "halt" is abolished.', src: ['f', 'm'] },
     { see: 'A', text: 'Yesterday Melas kept the reserve that was meant for the right wing. The order is given again today.', src: ['m', 'g'] },
-    { see: 'B', text: 'There is no word from Moreau. Cartridges are short, and the allies hold the citadel of Piacenza behind you.', src: ['mac', 'g'] },
+    { see: 'B', text: 'There is no word from Moreau. Cartridges are short, and the allies still hold the citadel of Piacenza behind the French lines.', src: ['mac', 'g'] },
     { see: 'all', text: 'The river is a wide bed of gravel with two or three shallow arms. It can be forded almost anywhere. Its east bank is steep in places.', src: ['mac', 'g'] },
     { see: 'all', text: 'On both sides there are ditches, hedges, walls and vines hung on trees. A man sees 100 to 300 m and no more.', src: ['g', 'note'] },
   ],
@@ -104,7 +104,7 @@ STUDY.add('trebbia-1799', {
       options: [
         { what: 'Hold the bank one more day.', for: 'Moreau may come at last.', against: 'Without cartridges a river that can be forded is no wall.' },
         { what: 'Retreat in the night.', for: 'Darkness gives five or six hours\' start.', against: 'Thousands of wounded stay in Piacenza.' }],
-      lesson: 'He later regretted that he had not left the field at midnight a day before.', sure: 'fair', src: ['g', 'mac'] },
+      lesson: 'By Macdonald\'s account Victor set out only in the morning, six hours late, in full view of the allies. The pursuit caught his division.', src: ['mac', 'm'] },
   ],
   disputes: [
     { text: 'How did Liechtenstein come to be there?', views: [{ who: 'Milyutin, Clausewitz and Jomini', says: 'He was on the march to the right, as ordered.', src: ['m', 'c', 'j'] }, { who: 'His own letter of 21 June', says: 'He was at a meal, heard cannon and rode to the sound.', src: ['g'] }] },
