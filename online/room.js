@@ -107,7 +107,7 @@ class Room {
   ask(k) { this.need = k; this.coming = null; this.dirty = true; this.asked = this.world.now(); }
   async give() {
     const offer = this.offer = { k: this.epoch, id: 1 + Math.floor(Math.random() * 2e9), parts: null, got: '', at: [], done: false, began: this.world.now() }, save = this.war.save(this.battle); save.data = null; this.snap(save);
-    try { const [z, text] = await pack(save); offer.z = z; offer.parts = []; for (let i = 0; i < text.length; i += PIECE) offer.parts.push(text.slice(i, i + PIECE)); } catch (e) { console.warn('the battle could not be packed', e); if (this.offer === offer) this.offer = null; }
+    try { const [z, text] = await pack(save); offer.z = z; offer.parts = []; const size = clamp(Math.ceil(text.length / 40), PIECE, 2 * PIECE); for (let i = 0; i < text.length; i += size) offer.parts.push(text.slice(i, i + size)); } catch (e) { console.warn('the battle could not be packed', e); if (this.offer === offer) this.offer = null; }
   }
   async take() {
     const c = this.coming; c.taking = true; try {
@@ -214,7 +214,7 @@ class Room {
   store(now) {
     this.savedAt = this.world.now(); if (this.solo || !this.setup && !this.host && !this.peer) { if (!this.solo) this.keep.seat({ code: this.code, host: this.host, id: this.id, name: this.name }); return; } const { code, host, id, run, name, guest, setup, began, plan, log, mine, theirs, epoch, tick, over, friend } = this;
     const ok = this.keep.write(this.key, { v: EDITION, code, host, id, run, name, guest, setup, began, plan, log, mine, theirs, epoch: this.need && !this.battle ? 1 : epoch, tick, over, friend, saved: this.savedAt }); this.keep.seat({ code, host, id, name });
-    if (!ok && this.kept) this.note('nokeep'); this.kept = ok; if (this.battle && !this.need && !now && this.savedAt - this.snapAt > 90000 && !(this.offer && !this.offer.done) && this.battle.tick > 0) this.snap();
+    if (!ok && this.kept) this.note('nokeep'); this.kept = ok; if (this.battle && !this.need && !now && this.savedAt - this.snapAt > (this.hold || this.stood || this.setup.mode === 'turns' && !this.fighting ? 90000 : 300000) && !(this.offer && !this.offer.done) && this.battle.tick > 0) this.snap();
   }
   snap(save) { if (!this.battle) return; this.snapAt = this.world.now(); if (!save) { save = this.war.save(this.battle); save.data = null; } this.keep.put(this.key, { no: this.setup.no, epoch: this.epoch, save }); }
 

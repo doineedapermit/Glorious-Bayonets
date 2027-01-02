@@ -3,7 +3,7 @@
 (() => {
 const ONLINE = globalThis.ONLINE ||= {};
 const int = (v, a, b) => Number.isInteger(v) && v >= a && v <= b, own = (o, k) => Object.prototype.hasOwnProperty.call(o, k), plain = o => !!o && typeof o === 'object' && !Array.isArray(o);
-const MAX = { piece: 40000, pieces: 900, save: 24e6, orders: 4000, packet: 60000, steps: 20000 };      // letters, pieces, letters, orders of one side, letters, steps of one battle
+const MAX = { piece: 70000, pieces: 900, save: 24e6, orders: 4000, packet: 60000, steps: 20000 };      // letters, pieces, letters, orders of one side, letters, steps of one battle
 const cleanName = s => typeof s !== 'string' ? '' : [...s.slice(0, 80).replace(/[\p{C}\p{Zl}\p{Zp}<>&"'`]/gu, '').replace(/\s+/g, ' ').trim()].slice(0, 20).join('').trim();
 const cleanCode = s => { s = String(s ?? '').slice(0, 40).toUpperCase().replace(/[^A-Z0-9]/g, ''); return /^[A-Z0-9]{6}$/.test(s) ? s : null; };
 const isId = s => typeof s === 'string' && /^[A-Z0-9]{10}$/.test(s);
