@@ -1,6 +1,6 @@
 # Dress before 1807, and the nations of the older wars
 
-`field/uniforms-early.js` dresses, by nation, year and regiment: Russians of 1770, 1789, 1799, 1805-07; Austrians of 1789, 1799-1800, 1805; French of 1798, 1799, 1800, 1805-06, the Old and the Young Guard later too; Prussians of 1806; Ottomans, Mamluks, Tatars; Spaniards of 1808 and 1812; and puts right the British (Belgic cap in 1815, light dragoons, heavy dragoons, facings), and the Portuguese (facings, two kinds of cap). Men on foot, gunners, drummers, officers, horsemen, generals, gun crews, drivers and colours. Thirteen hats and twenty riders were added. All is made in code; nothing is downloaded.
+`field/uniforms-early.js` dresses, by nation, year and regiment: Russians of 1770, 1789, 1799, 1805-07; Austrians of 1789, 1799-1800, 1805; French of 1798, 1799, 1800, 1805-06, the Old and the Young Guard later too; Prussians of 1806; Ottomans, Mamluks, Tatars; Spaniards of 1808 and 1812; and puts right the British (Belgic cap in 1815, light dragoons, heavy dragoons, facings), and the Portuguese (facings, two kinds of cap). Men on foot, gunners, drummers, officers, horsemen, generals, gun crews, drivers and colours. Eleven hats and twenty riders were added. All is made in code; nothing is downloaded.
 
 Look at it: `demo.html?scene=parade&only=crowd&year=1799&tailors=ru:f:line:Musketeer Regiment Shveikovsky;at:h:hussar:5th Hussars;...` (`nation:arm:type:Regiment[:role]`, arm f h g s; `uniforms-proof.js`). With `&real=1` each entry is a unit of the true crowd.
 
@@ -23,7 +23,7 @@ Look at it: `demo.html?scene=parade&only=crowd&year=1799&tailors=ru:f:line:Muske
 
 ## Sources
 
-- Russia 1796-1807: A. V. Viskovatov, *Historical Description of the Clothing and Arms of the Russian Army*, volumes 7b, 8, 9, 10b and 11, in Mark Conrad's English (marksrussianmilitaryhistory.info), read for cut, hats, hair and the facings of every regiment; the plates of volume 7 (edition of 1899-1902) in the electronic library of the State Public Historical Library, Moscow, looked at one by one.
+- Russia 1796-1807: A. V. Viskovatov, *Historical Description of the Clothing and Arms of the Russian Army*, volumes 7b, 10b and 11 (the passages on cut, hats, hair and facings), in Mark Conrad's English (marksrussianmilitaryhistory.info); the plates of volume 7 (edition of 1899-1902) in the electronic library of the State Public Historical Library, Moscow, seen as a sheet, a dozen of them enlarged.
 - Austria: facings after the table of the War Times Journal; T. H. Turner's drawing of Austrian caps, 1799 (Royal Collection) is known to me only by its title.
 - Prussian dragoons and Spanish facings of the 1790s: tables of napoleonguide.com. British, French, Prussian foot, Ottomans, Spain 1808: common knowledge of the standard works (Haythornthwaite, Funcken, Knötel, Hofschröer, Bueno), from memory.
 
@@ -47,7 +47,10 @@ Look at it: `demo.html?scene=parade&only=crowd&year=1799&tailors=ru:f:line:Muske
 
 ## Weak
 
+- An Ottoman unit draws one dress for all its men. In truth no two irregulars looked alike; the crowd knows dress by role only.
+- Viskovatov's plates of 1763-1796 could not be seen: the picture archive refused further requests. Kagul and Rymnik rest on memory of them and should be compared once more.
+- The long Spanish grenadier's bag and the janissary's sleeve cap are stiff; they do not swing.
 - Trumpeters of the new kinds of riders carry a sabre, not a trumpet.
-- Old tricornes use 430 triangles at the nearest level; the whole man stays under 5000.
+- Triangles of a man on foot at the nearest level: most 4300-5300, the Russian of 1799 with hat, curls, waistcoat, pack and flask 5600, as the Russian guardsman of 1812 already had (5700); the contract asks for 5000. Levels 1-3: up to about 1080 / 190 / 42. Riders 3700-5060 / 800-1050 / 131 / 42.
 - Shades that differ little share a row of the palette in 1805-07 (lilac and raspberry with rose, yellow and plank with straw).
 - Battles with many facings (Austerlitz, Salamanca, Waterloo) have more dresses than the far atlas has room for (64); beyond 160 m some regiments then wear the coat of a neighbour of their own army.
