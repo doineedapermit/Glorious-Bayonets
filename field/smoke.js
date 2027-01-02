@@ -88,7 +88,7 @@ vec4 veil(){ vec3 ray = normalize(vAt - uEye), o = loc(uEye - vC.xyz), d = loc(r
   float dim = behind(at, vT.x * .8), reach = mix(through(dim), pow(through(dim), 1.25) * 1.04, uLook), low = (1. - exp(-.2 * packed)) * (1. - smoothstep(0., 14., above)), inner = exp(-.16 * dim), phase = 1. + .3 * pow(max(dot(uSunDir, ray), 0.), 5.) * exp(-tau * .5);
   float white = smoothstep(.45, .7, vRgb.g); vec3 sun = vLit * (M * 1.24 * reach * phase * (1. - .35 * low)), sky = (uSkyColor * (.3 + .42 * up) + uGroundColor * .36 * (1. - up)) * mix(.66, 1., inner) * (.82 + .5 * (bil.x - .5)) * (1. - .32 * low);
   // light that has gone astray inside a white cloud comes out on every side: powder smoke has no black hollows, not even with the sun behind it
-  sky += white * (vLit * (.17 + .1 * bil.x) * (.55 + .45 * reach) + uSkyColor * .16);
+  sky += white * (vLit * (.08 + .12 * bil.x) * (.5 + .5 * reach) + uSkyColor * .1);
   sun *= mix(vec3(1.), vec3(1.035, 1., .9), uLook * white); sky *= mix(vec3(1.), mix(vec3(.93, .98, 1.1), vec3(.98, .93, 1.12), uLook), white);      // cream in the light, grey and a little violet in the shade
   vec3 c = vRgb * (sun + sky) + vec3(2., .8, .2) * vLook.w * (.3 + .7 * body); return vec4(c, alpha); }` });
   const mesh = own.veil(new T.Mesh(g, mat)); mesh.renderOrder = 0;
