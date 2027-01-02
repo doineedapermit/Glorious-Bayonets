@@ -12,7 +12,7 @@ const HOLLOW = [[-215, -935], [0, -838], [250, -745], [500, -655], [900, -590], 
 FIELD.place('auerstedt-1806', {
   name: 'Auerstedt, 14 October 1806', year: 1806, lat: 51.12279, lon: 11.64510, size: 12800, day: 287, start: 6.75 * 3600, season: 'autumn', region: 'saxony-thuringia',
   demo: { at: [330, 250], axis: 262, a: 'fr', b: 'pr', weather: { cloud: .15, fog: .3, fogtop: 196, haze: .3, wet: .25, wind: [-1.5, 0] } },
-  fields: { along: [200, 560], deep: [210, 440], wide: [16, 36], common: .07, courses: [{ stubble: 6, plough: 2, clover: .6 }, { stubble: 3.5, fallow: 4, pasture: 1.5 }, { plough: 5.5, wintercorn: 4 }] },      // mid October: the rye is sown and just green, rye and oats are stubble, grazed or turned
+  fields: { along: [220, 620], deep: [230, 480], wide: [18, 40], common: .07, courses: [{ stubble: 6, plough: 2, clover: .6 }, { stubble: 3.5, fallow: 4, pasture: 1.5 }, { plough: 5.5, wintercorn: 4 }] },      // mid October: the rye is sown and just green, rye and oats are stubble, grazed or turned
   survey: { smooth: 1.9,
     mend: [{ name: 'quarry of the cement works', poly: [[4050, 480], [4560, 480], [4610, 150], [4380, -20], [4050, 40]] }],
     streams: [
