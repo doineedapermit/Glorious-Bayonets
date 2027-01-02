@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path'), zlib = require('zlib'), root = path.join(__dirname, '..'), [scene, given] = process.argv.slice(2), folder = given || path.join(require('os').tmpdir(), 'field-tiles');
 // ---------- the plan of the open fields, laid out from the finished map (see maps.js). Alone, after a change of roads or woods: node heights.js SCENE plan ----------
 const load = require('./load.js'), bakePlan = async scene => { const F = load({ plan: false });
-  const m = await F.map(scene), q = m.furlongs, d = { mark: F.planMark(m, scene), n: q.n }; const G = F.mapParts.cellsOf(m), zip = v => zlib.gzipSync(Buffer.from(v.buffer), { level: 9 }).toString('base64'); for (const [k, A] of F.planParts) { const v = A.from(q[k]); if (k === 'own') for (let i = v.length - 1; i > 0; i--) if (i % G) v[i] -= v[i - 1]; d[k] = zip(v); }
+  const m = await F.map(scene), q = m.furlongs, d = { mark: F.planMark(m, scene), n: q.n }; const G = F.mapParts.cellsOf(m), zip = v => zlib.gzipSync(Buffer.from(v.buffer), { level: 9 }).toString('base64'); for (const [k, A] of F.planParts) { const v = A.from(q[k]); if (k === 'own') for (let i = v.length - 1; i > 0; i--) if (i % G) v[i] -= v[i - 1]; if (A === Float32Array) for (let i = 0; i < v.length; i++) v[i] = Math.round(v[i] * 128) / 128; d[k] = zip(v); }      // finer than a hand's breadth weighs and is not seen
   if (G > 1024) { const o = q.own, b = new Uint8Array(G * G), edge = []; for (let i = 0; i < b.length; i++) if (i % G && o[i] === o[i - 1]) b[i] = 0; else if (i >= G && o[i] === o[i - G]) b[i] = 1; else { b[i] = 2; edge.push(o[i]); } d.own = zip(b); d.edge = zip(Uint16Array.from(edge)); }      // large fields: see largePlan in places.js
   const f = root + '/data/' + scene + '-plan.js'; fs.writeFileSync(f, `// Made by tools/heights.js from maps.js: which furlong each 12.5 m belongs to, and how its strips lie\nFIELD.asset('plan/${scene}', ${JSON.stringify(d)});\n`); console.log(f, fs.statSync(f).size, 'bytes,', q.n, 'furlongs,', m.fields.length, 'pieces of strips'); };
 if (folder === 'plan') return bakePlan(scene);
@@ -36,6 +36,7 @@ const pass = (z, n, dx, dy, r, f) => { const s = z.slice(); for (let y = 0; y < 
 const both = (z, n, r, f) => { pass(z, n, 1, 0, r, f); pass(z, n, 0, 1, r, f); return z; }, low = () => { let m = 1e9; return { add: v => { if (v < m) m = v; }, out: () => m }; }, high = () => { let m = -1e9; return { add: v => { if (v > m) m = v; }, out: () => m }; }, gauss = s => () => { let a = 0, w = 0; return { add: (v, k) => { const q = Math.exp(-k * k / 2 / s / s); a += v * q; w += q; }, out: () => a / w }; }, smooth = (z, n, s) => both(z, n, Math.ceil(s * 3), gauss(s));
 const size = P.size || 12800, n = size / (size > 16000 ? 40 : 25) + 1, cell = size / (n - 1), z = grid(n, size), FAR = Math.max(40000, size + 28000), F = Math.round(FAR / 160) + 1;
 if (own) require('./mend.js')(z, n, size, own.mend || []);
+if (own && own.spots) require('./spots.js')(z, n, size, own.spots);
 if (SOFT[0]) { const o = smooth(z.slice(), n, 1); both(o, n, SOFT[0], low); both(o, n, SOFT[0], high); for (let i = 0; i < z.length; i++) z[i] = Math.min(z[i], o[i] + .5); } smooth(z, n, SOFT[1]);
 const far = smooth(grid(F, FAR), F, .6);
 // ---------- streams: the cheapest way over the grid, where height above the near valley floor costs most
