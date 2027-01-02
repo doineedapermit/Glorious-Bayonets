@@ -166,7 +166,7 @@ const sheltered = (battle, e) => { for (const f of battle.near(e.x, e.y, V.horse
 const sabre = (battle, u, e) => {
   const H = V.horse, m = memory(u), minutes = battle.dt / 60, hands = max(0, u.men - m.guard) * (1 - 0.5 * u.disorder) * M.lerp(0.4, 1, clamp(u.wind * 2)),
     c = battle.ground.cover(e.x, e.y), hard = c === 'open' || c === 'crops' || c === 'road' ? 1 : 0.5, slow = e.arm === 'horse' ? M.lerp(1, 0.2, e.wind) : 1, alone = m.alone ? H.alone : 1;      // fresh horses get away, blown ones do not
-  const cut = min(hands * H.sabre, e.men * H.sabreMost) * minutes * hard * slow, took = min(hands * H.taken, e.men * H.takenMost) * alone * minutes * hard * slow;
+  const cut = min(hands * H.sabre, e.men * H.sabreMost) * minutes * hard * slow, took = min(hands * H.taken, e.men * H.takenMost) * (e.arm === 'horse' ? V.morale.caughtRider : 1) * alone * minutes * hard * slow;
   WAR.hit(e, cut, { flank: 1, close: true }); WAR.take(e, took); if (e.arm === 'guns') WAR.loseGuns(e, e.gunsStart * H.takeGuns * minutes * alone); m.guard += took / H.guard; e.meleeAt = u.meleeAt = battle.now;
 };
 // is there something formed ahead that ends the chase, or another weak target the rush carries on to?
@@ -184,7 +184,7 @@ const look = (battle, u) => {
 };
 
 // no formed friend within reach: nowhere to run, so they give themselves up
-const lonely = (battle, e) => { for (const f of battle.near(e.x, e.y, V.horse.aloneFar, e.side, around)) if (f !== e && f.arm !== 'guns' && formed(f)) return false; return true; };
+const lonely = (battle, e) => e.arm === 'guns' ? WAR.guarded(battle, e, V.horse.aloneFar) < 0.5 : !battle.near(e.x, e.y, V.horse.aloneFar, e.side, around).some(f => f !== e && f.arm !== 'guns' && formed(f));
 const pursue = (battle, u) => {
   const H = V.horse, m = memory(u), now = battle.now; let e = battle.byId.get(m.on);
   if (now >= m.next || WAR.isOut(e) || e.state === 'rallying') {

@@ -150,7 +150,7 @@ const battalion = (battle, u, d, m) => {
     const weak = looksWeak(foe) && along(foe, u) > -0.5, guns = foe.arm === 'guns';
     const on = m.lost && u.want.act === 'charge' && u.want.target === foe.id;               // once begun it goes on, though nobody fires now
     const go = on || (attack ? weak || guns && (shot > C.gunsAfter || df < C.gunsRush && !S.foes) || strong && (walls && shot > C.stormAfter || (shot > C.chargeAfter || empty) && hope(battle, u, foe, walls) > C.chargeLeast) || !guns && shot >= C.volleyFirst && hope(battle, u, foe, walls) > C.chargeHope
-      : weak && df < C.counterFrom && M.len(foe.x - d.x, foe.y - d.y) < 200 && (!d.garrison || battle.ground.strong(foe.x, foe.y)));      // a garrison drives out who has got in, and does not run out after him
+      : (weak || !guns && shot >= C.volleyFirst && hope(battle, u, foe, walls) > C.counterHope) && df < C.counterFrom && M.len(foe.x - d.x, foe.y - d.y) < 200 && (!d.garrison || battle.ground.strong(foe.x, foe.y)));      // a garrison drives out who has got in, and does not run out after him
     if (ready && go && df < V.assault.from * 1.2 && !(u.mind.move && now - (u.mind.move.walled ?? -1e9) < 120)) {
       m.lost = m.lost || now; if (now - m.lost < C.chargeFor) { want(u, foe.x, foe.y, fx, u.form === 'line' || u.form === 'open' && loose || df < 60 ? u.form : 'column', 'charge', 'charge', foe.id); return; }
       m.charge = now + C.chargeAgain; m.lost = 0;
@@ -483,7 +483,7 @@ const flanks = (battle, c, m, units) => {
 };
 
 // a battery with nobody to guard it
-const lone = (battle, e) => { for (const o of battle.near(e.x, e.y, V.deputy.guard, e.side, around)) if (o.arm !== 'guns' && WAR.isSteady(o)) return false; return true; };
+const lone = (battle, e) => WAR.guarded(battle, e, V.deputy.guard) < 0.5;
 // horse in hand: is there something to ride at? He looks farther than the colonel, sends one or two regiments with a third behind, and has them back afterwards
 const chances = (battle, c, m, riders, p) => {
   const C = V.colonel, D = V.deputy, H = battle.mods.horse, now = battle.now; if (!riders.length || !H.hopeful) return;
@@ -615,15 +615,27 @@ const escort = (battle, c, m, t, mine) => {
     return;
   }
 };
+// foot that marches across his front shows him its side: what he can spare of his battalions, and no less than half of them, falls on the nearest and comes back
+const strike = (battle, c, m, t, mine) => {
+  const D = V.deputy, now = battle.now, free = mine.filter(u => u.arm === 'foot' && fit(u) && u.duty && !u.duty.garrison && !u.duty.own); if (free.length < 2) return false;
+  let e = null, q = D.strikeTo; for (const u of free) for (const o of u.sees) { if (o.arm !== 'foot' || !ok(o) || o.speed < 0.5 || !COLUMN[o.form] && o.form !== 'line') continue; const w = M.dist(u, o); if (w < q && abs(along(o, u)) < D.strikeSide && along(u, o) > 0) { q = w; e = o; } } if (!e) return false;
+  let own = 0, his = 0; for (const u of free) own += u.men; const seen = new Set(); for (const u of free) for (const o of u.sees) if (o.arm === 'foot' && ok(o) && !seen.has(o) && M.dist(o, e) < D.strikeNear) { seen.add(o); his += o.men; if (o.speed > 0.5 && along(o, u) > D.strikeSide) { m.sides = 0; return false; } }      // somebody comes straight at him: he has that to think of
+  if (own < his * D.strikeIf) return false; m.sides = now - (m.sideAt ?? -1e9) < 200 ? (m.sides || 0) + 1 : 1; m.sideAt = now; if (m.sides < 2) return false;      // one look may deceive
+  const go = free.map(u => ({ u, v: M.dist(u, e) })).filter(o => o.v < D.strikeTo * 1.6).sort((a, b) => a.v - b.v || a.u.index - b.u.index).slice(0, max(2, (free.length * 2 + 2) / 3 | 0)).map(o => o.u); if (go.length < 2) return false;
+  m.sally = { foe: e.id, flank: true, x: e.x, y: e.y, ids: go.map(u => u.id), until: now + D.sallyFor, back: Object.fromEntries(go.map(u => [u.id, u.duty])) };
+  const f = M.atan2(e.y - go[0].y, e.x - go[0].x); row(go, e.x, e.y, f, 0, { do: 'attack', line: 1, role: 'front', at: now }); for (const u of go) u.duty = { ...u.duty, own: true, sally: true };
+  tell(battle, c, 'engaged', 'They march across my front and show me their side. I am falling on them.', false, 1800); return true;
+};
 // guns that play on him with nobody near to guard them: two battalions go and take them, the second line before the first, and come back
 const sally = (battle, c, m, t, mine) => {
   const D = V.deputy, now = battle.now, s = m.sally;
   if (s) {
     const e = battle.byId.get(s.foe), go = s.ids.map(id => battle.byId.get(id)).filter(ok);
-    if (go.length && now < s.until && ok(e) && lone(battle, e) && t.do !== 'withdraw') return;
+    if (go.length && now < s.until && ok(e) && t.do !== 'withdraw' && (s.flank ? M.dist(go[0], e) < D.strikeTo * 1.4 : lone(battle, e))) { if (s.flank) for (const u of go) if (u.duty && u.duty.sally) { u.duty.x += e.x - s.x; u.duty.y += e.y - s.y; } s.x = e.x; s.y = e.y; return; }
     for (const u of go) if (u.duty && u.duty.sally) u.duty = { ...s.back[u.id] }; m.sally = null; m.sallied = now; return; }
   if (t.do !== 'hold' && t.do !== 'support' && !t.done || battle.light < 0.3 || now - (m.sallied ?? -1e9) < D.sallyAgain) return;
   const mo = c.mind.orders; if (mo && mo.freedom === 'letter') return;
+  if (strike(battle, c, m, t, mine)) return;
   let e = null, q = D.sallyTo; for (const u of mine) if (ok(u)) for (const o of u.sees) { if (o.arm !== 'guns' || !ok(o)) continue; const w = M.dist(u, o); if (w < q && lone(battle, o)) { q = w; e = o; } } if (!e) return;
   const go = mine.filter(u => u.arm === 'foot' && fit(u) && u.duty).map(u => ({ u, v: M.dist(u, e) + (u.duty.line === 1 ? D.sallyTo / 2 : 0) })).filter(o => o.v < D.sallyTo * 1.5).sort((a, b) => a.v - b.v || a.u.index - b.u.index).slice(0, 2).map(o => o.u); if (go.length < 2) return;
   m.sally = { foe: e.id, ids: go.map(u => u.id), until: now + D.sallyFor, back: Object.fromEntries(go.map(u => [u.id, u.duty])) };
@@ -640,6 +652,8 @@ const presses = (battle, c, m, t, mine, men, ex, ey, p) => {
     if (men > fitMen) c.task = { do: 'hold', x: c.x, y: c.y, facing: M.atan2(ey - c.y, ex - c.x), order: t.order, by: t.by, since: now, done: false };
     return; }
   if (!t.done || t.do !== 'go' && t.do !== 'attack') { m.idle = now; return; }
+  // his first goal is reached and his corps is still at its own: there he is needed
+  const g = !isHorse(battle, c) && now - (m.idle ?? now) > D.pressAfter && !(c.waiting || []).length && !(c.mind.orders && c.mind.orders.freedom === 'letter') && mainGoal(battle, c); if (g && M.len(g.x - c.x, g.y - c.y) < D.mainFar && strength(battle, c) > D.weak) { c.task = { ...g, since: now }; tell(battle, c, 'engaged', `I am going on to help ${battle.commanders.get(c.boss).name}.`, false, 1800); return; }
   const mo = c.mind.orders; if (mo && mo.freedom === 'letter' || !men || m.near > D.pressFar || now - (m.idle ?? now) < D.pressAfter || battle.light < 0.3) return;
   let own = 0; for (const u of mine) if (u.arm !== 'guns' && fit(u)) own += u.men * V.grade[u.grade].nerve; if (own < men * (D.pressIf - 0.06 * (p.traits.aggression - 5))) return;
   let e = null, q = D.pressFar; for (const u of mine) if (fit(u)) for (const o of u.sees) { const w = M.dist(u, o); if (w < q && WAR.isSteady(o)) { q = w; e = o; } } if (!e) return;
@@ -782,11 +796,17 @@ const head = (battle, w) => {
   return n ? { x: x / n, y: y / n } : w;
 };
 // behind another, and in when he weakens
+const mainGoal = (battle, c) => { const b = c.boss && battle.commanders.get(c.boss), t = b && b.task; if (!b || battle.sides[c.side].chief === b.id) return null;
+  if (!t || t.do !== 'attack' || t.done) {                                                // the corps itself has no such order: then the attack that one of its divisions is still fighting is its main attack
+    let s = null, d = V.deputy.mainFar; for (const id of b.subs) { const o = battle.commanders.get(id), q = o.task; if (o === c || o.state === 'gone' || !q || q.do !== 'attack' || q.done || isHorse(battle, o)) continue; const h = goalOf(battle, o, q), w = M.len(h.x - c.x, h.y - c.y); if (w < d) { d = w; s = { do: 'attack', x: h.x, y: h.y, place: q.place, effort: q.effort, by: b.id, order: c.task && c.task.order, done: false }; } }
+    return s; }
+  const g = goalOf(battle, b, t); return { do: 'attack', x: g.x, y: g.y, place: t.place, effort: t.effort, by: b.id, order: t.order, done: false }; };
 const follow = (battle, c, m, t, mine, first, p) => {
   const D = V.deputy, w = battle.commanders.get(t.who), now = battle.now; if (!w) { if (first) place(battle, c, m, { do: 'hold' }, m.x, m.y, m.f, mine.filter(ok)); return; }
   // he whom he follows was himself relieved and now follows another: then he follows that one; and two never follow each other
   if (w.task && w.task.do === 'support' && w.task.who) {
     let v = w, k = 0; while (v && v !== c && v.task && v.task.do === 'support' && k++ < 8) v = battle.commanders.get(v.task.who);
+    const g = (!v || v === c || k > 8) && mainGoal(battle, c); if (g) { c.task = { ...g, since: now }; return; }
     if (!v || v === c || k > 8) { c.task = { do: 'hold', x: c.x, y: c.y, facing: m.f, by: t.by, order: t.order, since: now, done: false }; return; }
     if (w.task.relieved && v !== w && !w.subs.includes(c.id)) { c.task = { ...t, who: v.id, since: now }; return; }
   }
@@ -863,7 +883,7 @@ const alone = (battle, c, m, all) => {
   if (come.length) { const h = come[0]; m.gate ||= { x: h.x + h.fx * V.deputy.clear, y: h.y + h.fy * V.deputy.clear, f: h.facing }; m.x = m.gate.x; m.y = m.gate.y; m.f = m.gate.f; place(battle, c, m, { do: 'hold' }, m.x, m.y, m.f, mine.filter(ok)); }
   const see = enemies(battle, mine, c.x, c.y, 2000); m.near = see.near; const p = profileOf(battle, c);
   if (see.men && m.near < 700 && mine.length && battle.now - m.since > 60 && !m.drawn) { m.drawn = true; m.f = M.atan2(see.y - c.y, see.x - c.x); m.since = battle.now; place(battle, c, m, { do: 'hold' }, c.x, c.y, m.f, mine.filter(ok)); }
-  if (m.drawn) relieve(battle, c, m, { do: 'hold' }, mine);
+  if (m.drawn) relieve(battle, c, m, { do: 'hold' }, mine); if (mine.length) sally(battle, c, m, { do: 'hold' }, mine);
   if (see.near < 1200 || p.traits.delegation < V.deputy.freeHand || chiefOf(battle, c) || battle.now - battle.start < 1800) return;
   for (const o of battle.chain) {                                                          // 'march to the guns'
     if (o === c || o.side !== c.side || chiefOf(battle, o) || !o.units.length || !o.mind.deputy || M.dist(o, c) > V.deputy.neighbour) continue;

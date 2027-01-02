@@ -60,6 +60,14 @@ const IDEAS = {
   squares:  { what: 'all foot in squares all day', orders: (a, s) => hold(a, s), answer: 'attack', spoil: u => { if (u.arm === 'foot') Object.assign(u.want, { form: 'square', act: 'square', target: null }); } },
   militia:  { what: 'militia mass: half as many men again, raw, in a mass', mix: { foot: 18, guns: 2, horse: 2 }, grade: 'raw', orders: (a, s) => attack(a, s), answer: 'counter', source: 'blind/14 2a Ocana: 50,000 lost to 33,000' },
   nothing:  { what: 'no orders at all', orders: () => [], answer: 'attack', none: true },
+  // The control for the row above: told to hold, he must not lose more often than when he is told nothing
+  held:     { sound: true, what: 'CONTROL: the same army told to hold, against the same attack', orders: (a, s) => hold(a, s), answer: 'attack' },
+  // Many guns and some foot. No rule of war says that these lose, if the guns are there: 64 or 96 pieces against 16 is four to six times the fire. An army had 2 to 5 pieces for 1,000 men, never 13 or 40
+  // (docs/research/blind/10). So no target is set; the rows show what a player gains who draws all his guns to one place
+  guns8f8:  { sound: true, what: 'OPEN: 64 pieces with 8 battalions hold', mix: { foot: 8, guns: 8 }, orders: (a, s) => hold(a, s), answer: 'attack' },
+  guns12f4: { sound: true, what: 'OPEN: 96 pieces with 4 battalions hold', mix: { foot: 4, guns: 12 }, orders: (a, s) => abreast(a, s, 'hold', FAR), answer: 'attack' },
+  guns6h6:  { sound: true, what: 'OPEN: 48 pieces, 8 battalions, 2 regiments hold', mix: { foot: 8, guns: 6, horse: 2 }, orders: (a, s) => hold(a, s), answer: 'attack' },
+  rolled:   { sound: true, what: 'OPEN: 64 pieces rolled to 450 m, 8 battalions behind', mix: { foot: 8, guns: 8 }, orders: (a, s, data) => [...hold(a, s), ...data.units.filter(u => u.side === s && u.arm === 'guns').map((u, i, l) => order(u.id, { do: 'hold', ...a.place(-FAR + 450, (i - (l.length - 1) / 2) * 105), facing: facing(s) }))], answer: 'attack' },
 };
 const closest = u => { let e = null, d = 1e9; for (const o of u.sees) { const q = (o.x - u.x) * (o.x - u.x) + (o.y - u.y) * (o.y - u.y); if (q < d && o.state !== 'routing' && o.state !== 'gone' && o.state !== 'left') { d = q; e = o; } } return e && { e, d: Math.sqrt(d) }; };
 
@@ -94,7 +102,7 @@ const open = (WAR, job, options = {}) => {
 module.exports = { IDEAS, build, open, GROUND, army, attack, hold, counter, run: (job, WAR) => { const b = open(WAR, job); WAR.run(b); return bench.sum(b); } };
 
 if (require.main === module) (async () => {
-  const { args } = bench, ids = Object.keys(IDEAS).filter(id => !args.only || bench.list(args.only).includes(id) || IDEAS[id].sound), seeds = +args.seeds || 8, foe = args.foe || 'plan', odds = +args.odds || 1;
+  const { args } = bench, ids = Object.keys(IDEAS).filter(id => !args.only || bench.list(args.only).includes(id) || IDEAS[id].sound && id === 'attack'), seeds = +args.seeds || 8, foe = args.foe || 'plan', odds = +args.odds || 1;
   for (const id of bench.list(args.only) || []) if (!IDEAS[id]) throw Error(`no idea ${id}: ${Object.keys(IDEAS).join(' ')}`);
   const WAR = bench.engine(); bench.header(WAR);
   // seed by seed, so that a run that is cut short still has the same number of games for every idea and both sides

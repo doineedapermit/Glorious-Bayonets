@@ -71,12 +71,18 @@ const circumstances = (battle, u, m) => {
   if (m.foe && m.near < 300 && u.want.act === 'go' && u.speed > 0.1
     && (u.want.x - u.x) * (m.foe.x - u.x) + (u.want.y - u.y) * (m.foe.y - u.y) < 0) bad('retreating');
   if (u.arm === 'guns' && m.near < P.aloneFoe) {                                             // nobody to guard the guns and the enemy close: the crews look behind them
-    let alone = true; for (const o of near) if (o.side === u.side && o.arm !== 'guns' && formed(o) && M.dist(o, u) < P.aloneFar + o.front / 2) { alone = false; break; }
-    if (alone) bad('alone'); m.bare = alone;
+    const bare = 1 - WAR.guarded(battle, u, P.aloneFar), v = P.alone * bare; if (v > worst) { others += worst; worst = v; why = 'alone'; } else others += v; m.bare = bare > 0.5;
   } else m.bare = false;
   m.why = why;
   // the source adds and takes away fixed shares of the morning's men, the same for guard and recruit (aware/14 5): so good troops feel each trouble less, raw ones more
   m.help = clamp(1 + (help - 1 - worst - others / 2) / V.grade[u.grade].nerve, 0.2, 2);
+};
+// how well the men about a battery can guard it, 0 nobody .. 1 enough: one battalion cannot stand before twelve batteries
+const guards = [];
+WAR.guarded = (battle, u, far) => {
+  let men = 0, batteries = 1;
+  for (const o of battle.near(u.x, u.y, far + 150, u.side, guards)) { if (o === u || !formed(o) || M.dist(o, u) > far + o.front / 2) continue; if (o.arm === 'guns') batteries++; else men += o.men; }
+  return clamp(men / (batteries * P.guardMen));
 };
 // what he sees of the day, once a minute
 const crowdOf = [];
@@ -92,7 +98,9 @@ const heart = (battle, u, m) => {
     his += n; if (o.arm !== 'guns' && b > P.heartFar && ((o.x - u.x) * bx + (o.y - u.y) * by) / b > 0.5 * M.dist(o, u)) home += n;      // he stands between us and the way home
   }
   const sees = (ran, stay) => ran ? max(0, ran / (ran + stay) - P.heartFree) * P.heartRun : 0;      // the same eye for friend and enemy
-  const saw = sees(run, stand) + clamp(home / stand) * P.heartHome + max(0, worn / stand - P.wornFree) / (1 - P.wornFree) * P.heartWorn + (1 - battle.sides[u.side].will) * P.heartArmy, won = sees(hisRun, his);
+  // that they are tired and that the army is in a bad way weighs on men who have the enemy before them. Where he is gone, or going, and they have kept their ground, they take heart again
+  const pressed = clamp(his / (stand * P.heartPressed));
+  const saw = sees(run, stand) + clamp(home / stand) * P.heartHome + pressed * (max(0, worn / stand - P.wornFree) / (1 - P.wornFree) * P.heartWorn + (1 - battle.sides[u.side].will) * P.heartArmy), won = sees(hisRun, his);
   const to = clamp(mood / stand * P.heartShare + won - saw / V.grade[u.grade].nerve, -1, 1);
   m.heart += (to - m.heart) * min(1, 60 / (to < m.heart ? P.heartFall : P.heartRise));
 };
@@ -159,8 +167,9 @@ const caught = (battle, u, m) => {
     if (o.arm === 'foot' && d < 80 && !heels) heels = 1;
     if ((dx * hx + dy * hy) / d > 0.6) shut += o.men;
   }
-  const closed = clamp(shut / max(1, u.men));
-  return max(0, heels) * P.caughtFoot + closed * P.trapped;
+  // while his army stands a gap is enough to get away by: only who has twice his number before him on every way home lays down his arms. Afterwards nobody looks for the gap any more. A man on a horse is not caught by men on foot
+  const lost = battle.sides[u.side].state === 'broken', closed = clamp(shut / max(1, u.men) - (lost ? 0 : 1)), rides = u.arm === 'horse' ? P.caughtRider : 1;
+  return (max(0, heels) * P.caughtFoot + closed * P.trapped) * rides;
 };
 
 const unitStep = (battle, u) => {
@@ -257,9 +266,16 @@ WAR.armyParts = (battle, s) => {
   if (own.men) p.road = roadClosed(battle, s, own.x / own.men, own.y / own.men, own.men);
   const hit = battle.mind.morale.armies[s.index].chiefHit;
   p.chief = hit === null ? 0 : clamp(1 - (battle.now - hit) / 3600);
+  p.fresh *= 1 - leaving(battle, s);                                            // a reserve makes good what the line has lost when it comes up to it, not when all march away from it
   p.heart = own.men ? hearts / own.men : 0;                                      // what those who stand believe
   p.W = p.broken + p.spent + R.shaken * p.shaken - R.fresh * p.fresh + R.road * p.road + R.chief * p.chief - R.heart * p.heart;
   return p;
+};
+// share of those engaged or spent, by men of the morning, whose general has been told to take them off
+const leaving = (battle, s) => {
+  if (s.state !== 'fighting') return 1; let off = 0, all = 0;
+  for (const c of battle.chain) { if (c.side !== s.index || !c.units.length) continue; let n = 0; for (const id of c.units) { const u = battle.byId.get(id); if (u.state !== 'away' && (WAR.isOut(u) || lossOf(u) >= R.freshLoss || mindOf(u).fought >= 300 || u.routs)) n += u.start; } all += n; if (c.task && c.task.do === 'withdraw') off += n; }
+  return all ? off / all : 0;
 };
 // formed enemies on the way from the middle of the army to where its road leaves the field, 0 none .. 1 closed
 const roadClosed = (battle, s, x, y, men) => {

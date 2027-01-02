@@ -450,6 +450,8 @@ WAR.values = {
     heartWorn: 0.1,            // when all about them, themselves too, have run or are burnt out and nobody fresh stands by: the last reserve, blind/14 3; estimate
     wornFree: 0.33,            // such a share is carried by the rest; estimate
     heartArmy: 0.1,            // when the army is at its end: such news runs along the whole line, blind/14 6 (Waterloo: 4 km in less than an hour); estimate
+    heartPressed: 0.5,         // formed enemy about them, as a share of themselves, at which their own weariness and the army's bad state weigh in full; estimate after blind/14 1 (heart comes back in minutes out of the fight)
+    guardMen: 300,             // foot or horse that guard one battery: half a battalion; estimate after blind/10 5.6
     heartRan: -0.3,            // what a battalion that has run brings back into the line; estimate
     heartShare: 0.85,          // how far they take over the mood of those beside them; estimate, below 1 so that it fades by itself
     heartFall: 300,            // s in which bad news works; estimate after blind/14 6 (Waterloo: an army in less than an hour, over 4 km)
@@ -481,6 +483,7 @@ WAR.values = {
     back: 0.03,                // share of the strayed who find their unit again a minute once it stands; estimate
     handsFull: 60,             // s after a hit in which a unit takes nobody prisoner; estimate
     caughtFoot: 0.015,         // share of a running unit taken a minute by foot at its heels; aware/14 5 (5% in 5 min)
+    caughtRider: 0.25,         // the same for a rider against a man on foot: blind/11 tells of thousands of foot taken, of horse 118 in a whole brigade chased two leagues (Maguilla); figure estimate
     trapped: 0.12,             // share that surrenders a minute when its road is closed; estimate after aware/14 5 (2 turns)
     spent: 0.25,               // share lost at which a unit is fit to hold only; estimate after aware/14 4 (30-40%), 5 (20%)
     recover: 0.02, rallyAfter: 600, rallyFar: 500,           // used by the stand-in alone; estimate
@@ -636,6 +639,8 @@ WAR.values = {
     bankWide: 300,             // m of front it covers; estimate
     walls: 3600,               // s to bar the doors of a village and knock loopholes in the walls; estimate
     bridge: 2700,              // s to break up a wooden bridge; estimate
+    reach: 500,                // m from where a division lies in which it can work in the night; estimate
+    watched: 600,              // m from the enemy's outposts nobody works unheard; estimate
     hands: 400,                // men at work for these times; fewer take longer, more do not help; estimate
     enemy: 500,                // m, a formed enemy so near stops the work; estimate
     there: 300,                // m from the place within which a battalion can work at it; estimate
@@ -719,6 +724,7 @@ WAR.values = {
     chargeFor: 120,            // s a charge may last before he halts it; estimate (100 m take 65 s)
     chargeAgain: 300,          // s before he tries again; estimate
     chargeHope: 0.56,          // share of the joint will, judged by eye, from which he charges at once after his first fire; a little above assault.goes, estimate
+    counterHope: 0.64,         // the same for a battalion told to hold, which gives up its ground and its fire for it; estimate: at 0.56 and 0.60 first battalions broke after 6-8 min and 0.10 lost, sources (blind/14 2b, 2d) say 10-60 min and 0.15-0.35
     volleyFirst: 20,           // s of close fire before that: one volley, then the bayonet; blind/09 5.4
     keepLine: 600,             // m from the enemy within which a battalion once in line does not go back into column; estimate after blind/09 4
     counterFrom: 80,           // m, a defender goes for waverers only so near, and comes back; blind/09 4
@@ -742,6 +748,11 @@ WAR.values = {
     commit: 900,               // s of close fight before his second line goes in beside the first; estimate after blind/09 4 (30-40 min till relief)
     superior: 1.2,             // his fit foot against what he sees, to do that; estimate
     calm: 300,                 // s without an enemy in sight after which the ground is his though half his men lag behind; estimate
+    strikeTo: 500,             // m: foot marching past so near is struck in its side; estimate, musket range and a run
+    strikeSide: 0.35,          // cosine between his march and the line to us below which it is his side; estimate
+    strikeNear: 250,           // m about him in which the others are counted; estimate
+    strikeIf: 0.9,             // own fit men for each of theirs there; estimate
+    mainFar: 3000,             // m to the goal of his corps to which he goes on when his own is reached; estimate
     sallyTo: 700,              // m: guns so near with nobody to guard them are attacked by two battalions; estimate (10 min at the quick step)
     guard: 350,                // m within which formed foot or horse guards a battery; estimate
     sallyFor: 1200,            // s after which they give it up; estimate

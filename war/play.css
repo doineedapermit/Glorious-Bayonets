@@ -43,7 +43,7 @@ article { padding: 10px 14px; border-bottom: 1px solid #e9e1ca; } article > smal
 .reply { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .reply button b, .reply button small, .stack b, .stack small, .pair b, .pair small, .two-way b, .two-way small { display: block; } .reply button { text-align: left; } .reply button.quiet { padding: 4px; }
 .empty { padding: 14px; color: var(--soft); }
 .head { position: relative; padding: 12px 50px 10px 14px; border-bottom: 1px solid var(--line); } .head h2 { font-size: 19px; line-height: 1.25; } .head small { display: block; } .x { position: absolute; top: 6px; right: 6px; border: 0; background: none; font-size: 24px; line-height: 1; width: 42px; padding: 0; }
-.ordering { padding: 12px 14px; display: grid; gap: 10px; } .ordering .lead { font-weight: 600; font-size: 16px; } .small { font-size: 14px; } .ordering button.quiet { justify-self: start; }
+.ordering { padding: 12px 14px; display: grid; gap: 10px; } .ordering .lead { font-weight: 600; font-size: 16px; } .small { font-size: 14px; } .ordering button.quiet { justify-self: start; } .bearing { padding: 10px 14px 4px; margin: 0; }
 .stack { display: grid; gap: 6px; } .stack.two, .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .stack button, .pair button { text-align: left; } .stack button b, .pair button b { font-weight: 600; }
 .whens { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .whens button { padding: 5px 10px; } .whens.in { padding: 8px; background: #f4edd9; border-radius: 6px; }
 
@@ -65,7 +65,7 @@ table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nu
 @media (max-width: 760px) {
   #table { grid-template: auto auto minmax(0, 1fr) 43% / minmax(0, 1fr); grid-template-areas: "bar" "trouble" "map" "side"; } #side { border-left: 0; border-top: 1px solid var(--line); }
   #bar { padding: 5px 8px; gap: 6px; } #air { display: none; } #time { font-size: 20px; min-width: 52px; } #bar button { padding: 6px 9px; font-size: 14px; white-space: nowrap; } #play { min-width: 62px; } #skip .long { display: none; } #skip .brief { display: inline; } .group { gap: 4px; } .seg { gap: 0; } #speeds button:first-child { display: none; } #speeds button:nth-child(2) { border-radius: 6px 0 0 6px; }
-  #hint { font-size: 13px; bottom: 6px; left: 6px; max-width: calc(100% - 66px); padding: 6px 9px; } #scale { right: 6px; bottom: 6px; } #scale button { width: 42px; } #key { right: 54px; bottom: 6px; } #toast { top: 6px; padding: 7px 10px; font-size: 14px; gap: 10px; width: calc(100% - 12px); max-width: none; justify-content: space-between; }
+  #hint { font-size: 13px; bottom: 6px; left: 6px; max-width: calc(100% - 66px); padding: 6px 9px; } #scale { right: 6px; bottom: 6px; } #scale button { width: 42px; } #key { right: 54px; bottom: 6px; } #toast { top: 6px; padding: 7px 10px; font-size: 14px; gap: 10px; width: calc(100% - 12px); max-width: none; justify-content: space-between; flex-wrap: wrap; } #toast span { flex: 1 1 100%; }
   .stack { grid-template-columns: 1fr 1fr; } .stack button, .pair button { padding: 6px 9px; } .head { padding: 8px 48px 7px 12px; } .ordering { padding: 8px 12px; gap: 8px; }
   #sheet h1 { font-size: 26px; } .front { padding: 20px 14px; } #sheet .brief { grid-template-columns: minmax(0, 1fr); padding: 16px 14px 0; } .brief .bar { grid-column: 1; } figure canvas { height: 250px; } .set { grid-template-columns: 1fr; gap: 3px; } td, th { padding: 5px 4px; font-size: 14px; }
 }

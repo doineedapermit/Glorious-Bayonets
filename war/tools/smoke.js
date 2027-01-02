@@ -114,6 +114,25 @@ WAR.command(war[1], 1, { to: 'B-div1', task: { do: 'go', x: 500, y: 0 } }); chec
 const mine = order(1); mine.when = { kind: 'at', t: two.now + 600 }; const t9 = WAR.open(data, human), got = WAR.command(t9, 0, mine); mine.when.t = 5; mine.task.x = 1e9; const held = got.when.t !== 5 && t9.inputs[0].order.when.t !== 5; let no = 0;
 const silly = [{ x: Infinity, y: 0 }, { x: 1e300, y: 0 }, { x: NaN, y: 0 }, { x: '5', y: 0 }, { x: 0, y: 0, effort: NaN }, { x: 0, y: 0, facing: 1e300 }]; for (const task of silly) try { WAR.command(t9, 0, { to: 'A-div1', task: { do: 'go', ...task } }); } catch (e) { no++; }
 WAR.run(t9, t9.start + 600); const late = WAR.command(t9, 0, { to: 'A-div2', evening: true, state: 'done', id: 77, task: { do: 'go', x: 0, y: 0, effort: 9 } });
+{ // what the last trials broke: riders on the road, orders of another name, waiting orders, works of the night
+  const t = WAR.open(data, human), now = k => ({ kind: 'at', t: t.start + k }), act = (to, task, more) => WAR.command(t, 0, { to, task, ...more }), refused = f => { try { f(); return false; } catch (e) { return !!e.refused || /would not know/.test(e.message); } };
+  const names = refused(() => act('A-div1', { do: 'constructor' })) && refused(() => act('A-div1', { do: 'go', x: 0, y: 0 }, { when: { kind: 'toString' } }));
+  const a = act('A-div1', { do: 'attack', x: 0, y: 0 }, { when: now(7200) }), b = act('A-div2', { do: 'attack', x: 0, y: 0 }, { when: now(7200) }), d = act('A-div2', { do: 'attack', x: 0, y: 200 }, { when: now(9000) }); WAR.run(t, t.start + 1800); const lay = [a, b, d].every(o => o.state === 'waiting');
+  act('A-div1', { do: 'hold' }); act('A-div2', { do: 'hold' }, { keep: true }); act('A-div2', { do: 'strike', order: d.id }); for (let i = 0; i < 40; i++) act('A-div1', { do: 'report' });
+  let out = 0; WAR.run(t, t.start + 5400, () => { const n = t.riders.filter(r => r.side === 0 && !!r.order && !r.back && r.phase !== 'desk').length; if (!(n <= out)) out = n; return false; });
+  check('a new order does away with the waiting ones, unless they are kept', lay && a.state === 'replaced' && b.state !== 'replaced' && d.state === 'replaced', `${a.state}, kept ${b.state}, struck ${d.state}`);
+  check('no order of an unknown name', names); check('the chief has no more riders than he has', out > 3 && out <= WAR.values.rider.pool, `${out} out`);
+}
+{ // work of the night before: where he lies, once, and not under the enemy's eyes
+  const t = WAR.open(data, human), u = t.units.find(u => u.side === 0 && u.arm === 'foot'), dig = (x, y) => { try { WAR.command(t, 0, { to: u.commander, evening: true, task: { do: 'fortify', x, y } }); return true; } catch (e) { return !e.refused; } }, x = Math.round(u.x), y = Math.round(u.y), e = t.units.find(u => u.side === 1);
+  const far = dig(x - 2500, y), there = dig(Math.round(e.x), Math.round(e.y)), own = dig(x, y), twice = dig(x + 20, y); check('a division digs once in a night, and where it lies', !far && !there && own && !twice, [far, there, own, twice].join(' '));
+}
+{ // the wire may bring messages late and out of order
+  const two = [0, 1].map(() => WAR.open(data, { ...human, control: { A: 'human', B: 'human' } })), post = [[], []], ends = two.map((b, i) => WAR.link(b, { side: i, send: m => post[1 - i].push(JSON.stringify(m)) })); let r = 7, n = 0; const any = k => { r = (r * 16807) % 2147483647; return r % k; };
+  while (n++ < 9000 && two.some(b => b.tick < 400)) for (const i of [0, 1]) { for (let k = 0; k < 3; k++) if (post[i].length && any(5)) ends[i].take(JSON.parse(post[i].splice(any(Math.min(4, post[i].length)), 1)[0])); ends[i].take(null);
+    if (two[i].tick >= 400) continue; if (two[i].tick % 90 === 5) ends[i].order({ to: `${'AB'[i]}-div1`, task: { do: 'go', x: 0, y: two[i].tick } }); ends[i].promise(); if (ends[i].may()) WAR.step(two[i]); }
+  check('two devices over a bad wire', two.every(b => b.tick === 400) && WAR.digest(two[0]) === WAR.digest(two[1]) && ends.every(l => l.parted === null), `at step ${two.map(b => b.tick)}`);
+}
 check('orders are copied and judged', held && no === silly.length && t9.inputs.filter(i => i.human).length === 2 && !late.evening && late.id !== 77 && late.task.effort === 1, `${no} of ${silly.length} refused`);
 
 // the picture has what the battlefield asks for

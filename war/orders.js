@@ -11,7 +11,7 @@
 // Any other task for the chief is an order to the whole army: it starts when the farthest of his direct subordinates can have it.
 (() => {
 const M = WAR.math, { min, max, round } = Math, R = () => WAR.values.rider, S = () => WAR.sight;
-const PERSONAL = ['rally', 'go', 'look', 'signal'], WORK = ['fortify', 'loophole', 'break'], ASIDE = ['look', 'signal', 'report', 'back'], TOP = ['division', 'corps', 'wing'];
+const PERSONAL = ['rally', 'go', 'look', 'signal'], WORK = ['fortify', 'loophole', 'break'], ASIDE = ['look', 'signal', 'report', 'back', 'strike'], TOP = ['division', 'corps', 'wing'];
 const spot = [];
 
 const init = battle => {
@@ -54,9 +54,9 @@ const danger = (battle, r) => {                              // enemy horse near
 const TASKS = { go: 'to march to', attack: 'to attack at', hold: 'to hold', support: 'to support at', screen: 'to screen at', pursue: 'to pursue towards', withdraw: 'to withdraw to', look: 'to look at', rally: 'to go to' };
 const taken = (battle, r) => {                               // the enemy reads what he carried
   let who = null, best = 1e9; for (const e of battle.near(r.x, r.y, 600, 1 - r.side, spot)) { const d = M.dist(e, r); if (d < best) { best = d; who = e; } }
-  if (!who) return; const h = topOf(battle, battle.commanders.get(who.commander)), o = r.what;
-  const about = !o ? 'He carried nothing in writing.' : o.task ? `He carried an order for ${captain(battle, o.to).name} ${TASKS[o.task.do] || 'to move to'} ${placeName(battle, o.task, h)}.` : `He carried this report: "${o.text}"`;
-  report(battle, { side: who.side, from: h.id, kind: 'contact', about: null, sure: 'sure', needs: !!(o && o.task), text: `We have taken an enemy officer. ${about}` });
+  if (!who) return; const h = topOf(battle, battle.commanders.get(who.commander)), o = r.what, mo = h.mind.orders; if (battle.now - (mo.tookAt ?? -1e9) < R().again * 2) return; mo.tookAt = battle.now;      // one such letter in half an hour is enough from one man
+  const about = !o || !o.task && (o.papers || o.kind === 'sheet') ? 'He carried nothing that we do not know.' : o.task ? `He carried an order for ${captain(battle, o.to).name} ${TASKS[o.task.do] || 'to move to'} ${placeName(battle, o.task, h)}.` : `He carried this report: "${o.text}"`;
+  report(battle, { side: who.side, from: h.id, kind: 'contact', about: null, sure: 'sure', needs: !!(o && o.task), papers: true, text: `We have taken an enemy officer. ${about}` });
 };
 const placeName = (battle, t, from) => { const p = t.place && battle.ground.place(t.place); return p ? p.name : t.x === undefined ? 'his present ground' : S().where(battle, t.x, t.y, from).replace(/^(at|near) /, ''); };
 const goal = (battle, r) => r.back || !r.order ? WAR.chief(battle, r.side) : r.army ? battle.commanders.get(r.army) : manOf(battle, r.what.to);
@@ -66,7 +66,7 @@ const move = (battle, r) => {
     if (battle.now < r.leaves) return;
     if (r.order && !r.back) {                                // no officer at hand, or no general to send him
       if (WAR.chief(battle, r.side).state === 'hit') return;
-      if (battle.riders.reduce((n, o) => n + (o.side === r.side && o.order && o.phase !== 'desk'), 0) >= V.pool) return;
+      if (battle.riders.reduce((n, o) => n + (o.side === r.side && !!o.order && o.phase !== 'desk' ? 1 : 0), 0) >= V.pool) return;
     }
     r.phase = 'ride'; r.leaves = battle.now; route(battle, r, r.to[0], r.to[1]);
     r.fate = dice.chance(V.lost) ? battle.now + (r.arrives - r.leaves) * dice() : Infinity;
@@ -106,7 +106,7 @@ const weigh = (battle, r) => {
 };
 const gather = (battle, r) => {
   const B = battle.mind.orders; if (r.sheet) return; r.needs = true;
-  if (battle.now - B.stop[r.side] < R().sheet) { r.needs = false; r.sheet = true; B.sheet[r.side].push(r); } else B.stop[r.side] = battle.now;
+  if (battle.now - B.stop[r.side] < R().sheet && !r.army) { r.needs = false; r.sheet = true; B.sheet[r.side].push(r); } else B.stop[r.side] = battle.now;
 };
 const sheets = battle => {
   const B = battle.mind.orders;
@@ -139,6 +139,9 @@ const answers = (battle, r) => {
   else if (r.kind === 'lost' && place) { say(`Take ${place.name} back`, man.id, { do: 'attack', place: place.id, x: place.x, y: place.y }); for (const o of free().slice(0, 2)) say(`${o.c.name} is to take it back`, o.c.id, { do: 'attack', place: place.id, x: place.x, y: place.y }); say('Let it go, and hold the ground behind it', man.id, { do: 'hold', ...backFrom(battle, r, 500) }); }
   else if (r.kind === 'arrived' || r.kind === 'done' || r.kind === 'taken') { if (r.order) { say('Hold there', man.id, { do: 'hold', x: round(r.x), y: round(r.y) }); } say('Come to me, in reserve', man.id, { do: 'go', x: round(chief.x), y: round(chief.y) });
     let best = null, d = 6000; for (const q of side.reports) if (q.kind === 'help' && battle.now - q.seen < 2700 && q.from !== man.id) { const w = M.len(q.x - r.x, q.y - r.y); if (w < d) { d = w; best = q; } } if (best && manOf(battle, best.from) && battle.commanders.has(best.from)) say(`Go and help ${manOf(battle, best.from).name}`, man.id, { do: 'support', who: best.from }); }
+  else if (r.army) {
+    const x = round(r.army[0]), y = round(r.army[1]); let horse = null, most = 0; for (const c of battle.chain) { if (c.side !== r.side || c === chief) continue; let h = 0, f = 0; for (const u of WAR.under(battle, c)) if (u.arm === 'horse') h += u.start; else if (u.arm === 'foot') f += u.start; if (h > f * 2 && h > most) { most = h; horse = c; } }
+    if (horse) say(`Send the horse: ${horse.name}`, horse.id, { do: 'pursue', x, y }); say('Everybody forward', chief.id, { do: 'pursue', x, y }); say('Nobody follows. Stay in order', chief.id, { do: 'hold' }); }
   else if (r.kind === 'enemy-breaks') { say('After them', man.id, { do: 'pursue', x: round(r.x), y: round(r.y) }); say('Stay in order where you are', man.id, { do: 'hold', x: round(r.x), y: round(r.y) }); }
   return out;
 };
@@ -179,8 +182,8 @@ const sendLook = (battle, order, c) => {
 
 // ---------- is it an order? ----------
 // Everything that is not is refused with a sentence the sender can read. What is merely too much (width, effort) is cut to what is possible.
-const NEEDS = { go: 1, attack: 1, hold: 0, support: 'who', screen: 1, pursue: 1, withdraw: 0, rally: 1, look: 1, signal: 'name', report: 0, back: 0, fortify: 0, loophole: 1, break: 1 };
-const FIELDS = ['do', 'x', 'y', 'facing', 'width', 'place', 'target', 'who', 'road', 'effort', 'name', 'behind', 'role', 'form', 'till'], HEAD = ['to', 'when', 'written', 'bearers', 'haste', 'freedom', 'answer', 'why'];
+const NEEDS = { go: 1, attack: 1, hold: 0, support: 'who', screen: 1, pursue: 1, withdraw: 0, rally: 1, look: 1, signal: 'name', report: 0, back: 0, fortify: 0, loophole: 1, break: 1, strike: 0 };
+const FIELDS = ['do', 'x', 'y', 'facing', 'width', 'place', 'target', 'who', 'road', 'effort', 'name', 'behind', 'role', 'form', 'till', 'order'], HEAD = ['to', 'when', 'written', 'bearers', 'haste', 'freedom', 'answer', 'why', 'keep'];
 const WHEN = { now: [], at: ['t'], guns: [], falls: ['place'], lost: ['place'], arrives: ['who'], done: [], signal: ['name'], enemy: ['x', 'y'], gone: ['x', 'y'], help: ['who'] };
 const check = (battle, side, given) => {
   const no = text => { const e = Error(text); e.refused = true; throw e; }, V = R(), name = id => (manOf(battle, id) || {}).name || id, mine = id => { const m = typeof id === 'string' && manOf(battle, id); return m && m.side === side ? m : null; };
@@ -189,7 +192,7 @@ const check = (battle, side, given) => {
     if (o.x !== undefined && (Math.abs(o.x) > V.farthest || Math.abs(o.y) > V.farthest)) no('That place is not on any map of this battle.'); if (o.place !== undefined && !battle.ground.place(o.place)) no(`There is no place called ${o.place} here.`); };
   const cut = (o, keys) => { const q = {}; for (const k of keys) if (o[k] !== undefined) q[k] = o[k]; return q; };
   const task = (raw, man) => {
-    if (!raw || typeof raw !== 'object' || !raw.do) no(`The order to ${man.name} does not say what he is to do.`); if (NEEDS[raw.do] === undefined) no(`${man.name} would not know what "${raw.do}" means.`);
+    if (!raw || typeof raw !== 'object' || !raw.do) no(`The order to ${man.name} does not say what he is to do.`); if (!Object.hasOwn(NEEDS, raw.do)) no(`${man.name} would not know what "${raw.do}" means.`);
     const t = cut(raw, FIELDS), need = NEEDS[t.do]; spotOf(t, `the order to ${man.name}`);
     for (const [k, what] of [['facing', 'The direction'], ['width', 'The width'], ['effort', 'The effort'], ['till', 'The time']]) number(t, k, what); if (t.form !== undefined && t.form !== 'squares') no('The form of the fight is his affair; only squares against horse can be ordered.');
     if (t.effort !== undefined) t.effort = M.clamp(t.effort); if (t.width !== undefined) t.width = M.clamp(t.width, 50, V.widest); if (t.facing !== undefined) t.facing = M.turn(0, t.facing);
@@ -198,11 +201,12 @@ const check = (battle, side, given) => {
     if (need === 1 && t.x === undefined && t.place === undefined && t.target === undefined) no(`The order to ${man.name} names no place.`); if (need === 'who' && t.who === undefined) no(`The order to ${man.name} does not say whom he is to support.`); if (need === 'name' && !t.name) no('The signal has no name.');
     const unit = battle.byId.has(man.id), own = man === WAR.chief(battle, side);
     if (t.do === 'back' && !unit) no('Only a battery or a battalion can be sent back to its general.'); if (WORK.includes(t.do) && (unit || own)) no('That is work for a division: give the order to its general.'); if (t.do === 'signal' && !own) no('Only you can give a signal.');
+    if (t.do !== 'strike') delete t.order; else { const q = battle.mind.orders.byId.get(t.order); if (!q || q.side !== side || q.to !== man.id) no(`${man.name} has no such order that could be struck.`); }
     if (t.do === 'break') { const b = bridgeAt(battle, t); if (!b) no('There is no bridge there.'); } if (t.do === 'loophole' && !villageAt(battle, t)) no('There is no village there.');
     return t;
   };
   const when = (raw, man) => {
-    if (raw === undefined || raw === null) return undefined; const need = WHEN[raw.kind]; if (!need) no(`${man.name} would not know when "${raw.kind}" is.`);
+    if (raw === undefined || raw === null) return undefined; const need = Object.hasOwn(WHEN, raw.kind) ? WHEN[raw.kind] : null; if (!need) no(`${man.name} would not know when "${raw.kind}" is.`);
     const w = cut(raw, ['kind', 't', 'near', 'place', 'who', 'x', 'y', 'r', 'name', 'till', 'else']); spotOf(w, 'the signal to begin'); for (const k of ['t', 'r', 'till']) number(w, k, 'The time'); if (w.r !== undefined) w.r = M.clamp(w.r, 50, 5000);
     for (const k of need) if (w[k] === undefined) no(`The order to ${man.name} does not say ${k === 't' ? 'at what hour' : k === 'who' ? 'who it is that he waits for' : 'where'}.`);
     for (const k of ['who', 'near']) if (w[k] !== undefined && !mine(w[k])) no(manOf(battle, w[k]) ? `${man.name} cannot know what ${name(w[k])} does: he is not one of ours. Name the ground instead.` : 'There is no such general.');
@@ -217,9 +221,19 @@ const check = (battle, side, given) => {
 const bridgeAt = (battle, t) => { const p = t.place && battle.ground.place(t.place), x = t.x ?? (p && p.x), y = t.y ?? (p && p.y); let best = null, d = 150; for (const c of battle.ground.crossings || []) { if (c.ford) continue; const q = M.len(c.x - x, c.y - y); if (q < d) { d = q; best = c; } } return best; };
 const villageAt = (battle, t) => { const p = t.place && battle.ground.place(t.place), x = t.x ?? (p && p.x), y = t.y ?? (p && p.y); return ((battle.data.ground || {}).villages || []).find(v => M.len(v.x - x, v.y - y) < (v.r || 150) + 100) || null; };
 
+// The work of one night: one for each division, on ground it holds itself and the enemy does not watch. Ordered for a later hour it is work of the day and takes its time
+const nightWork = (battle, side, given, man) => {
+  const no = text => { const e = Error(text); e.refused = true; throw e; }, L = WAR.values.labour, t = given.task; if (given.when && given.when.kind !== 'now') return;
+  const p = (t.do === 'break' ? bridgeAt(battle, t) : t.do === 'loophole' ? villageAt(battle, t) : null) || (t.place && battle.ground.place(t.place)) || { x: t.x ?? man.x, y: t.y ?? man.y }, x = p.x, y = p.y;
+  if (battle.mind.orders.works.some(w => w.c === man.id && w.night) || [...battle.mind.orders.byId.values()].some(q => q.to === man.id && q.evening && WORK.includes(q.task.do) && (!q.when || q.when.kind === 'now') && q.state !== 'replaced')) no(`${man.name} has one night and one piece of work. He cannot do both.`);
+  if (!WAR.under(battle, man).some(u => u.state !== 'away' && M.len(u.x - x, u.y - y) < L.reach + (p.r || 0))) no(`That is too far from where ${man.name} lies tonight.`);
+  if (battle.near(x, y, L.watched, 1 - side, spot).length) no('That ground lies under the eyes of the enemy. Nobody can work there tonight.');
+};
+
 // ---------- giving an order ----------
 const send = (battle, side, raw) => {
   const given = check(battle, side, raw), B = battle.mind.orders, V = R(), chief = WAR.chief(battle, side), man = manOf(battle, given.to);
+  if (given.evening && WORK.includes(given.task.do)) nightWork(battle, side, given, man);
   const task = { ...given.task }, own = man === chief, order = { bearers: 1, written: false, ...given, task, id: battle.next.order++, side, given: battle.now, arrives: battle.now, state: 'riding', delivered: null, receipt: null, heard: null };
   settlePlace(battle, side, task);
   battle.orders.push(order); B.byId.set(order.id, order); if (order.answer !== undefined) { const r = battle.sides[side].reports.find(q => q.id === order.answer); if (r) r.answered = order.id; }
@@ -257,10 +271,13 @@ const deliver = (battle, order) => {
   order.delivered = battle.now;
   if (order.task.do === 'look' && !own) { sendLook(battle, order, c); return; }
   if (order.task.do === 'report') { order.state = 'done'; const K = battle.mods.know; if (K.answer) K.answer(battle, c, order); else report(battle, { side: c.side, from: c.id, kind: 'state', fresh: true, order: order.id, text: `I have ${WAR.under(battle, c).reduce((n, u) => n + (WAR.isOut(u) ? 0 : u.men), 0)} men with me.` }); return; }
+  if (order.task.do === 'strike') { order.state = 'done'; const old = c.waiting.find(o => o.id === order.task.order); if (old) { old.state = 'replaced'; c.waiting = c.waiting.filter(o => o !== old); } return; }
   if (order.task.do === 'back') { order.state = 'done'; if (battle.byId.has(order.to)) man.duty = null; return; }
   if (refuses(battle, c, order)) return;
   if (order.to === c.id && order.id < mine.last && now) { order.state = 'replaced'; return; }          // an older order overtaken by a newer one
   if (order.to === c.id && now) { mine.last = order.id; c.waiting = c.waiting.filter(o => { const old = o.to === c.id && (!o.when || o.when.kind === 'now'); if (old) o.state = 'replaced'; return !old; }); }
+  // a new order at once is the whole of what he is to do: what he was told before for a later hour falls, unless the order says that it stands (keep)
+  if (order.to === c.id && now && !order.evening && !order.keep) { for (const o of c.waiting) if (o.to === c.id && o.given <= order.given) o.state = 'replaced'; c.waiting = c.waiting.filter(o => o.state !== 'replaced'); }
   order.state = 'waiting'; order.ready = now ? battle.now + (order.evening || own && PERSONAL.includes(order.task.do) ? 0 : own ? R().start.division : prepare(battle, man)) : null; c.waiting.push(order);
 };
 const begin = (battle, c, order) => {
@@ -287,7 +304,16 @@ const begin = (battle, c, order) => {
 
 // ---------- when: what the man who received it can see, hear or be told ----------
 const steadyIn = (battle, x, y, r, side) => battle.near(x, y, r, side, spot).some(u => WAR.isSteady(u));
-const holder = (battle, p) => { const a = steadyIn(battle, p.x, p.y, p.r || 200, 0), b = steadyIn(battle, p.x, p.y, p.r || 200, 1); return a === b ? null : a ? 0 : 1; };
+// who holds a place: foot and horse that stand in it; guns alone only while nobody else is there
+const holder = (battle, p) => {
+  let a = false, b = false, ga = false, gb = false; for (const u of battle.near(p.x, p.y, p.r || 200, -1, spot)) { if (!WAR.isSteady(u)) continue; if (u.arm === 'guns') { if (u.side) gb = true; else ga = true; } else if (u.side) b = true; else a = true; }
+  return a !== b ? a ? 0 : 1 : a || ga === gb ? null : ga ? 0 : 1;
+};
+// somebody of his side who has the place before his eyes, the nearest to the man who is to hear of it: nobody can tell what nobody sees
+const witness = (battle, c, p) => {
+  let best = null, d = 1e9; for (const u of battle.near(p.x, p.y, max(WAR.values.sight.masses, p.r || 0), c.side, spot)) { if (u.state === 'gone') continue; const q = M.dist(u, c); if (q < d && (M.dist(u, p) < (p.r || 200) + 150 || S().level(battle, u.x, u.y, p.x, p.y) > 1)) { d = q; best = u; } }
+  return best;
+};
 const heavy = (battle, c, x, y, r) => {                       // guns firing within r of a point, as far as he can hear them
   let guns = 0; for (const u of battle.live) if (u.arm === 'guns' && battle.now - u.firedAt < 90 && M.len(u.x - x, u.y - y) < r && S().hears(battle, c.x, c.y, u.x, u.y)) guns += u.guns;
   return guns >= WAR.values.sound.heavy;
@@ -295,7 +321,7 @@ const heavy = (battle, c, x, y, r) => {                       // guns firing wit
 const truth = (battle, c, w) => {                            // has it happened, and where
   const p = w.place ? battle.ground.place(w.place) : null;
   if (w.kind === 'falls') return p && holder(battle, p) === c.side ? p : null;
-  if (w.kind === 'lost') return p && holder(battle, p) === 1 - c.side ? p : null;
+  if (w.kind === 'lost') return p && holder(battle, p) === 1 - c.side && (S().level(battle, c.x, c.y, p.x, p.y, WAR.values.sight.scope) > 1 || witness(battle, c, p)) ? p : null;
   if (w.kind === 'arrives') { const who = manOf(battle, w.who); if (!who || battle.commanders.has(w.who) && WAR.under(battle, who).every(WAR.isOut)) return null;
     return M.len(who.x - (w.x ?? c.x), who.y - (w.y ?? c.y)) < 500 ? { x: w.x ?? c.x, y: w.y ?? c.y } : null; }
   if (w.kind === 'gone') return S().level(battle, c.x, c.y, w.x, w.y, WAR.values.sight.scope) > 2 || battle.near(w.x, w.y, WAR.values.sight.form, c.side, spot).some(u => WAR.isSteady(u) && S().level(battle, u.x, u.y, w.x, w.y) > 2)
@@ -395,6 +421,17 @@ const alone = (battle, c, t, m) => {
   if (!bold && battle.now - (desk.askedFor ?? -1e9) < L.alone * 2) return; desk.askedFor = battle.now;
   report(battle, { side: c.side, from: c.id, kind: 'sound', needs: !bold, place: [best.x, best.y], text: `I hear heavy firing ${at}. ${bold ? 'I have no orders and march to it.' : 'I have no orders. Shall I go there?'}`, x: c.x, y: c.y });
 };
+const aimed = (s, id) => !!s.aim && ((s.aim.places || []).includes(id) || (s.aim.keep || []).includes(id));
+// the other army gives way as a whole: of those who have it before their eyes the one nearest to the chief writes so, and asks
+const collapse = battle => {
+  const B = battle.mind.orders; B.told ||= [false, false];
+  for (const s of battle.sides) {
+    const e = battle.sides[1 - s.index]; if (e.state === 'fighting') { B.told[s.index] = false; continue; } if (B.told[s.index] || s.state !== 'fighting' || battle.now - e.since < 120) continue;
+    let who = null, d = 0, x = 0, y = 0, n = 0; const V_SEES = WAR.values.sight.masses; for (const u of battle.live) if (u.side !== s.index) { x += u.x * u.men; y += u.y * u.men; n += u.men; } if (!n) continue; x /= n; y /= n;
+    const chief = WAR.chief(battle, s.index); d = 1e9; for (const u of battle.live) { if (u.side !== s.index || !WAR.isSteady(u)) continue; const q = M.dist(u, chief); if (q < d && u.sees.some(o => M.dist(u, o) < V_SEES)) { d = q; who = u; } } if (!who) continue; B.told[s.index] = true;
+    report(battle, { side: s.index, from: topOf(battle, battle.commanders.get(who.commander)).id, kind: 'enemy-breaks', fresh: true, needs: true, army: [x, y], text: e.state === 'broken' ? 'Their whole army is going back in disorder. Shall we go after them?' : 'Their whole army is marching off. Shall we go after them?' });
+  }
+};
 const places = battle => {
   const held = battle.mind.orders.held;
   const B = battle.mind.orders; B.sure ||= new Map(held); B.turned ||= new Map();
@@ -402,9 +439,9 @@ const places = battle => {
     const now = holder(battle, p); if (now !== null && now !== held.get(p.id)) { held.set(p.id, now); B.changed.set(p.id, battle.now); }
     // he writes when it has stayed so for some minutes, not each time a battalion runs in or out
     const old = B.sure.get(p.id); if (now === null || now === old) { if (now === old) B.turned.delete(p.id); continue; } if (!B.turned.has(p.id)) B.turned.set(p.id, battle.now); if (battle.now - B.turned.get(p.id) < R().stays) continue;
-    B.turned.delete(p.id); B.sure.set(p.id, now); if (old === null) continue; const small = /^the (bridge|ford|new works)$/.test(p.name);
-    for (const s of [0, 1]) { let who = null, d = 1500; for (const u of battle.near(p.x, p.y, 1500, s, spot)) { const q = M.dist(u, p); if (q < d) { d = q; who = u; } }
-      if (who) { const c = topOf(battle, battle.commanders.get(who.commander)); report(battle, { side: s, from: c.id, kind: now === s ? 'taken' : 'lost', about: p.id, needs: now !== s && !small, routine: small, text: now === s ? `${p.name} is ours.` : `We have lost ${p.name}.` }); } }
+    B.turned.delete(p.id); B.sure.set(p.id, now); if (old === null && !battle.sides.some(s => aimed(s, p.id))) continue; const small = /^the (bridge|ford|new works)$/.test(p.name);
+    for (const s of [0, 1]) { const aim = aimed(battle.sides[s], p.id), far = aim ? 6000 : 1500; if (now !== s && old === null && !(battle.sides[s].aim.keep || []).includes(p.id)) continue; let who = null, d = far; for (const u of battle.near(p.x, p.y, far, s, spot)) { const q = M.dist(u, p); if (q < d) { d = q; who = u; } }
+      if (who) { const c = topOf(battle, battle.commanders.get(who.commander)); report(battle, { side: s, from: c.id, kind: now === s ? 'taken' : 'lost', about: p.id, needs: now !== s && (!small || aim), routine: small && !aim, fresh: aim || undefined, aim: aim || undefined, text: now === s ? `${p.name} is ours.` : `We have lost ${p.name}.` }); } }
   }
 };
 
@@ -418,14 +455,14 @@ const nearest = (battle, c, r) => {
 const toil = (battle, c, order) => {                          // he holds the place, and his men work there
   const t = order.task, B = battle.mind.orders, p = t.do === 'break' ? bridgeAt(battle, t) : t.do === 'loophole' ? villageAt(battle, t) : null, x = p ? p.x : t.x ?? c.x, y = p ? p.y : t.y ?? c.y, foe = battle.sides[1 - c.side].base;
   const f = t.facing ?? M.atan2(foe.y - y, foe.x - x), w = { c: c.id, kind: t.do, x, y, f, done: false, work: 0, order: order.id, at: battle.now, name: p && p.name || (t.place && battle.ground.place(t.place) || {}).name || null, width: M.clamp(t.width ?? WAR.values.labour.bankWide, 100, WAR.values.labour.bankWide) };
-  B.works = B.works.filter(o => o.c !== c.id || o.done); B.works.push(w); if (order.evening && t.do !== 'break') finished(battle, w, true); else if (order.evening) finished(battle, w, true);
+  B.works = B.works.filter(o => o.c !== c.id || o.done); B.works.push(w); if (order.evening && (!order.when || order.when.kind === 'now')) { w.night = true; finished(battle, w, true); }
   return { do: 'hold', x, y, facing: f, place: t.place, width: t.width };
 };
 const finished = (battle, w, night) => {                      // the ground is made anew with the change in it
   const L = WAR.values.labour, D = battle.data.ground || {}, next = { ...D }; w.done = true;
   if (w.kind === 'fortify') { const rx = M.sin(w.f), ry = -M.cos(w.f), cx = M.cos(w.f), cy = M.sin(w.f), h = w.width / 2, bow = 30;      // a shallow curve, 30 m before the line, open behind
     const pts = [-1, -0.5, 0, 0.5, 1].map(k => [w.x + rx * h * k + cx * (bow * (1 - k * k) + 15), w.y + ry * h * k + cy * (bow * (1 - k * k) + 15)]); next.works = (D.works || []).concat([{ id: `dug${battle.mind.orders.works.length}`, name: 'the new works', kind: 'bank', pts: pts.slice(0, 3), height: night ? L.nightBank : L.bank, open: true }, { id: `dug${battle.mind.orders.works.length}b`, name: 'the new works', kind: 'bank', pts: pts.slice(2), height: night ? L.nightBank : L.bank, open: true }]); }
-  else if (w.kind === 'loophole') next.villages = (D.villages || []).map(v => M.len(v.x - w.x, v.y - w.y) < 1 ? { ...v, walls: (v.walls ?? 1) + 1, ready: true } : v);
+  else if (w.kind === 'loophole') next.villages = (D.villages || []).map(v => M.len(v.x - w.x, v.y - w.y) < 1 ? { ...v, walls: (v.walls ?? 1) + (v.ready ? 0 : 1), ready: true } : v);
   else next.bridges = battle.ground.crossings.filter(c => !c.ford && M.len(c.x - w.x, c.y - w.y) > 1).map(({ id, name, x, y }) => ({ id, name, x, y })).concat((D.bridges || []).filter(b => b.broken), { x: w.x, y: w.y, broken: true });
   battle.data = { ...battle.data, ground: next }; const old = battle.ground, made = battle.mods.ground.make(next, battle); for (const k of Object.keys(old)) if (made[k] === undefined) made[k] = old[k]; battle.ground = made;
 };
@@ -543,7 +580,7 @@ WAR.module('orders', {
     for (const c of battle.chain) if (c.waiting.length) wait(battle, c);
     if (battle.tick % 12 === 2) fates(battle);
     if (battle.tick % 12 === 7) for (const c of battle.chain) if (!isChief(battle, c)) tellings(battle, c);
-    if (battle.tick % 12 === 10) places(battle);
+    if (battle.tick % 12 === 10) { places(battle); collapse(battle); }
     if (battle.tick % 12 === 4) labour(battle);
     if (battle.tick % 12 === 9) allies(battle);
     sheets(battle);
