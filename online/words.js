@@ -6,6 +6,7 @@ ONLINE.WORDS = {
   // finding each other
   opening: ['wait', 'Connecting…'],
   noline: ['bad', 'The meeting place cannot be reached. The game keeps trying. Is your internet working?'],
+  shut: ['bad', 'The meeting place does not let the game in at the moment. The game tries again from time to time.'],
   alone: ['wait', 'Room {code}. Send the code or the link to your friend, then wait here.'],
   looking: ['wait', 'Looking for room {code}. Your friend must have the page open.'],
   nobody: ['wait', 'Nobody answers in room {code}. Is the code right, and has your friend the page open?'],
@@ -44,6 +45,7 @@ ONLINE.WORDS = {
   silent: ['wait', 'Waiting for the device of {he}…'],
   away: ['wait', '{he} has been away for {n} seconds. The battle waits. Nothing is lost.'],
   left: ['wait', '{he} has closed the battle. It is kept on both devices: you can wait, or go on another day with the same code.'],
+  went: ['wait', '{he} now plays on alone against the computer. You can do the same.'],
   failed: ['bad', 'On the device of {he} the battle could not go on. Both load the page again to try once more.'],
   apart: ['bad', 'The two devices do not agree about the battle, and it could not be put right. It cannot go on.'],
   broken: ['bad', 'The battle has come to a fault in the game and cannot go on.'],
@@ -57,7 +59,7 @@ ONLINE.WORDS = {
 // short notes beside the state: WORDS for things that are not a state of their own
 ONLINE.NOTES = {
   refused: '{text}', late: 'You had {n} seconds. Time goes on.', door: '{name} is at the door with the code of this room, but the other seat is kept for {he}. Let {name} in only if you know that {he} plays on with another device.',
-  nokeep: 'This browser does not let the game keep anything. If you close the page, {he} must stay, or the battle is lost.', pushed: '{he} has asked to go on. Time runs again.',
+  nokeep: 'This browser does not let the game keep anything. If you close the page, {he} must stay, or the battle is lost.', pushed: '{he} has waited long and asked to go on. Time goes on.',
 };
 ONLINE.say = (text, o) => text.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? '');
 })();

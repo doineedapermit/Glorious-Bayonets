@@ -1,7 +1,7 @@
 // Two rooms in one process, in a time of our own, over a very bad line: whole battles in seconds. node online/tools/soak.js [runs=12] [battles=pyramids-1798,salamanca] [only=clock|turns] [seed=1]
 // Each run draws its own misfortunes: loss, doubles, delay, broken lines, closed pages (with and without what was kept), a slow page, and a battle that is spoiled on purpose.
 // Passed if both end with the same check number and the same winner, and the same orders were carried out on both. Ends with code 1 if not.
-const load = require('../../war/load.js'), { performance } = require('perf_hooks'); for (const f of ['wire', 'words', 'check', 'keep', 'room']) require(`../${f}.js`); const { ONLINE } = globalThis;
+const load = require('../../war/load.js'), { performance } = require('perf_hooks'); for (const f of ['wire', 'words', 'seal', 'check', 'keep', 'room']) require(`../${f}.js`); const { ONLINE } = globalThis;
 const arg = (k, d) => (process.argv.find(a => a.startsWith(`${k}=`)) || `${k}=${d}`).slice(k.length + 1), RUNS = +arg('runs', 12), LIST = arg('battles', 'pyramids-1798,bailen-1808,salamanca,kagul-1770,friedland-1807').split(','), ONLY = arg('only', ''), FIRST = +arg('seed', 1); let bad = 0;
 const dice = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 // time of our own, and a hub that loses, doubles and delays
