@@ -190,5 +190,5 @@ bool worn(inout Surf s, vec3 l, int slot, float seed){
       c = mix(c, c * vec3(.32, .28, .26), f * .8 * (1. - smoothstep(.05, .13, abs(l.y - 28.42 - .1 * sin((z - .15) * 3.)))) * smoothstep(.12, .25, z) * (1. - smoothstep(.75, .98, z))); } }
   s.albedo = clamp(c * (1. - .35 * uWet * (s.metal > .5 ? 0. : 1.)), 0., .8); if (cloth) s.gloss = .03 + .12 * uWet; return true; }
 `;
-F.saddler = { WEAR, Sew, U, J, LEN, TRUNK, on, oval, at, mul, ap, dir, norm, cross, sub, add, dot, look, inv, mixV, G2, W, HATS, ARMS, I, BN, HANDR, trooper, ik, posed, metres };
+F.saddler = { LID, WEAR, Sew, U, J, LEN, TRUNK, on, oval, at, mul, ap, dir, norm, cross, sub, add, dot, look, inv, mixV, G2, W, HATS, ARMS, I, BN, HANDR, trooper, ik, posed, metres };
 })();
