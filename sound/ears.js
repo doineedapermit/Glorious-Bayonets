@@ -27,7 +27,7 @@ const V = E.values = {
   most: { fire: 6, step: 5, hoof: 4, wheel: 3, steel: 3, mob: 2, flight: 2, blaze: 2 },      // lasting sounds at one time
   beds: { guns: 0.3, foot: 0.8, most: 0.16 },
   ease: [0.03, 0.55, 8],      // the ear grows used to noise: above this much sound (mean loudness squared, a second) all of the battle is turned down by this power, over so many seconds
-  rest: [22, 60],             // s of real time without field music between two pieces
+  rest: [35, 90],             // s of real time without field music between two pieces
   again: 300,                 // s before a melody may come back; till then the drums alone
   cheers: [2.5, 6], calls: [12, 26],      // s between two cheers, two trumpet calls, anywhere on the field
   skim: 130,                  // battle seconds a second: beyond this nothing single is heard
@@ -38,7 +38,7 @@ const AGE = 1.2;              // s of real time within which a new event is stil
 const bank = E.bank = new Map(), tunes = new Map(), waiting = new Map(); let asked = false, hands = null, smith = null;
 const store = o => { const b = new AudioBuffer({ length: o.data.length, numberOfChannels: 1, sampleRate: o.rate }); b.copyToChannel(o.data, 0); return b; };
 const LONG = 220;             // s of music kept ready, about 20 MB; the piece not heard for the longest time goes first
-const keep = o => { const b = store(o); if (!o.tune) { bank.set(o.name, b); return; } tunes.set(o.name, b); let all = 0; for (const t of tunes.values()) all += t.duration; for (const [k, t] of tunes) { if (all <= LONG || k === o.name) break; all -= t.duration; tunes.delete(k); waiting.delete(k); } };
+const keep = o => { const b = store(o); if (!o.tune) { bank.set(o.name, b); if (o.name === 'land1' && me) setTimeout(me.echoes, 0); return; } tunes.set(o.name, b); let all = 0; for (const t of tunes.values()) all += t.duration; for (const [k, t] of tunes) { if (all <= LONG || k === o.name) break; all -= t.duration; tunes.delete(k); waiting.delete(k); } };
 // 'fr_march' is a piece with all its players, 'fr_march~1' the drums of it alone, in one of several playings
 const sheet = key => { const [k, only] = key.split('~'), S = (E.scores || {})[k]; return !S ? null : only === undefined ? S : { ...S, key, dumb: 1 }; };
 let done = null; E.ready = new Promise(f => { done = f; });
@@ -77,7 +77,8 @@ E.make = (ac, { clock = () => performance.now() / 1000, live = true } = {}) => {
   const habit = gain(1, gate); battle.disconnect(); battle.connect(habit);
   const wet = gain(.9), room = ac.createConvolver(); room.normalize = true; wet.connect(room); room.connect(battle); const wetDuck = gain(1, wet);
   const pans = !!ac.createStereoPanner; wantOf('land@' + ac.sampleRate);
-  const echoes = () => { const a = bank.get('land0'), b = bank.get('land1'); if (!a || !b || a.sampleRate !== ac.sampleRate) return; const c = new AudioBuffer({ length: a.length, numberOfChannels: 2, sampleRate: ac.sampleRate }); c.copyToChannel(a.getChannelData(0), 0); c.copyToChannel(b.getChannelData(0), 1); room.buffer = c; land = true; };
+  // giving the room its answers costs the browser 30 ms: done while loading, not in a frame of the battle
+  const echoes = () => { if (land) return; const a = bank.get('land0'), b = bank.get('land1'); if (!a || !b || a.sampleRate !== ac.sampleRate) return; const c = new AudioBuffer({ length: a.length, numberOfChannels: 2, sampleRate: ac.sampleRate }); c.copyToChannel(a.getChannelData(0), 0); c.copyToChannel(b.getChannelData(0), 1); room.buffer = c; land = true; };
 
   let land = false, vol = { master: .8, battle: 1, music: .7, air: .7, mute: false };
   const set = o => { vol = { ...vol, ...o }; const q = v => v * v; glide(master.gain, vol.mute ? 0 : 1.15 * q(vol.master), .05); glide(battle.gain, q(vol.battle), .05); glide(music.gain, q(vol.music) * 1.6, .05); glide(menuBus.gain, q(vol.music) * 1.6, .05); glide(air.gain, q(vol.air) * 1.6, .05); };
@@ -223,10 +224,10 @@ E.make = (ac, { clock = () => performance.now() / 1000, live = true } = {}) => {
     if (!ACTIVE.test(u.act) || u.act !== 'charge' && pace(u, s.now) < .15) return null; return u.act === 'charge' ? 'charge' : goesBack(u, s) ? 'retreat' : u.act; };
   const melody = new Map(); const bandstand = s => {
     if (tune) { const u = units.get(tune.unit), d = u ? where(u.x, u.y) : 1e9, stays = u && d < 1400 && plays(u, s); if (stays) tune.seen = P; const long = P - tune.from; if (long > tune.long || !stays && P - tune.seen > 2.5 && long > 5 || u && u.act === 'rout' || d > 2200) { rest = P + V.rest[0] + R() * (V.rest[1] - V.rest[0]); shut(tune.o, long > tune.long ? .1 : .5); tune = null; } else if (u) place(tune.o, u.x, u.y, law('drum', d), .15); return; }
-    if (P < rest || pending) return; let best = 0, u = null, key = null; for (const q of s.units) { if (q.arm !== 'foot') continue; const d = hypot(q.x - ear.x, q.y - ear.y, ear.h); if (d > 1000) continue; const L = law('drum', d) * (.5 + R()) * (q.act === 'charge' ? 2.5 : 1); if (L < best) continue; const what = plays(q, s), k = what && E.signal(q, what); if (k) { best = L; u = q; key = k; } }
+    if (P < rest || pending) return; let best = 0, u = null, key = null; for (const q of s.units) { if (q.arm !== 'foot') continue; const d = hypot(q.x - ear.x, q.y - ear.y, ear.h); if (d > 1000) continue; const L = law('drum', d) * (.5 + R()) * (q.act === 'charge' ? 2.5 : 1) * (E.kin(q.nation) === lastKin ? .5 : 1); if (L < best) continue; const what = plays(q, s), k = what && E.signal(q, what); if (k) { best = L; u = q; key = k; } }
     if (!u) { rest = P + 1.5; return; } const S = E.scores[key]; if (S.steps && E.kin(u.nation) !== 'tr' && (!E.fifes(u) || (melody.get(key) || 0) > P)) key += '~' + (tune0 = (tune0 + 1) % 3);      // the melody once in a while, else the drums alone: no piece wears out
-    const b = tuneOf(key); if (!b) { rest = P + .4; tune0 = (tune0 + 2) % 3; return; } melody.set(key, P + V.again * (.7 + R() * .6));
-    const o = open('tune', 'tune'), q = ac.createBufferSource(); q.buffer = b; q.connect(o.g); q.start(T() + .02); o.src.add(q); q.onended = () => o.src.delete(q); tune = { o, unit: u.id, key, from: P, seen: P, long: b.duration }; place(o, u.x, u.y, law('drum', where(u.x, u.y))); started++; }; let tune0 = 0;
+    const b = tuneOf(key); if (!b) { rest = P + .4; tune0 = (tune0 + 2) % 3; return; } lastKin = E.kin(u.nation); melody.set(key, P + V.again * (.7 + R() * .6));
+    const o = open('tune', 'tune'), q = ac.createBufferSource(); q.buffer = b; q.connect(o.g); q.start(T() + .02); o.src.add(q); q.onended = () => o.src.delete(q); tune = { o, unit: u.id, key, from: P, seen: P, long: b.duration }; place(o, u.x, u.y, law('drum', where(u.x, u.y))); started++; }; let tune0 = 0, lastKin = '';
 
   // ---------- wind, rain, thunder ----------
   const skyOf = { wind: null, rain: null, gust: 1, goal: 1, turn: 0, bolt: 0 };
@@ -239,7 +240,8 @@ E.make = (ac, { clock = () => performance.now() / 1000, live = true } = {}) => {
   let seen = new WeakSet(), known = new Map(), now = null, real = null, rate = 1, still = 0, paused = true, asleep = false, jumps = 0, skim = -9, hushed = true;
   const name = e => `${e.kind}|${e.t}|${Math.round(e.x)}|${Math.round(e.y)}|${e.gun ?? ''}|${e.unit ?? ''}`;
   const forget = (s, old) => { for (const e of s.events || []) if (e.t <= s.now) { seen.add(e); if (e.t > s.now - 400) known.set(name(e), e.t); } };      // all that is past counts as heard
-  const clear = () => { due.length = 0; for (const v of [...voices]) end(v, .05); for (const o of [...lasting.values()]) shut(o, .06); tune = null; pending = null; hot.clear(); acts.clear(); moved.clear(); motion.clear(); cheered.clear(); tired = min(tired, .04); for (const b of beds) b.e = 0; rest = P + 2 + R() * 3; };
+  const clear = () => { due.length = 0; for (const v of [...voices]) { end(v, .05); if (asleep) { voices.delete(v); (v.p || v.g).disconnect(); } } for (const o of [...lasting.values()]) { shut(o, .06); if (asleep) o.p.disconnect(); }      // in a sleeping context nothing ends: cut the wire
+    tune = null; pending = null; hot.clear(); acts.clear(); moved.clear(); motion.clear(); cheered.clear(); tired = min(tired, .04); for (const b of beds) b.e = 0; rest = P + 2 + R() * 3; };
   const sleep = () => { if (paused) return; paused = true; glide(gate.gain, 0, .05); still = clock(); };
   const wake = () => { if (!paused) return; paused = false; if (asleep && live) { asleep = false; waking = clock(); wakeUp(ac); } gate.gain.cancelScheduledValues(T()); glide(gate.gain, 1, .1); };
   const doze = t => { if (paused && !asleep && live && t - still > .45 && !menuOn && ac.state === 'running') { asleep = true; ac.suspend().catch(() => {}); } };
@@ -272,7 +274,7 @@ E.make = (ac, { clock = () => performance.now() / 1000, live = true } = {}) => {
   let menuSrc = null; const menuTune = key => { if (menuSrc) { const o = menuSrc; menuSrc = null; menuOn = false; glide(o.g.gain, 0, .5); try { o.q.stop(T() + 3); } catch { /* over */ } } if (!key) return; menuOn = true; const go = tries => { if (!menuOn) return; const b = tuneOf(key); if (!b) { if (tries) setTimeout(go, 200, tries - 1); return; } if (live && ac.state !== 'running') { asleep = false; wakeUp(ac); } const q = ac.createBufferSource(), g = gain(0, menuBus); q.buffer = b; q.connect(g); g.gain.setTargetAtTime(.5, T(), .5); q.start(); menuSrc = { q, g }; q.onended = () => { if (menuSrc && menuSrc.q === q) { menuSrc = null; menuOn = false; } }; }; go(50); };
 
   set({});
-  return { ac, hear, quiet, set, get asleep() { return asleep; }, get vol() { return vol; }, menuTune, sleep, nap() { sleep(); doze(clock()); }, gate, say, later, where, law, play, stats: () => ({ voices: voices.size, lasting: lasting.size, due: due.length, started, dropped, stolen, peak: T_.peak, tired: +tired.toFixed(3), habit: +habit.gain.value.toFixed(2), rate, paused, asleep, P, tune: tune && tune.key, beds: beds.map(b => +b.g.gain.value.toFixed(3)), gates: Object.fromEntries(Object.entries(gates).map(([k, g]) => [k, +g.n.toFixed(1)])) }),
+  return { ac, hear, quiet, set, echoes, get asleep() { return asleep; }, get vol() { return vol; }, menuTune, sleep, nap() { sleep(); doze(clock()); }, gate, say, later, where, law, play, stats: () => ({ voices: voices.size, lasting: lasting.size, due: due.length, started, dropped, stolen, peak: T_.peak, tired: +tired.toFixed(3), habit: +habit.gain.value.toFixed(2), rate, paused, asleep, P, tune: tune && tune.key, beds: beds.map(b => +b.g.gain.value.toFixed(3)), gates: Object.fromEntries(Object.entries(gates).map(([k, g]) => [k, +g.n.toFixed(1)])) }),
     // for the test page: one sound at a place, without a battle
     try(what, q) { wake(); still = clock(); stand(q.view || ear, {}); if (what === 'tune') { const go = n => { const b = tuneOf(q.key); if (!b) return n && setTimeout(go, 100, n - 1); play(b, { L: law('drum', where(q.x, q.y)) * 1.5, pan: spot.pan, lp: spot.lp * 1.3, send: .15, to: musicDuck, stay: true }); }; go(80); return; } if (what === 'stream') { const d = where(q.x, q.y); play(bank.get(q.name), { L: law(q.kind, d), pan: spot.pan, lp: spot.lp * 1.3, send: .12, to: duck }); return; } say[what](q, lag(where(q.x ?? q.e.x, q.y ?? q.e.y))); } };
 };
@@ -308,7 +310,7 @@ Object.assign(E, {
   stats: () => me ? me.stats() : null,
   panel() {
     const d = document.createElement('div'), all = [], n = ++panels; d.className = 'ears'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Sound'); d.style.cssText = 'display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;align-items:center;max-width:420px';
-    for (const [k, t] of [['master', 'All sound'], ['battle', 'Battle'], ['music', 'Drums and music'], ['air', 'Wind and rain']]) { const l = document.createElement('label'), i = document.createElement('input'); i.type = 'range'; i.min = 0; i.max = 1; i.step = .05; i.id = `ears-${n}-${k}`; i.style.cssText = 'width:100%;min-width:0;height:36px;margin:0'; l.htmlFor = i.id; l.textContent = t; i.oninput = () => E.set({ [k]: +i.value, ...(k === 'master' && vol.mute ? { mute: false } : {}) }); all.push(() => { i.value = vol[k]; i.style.opacity = vol.mute ? .5 : 1; i.setAttribute('aria-valuetext', `${Math.round(vol[k] * 100)} per cent${vol.mute ? ', sound is off' : ''}`); }); d.append(l, i); }
+    for (const [k, t] of [['master', 'All sound'], ['battle', 'Battle'], ['music', 'Drums and music'], ['air', 'Wind and rain']]) { const l = document.createElement('label'), i = document.createElement('input'); i.type = 'range'; i.min = 0; i.max = 1; i.step = .05; i.id = `ears-${n}-${k}`; i.style.cssText = 'width:100%;min-width:0;height:36px;margin:0;accent-color:#7a5a2c'; l.htmlFor = i.id; l.textContent = t; i.oninput = () => E.set({ [k]: +i.value, ...(k === 'master' && vol.mute ? { mute: false } : {}) }); all.push(() => { i.value = vol[k]; i.style.opacity = vol.mute ? .5 : 1; i.setAttribute('aria-valuetext', `${Math.round(vol[k] * 100)} per cent${vol.mute ? ', sound is off' : ''}`); }); d.append(l, i); }
     const b = document.createElement('button'); b.type = 'button'; b.style.cssText = 'grid-column:1 / 3;min-height:40px'; b.onclick = () => E.set({ mute: !vol.mute }); all.push(() => { b.textContent = vol.mute ? 'Turn the sound on' : 'Turn the sound off'; }); d.append(b);
     const f = () => { if (!d.isConnected && d.was) return watch.delete(f); if (d.isConnected) d.was = true; for (const g of all) g(); }; watch.add(f); f(); return d; },
 });
