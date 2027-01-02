@@ -30,10 +30,10 @@ F-3|37th Line|Duclos|line|2|1300||-1750|-1350|0
 F-4|56th Line|Duclos|line|2|1250||-1850|-1500|0
 F-A2|Foot battery, 5th regiment|Duclos|footGun|||6|-1950|-1430|0
 F-H|5th Hussars|Moret|lightCav|4|500||1700|-700|0` }, { men: 7300, guns: 12, units: `
-A-1|Infantry regiment 15|Hohenfels|line|3|2100||3900|720|180
+A-1|Infantry regiment 15|Hohenfels|line|3|1850||3900|720|180
 A-A1|Brigade battery|Hohenfels|footGun|||6|3900|720|180
-A-2|Infantry regiment 20|Weyer|line|3|2250||3900|-1420|180
-A-3|Infantry regiment 38|Weyer|line|2|1400||3900|-1420|180
+A-2|Infantry regiment 20|Weyer|line|3|2100||3900|-1420|180
+A-3|Infantry regiment 38|Weyer|line|2|1250||3900|-1420|180
 A-A2|Brigade battery|Weyer|footGun|||6|3900|-1420|180
 A-H|Light horse|Kessel|lightCav|4|450||3900|-400|180` }] },
     sides: [{ id: 'A', name: 'Your advance guard', nation: 'fr', facing: 0, base: { x: -4000, y: 0 }, aim: { text: 'Keep both bridges, at Altdorf and at the mill, until the army comes up.', places: [], keep: ['altdorf', 'mill'] },
@@ -42,7 +42,7 @@ A-H|Light horse|Kessel|lightCav|4|450||3900|-400|180` }] },
       plans: { historical: { name: 'In camp', text: 'Your divisions are in camp. The hussars watch the other bank.', orders: [{ to: 'moret', task: { do: 'screen', x: 1700, y: -700, facing: 0 } }] } } },
     { id: 'B', name: 'The Austrian column', nation: 'at', facing: 180, base: { x: 4000, y: 0 }, aim: { text: 'Take the bridges before the French are up.', places: ['altdorf', 'mill'] },
       commanders: [['rosenau', 'army', null, 'General Rosenau', '', { at: [3900, -300] }], ['hohenfels', 'division', 'rosenau', 'General Hohenfels', 'A-1 A-A1'], ['weyer', 'division', 'rosenau', 'General Weyer', 'A-2 A-3 A-A2'], ['kessel', 'brigade', 'rosenau', 'Colonel Kessel', 'A-H']],
-      units: { grade: [['trained', '*', 'Austrian line of 1809, armies.js']], arrives: { 'A-H': { t: '08:00' }, 'A-1': { t: '08:02' }, 'A-A1': { t: '08:16' }, 'A-2': { t: '08:22' }, 'A-3': { t: '08:38' }, 'A-A2': { t: '08:46' } } },
+      units: { grade: [['trained', '*', 'Austrian line of 1809, armies.js']], arrives: { 'A-H': { t: '08:00' }, 'A-1': { t: '08:06' }, 'A-A1': { t: '08:16' }, 'A-2': { t: '08:22' }, 'A-3': { t: '08:38' }, 'A-A2': { t: '08:46' } } },
       plans: { historical: { name: 'Both bridges', text: 'The smaller part goes to Altdorf and holds the French there. The greater part takes the mill.', orders: [
         { to: 'kessel', task: { do: 'hold', x: 3500, y: -400, facing: 180 } }, { to: 'hohenfels', task: { do: 'attack', place: 'altdorf', effort: 0.6 } }, { to: 'weyer', task: { do: 'attack', place: 'mill', effort: 0.7 } }] } } }],
   }),

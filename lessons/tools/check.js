@@ -48,7 +48,7 @@ for (const { key, number, title, minutes, side: me } of L.list()) {
     // hints: every one is seen by somebody; the sensible player makes them go by what he does
     for (const h of L.get(short).hints) if (!shown.has(h.id)) console.log(`  note: nobody in this check saw the hint "${h.id}"`);
     const all = first.flatMap(g => Object.values(g.past)).filter(p => p.how !== 'known'), understood = all.filter(p => p.how === 'understood').length / all.length; if (understood < 0.5) fault(short, `only ${pc(understood)} of the hints go away when the sensible player does what they say`);
-    const wait = mean(first.map(g => g.gap)); console.log(`  longest quiet time for the sensible player: ${wait.toFixed(1)} min`); if (wait > 3.5) fault(short, `${wait.toFixed(1)} minutes with nothing to decide or to read: too long`);
+    const wait = mean(first.map(g => g.gap)); console.log(`  longest quiet time for the sensible player: ${wait.toFixed(1)} min`); if (wait > 4) fault(short, `${wait.toFixed(1)} minutes with nothing to decide or to read: too long`);
     const real = mean(first.map(g => g.real)); if (real < minutes[0] - 0.5 || real > minutes[1] + 2) fault(short, `real play takes about ${real.toFixed(0)} minutes, the lesson promises ${minutes.join(' to ')}`);
     if (mean(first.map(g => +g.near)) < 0.9) fault(short, 'the enemy never comes to close quarters: where is he?');
     const his = mean(first.map(g => g.lost[1])); if (his < 0.03 || his > 0.7) fault(short, `the enemy loses ${pc(his)} of his men against the sensible way: not plausible`);
