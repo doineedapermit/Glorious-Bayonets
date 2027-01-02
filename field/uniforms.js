@@ -114,7 +114,7 @@ const colours = () => { const c = document.createElement('canvas'), SIZE = SIDE 
 for (const n of ['uk', 'pt']) for (const q of Object.values(N[n])) if (q.cut) q.cut.beltplate = 1;      // nobody else wore a brass plate where the belts cross
 F.wardrobe = { cuts: new Map(), N, H, GUNNERS, FLANK, LAYERS, paint, DULL, draw: { wreath, text, rim, disc, star, cross, jack, eagle } }; F.tailors = [];      // more dress: uniforms-early.js, uniforms-allies.js
 // the year of a battle: of its place, or of its name; &year=1799 in the address dresses everybody as of that year
-F.year = field => +new URLSearchParams(location.search).get('year') || field.map && field.map.year || +(/\d{4}$/.exec(field.scene) || [0])[0] || { austerlitz: 1805 }[field.scene] || 1812;
+F.year = field => (F.day = field.map && field.map.day, 0) || +new URLSearchParams(location.search).get('year') || field.map && field.map.year || +(/\d{4}$/.exec(field.scene) || [0])[0] || { austerlitz: 1805 }[field.scene] || 1812;
 const PLAIN = { foot: N.fr.line.cut, rider: { ...H.fr.chasseur[0] }, gunner: { ...foot, pack: 0, item: 'none', ...GUNNERS.fr[0] }, colour: { ...N.fr.line.cut, set: 1, item: 'pole' }, officer: { ...N.fr.line.cut, set: 3, item: 'sword', pack: 0 }, drummer: { ...N.fr.line.cut, set: 2, drum: 1 } }; for (const k in PLAIN) F.wardrobe.cuts.set(k, PLAIN[k]);
 
 F.module('uniforms', async field => { for (const f of ['uniforms-early.js', 'uniforms-allies.js']) await F.need(f);
