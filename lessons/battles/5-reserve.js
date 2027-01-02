@@ -10,7 +10,7 @@ LESSONS.add('reserve', {
   before: ['You are General von Brandt, with a Prussian corps on low heights. Tarnow stands on the left, Retzin on the right, and between them there is a gap.',
     'Behind them you have kept the best you have: Steinau\'s grenadiers and the horse of Count Ahlen.',
     'The French have three divisions. Two are about to attack. The third, their grenadiers, waits behind the windmill hill.'],
-  goal: 'By 11:50 the French army must be beaten and in retreat.',
+  goal: 'By 11:50 the French army must be beaten, and the heights must still be yours.',
   battle: () => ({
     name: 'The last reserve', year: 1813, day: 240, start: '09:00', end: '11:55', sun: ['05:10', '18:55'], weather: [{ t: '06:00', cloud: 0.6, wind: [2, 1] }],
     about: 'Two lines that wear each other down, and one reserve behind each. Invented.', ground: { ...LESSONS.land({ size: 8000, level: 180, roll: 3, ridges: [{ pts: [[-650, -1200], [-550, 0], [-650, 1200]], h: 20, top: 120, front: 600, back: 500 }], hills: [{ x: 950, y: 50, h: 22, top: 130, side: 550 }, { x: -2300, y: -200, h: 15, top: 200, side: 700 }] }),
@@ -60,7 +60,7 @@ F-A3|Reserve battery|Tavernier|heavyGun|||8|1200|50|180` }] },
     for (const id of KEPT) { const o = k.orders(id).find(o => o.task.do !== 'go' && o.task.do !== 'withdraw' && !(o.task.do === 'hold' && (o.task.x ?? 0) < -820)); if (o && !f[id]) f[id] = { t: o.given, do: o.task.do }; }
     if (!f.won && b.sides[k.foe].state !== 'fighting') f.won = b.sides[k.foe].since; if (!f.hole && k.count(-580, 0, 350, k.foe, 'foot') > 600 && k.count(-580, 0, 350, k.side, 'foot') < 300) f.hole = b.now;
   },
-  ends: (k, f, last) => { const mill = k.holds(950, 50, 300), h = k.keeps(-580, 0, 900); if (!last && !k.decided() && k.b.now < WAR.clockTime('11:50')) return null; const beaten = k.b.sides[1].state !== 'fighting'; return { won: beaten && k.b.sides[0].state === 'fighting', beaten, mill, h, firm: k.firm(0), lost: k.lost(0).share, his: k.firm(1) }; },
+  ends: (k, f, last) => { const mill = k.holds(950, 50, 300), h = k.keeps(-580, 0, 900); if (!last && !k.decided() && k.b.now < WAR.clockTime('11:50')) return null; const beaten = k.b.sides[1].state !== 'fighting'; return { won: beaten && k.b.sides[0].state === 'fighting' && h, beaten, mill, h, firm: k.firm(0), lost: k.lost(0).share, his: k.firm(1) }; },
   judge: (k, f, e, w) => {
     const well = [], badly = [], s = f.steinau;
     if (!s) badly.push('Steinau\'s grenadiers, the best you had, did not fight at all.');
@@ -69,8 +69,9 @@ F-A3|Reserve battery|Tavernier|heavyGun|||8|1200|50|180` }] },
     else badly.push(`Their last division came at ${w.clock(f.last)}, but Steinau had his order only at ${w.clock(s.t)}.`);
     if (f.hole && !e.won) badly.push(`At ${w.clock(f.hole)} the French stood in the gap and nobody was there.`);
     if (f.ahlen && s && s.t >= (f.last ?? 1e9) - 900 && f.ahlen.t >= s.t - 60) well.push('The horse went in behind the grenadiers.');
-    if (f.won) well.push(`At ${w.clock(f.won)} the French army gave way.`); else if (k.b.sides[k.side].state === 'fighting') badly.push('The French are still in order. They will be there tomorrow.');
-    return { title: e.won ? 'The French are beaten' : k.b.sides[k.side].state !== 'fighting' ? 'Your corps is beaten' : 'Nobody has won', well, badly };
+    if (f.won) well.push(`At ${w.clock(f.won)} the French army gave way.`);  else if (k.b.sides[k.side].state === 'fighting') badly.push('The French are still in order. They will be there tomorrow.');
+    if (e.beaten && !e.h && k.b.sides[k.side].state === 'fighting') badly.push('But nobody was left on the heights that you had to keep.');
+    return { title: e.won ? 'The French are beaten' : e.beaten && k.b.sides[k.side].state === 'fighting' ? 'The French are beaten, but the heights stand empty' : k.b.sides[k.side].state !== 'fighting' ? 'Your corps is beaten' : 'Nobody has won', well, badly };
   },
   why: 'In the last hour all are tired on both sides, and a small fresh body weighs more than a large one in the morning. Who still has one when the other has none wins. Until you know where his last troops are, keep yours.',
   history: { text: 'At Marengo, on 14 June 1800, the French had been driven back all day. About six in the evening fresh men under Desaix met the Austrian head of column. They were being thrown back in their turn when Kellermann, who had kept his 400 to 600 horsemen in hand, saw that the Austrian grenadiers had just fired and lost their order. He rode into their flank without waiting for orders. Within minutes the column was gone, and the day was won.',
