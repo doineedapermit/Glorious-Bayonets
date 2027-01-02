@@ -1,6 +1,7 @@
-// Salamanca (Los Arapiles), 22 July 1812. A chapter of the textbook: format in study/README.md. Times are good to half an hour; after 16:40 they give the order of events.
+// Salamanca (Los Arapiles), 22 July 1812. A chapter of the textbook: format in study/README.md.
 STUDY.add('salamanca', {
   title: 'Salamanca', date: '22 July 1812', start: '15:45', end: '20:30',
+  clock: 'Times are good to half an hour. After 16:40 they give the order of events and not more.',
   names: { A: 'Wellington', B: 'Marmont' },
   sources: {
     note: { author: 'Research note of this project', title: 'Salamanca, with a grade for every source', year: 2026, file: 'docs/research/battles/salamanca-1812.md' },
@@ -26,15 +27,15 @@ STUDY.add('salamanca', {
   hours: [
     { see: 'A', day: -1, t: '19:00', who: ['wellington'], text: 'Wellington writes that he will fight only with a great advantage or if he must.', src: ['om'] },
     { see: 'all', t: '08:00', who: ['bonnet', 'marmont'], places: ['arapil-grande', 'arapil-chico'], text: 'Bonnet\'s men win the race for the greater Arapil. Wellington holds the lesser one and bends his line round it.', src: ['om', 'lg'] },
-    { see: 'A', t: '11:30', who: ['wellington', 'campbell'], places: ['arapil-grande'], text: 'Wellington orders an attack on the greater Arapil and then gives it up on Beresford\'s advice.', src: ['om', 'mm'] },
+    { see: 'A', t: '11:30', about: true, who: ['wellington', 'campbell'], places: ['arapil-grande'], text: 'Wellington orders an attack on the greater Arapil and then gives it up on Beresford\'s advice.', src: ['om', 'mm'] },
     { see: 'A', t: '12:00', who: ['pakenham', 'durban'], places: ['aldea-tejada'], text: 'The 3rd Division marches through Salamanca and halts out of sight near Aldea Tejada. It can cover a retreat or attack.', src: ['om'] },
     { see: 'B', t: '14:00', who: ['marmont', 'maucune', 'thomieres', 'clausel'], places: ['plateau', 'pico'], text: 'Marmont takes dust in the west for a retreat. He sends Maucune to the plateau, Thomières after him, and Clausel as a reserve.', src: ['mm', 'om'] },
     { see: 'A', t: '15:30', who: ['leith', 'wellington'], places: ['teso', 'plateau'], text: 'Leith reports that the French still go west. Wellington looks and sees length without depth: half a mile between Maucune and Bonnet, and no foot close behind.', src: ['om'] },
     { t: '15:45', who: ['wellington', 'pakenham'], places: ['aldea-tejada'], text: 'Wellington rides 4 to 5 km to Pakenham and orders the attack himself. Then he rides back and instructs Leith and Cole.', src: ['om', 'gr'] },
-    { t: '15:50', who: ['marmont', 'bonnet'], places: ['arapil-grande'], text: 'Marmont runs to his horse to close the gap, and a shell wounds him badly. The hour is disputed between three and half past four.', sure: 'fair', src: ['mm', 'om'] },
+    { t: '15:50', about: true, who: ['marmont', 'bonnet'], places: ['arapil-grande'], text: 'Marmont runs to his horse to close the gap, and a shell wounds him badly. The hour is disputed between three and half past four.', sure: 'fair', src: ['mm', 'om'] },
     { t: '16:15', who: ['bonnet', 'clausel'], text: 'Bonnet takes command and is soon wounded. Clausel follows him. About three quarters of an hour pass without orders.', src: ['le', 'om'] },
-    { t: '16:40', who: ['leith', 'bradford'], places: ['plateau'], text: 'Leith starts across the valley as soon as Bradford is in line beside him.', src: ['om', 'lh'] },
-    { t: '16:50', who: ['pakenham', 'durban', 'thomieres', 'curto'], places: ['pico'], text: 'Pakenham strikes Thomières, who is still in march column. Wallace\'s brigade forms line on the move. Two French regiments are destroyed and Thomières is killed.', src: ['om', 'gr'] },
+    { t: '16:40', about: true, who: ['leith', 'bradford'], places: ['plateau'], text: 'Leith starts across the valley as soon as Bradford is in line beside him.', src: ['om', 'lh'] },
+    { t: '16:50', about: true, who: ['pakenham', 'durban', 'thomieres', 'curto'], places: ['pico'], text: 'Pakenham strikes Thomières, who is still in march column. Wallace\'s brigade forms line on the move. Two French regiments are destroyed and Thomières is killed.', src: ['om', 'gr'] },
     { t: '17:15', who: ['leith', 'maucune'], places: ['plateau'], text: 'Maucune\'s men stand in squares or thick columns for fear of horse. One volley, a cheer and the bayonet break them.', src: ['om', 'lh'] },
     { t: '17:30', who: ['le-marchant', 'taupin'], places: ['plateau'], units: ['ACM'], text: 'Le Marchant\'s thousand heavy dragoons come through the dust into shaken foot. They ride down three regiments and take five guns. Le Marchant is killed.', src: ['om'] },
     { t: '17:45', who: ['cole', 'clausel'], places: ['centre'], text: 'Cole climbs against Clausel\'s fresh division and reaches the crest.', src: ['om'] },

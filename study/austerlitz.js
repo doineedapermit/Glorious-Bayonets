@@ -1,6 +1,7 @@
-// Austerlitz, 2 December 1805. A chapter of the textbook: format in study/README.md. Times come from watches that did not agree: allow half an hour.
+// Austerlitz, 2 December 1805. A chapter of the textbook: format in study/README.md.
 STUDY.add('austerlitz', {
   title: 'Austerlitz', date: '2 December 1805', start: '07:00', end: '16:45',
+  clock: 'Times come from watches that did not agree: allow half an hour.',
   names: { A: 'Napoleon', B: 'Kutuzov and the two emperors' },
   sources: {
     note: { author: 'Research note of this project', title: 'Austerlitz, with a grade for every source', year: 2026, file: 'docs/research/battles/austerlitz-1805.md' },
@@ -31,7 +32,7 @@ STUDY.add('austerlitz', {
     { see: 'A', day: -1, t: '20:30', who: ['napoleon', 'soult', 'lannes', 'davout'], text: 'Napoleon\'s order: Soult\'s divisions cross the brook by seven, the right leading. Lannes holds the high road. Davout comes from Raigern to the right.', src: ['nc'] },
     { see: 'all', t: '00:30', who: ['legrand', 'fery'], places: ['tellnitz'], text: 'Austrian light horse enters Tellnitz and is thrown out. Legrand sends the 3rd Line there.', src: ['cs'] },
     { see: 'B', t: '01:00', who: ['kutuzov', 'buxhoeveden', 'langeron', 'dokhturov'], text: 'Weyrother explains the plan at about this hour. Kutuzov says nothing. The Russian copies are given out only at five.', src: ['md', 'st'] },
-    { see: 'A', t: '05:45', who: ['davout', 'friant'], text: 'Friant leaves Raigern. Half of his men are still on the road after a march of about 112 km in 44 hours.', src: ['dv', 'ga'] },
+    { see: 'A', t: '05:45', about: true, who: ['davout', 'friant'], text: 'Friant leaves Raigern. Half of his men are still on the road after a march of about 112 km in 44 hours.', src: ['dv', 'ga'] },
     { t: '07:00', who: ['kienmayer', 'fery'], places: ['tellnitz'], text: 'Kienmayer attacks Tellnitz with five battalions. French skirmishers in the vineyards throw him back twice. He needs more than an hour.', src: ['st'] },
     { t: '07:30', who: ['liechtenstein', 'kamensky'], places: ['pratzen'], text: 'Liechtenstein\'s horse has camped in the wrong place and rides across three columns of foot. So some troops are still on the plateau when Soult comes.', src: ['cs', 'note'] },
     { t: '08:30', who: ['dokhturov', 'buxhoeveden'], places: ['tellnitz'], text: 'The first column takes Tellnitz and stops. The plan said that the columns should go on side by side, and the second was not up.', src: ['st', 'ga'] },
@@ -39,14 +40,14 @@ STUDY.add('austerlitz', {
     { t: '09:00', who: ['kutuzov', 'miloradovich', 'kollowrath'], places: ['pratzen'], text: 'Alexander finds the fourth column with arms piled and orders it to march. Kutuzov had wanted to wait. It goes off without scouts.', src: ['md'] },
     { t: '09:15', who: ['langeron', 'przybyszewski', 'merle'], places: ['sokolnitz', 'castle'], text: 'The second and third columns take Sokolnitz and its castle. Both jam into one village and get mixed.', src: ['cs', 'dv'] },
     { t: '09:30', who: ['davout', 'heudelet'], places: ['tellnitz'], units: ['F-D1'], text: 'Davout has turned Friant to Tellnitz on a messenger\'s word. His men take the village. French fire in the fog and a charge of hussars lose it again.', src: ['dv', 'st'] },
-    { t: '09:45', who: ['saint-hilaire', 'miloradovich'], places: ['pratzen'], text: 'Thiébault sends a battalion at Pratzen without skirmishers, for he thinks it empty. Three Russian battalions rise from a hollow and break it. He deploys and beats them.', src: ['th'] },
+    { t: '09:45', about: true, who: ['saint-hilaire', 'miloradovich'], places: ['pratzen'], text: 'Thiébault sends a battalion at Pratzen without skirmishers, for he thinks it empty. Three Russian battalions rise from a hollow and break it. He deploys and beats them.', src: ['th'] },
     { t: '10:00', who: ['saint-hilaire', 'kamensky', 'kollowrath'], places: ['pratzeberg'], units: ['A-25', 'A-26'], text: 'Kamensky turns back to the height without orders. Saint-Hilaire is attacked from three sides. Nine guns fire at 30 to 40 m, and a bayonet charge clears the top.', src: ['th', 'md'] },
-    { t: '10:10', who: ['friant', 'lochet', 'kister'], places: ['sokolnitz'], text: 'Friant attacks Sokolnitz again and again. About 10,000 French hold about 34,000 allies on this wing.', src: ['dv', 'note'] },
-    { t: '10:30', who: ['essen', 'kellermann', 'caffarelli', 'nansouty'], places: ['blasowitz'], text: 'Russian uhlans charge without waiting for help, ride up against Caffarelli\'s foot and lose about 400 men. Then French horse wears Liechtenstein down.', src: ['st', 'cs'] },
+    { t: '10:10', about: true, who: ['friant', 'lochet', 'kister'], places: ['sokolnitz'], text: 'Friant attacks Sokolnitz again and again. About 10,000 French hold about 34,000 allies on this wing.', src: ['dv', 'note'] },
+    { t: '10:30', about: true, who: ['essen', 'kellermann', 'caffarelli', 'nansouty'], places: ['blasowitz'], text: 'Russian uhlans charge without waiting for help, ride up against Caffarelli\'s foot and lose about 400 men. Then French horse wears Liechtenstein down.', src: ['st', 'cs'] },
     { t: '11:00', who: ['vandamme', 'napoleon'], places: ['vinohrady', 'pratzeberg'], text: 'Vandamme takes Stare Vinohrady by turning its flank. Both heights are French, and Napoleon moves his post there.', src: ['cs', 'sc'] },
-    { t: '12:15', who: ['constantine', 'vandamme'], places: ['vinohrady'], text: 'The Russian Guard foot charges and is stopped by the second French line. The Horse Guards ride down a battalion of the 4th Line and take its eagle. Some accounts begin this fight an hour earlier.', sure: 'fair', src: ['cs', 'ga', 'st'] },
+    { t: '12:15', about: true, who: ['constantine', 'vandamme'], places: ['vinohrady'], text: 'The Russian Guard foot charges and is stopped by the second French line. The Horse Guards ride down a battalion of the 4th Line and take its eagle. Some accounts begin this fight an hour earlier.', sure: 'fair', src: ['cs', 'ga', 'st'] },
     { t: '13:00', who: ['bessieres', 'rapp', 'drouet', 'kologrivov'], places: ['vinohrady'], text: 'The horse of the French Guard beats the Russian Guard horse. Drouet\'s foot stands near and gives it something to rally behind.', src: ['am', 'nc'] },
-    { t: '13:15', who: ['napoleon', 'soult', 'bernadotte'], places: ['pratzeberg', 'augezd'], text: 'Bernadotte holds the plateau. Soult, the Guard and some grenadiers wheel to the south against the back of the allied left.', src: ['cs', 'ga'] },
+    { t: '13:15', about: true, who: ['napoleon', 'soult', 'bernadotte'], places: ['pratzeberg', 'augezd'], text: 'Bernadotte holds the plateau. Soult, the Guard and some grenadiers wheel to the south against the back of the allied left.', src: ['cs', 'ga'] },
     { t: '13:30', who: ['buxhoeveden', 'kutuzov'], places: ['tellnitz'], text: 'Buxhoeveden begins to go back, about an hour late. Until then he did not know that the centre was lost.', src: ['md', 'cs'] },
     { t: '14:30', who: ['bagration', 'lannes'], places: ['rausnitz', 'krug', 'holubitz'], text: 'Bagration is pushed back from Krug and Holubitz in good order. Two Austrian heavy batteries just come from Olmütz stop the French.', src: ['sc', 'cs'] },
     { t: '15:00', who: ['przybyszewski'], places: ['sokolnitz', 'kobelnitz'], text: 'The third column is surrounded and has no cartridges and no orders. It surrenders near Kobelnitz.', src: ['md', 'st'] },

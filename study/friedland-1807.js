@@ -1,6 +1,7 @@
-// Friedland, 14 June 1807 (2 June old style). A chapter of the textbook: format in study/README.md. The game begins with the main attack at five in the afternoon; the long morning stands here as what came before.
+// Friedland, 14 June 1807 (2 June old style). A chapter of the textbook: format in study/README.md.
 STUDY.add('friedland-1807', {
   title: 'Friedland', date: '14 June 1807', oldDate: '2 June 1807', start: '16:45', end: '23:00',
+  clock: 'Times come from memoirs and reports and differ by up to three hours. The game begins with the main attack in the afternoon.',
   names: { A: 'Napoleon', B: 'Bennigsen' },
   sources: {
     note: { author: 'Research note of this project', title: 'Friedland, with a grade for every source', year: 2026, file: 'docs/research/battles/friedland-1807.md' },
@@ -33,15 +34,15 @@ STUDY.add('friedland-1807', {
     { see: 'B', t: '09:00', who: ['bennigsen'], places: ['heinrichsdorf'], text: 'About 46,000 Russians are over the river. Their line goes forward about 1,000 paces and stops before a thick screen of skirmishers.', src: ['p', 'ho'] },
     { see: 'A', t: '12:00', who: ['napoleon', 'oudinot'], places: ['posthenen'], text: 'Napoleon arrives. Savary rides to look and finds the Russians still crossing to this side. Other witnesses name other hours for his arrival.', sure: 'fair', src: ['s', 'ho', 'p'] },
     { see: 'A', t: '14:00', who: ['napoleon', 'ney', 'mortier'], places: ['friedland'], text: 'The order: Ney attacks on the right, Lannes holds the centre, and Mortier on the left is never to go forward. Victor and the Guard are the reserve.', src: ['c', 'p', 'ho'] },
-    { see: 'B', t: '16:30', who: ['bagration', 'bennigsen', 'gorchakov'], places: ['friedland'], text: 'Officers on the church tower report columns. Bagration warns that the blow will fall on him and asks for help.', src: ['m'] },
+    { see: 'B', t: '16:30', about: true, who: ['bagration', 'bennigsen', 'gorchakov'], places: ['friedland'], text: 'Officers on the church tower report columns. Bagration warns that the blow will fall on him and asks for help.', src: ['m'] },
     { t: '17:00', who: ['ney', 'marchand', 'bisson', 'raevsky'], places: ['sortlack-wood', 'sortlack'], text: 'Three salvoes of twenty guns give the signal. Bennigsen has just ordered a retreat, but Ney comes out of the wood before it can begin.', src: ['hr', 'p', 'ho', 'm'] },
     { t: '18:00', who: ['marchand', 'bisson', 'kologrivov', 'latour-maubourg'], places: ['sortlack'], text: 'Marchand drives men into the river at Sortlack and opens a gap. Russian horse rides into it, meets French horse in front and fire from both sides, and is beaten.', src: ['p', 'ho'] },
-    { t: '18:10', who: ['ney', 'bagration', 'malyutin', 'marchand'], places: ['bend'], text: 'Ney\'s divisions come into the narrow ground. Guns from the other bank rake them. The Russian Guard and horse throw them back in disorder.', src: ['p', 'ho', 'hr'] },
-    { t: '18:20', who: ['dupont', 'victor'], places: ['bend'], text: 'Dupont turns to the right and strikes the flank of the counter-attack. Who gave the order is disputed.', src: ['j', 's', 'ho'] },
+    { t: '18:10', about: true, who: ['ney', 'bagration', 'malyutin', 'marchand'], places: ['bend'], text: 'Ney\'s divisions come into the narrow ground. Guns from the other bank rake them. The Russian Guard and horse throw them back in disorder.', src: ['p', 'ho', 'hr'] },
+    { t: '18:20', about: true, who: ['dupont', 'victor'], places: ['bend'], text: 'Dupont turns to the right and strikes the flank of the counter-attack. Who gave the order is disputed.', src: ['j', 's', 'ho'] },
     { t: '18:30', who: ['senarmont', 'bagration'], places: ['bend'], units: ['F-SenR', 'F-SenL'], text: 'Sénarmont takes thirty guns forward from about 390 m to 117 m. He leaves the Russian guns alone and fires at the crowded foot. A charge of horse breaks under two discharges.', src: ['j'] },
     { t: '19:00', who: ['bagration', 'malyutin', 'markov'], places: ['bend', 'friedland'], text: 'Bagration\'s line gives way towards the town.', src: ['m', 'p'] },
     { t: '20:00', who: ['ney', 'dupont'], places: ['friedland', 'bridges'], text: 'Ney and Dupont are in Friedland. The suburb and the bridges burn. Accounts differ on who lit them.', src: ['y', 'ho', 'm'] },
-    { t: '20:30', who: ['gorchakov', 'lannes', 'mortier'], places: ['friedland', 'bridges'], text: 'Gorchakov had refused to retreat before dusk. Two of his divisions now storm back into the town and find the last bridge burning.', src: ['ho', 'm'] },
+    { t: '20:30', about: true, who: ['gorchakov', 'lannes', 'mortier'], places: ['friedland', 'bridges'], text: 'Gorchakov had refused to retreat before dusk. Two of his divisions now storm back into the town and find the last bridge burning.', src: ['ho', 'm'] },
     { t: '22:00', who: ['gorchakov', 'golitsyn', 'grouchy'], places: ['ford', 'kloschenen'], text: 'The Russian right wades through fords near Kloschenen. Some 29 heavy guns escape down the left bank. Forty French squadrons stand by without orders.', src: ['ho', 'pl', 's', 'p'] },
   ],
   why: [

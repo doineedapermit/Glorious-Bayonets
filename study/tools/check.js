@@ -14,7 +14,7 @@ for (const b of WAR.battles) {
   const c = STUDY.chapters[b.key], s = scene(b.key), d = s.data, used = new Set(), start = STUDY.clock(c.start), end = STUDY.clock(c.end), at = (list, i) => `${b.key} ${list}[${i}]`;
   const refs = (where, src) => { if (!Array.isArray(src) || !src.length) return say(where, 'no source'); for (const r of src) { const id = String(r).split(':')[0]; used.add(id); if (!(c.sources || {})[id]) say(where, `source ${r} is not in the list`); } };
   if (Math.abs(start - d.start) > 1) say(b.key, `starts ${c.start}, engine ${hhmm(d.start)}`); if (Math.abs(end - d.end) > 1) say(b.key, `ends ${c.end}, engine ${hhmm(d.end)}`);
-  if (!String(c.date).includes(String(d.year))) say(b.key, `date ${c.date}`); if (!c.title || !c.names || !c.names.A || !c.names.B) say(b.key, 'title or names');
+  if (!String(c.date).includes(String(d.year))) say(b.key, `date ${c.date}`); sentences(`${b.key} clock`, c.clock); if (!c.title || !c.names || !c.names.A || !c.names.B) say(b.key, 'title or names');
   for (const list of LISTS) if (!Array.isArray(c[list]) || c[list].length < LEAST[list]) say(b.key, `${list}: ${(c[list] || []).length}, at least ${LEAST[list]} wanted`);
   if (c.questions.length !== 5) say(b.key, `${c.questions.length} questions`);
   const whoIs = (where, id, side) => { const x = s.chiefs.get(id); if (!x) say(where, `no commander ${id}`); else if (side && x.side !== side) say(where, `${id} is on side ${x.side}`); };
@@ -27,6 +27,7 @@ for (const b of WAR.battles) {
     if (e.sure && !['fair', 'doubt'].includes(e.sure)) say(w, `sure: ${e.sure}`);
     if (!['numbers', 'disputes'].includes(list)) refs(w, e.src); });
   let last = -1e9; c.hours.forEach((e, i) => { const w = at('hours', i), t = STUDY.clock(e.t) + (e.day || 0) * 86400;
+    if (Number(e.t.slice(3)) % 15 && !e.about) say(w, `${e.t} is more exact than any watch of the time: about: true`);
     if (!(t >= last)) say(w, `${e.day || 0} ${e.t} is out of order`); last = t; if (!e.text) say(w, 'no text');
     if (e.till && !(STUDY.clock(e.till) + (e.day || 0) * 86400 > t)) say(w, `till ${e.till}`);
     if (t < start && !e.see) say(w, 'before the start, but not said who may see it'); if (t >= start && e.see && e.see !== 'after') say(w, 'after the start, but shown before');
@@ -47,7 +48,8 @@ for (const b of WAR.battles) {
   for (const [id, r] of Object.entries(c.sources || {})) { if (!r.author || !r.title || !r.year) say(b.key, `source ${id}: author, title, year`); if (r.url && !/^https?:\/\/\S+$/.test(r.url)) say(b.key, `source ${id}: url`); if (!r.url && !r.file) say(b.key, `source ${id}: no url or file`); if (!used.has(id)) say(b.key, `source ${id} is never used`); }
   // faults that were found by hand once: the book speaks to 'you' where both sides read, an argument that is none, knowledge from later, a title that tells the end
   for (const list of ['setting', 'hours', 'why']) c[list].forEach((e, i) => { if (/\b(you|your)\b/i.test(e.text.replace(/"[^"]*"/g, ''))) say(at(list, i), 'says "you": name the man, for after the battle both sides stand here'); });
-  c.decisions.forEach((e, i) => { const w = at('decisions', i); for (const o of e.options) for (const k of ['for', 'against']) if (/^(Nothing|Little|It costs nothing)[,.]/.test(o[k])) say(w, `no real argument ${k}: ${o[k]}`);
+  c.decisions.forEach((e, i) => { const w = at('decisions', i); for (const o of e.options) if (/\bas he (did|ordered|chose)\b/.test(o.what)) say(w, `the option tells what he chose: ${o.what}`);
+    for (const o of e.options) for (const k of ['for', 'against']) if (/^(Nothing|Little|It costs nothing)[,.]/.test(o[k])) say(w, `no real argument ${k}: ${o[k]}`);
     for (const x of e.knew) if (/\b(later|afterwards|turned out|in truth|in fact|by evening)\b/i.test(x)) say(w, `known too early: ${x}`); if (e.notKnew.some(x => e.knew.includes(x))) say(w, 'known and not known'); if (!e.options.some(o => o.what) || new Set(e.options.map(o => o.what)).size < e.options.length) say(w, 'an option twice'); });
   for (const side of ['A', 'B', null]) { const v = STUDY.view(c, { side }), shown = JSON.stringify(v.sources); if (/capitul|perfect|conquest|napoleons untergang|downfall|destroy|last campaign/i.test(shown)) say(b.key, `a source tells side ${side} the end: ${shown.match(/[^"]*(?:capitul|perfect|conquest|napoleons untergang|downfall|destroy|last campaign)[^"]*/i)[0]}`);
     for (const list of ['setting', 'hours', 'decisions', 'numbers']) for (const e of v[list]) { const wrong = STUDY.seeOf(list, c[list].find(x => (x.text || x.title || x.what) === (e.text || e.title || e.what) && x.side === e.side)); if (wrong !== 'all' && wrong !== side) say(b.key, `side ${side} sees: ${e.text || e.title}`); if (e.notKnew || e.lesson) say(b.key, 'hindsight before the battle'); }

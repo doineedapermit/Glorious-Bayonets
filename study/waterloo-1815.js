@@ -1,6 +1,7 @@
-// Waterloo, 18 June 1815. A chapter of the textbook: format in study/README.md. All times are those of the sources' clocks, which differed by up to an hour.
+// Waterloo, 18 June 1815. A chapter of the textbook: format in study/README.md.
 STUDY.add('waterloo-1815', {
   title: 'Waterloo', date: '18 June 1815', start: '11:30', end: '21:15',
+  clock: 'Times follow Houssaye. The watches of that day differed by up to an hour.',
   names: { A: 'Wellington and Blücher', B: 'Napoleon' },
   sources: {
     note: { author: 'Research note of this project', title: 'Waterloo, with a grade for every source', year: 2026, file: 'docs/research/battles/waterloo-1815.md' },
@@ -36,8 +37,8 @@ STUDY.add('waterloo-1815', {
     { t: '13:00', who: ['napoleon', 'domon', 'lobau'], text: 'Troops are seen near Chapelle-Saint-Lambert. A captured hussar shows that they are Bülow\'s. Domon\'s horse goes to the right and Lobau is to follow. Grouchy is called in, far too late.', src: ['hou'] },
     { t: '13:30', who: ['desales'], places: ['grand-battery'], units: ['F-b-g12', 'F-b-12I'], text: 'About 80 guns fire on the left centre of the ridge. Most of the Allied foot lie behind the crest, and the mud swallows many shots.', src: ['hou', 'rop'] },
     { t: '14:00', who: ['derlon', 'quiot', 'donzelot', 'marcognet', 'durutte'], places: ['haye-sainte', 'left-crest', 'papelotte'], text: 'D\'Erlon goes forward with about 16,000 foot. Three divisions march as single blocks 24 ranks deep. Durutte refuses that formation.', src: ['hou'] },
-    { t: '14:20', who: ['picton', 'perponcher'], places: ['left-crest'], units: ['A-kempt', 'A-pack', 'A-bylandt'], text: 'Bylandt\'s weakened militia give way at the hedge. Kempt and Pack fire close volleys and charge. Picton is killed.', src: ['hou', 'sib', 'bas'] },
-    { t: '14:25', who: ['uxbridge', 'somerset', 'ponsonby'], places: ['left-crest', 'grand-battery'], units: ['A-somerset', 'A-ponsonby', 'F-gobrecht'], text: 'Both heavy brigades charge and wreck the columns. They take two eagles and 2,000 to 3,000 prisoners. Then they ride on into the great battery, and fresh horse cuts them down.', src: ['hou', 'sib'] },
+    { t: '14:20', about: true, who: ['picton', 'perponcher'], places: ['left-crest'], units: ['A-kempt', 'A-pack', 'A-bylandt'], text: 'Bylandt\'s weakened militia give way at the hedge. Kempt and Pack fire close volleys and charge. Picton is killed.', src: ['hou', 'sib', 'bas'] },
+    { t: '14:25', about: true, who: ['uxbridge', 'somerset', 'ponsonby'], places: ['left-crest', 'grand-battery'], units: ['A-somerset', 'A-ponsonby', 'F-gobrecht'], text: 'Both heavy brigades charge and wreck the columns. They take two eagles and 2,000 to 3,000 prisoners. Then they ride on into the great battery, and fresh horse cuts them down.', src: ['hou', 'sib'] },
     { t: '15:30', who: ['ney', 'napoleon', 'baring'], places: ['haye-sainte'], text: 'A second attack on La Haye Sainte fails. A letter from Grouchy shows that he cannot come in time.', src: ['hou'] },
     { t: '16:00', who: ['ney', 'milhaud', 'lefebvre'], places: ['right-crest'], units: ['F-dubois', 'F-travers', 'F-farine', 'F-vial', 'F-gcc', 'F-glanc'], text: 'Ney sees wounded men, prisoners and wagons going back and takes it for a retreat. He sends Milhaud\'s cuirassiers. The light horse of the Guard follows them.', src: ['hou'] },
     { t: '16:30', who: ['bluecher', 'buelow', 'losthin', 'hiller', 'lobau'], places: ['plancenoit'], units: ['P-15', 'P-16'], text: 'Bülow attacks out of the Bois de Paris with only two brigades. Lobau stands well, but he is turned on the side of Plancenoit.', src: ['cot', 'sib', 'hou'] },
@@ -49,9 +50,9 @@ STUDY.add('waterloo-1815', {
     { t: '18:45', who: ['pelet'], places: ['plancenoit'], units: ['F-gr2', 'F-ch2'], text: 'Two battalions of the Old Guard clear Plancenoit with the bayonet in about 20 minutes.', src: ['hou'] },
     { t: '19:00', who: ['zieten', 'vivian', 'vandeleur', 'chasse', 'wellington'], places: ['crossroads', 'right-crest'], text: 'Zieten turns away because his officer reports a retreat. Müffling brings him back. So Vivian and Vandeleur can go to the centre, with Chassé and others.', src: ['hou', 'sib'] },
     { t: '19:30', who: ['napoleon', 'ney', 'friant'], places: ['right-crest'], units: ['F-gr3', 'F-gr4', 'F-ch3', 'F-ch4'], text: 'Napoleon lets word run that Grouchy has come. Ney leads five battalions of the Middle Guard up the slope between the farms.', src: ['hou'] },
-    { t: '19:50', who: ['cooke', 'clinton', 'chasse'], places: ['right-crest'], units: ['A-maitland', 'A-adam', 'A-detmers', 'A-b-krahmer'], text: 'Maitland\'s Guards rise and fire at close range. Chassé\'s guns and Detmers stop the grenadiers. Colborne wheels the 52nd on to the flank of the last column.', src: ['hou', 'sib', 'wlt', 'bas'] },
+    { t: '19:50', about: true, who: ['cooke', 'clinton', 'chasse'], places: ['right-crest'], units: ['A-maitland', 'A-adam', 'A-detmers', 'A-b-krahmer'], text: 'Maitland\'s Guards rise and fire at close range. Chassé\'s guns and Detmers stop the grenadiers. Colborne wheels the 52nd on to the flank of the last column.', src: ['hou', 'sib', 'wlt', 'bas'] },
     { t: '20:00', who: ['zieten', 'durutte'], places: ['papelotte'], units: ['P-1'], text: 'The Guard falls back. At the same moment Zieten breaks in at Papelotte. The French there had been told to expect Grouchy, and they cry treason.', src: ['hou', 'cot'] },
-    { t: '20:10', who: ['wellington', 'vivian'], places: ['belle-alliance'], text: 'Wellington orders the whole line forward.', src: ['wel', 'hou', 'sib'] },
+    { t: '20:10', about: true, who: ['wellington', 'vivian'], places: ['belle-alliance'], text: 'Wellington orders the whole line forward.', src: ['wel', 'hou', 'sib'] },
     { t: '20:45', who: ['hiller', 'ryssel', 'tippelskirch', 'cambronne'], places: ['plancenoit', 'rossomme'], units: ['P-5'], text: 'Plancenoit falls for good to men of two Prussian corps. Squares of the Old Guard cover the road and then break up.', src: ['hou'] },
     { t: '21:15', who: ['wellington', 'bluecher'], places: ['belle-alliance'], text: 'The two commanders meet. The Prussians take over the pursuit and ride on by moonlight.', src: ['hou', 'cot'] },
   ],
@@ -72,7 +73,7 @@ STUDY.add('waterloo-1815', {
       guess: true, options: [
         { what: 'Call the force at Hal in to the ridge.', for: 'A quarter more men where the battle will be.', against: 'The road by Hal is then open, and he has no news that it is safe.' },
         { what: 'Go back through the forest to Brussels.', for: 'The army is not risked before the Prussians are near.', against: 'Blücher would march to an empty field, and the allies would lose touch.' },
-        { what: 'Stand as he did.', for: 'Good ground for a long defence and close enough to Wavre.', against: 'If Blücher does not come, one army meets Napoleon alone.' }],
+        { what: 'Stand on this ridge and keep the force at Hal.', for: 'Good ground for a long defence and close enough to Wavre.', against: 'If Blücher does not come, one army meets Napoleon alone.' }],
       lesson: 'The force at Hal never fired a shot. The ridge did all that he had asked of it.', src: ['hou', 'note'] },
     { side: 'A', who: 'uxbridge', t: '14:20', title: 'When to let the heavy horse go, and how much of it',
       knew: ['French foot in disorder is at the hedge.', 'Cuirassiers are near La Haye Sainte.'], notKnew: ['How far his own men would ride.', 'How much fresh French horse stood behind the battery.'],
@@ -80,7 +81,7 @@ STUDY.add('waterloo-1815', {
       guess: true, options: [
         { what: 'Send one brigade and hold the other back.', for: 'A second line can catch the blown horses and meet fresh lancers.', against: 'One brigade may be too weak for three divisions.' },
         { what: 'Leave it to Picton\'s foot.', for: 'The horse stays fresh for the whole day.', against: 'Two thin brigades of foot face many times their number, and Bylandt has already gone.' },
-        { what: 'Send both, as he did.', for: 'The blow falls on the whole width of the attack.', against: 'Nobody is left to bring them home.' }],
+        { what: 'Send both together.', for: 'The blow falls on the whole width of the attack.', against: 'Nobody is left to bring them home.' }],
       lesson: 'The main French attack was wrecked in less than an hour. So was the best Allied cavalry.', src: ['hou', 'sib', 'wlt'] },
     { side: 'A', who: 'bluecher', t: '16:30', title: 'Attack with two brigades or wait for four',
       knew: ['Wellington looked hard pressed.', 'Only Losthin and Hiller were up.', 'The Bois de Paris was empty of French foot.'], notKnew: ['How long Wellington could still hold.', 'How much of the French reserve he would draw.'],
@@ -119,7 +120,7 @@ STUDY.add('waterloo-1815', {
       guess: true, options: [
         { what: 'Go round the Allied right.', for: 'It avoids the strong front. Reille spoke for manoeuvre.', against: 'It takes time on wet ground and leads away from the Prussian side.' },
         { what: 'Strike on the far left by Papelotte.', for: 'The left is thinly held and no wall bars the way.', against: 'Hollow lanes, and the attack would stand nearest to any Prussians.' },
-        { what: 'Break the centre, as he ordered.', for: 'If it works, the army of Wellington is cut off from Brussels.', against: 'It goes straight at hidden foot with farms on both sides.' }],
+        { what: 'Break the left centre, along the Brussels road.', for: 'If it works, the army of Wellington is cut off from Brussels.', against: 'It goes straight at hidden foot with farms on both sides.' }],
       lesson: 'The plan could work only if foot, horse and guns struck together. They never did.', src: ['rop', 'hou', 'note'] },
     { side: 'B', who: 'napoleon', t: '13:00', title: 'Prussians in the east',
       knew: ['Bülow\'s corps was near Chapelle-Saint-Lambert, on the far side of the Lasne valley.', 'A prisoner and a letter proved it.'], notKnew: ['That other corps were behind Bülow.', 'That Grouchy was still far off.'],

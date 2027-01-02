@@ -1,6 +1,7 @@
-// Aspern-Essling, second day, 22 May 1809. A chapter of the textbook: format in study/README.md. Good sources differ by one to three hours on this day.
+// Aspern-Essling, second day, 22 May 1809. A chapter of the textbook: format in study/README.md.
 STUDY.add('aspern-1809', {
   title: 'Aspern-Essling', date: '22 May 1809', start: '03:30', end: '20:00',
+  clock: 'Good sources differ by one to three hours on this day.',
   names: { A: 'Archduke Charles', B: 'Napoleon' },
   sources: {
     note: { author: 'Research note of this project', title: 'Aspern-Essling, with a grade for every source', year: 2026, file: 'docs/research/battles/aspern-1809.md' },
@@ -24,16 +25,16 @@ STUDY.add('aspern-1809', {
   hours: [
     { see: 'B', day: -1, t: '21:00', who: ['napoleon'], text: 'Berthier writes that only 20,000 men had been over on the first day. All night more troops cross.', src: ['sa', 'ho'] },
     { see: 'A', day: -1, t: '22:30', who: ['charles'], text: 'Charles orders everyone to stay, to fill up with cartridges and to watch if the enemy goes back.', src: ['an'] },
-    { t: '03:45', who: ['massena', 'legrand', 'saint-cyr', 'wacquant'], places: ['aspern', 'church'], text: 'In thick fog Masséna attacks Aspern. By about seven he has the church and the village, 800 prisoners and some guns.', src: ['ko', 'ho', 'an'] },
+    { t: '03:45', about: true, who: ['massena', 'legrand', 'saint-cyr', 'wacquant'], places: ['aspern', 'church'], text: 'In thick fog Masséna attacks Aspern. By about seven he has the church and the village, 800 prisoners and some guns.', src: ['ko', 'ho', 'an'] },
     { t: '04:30', who: ['rosenberg', 'boudet'], places: ['essling'], text: 'Rosenberg attacks Essling. One regiment holds the eastern houses for about three hours. Five charges of French horse against his foot fail.', src: ['ho', 'an'] },
     { t: '07:00', who: ['lannes', 'saint-hilaire', 'tharreau', 'claparede', 'bessieres', 'hohenzollern'], places: ['centre'], text: 'Lannes goes forward against the Austrian centre, the right leading, with the horse behind. Several regiments bend or break.', src: ['ho', 'an', 'pt'] },
     { t: '08:00', who: ['charles', 'hohenzollern', 'daspre'], places: ['centre'], text: 'Charles rides into the gap and takes a colour in his hand. Guns fire into the French from both sides of the dent, and grenadiers come up. The attack gets slower.', src: ['ho', 'an', 'ko'] },
     { t: '08:30', who: ['napoleon', 'lannes'], places: ['bridge'], text: 'The bridge over the main stream breaks. Boats and rafts sent down by the Austrians and the high water have done it. Lannes is told to slow down and then to come back.', src: ['ho', 'sa', 'pt'] },
-    { t: '09:15', who: ['charles'], text: 'Charles hears by telegraph that the bridge is gone. For the first time both commanders know the same thing.', src: ['an', 'ho'] },
-    { t: '10:30', who: ['hiller', 'bianchi', 'molitor', 'nagel'], places: ['aspern', 'church', 'gemeinde-au'], text: 'Hiller takes Aspern back except its eastern edge. Molitor and the Hessians keep the Gemeinde-Au, so he cannot reach the bridge.', src: ['an', 'ko'] },
-    { t: '11:15', who: ['bellegarde', 'daspre', 'lindenau', 'saint-hilaire', 'lannes'], places: ['ditch', 'centre'], text: 'Saint-Hilaire is mortally wounded, and the French go back to the ditch between the villages. Grenadiers march on the guns without firing and are thrown back by fire from Essling.', src: ['an', 'ho'] },
+    { t: '09:15', about: true, who: ['charles'], text: 'Charles hears by telegraph that the bridge is gone. For the first time both commanders know the same thing.', src: ['an', 'ho'] },
+    { t: '10:30', about: true, who: ['hiller', 'bianchi', 'molitor', 'nagel'], places: ['aspern', 'church', 'gemeinde-au'], text: 'Hiller takes Aspern back except its eastern edge. Molitor and the Hessians keep the Gemeinde-Au, so he cannot reach the bridge.', src: ['an', 'ko'] },
+    { t: '11:15', about: true, who: ['bellegarde', 'daspre', 'lindenau', 'saint-hilaire', 'lannes'], places: ['ditch', 'centre'], text: 'Saint-Hilaire is mortally wounded, and the French go back to the ditch between the villages. Grenadiers march on the guns without firing and are thrown back by fire from Essling.', src: ['an', 'ho'] },
     { t: '12:30', who: ['daspre', 'boudet', 'curial', 'napoleon'], places: ['essling', 'granary'], text: 'Four grenadier battalions storm Essling five times and get as far as the pond. Battalions of the Young Guard under Mouton and Rapp throw them out. The granary never falls.', src: ['an', 'ko'] },
-    { t: '13:15', who: ['charles', 'rosenberg'], text: 'Charles stops the assaults. Rosenberg\'s guns have no rounds left for about four hours. The battle becomes a cannonade.', src: ['an'] },
+    { t: '13:15', about: true, who: ['charles', 'rosenberg'], text: 'Charles stops the assaults. Rosenberg\'s guns have no rounds left for about four hours. The battle becomes a cannonade.', src: ['an'] },
     { t: '15:00', who: ['lannes'], places: ['essling'], text: 'A bouncing ball smashes Lannes\'s knees. He dies nine days later. The hour is uncertain.', sure: 'fair', src: ['an', 'pt'] },
     { t: '19:00', who: ['napoleon', 'massena'], places: ['bridgehead'], text: 'Napoleon refuses to leave the Lobau and gives Masséna the retreat. Sources put this council between four and seven.', sure: 'fair', src: ['ko', 'an', 'pt'] },
     { t: '23:00', who: ['massena'], places: ['bridgehead'], text: 'The French go back over the small arm in the night. No Austrian corps reports it in time.', src: ['an', 'ko', 'sa'] },

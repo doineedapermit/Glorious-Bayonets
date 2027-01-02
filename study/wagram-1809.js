@@ -1,6 +1,7 @@
-// Wagram, second day, 6 July 1809. A chapter of the textbook: format in study/README.md. Hours are local sun time; the witnesses often differ by an hour.
+// Wagram, second day, 6 July 1809. A chapter of the textbook: format in study/README.md.
 STUDY.add('wagram-1809', {
   title: 'Wagram', date: '6 July 1809', start: '04:00', end: '20:30',
+  clock: 'Hours are by the sun. The witnesses often differ by an hour.',
   names: { A: 'Archduke Charles', B: 'Napoleon' },
   sources: {
     note: { author: 'Research note of this project', title: 'Wagram, with a grade for every source', year: 2026, file: 'docs/research/battles/wagram-1809.md' },
@@ -26,25 +27,25 @@ STUDY.add('wagram-1809', {
   ],
   hours: [
     { see: 'A', day: -1, t: '23:30', who: ['charles'], text: 'Charles writes his order. Klenau and Kolowrat should march at one, the grenadiers at three, and Bellegarde and Rosenberg attack at four.', src: ['an'] },
-    { see: 'B', day: -1, t: '23:45', who: ['napoleon', 'massena', 'boudet'], text: 'Napoleon draws his army together in the centre. Masséna is to come to Aderklaa and leaves only Boudet at Aspern.', src: ['pe', 'pt'] },
+    { see: 'B', day: -1, t: '23:45', about: true, who: ['napoleon', 'massena', 'boudet'], text: 'Napoleon draws his army together in the centre. Masséna is to come to Aderklaa and leaves only Boudet at Aspern.', src: ['pe', 'pt'] },
     { see: 'A', t: '02:15', who: ['klenau'], text: 'Klenau receives the order that told him to march at one.', src: ['an'] },
     { t: '04:00', who: ['rosenberg', 'davout'], places: ['grosshofen', 'glinzendorf'], text: 'Rosenberg attacks Davout with 32 battalions. He does not know that the right wing is late.', src: ['an'] },
-    { t: '04:10', who: ['bernadotte', 'bellegarde', 'stutterheim'], places: ['aderklaa'], text: 'Bernadotte has left Aderklaa in the night because he thought himself exposed. The Austrians find it empty and take it.', src: ['pe', 'an'] },
+    { t: '04:10', about: true, who: ['bernadotte', 'bellegarde', 'stutterheim'], places: ['aderklaa'], text: 'Bernadotte has left Aderklaa in the night because he thought himself exposed. The Austrians find it empty and take it.', src: ['pe', 'an'] },
     { t: '05:30', who: ['napoleon', 'charles', 'rosenberg'], places: ['glinzendorf'], text: 'Napoleon fears that John has come and hurries to his right with Guard and cuirassiers. Charles sees no right wing and calls Rosenberg back.', src: ['an', 'pt'] },
-    { t: '07:30', who: ['massena', 'saint-cyr', 'bellegarde'], places: ['aderklaa'], text: 'Saint-Cyr\'s men take Aderklaa, but two regiments run on far beyond it.', src: ['pe', 'an'] },
+    { t: '07:30', about: true, who: ['massena', 'saint-cyr', 'bellegarde'], places: ['aderklaa'], text: 'Saint-Cyr\'s men take Aderklaa, but two regiments run on far beyond it.', src: ['pe', 'an'] },
     { t: '08:30', who: ['charles', 'daspre', 'saint-cyr', 'saxons', 'molitor'], places: ['aderklaa'], text: 'Charles brings up d\'Aspre\'s grenadiers. The two regiments are struck in front and flank, and the village is lost. The Saxons break, and Molitor fails as well.', src: ['pe', 'an'] },
     { t: '09:00', who: ['kolowrat', 'klenau', 'boudet'], places: ['breitenlee', 'aspern', 'essling'], text: 'The Austrian right arrives. Kolowrat reaches Breitenlee. Klenau routs Boudet, takes his guns and then Aspern and Essling. He waits there, close to the bridges.', src: ['an', 'pt'] },
     { t: '09:30', who: ['napoleon', 'massena', 'davout', 'macdonald'], places: ['aspern', 'tower'], text: 'Napoleon sends Masséna south across the enemy\'s front to save the bridges. He turns Macdonald to the west and lets Davout go on.', src: ['pe', 'pt', 'an'] },
     { t: '10:00', who: ['nansouty', 'prochaska', 'bessieres'], places: ['suessenbrunn'], text: 'Nansouty\'s heavy horse charges the grenadiers to win time. It is driven back with heavy loss, and Bessières is thrown from his horse.', src: ['an', 'pe', 'sa'] },
     { t: '10:30', who: ['lauriston', 'kolowrat', 'liechtenstein'], places: ['battery-line'], text: 'About 100 guns unlimber on a front of some 2,000 m and stop the Austrian centre. They lose so many men and horses that they cannot move again.', src: ['an', 'pt'] },
     { t: '11:00', who: ['davout', 'morand', 'friant', 'gudin', 'puthod', 'rosenberg', 'nordmann'], places: ['markgrafneusiedl', 'tower'], text: 'Davout\'s guns have smashed Rosenberg\'s. Two divisions climb from the east and two attack in front. Nordmann is killed, and village and tower fall by about noon.', src: ['an', 'pt'] },
-    { t: '11:30', who: ['charles', 'rosenberg', 'nostitz'], places: ['plateau'], text: 'Charles brings five battalions and some horse to his left. The squadrons charge one after another, take ten guns and lose them again.', src: ['an', 'pt'] },
+    { t: '11:30', about: true, who: ['charles', 'rosenberg', 'nostitz'], places: ['plateau'], text: 'Charles brings five battalions and some horse to his left. The squadrons charge one after another, take ten guns and lose them again.', src: ['an', 'pt'] },
     { t: '12:00', who: ['napoleon', 'macdonald', 'massena', 'oudinot'], places: ['suessenbrunn'], text: 'Napoleon sees Davout\'s smoke pass the tower and orders all forward. Macdonald goes at the centre with about 8,000 men in one great block. Fire from three sides stops it with fewer than 1,500 left.', src: ['pe', 'pt'] },
-    { t: '13:30', who: ['massena', 'klenau', 'oudinot', 'hohenzollern'], places: ['essling', 'aspern', 'plateau', 'wagram-village'], text: 'Masséna takes Essling and Aspern back. Oudinot climbs the heights while Davout\'s guns fire along them. Wagram falls. The bulletin puts that at midday.', src: ['pe', 'an', 'pt', 'co'] },
+    { t: '13:30', about: true, who: ['massena', 'klenau', 'oudinot', 'hohenzollern'], places: ['essling', 'aspern', 'plateau', 'wagram-village'], text: 'Masséna takes Essling and Aspern back. Oudinot climbs the heights while Davout\'s guns fire along them. Wagram falls. The bulletin puts that at midday.', src: ['pe', 'an', 'pt', 'co'] },
     { t: '14:30', who: ['charles'], text: 'Charles learns that John cannot be near before about five. He has no reserve left and orders the retreat.', src: ['an'] },
-    { t: '16:30', who: ['lasalle', 'klenau'], places: ['leopoldau', 'gerasdorf'], text: 'The Austrians go back in closed masses. French horse is thrown back near Gerasdorf, and Lasalle is killed.', src: ['an', 'pt'] },
+    { t: '16:30', about: true, who: ['lasalle', 'klenau'], places: ['leopoldau', 'gerasdorf'], text: 'The Austrians go back in closed masses. French horse is thrown back near Gerasdorf, and Lasalle is killed.', src: ['an', 'pt'] },
     { t: '17:00', who: ['davout'], places: ['obersiebenbrunn'], text: 'John\'s first troops appear far in the east. A few hussars start a panic in the French rear. Then he goes back.', src: ['pt', 'an'] },
-    { t: '19:30', places: ['aderklaa', 'suessenbrunn'], text: 'The fighting dies down. Shells have set the standing grain on fire, and wounded men who could not move are badly burnt.', src: ['le', 'an'] },
+    { t: '19:30', about: true, places: ['aderklaa', 'suessenbrunn'], text: 'The fighting dies down. Shells have set the standing grain on fire, and wounded men who could not move are badly burnt.', src: ['le', 'an'] },
   ],
   why: [
     { text: 'The Austrian plan failed between 23:30 and 02:15. An order takes as long as its rider.', src: ['an'] },

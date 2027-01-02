@@ -1,6 +1,7 @@
-// Auerstedt, 14 October 1806. A chapter of the textbook: format in study/README.md. Times are good to half an hour.
+// Auerstedt, 14 October 1806. A chapter of the textbook: format in study/README.md.
 STUDY.add('auerstedt-1806', {
   title: 'Auerstedt', date: '14 October 1806', start: '06:45', end: '17:30',
+  clock: 'Times are good to half an hour.',
   names: { A: 'Davout', B: 'Brunswick and the King of Prussia' },
   sources: {
     note: { author: 'Research note of this project', title: 'Auerstedt, with a grade for every source', year: 2026, file: 'docs/research/battles/auerstedt-1806.md' },
@@ -25,8 +26,8 @@ STUDY.add('auerstedt-1806', {
   hours: [
     { see: 'B', day: -1, t: '16:30', who: ['schmettau', 'brunswick'], places: ['auerstedt', 'koesen'], text: 'Schmettau was to take the bridge of Kösen if it was not strongly held. He stops at Auerstedt, some 10 km from it.', src: ['h'] },
     { see: 'A', t: '03:00', who: ['davout'], places: ['koesen'], text: 'Davout gets the order to march by Kösen to Apolda. Infantry has held the bridge since the evening.', src: ['d', 'f'] },
-    { see: 'A', t: '06:15', who: ['gudin'], places: ['koesen'], text: 'Gudin\'s division crosses the bridge and climbs to the plateau in thick fog. Nobody can make things out at pistol range.', src: ['d'] },
-    { see: 'B', t: '06:15', who: ['schmettau'], places: ['auerstedt'], text: 'Schmettau\'s division marches off in the same fog, with dragoons in front.', src: ['h'] },
+    { see: 'A', t: '06:15', about: true, who: ['gudin'], places: ['koesen'], text: 'Gudin\'s division crosses the bridge and climbs to the plateau in thick fog. Nobody can make things out at pistol range.', src: ['d'] },
+    { see: 'B', t: '06:15', about: true, who: ['schmettau'], places: ['auerstedt'], text: 'Schmettau\'s division marches off in the same fog, with dragoons in front.', src: ['h'] },
     { t: '07:00', who: ['koenigin', 'gudin', 'gauthier'], places: ['hassenhausen', 'poppel'], units: ['G25', 'CKön', 'AGra'], text: 'The two columns have marched straight at each other. Prussian dragoons ride through Hassenhausen and run on to Gudin\'s guns. Their horse battery comes too close, and the 25th takes most of it.', src: ['d', 'h', 'p'] },
     { t: '07:30', who: ['brunswick'], text: 'Brunswick wants to wait until the fog lifts, for one does not know what one has before one. Field Marshal Möllendorf presses, and the King agrees to go on.', src: ['h'] },
     { t: '08:15', who: ['blucher', 'gudin'], places: ['spielberg', 'hassenhausen'], text: 'Blücher rides round the French right in the fog and charges. Gudin\'s battalions stand in square with guns at the corners. The charges fail and most of the horse is gone for hours.', src: ['h', 'p', 'd'] },
@@ -38,8 +39,8 @@ STUDY.add('auerstedt-1806', {
     { t: '10:30', who: ['morand', 'oranien', 'prinz-heinrich', 'luetzow'], places: ['plateau', 'poppel', 'rehehausen'], text: 'Morand comes up at a run and closes the French left. Orange\'s division arrives at the same time. The King splits it between both wings.', src: ['d', 'h'] },
     { t: '11:00', who: ['morand'], places: ['plateau'], text: 'Prussian horse charges Morand\'s squares, one regiment after another, and fails. Nobody commands all of it.', src: ['f', 'h'] },
     { t: '12:30', who: ['morand', 'friant', 'davout'], places: ['sonnenberg', 'poppel', 'rehehausen'], text: 'Morand\'s guns rake the Prussian line from the south, and Friant takes Poppel in the north. The Prussian right gives way first and then the left.', src: ['d', 'h'] },
-    { t: '13:30', who: ['blucher', 'kalckreuth', 'brunswick'], places: ['eckartsberg', 'gernstedt'], text: 'Blücher asks to charge with all the horse that is left. The King forbids it and orders the retreat. The reserve has hardly fought.', src: ['h'] },
-    { t: '15:00', who: ['petit', 'grandeau', 'friant', 'arnim'], places: ['eckartsberg', 'lissdorf'], text: 'Petit climbs the last ridge with 400 men and does not fire a shot. Others go round it by Lissdorf. Twenty guns are taken.', src: ['d', 'f', 'h'] },
+    { t: '13:30', about: true, who: ['blucher', 'kalckreuth', 'brunswick'], places: ['eckartsberg', 'gernstedt'], text: 'Blücher asks to charge with all the horse that is left. The King forbids it and orders the retreat. The reserve has hardly fought.', src: ['h'] },
+    { t: '15:00', about: true, who: ['petit', 'grandeau', 'friant', 'arnim'], places: ['eckartsberg', 'lissdorf'], text: 'Petit climbs the last ridge with 400 men and does not fire a shot. Others go round it by Lissdorf. Twenty guns are taken.', src: ['d', 'f', 'h'] },
     { t: '16:30', who: ['vialannes', 'davout'], places: ['auerstedt'], text: 'The fighting ends. Davout has too little horse for a real pursuit. In the night the royal army meets the fugitives from Jena and falls apart.', src: ['f', 'd', 'h'] },
   ],
   why: [

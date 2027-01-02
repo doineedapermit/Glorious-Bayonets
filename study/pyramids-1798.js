@@ -1,6 +1,7 @@
-// The Pyramids (Embabeh), 21 July 1798. A chapter of the textbook: format in study/README.md. The clock is doubtful by two to three hours; the early set of times is used, as in the game. The order of events is firm.
+// The Pyramids (Embabeh), 21 July 1798. A chapter of the textbook: format in study/README.md.
 STUDY.add('pyramids-1798', {
   title: 'The Pyramids', date: '21 July 1798', start: '14:20', end: '18:30',
+  clock: 'The witnesses differ by two to three hours. The earlier set of times is used here, as in the game. The order of events is firm.',
   names: { A: 'Bonaparte', B: 'Murad Bey' },
   sources: {
     note: { author: 'Research note of this project', title: 'The Pyramids, with a grade for every source', year: 2026, file: 'docs/research/battles/pyramids-1798.md' },
@@ -25,17 +26,17 @@ STUDY.add('pyramids-1798', {
   ],
   hours: [
     { see: 'A', t: '03:30', who: ['bon', 'desaix'], text: 'The army has left Omm-Dinar in the dark, and Bon\'s division marches last. From dawn 500 to 600 horsemen fall back before it and watch.', src: ['lj'] },
-    { see: 'A', t: '13:45', who: ['bonaparte'], places: ['camp', 'works'], text: 'Murat has ridden to within cannon shot of the camp. The staff sees a slight trench and guns that cannot be moved.', src: ['lj', 'nap'] },
-    { see: 'all', t: '14:00', who: ['desaix', 'reynier'], places: ['bechtil', 'giza-road'], text: 'Desaix and Reynier march to the right, towards the road that leads south. Desaix halts near Bechtil, and his men look for water and fruit.', src: ['lj', 'cor'] },
-    { t: '14:30', who: ['murad', 'ayyub'], places: ['desaix-post'], text: 'The Mamluks ride out, turn against the centre and then swing to the French right. About two thirds of them take part. Perhaps Murad sent another bey to lead them.', sure: 'fair', src: ['lj', 'cor'] },
-    { t: '14:40', who: ['desaix', 'reynier', 'ayyub'], places: ['desaix-post', 'bechtil'], text: 'The squares close at the last moment. The riders turn away from the fronts into the gap between them and are shot from both sides. The French also hit each other.', src: ['lj', 'sav'] },
-    { t: '14:50', who: ['desaix'], places: ['bechtil'], text: 'Some riders try the village. Gunners, sappers and dismounted dragoons shoot from the roofs. Others halt by a garden wall until a howitzer drives them off.', src: ['lj'] },
-    { t: '15:00', who: ['bonaparte', 'bon', 'vial', 'dugua'], places: ['works'], text: 'Bonaparte uses the moment. Bon is to storm the works and Vial is to push between the charging horse and its camp.', src: ['cor', 'lj'] },
-    { t: '15:05', who: ['bon', 'garrison'], places: ['works'], units: ['F-32', 'F-18', 'F-4L'], text: 'Rampon leads the storming companies. The guns of the trench tear files out of the deep square behind him.', src: ['lj', 'mar'] },
-    { t: '15:10', who: ['embabeh-horse', 'bon'], places: ['works'], text: 'Mamluks come out of the village and charge Rampon from behind. His third rank turns about and fires, and they draw off.', src: ['lj', 'mar'] },
-    { t: '15:15', who: ['bon', 'garrison'], places: ['works', 'embabeh'], text: 'The stormers come in by the side of the works. The garrison runs for the boats.', src: ['lj', 'ber'] },
-    { t: '15:20', who: ['bon', 'embabeh-horse'], places: ['embabeh-south', 'giza-road'], units: ['F-4L'], text: 'Marmont runs with a battalion and a half to the narrow way by the river and shuts it. Men and horses are driven into the Nile. Others gave this deed to Vial or Rampon.', sure: 'fair', src: ['mar', 'lj', 'cor'] },
-    { t: '16:30', who: ['murad'], places: ['giza-road'], text: 'Murad stops a quarter of an hour at his house in Giza and goes south. The fleet on the river is set on fire.', src: ['lj', 'nap'] },
+    { see: 'A', t: '13:45', about: true, who: ['bonaparte'], places: ['camp', 'works'], text: 'Murat has ridden to within cannon shot of the camp. The staff sees a slight trench and guns that cannot be moved.', src: ['lj', 'nap'] },
+    { see: 'all', t: '14:00', about: true, who: ['desaix', 'reynier'], places: ['bechtil', 'giza-road'], text: 'Desaix and Reynier march to the right, towards the road that leads south. Desaix halts near Bechtil, and his men look for water and fruit.', src: ['lj', 'cor'] },
+    { t: '14:30', about: true, who: ['murad', 'ayyub'], places: ['desaix-post'], text: 'The Mamluks ride out, turn against the centre and then swing to the French right. About two thirds of them take part. Perhaps Murad sent another bey to lead them.', sure: 'fair', src: ['lj', 'cor'] },
+    { t: '14:40', about: true, who: ['desaix', 'reynier', 'ayyub'], places: ['desaix-post', 'bechtil'], text: 'The squares close at the last moment. The riders turn away from the fronts into the gap between them and are shot from both sides. The French also hit each other.', src: ['lj', 'sav'] },
+    { t: '14:50', about: true, who: ['desaix'], places: ['bechtil'], text: 'Some riders try the village. Gunners, sappers and dismounted dragoons shoot from the roofs. Others halt by a garden wall until a howitzer drives them off.', src: ['lj'] },
+    { t: '15:00', about: true, who: ['bonaparte', 'bon', 'vial', 'dugua'], places: ['works'], text: 'Bonaparte uses the moment. Bon is to storm the works and Vial is to push between the charging horse and its camp.', src: ['cor', 'lj'] },
+    { t: '15:05', about: true, who: ['bon', 'garrison'], places: ['works'], units: ['F-32', 'F-18', 'F-4L'], text: 'Rampon leads the storming companies. The guns of the trench tear files out of the deep square behind him.', src: ['lj', 'mar'] },
+    { t: '15:10', about: true, who: ['embabeh-horse', 'bon'], places: ['works'], text: 'Mamluks come out of the village and charge Rampon from behind. His third rank turns about and fires, and they draw off.', src: ['lj', 'mar'] },
+    { t: '15:15', about: true, who: ['bon', 'garrison'], places: ['works', 'embabeh'], text: 'The stormers come in by the side of the works. The garrison runs for the boats.', src: ['lj', 'ber'] },
+    { t: '15:20', about: true, who: ['bon', 'embabeh-horse'], places: ['embabeh-south', 'giza-road'], units: ['F-4L'], text: 'Marmont runs with a battalion and a half to the narrow way by the river and shuts it. Men and horses are driven into the Nile. Others gave this deed to Vial or Rampon.', sure: 'fair', src: ['mar', 'lj', 'cor'] },
+    { t: '16:30', about: true, who: ['murad'], places: ['giza-road'], text: 'Murad stops a quarter of an hour at his house in Giza and goes south. The fleet on the river is set on fire.', src: ['lj', 'nap'] },
     { t: '21:00', who: ['desaix', 'reynier', 'bonaparte'], text: 'The French right reaches Giza in the dark after about 18 hours on foot. In the night Ibrahim leaves Cairo.', src: ['ber', 'nap', 'lj'] },
   ],
   why: [

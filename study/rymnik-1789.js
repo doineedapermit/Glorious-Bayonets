@@ -1,6 +1,7 @@
-// Rymnik, 22 September 1789 (11 September old style). A chapter of the textbook: format in study/README.md. Most hours of the morning are worked out from distance and order of events.
+// Rymnik, 22 September 1789 (11 September old style). A chapter of the textbook: format in study/README.md.
 STUDY.add('rymnik-1789', {
   title: 'Rymnik', date: '22 September 1789', oldDate: '11 September 1789', start: '05:45', end: '18:40',
+  clock: 'Most hours of the morning are worked out from distance and order of events.',
   names: { A: 'Suvorov and Coburg', B: 'Grand Vizier Hasan Pasha' },
   sources: {
     note: { author: 'Research note of this project', title: 'Rymnik, with a grade for every source', year: 2027, file: 'docs/research/battles/rymnik-1789.md' },
@@ -24,21 +25,21 @@ STUDY.add('rymnik-1789', {
   hours: [
     { see: 'A', day: -1, t: '12:00', who: ['suvorov'], places: ['targu-camp', 'bogza'], text: 'Suvorov rides to the Râmna and looks at the camps. The direct road is under Turkish guns, but two lower fords are not watched.', src: ['s'] },
     { see: 'A', day: -1, t: '19:00', who: ['suvorov', 'coburg', 'poznyakov'], text: 'Both corps march off in silence, Russians right, Austrians left. A guide leads the Russian foot on to the wrong road, and the error is soon put right.', src: ['r', 'w', 'an'] },
-    { see: 'A', t: '04:30', who: ['suvorov', 'coburg'], text: 'The banks of the stream are dug down and the Russians wade through. The Austrians cross later and lower down by a bridge.', src: ['r', 'p', 'w'] },
+    { see: 'A', t: '04:30', about: true, who: ['suvorov', 'coburg'], text: 'The banks of the stream are dug down and the Russians wade through. The Austrians cross later and lower down by a bridge.', src: ['r', 'p', 'w'] },
     { see: 'B', t: '05:00', who: ['soytari', 'baggage'], places: ['targu-camp'], text: 'Hacı Soytari sees one corps coming through the maize. He begins to save his baggage.', src: ['w'] },
-    { t: '05:45', who: ['suvorov', 'coburg'], text: 'The Russians form towards the south-west and the Austrians towards the south-east. Together they make a right angle, and the gap between them grows.', src: ['r', 'p'] },
-    { t: '07:30', who: ['soytari', 'hastatov', 'burnashev'], places: ['targu-camp'], text: 'A deep ravine lets only one square pass at a time. The best 6,000 to 7,000 Turks charge the first square and throw back the Russian horse.', src: ['s', 'b'] },
-    { t: '08:00', who: ['suvorov', 'rarog', 'burnashev', 'sobolevsky'], places: ['targu-camp'], text: 'The jaeger square comes over and fires into the Turkish flank. After half an hour the Turks break. Suvorov lets them go and keeps his direction.', src: ['r', 's'] },
-    { t: '08:45', who: ['osman', 'westphalen', 'burnashev'], units: ['R-SMO', 'R-ROS'], text: 'Osman Pasha attacks the left square with picked horse. The next square moves so that both can fire across his front. After an hour he gives up.', src: ['r'] },
-    { t: '09:15', who: ['hasan', 'first-horse', 'coburg', 'karaiczay'], places: ['gap'], text: 'The Grand Vizier sends his horse at Coburg and into the gap. Guns shake it and then the Austrian horse charges. This lasts more than two hours.', src: ['w', 'r'] },
-    { t: '11:30', who: ['rarog', 'suvorov'], places: ['caiata'], text: 'Jaegers clear the wood at Căiata. Suvorov swings his right forward, and the whole army now faces east.', src: ['r', 's'] },
-    { t: '12:15', who: ['suvorov'], places: ['caiata'], text: 'The Russians rest for more than half an hour by the wells.', src: ['r'] },
+    { t: '05:45', about: true, who: ['suvorov', 'coburg'], text: 'The Russians form towards the south-west and the Austrians towards the south-east. Together they make a right angle, and the gap between them grows.', src: ['r', 'p'] },
+    { t: '07:30', about: true, who: ['soytari', 'hastatov', 'burnashev'], places: ['targu-camp'], text: 'A deep ravine lets only one square pass at a time. The best 6,000 to 7,000 Turks charge the first square and throw back the Russian horse.', src: ['s', 'b'] },
+    { t: '08:00', about: true, who: ['suvorov', 'rarog', 'burnashev', 'sobolevsky'], places: ['targu-camp'], text: 'The jaeger square comes over and fires into the Turkish flank. After half an hour the Turks break. Suvorov lets them go and keeps his direction.', src: ['r', 's'] },
+    { t: '08:45', about: true, who: ['osman', 'westphalen', 'burnashev'], units: ['R-SMO', 'R-ROS'], text: 'Osman Pasha attacks the left square with picked horse. The next square moves so that both can fire across his front. After an hour he gives up.', src: ['r'] },
+    { t: '09:15', about: true, who: ['hasan', 'first-horse', 'coburg', 'karaiczay'], places: ['gap'], text: 'The Grand Vizier sends his horse at Coburg and into the gap. Guns shake it and then the Austrian horse charges. This lasts more than two hours.', src: ['w', 'r'] },
+    { t: '11:30', about: true, who: ['rarog', 'suvorov'], places: ['caiata'], text: 'Jaegers clear the wood at Căiata. Suvorov swings his right forward, and the whole army now faces east.', src: ['r', 's'] },
+    { t: '12:15', about: true, who: ['suvorov'], places: ['caiata'], text: 'The Russians rest for more than half an hour by the wells.', src: ['r'] },
     { t: '13:00', who: ['hasan', 'fresh-horse', 'coburg', 'second-line'], places: ['gap'], text: 'The advance goes on. The Grand Vizier throws in 20,000 fresh horse, and with the others they almost surround Coburg\'s left.', src: ['s', 'w'] },
-    { t: '14:00', who: ['coburg', 'suvorov', 'bogza-guns'], places: ['bogza'], text: 'Coburg asks for help again and again. Suvorov goes round Bogza instead and threatens the flank of the horse. It gives up the fight.', src: ['s', 'b', 'an'] },
+    { t: '14:00', about: true, who: ['coburg', 'suvorov', 'bogza-guns'], places: ['bogza'], text: 'Coburg asks for help again and again. Suvorov goes round Bogza instead and threatens the flank of the horse. It gives up the fight.', src: ['s', 'b', 'an'] },
     { t: '15:00', who: ['suvorov', 'coburg', 'burnashev'], places: ['work-south', 'work-north'], text: 'Both corps close into one curved line. The horse moves into the gaps between the squares while all march.', src: ['w', 's'] },
-    { t: '15:45', who: ['burnashev', 'coburg-horse', 'aga'], places: ['work-south', 'work-north'], units: ['R-STA'], text: 'Guns silence the works. While the line is still several hundred metres off, the horse rides through the gaps and jumps the low, unfinished bank. The foot follows at a run.', src: ['r', 'w'] },
+    { t: '15:45', about: true, who: ['burnashev', 'coburg-horse', 'aga'], places: ['work-south', 'work-north'], units: ['R-STA'], text: 'Guns silence the works. While the line is still several hundred metres off, the horse rides through the gaps and jumps the low, unfinished bank. The foot follows at a run.', src: ['r', 'w'] },
     { t: '16:00', who: ['aga'], places: ['crangu'], text: 'The wood is taken and the rout is general.', src: ['s', 'p'] },
-    { t: '17:30', who: ['hasan', 'burnashev'], places: ['martinesti'], text: 'The bridge at Martinești is jammed and thousands try to swim. The allies stop at dusk, after a night of marching and a day of battle.', src: ['r', 'w'] },
+    { t: '17:30', about: true, who: ['hasan', 'burnashev'], places: ['martinesti'], text: 'The bridge at Martinești is jammed and thousands try to swim. The allies stop at dusk, after a night of marching and a day of battle.', src: ['r', 'w'] },
   ],
   why: [
     { text: 'The night march gave surprise. The Ottoman camps were beaten one after the other, before they could join.', src: ['r', 'p', 'note'] },

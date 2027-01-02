@@ -1,6 +1,7 @@
-// Bailén, 19 July 1808. A chapter of the textbook: format in study/README.md. The watches of 1808 differ by up to an hour.
+// Bailén, 19 July 1808. A chapter of the textbook: format in study/README.md.
 STUDY.add('bailen-1808', {
   title: 'Bailén', date: '19 July 1808', start: '04:20', end: '13:00',
+  clock: 'The watches of 1808 differ by up to an hour.',
   names: { A: 'Reding', B: 'Dupont' },
   sources: {
     note: { author: 'Research note of this project', title: 'Bailén, with a grade for every source', year: 2026, file: 'docs/research/battles/bailen-1808.md' },
@@ -23,17 +24,17 @@ STUDY.add('bailen-1808', {
   ],
   hours: [
     { see: 'B', day: -1, t: '18:30', who: ['dupont', 'teulet', 'daugier'], text: 'Dupont leaves Andújar by night. He fears Castaños behind him, so his best foot marches last, behind some 5 km of wagons. The column is nearly 11 km long.', src: ['ti'] },
-    { see: 'all', t: '02:45', who: ['teulet', 'venegas'], places: ['rumblar', 'saddle'], text: 'The French head crosses the unguarded Rumblar bridge and runs into Spanish outposts. Venegas is up early and delays it.', src: ['ti', 'ar'] },
-    { see: 'all', t: '03:45', who: ['coupigny'], places: ['haza'], text: 'Night fight on the Haza Walona. A voice calls that they are friends, and then the grape comes.', src: ['ar'] },
+    { see: 'all', t: '02:45', about: true, who: ['teulet', 'venegas'], places: ['rumblar', 'saddle'], text: 'The French head crosses the unguarded Rumblar bridge and runs into Spanish outposts. Venegas is up early and delays it.', src: ['ti', 'ar'] },
+    { see: 'all', t: '03:45', about: true, who: ['coupigny'], places: ['haza'], text: 'Night fight on the Haza Walona. A voice calls that they are friends, and then the grape comes.', src: ['ar'] },
     { t: '04:30', who: ['dupre', 'horse', 'dupont'], places: ['battery'], text: 'At first light Dupré\'s chasseurs ride into the centre battery and take four guns. No foot is near, and they ride back. Now Dupont sees a whole army.', src: ['ti', 'ar'] },
     { t: '06:00', who: ['dupont', 'chabert', 'guns', 'centre'], places: ['battery', 'saddle'], text: 'First full attack with about 3,300 men. Canister stops the columns, one battalion at about 300 m from the guns. The French guns are smashed as they come into action.', src: ['ti', 'ar'] },
-    { t: '06:45', who: ['venegas', 'dupre'], places: ['zumacar', 'valentin'], text: 'Spaniards start for the Zumacar Grande to get round the French left. Dupré charges them with a few hundred sabres, and the move stops.', src: ['ti', 'ar'] },
-    { t: '07:15', who: ['prive', 'coupigny'], places: ['haza', 'cerrajon'], units: ['S-JAE'], text: 'Privé clears the southern hills twice and breaks the regiment of Jaén in the open. He cannot break the militia line beside a battery, and he has no foot.', src: ['ti', 'ar'] },
-    { t: '07:45', who: ['horse', 'chabert', 'prive'], places: ['battery', 'saddle'], units: ['F-CUI'], text: 'Spanish horse drives Chabert back into the trees. The cuirassiers follow it home into the battery and lose half their number there.', src: ['ti', 'ar'] },
+    { t: '06:45', about: true, who: ['venegas', 'dupre'], places: ['zumacar', 'valentin'], text: 'Spaniards start for the Zumacar Grande to get round the French left. Dupré charges them with a few hundred sabres, and the move stops.', src: ['ti', 'ar'] },
+    { t: '07:15', about: true, who: ['prive', 'coupigny'], places: ['haza', 'cerrajon'], units: ['S-JAE'], text: 'Privé clears the southern hills twice and breaks the regiment of Jaén in the open. He cannot break the militia line beside a battery, and he has no foot.', src: ['ti', 'ar'] },
+    { t: '07:45', about: true, who: ['horse', 'chabert', 'prive'], places: ['battery', 'saddle'], units: ['F-CUI'], text: 'Spanish horse drives Chabert back into the trees. The cuirassiers follow it home into the battery and lose half their number there.', src: ['ti', 'ar'] },
     { t: '09:30', who: ['reding', 'venegas', 'pannetier', 'prive'], places: ['zumacar'], units: ['S-ORD12'], text: 'Reding sends Venegas over the Zumacar. Pannetier\'s men come straight from the march and are thrown down the hill. Privé rides across from the other wing and saves them.', src: ['ti', 'ar'] },
     { t: '10:30', who: ['dupont', 'dupre', 'pannetier'], places: ['battery'], text: 'General attack. Dupont shows captured colours and has it said that Vedel is coming, which he does not know. The foot stops in the open. Dupré is mortally wounded.', src: ['ti', 'ar'] },
     { t: '12:00', who: ['dupont', 'daugier'], places: ['battery'], units: ['F-MAR'], text: 'Last attack. Some 300 marines of the Guard go in the middle and all generals in front. They stop short of the guns, and Dupont is hit in the back.', src: ['ti', 'ar'] },
-    { t: '12:45', who: ['dupont', 'schramm', 'reding'], places: ['rumblar'], text: 'More than a thousand Swiss go over to the Spaniards. About 2,000 men still stand in the ranks. Dupont asks for a truce.', src: ['ti', 'om', 'ar'] },
+    { t: '12:45', about: true, who: ['dupont', 'schramm', 'reding'], places: ['rumblar'], text: 'More than a thousand Swiss go over to the Spaniards. About 2,000 men still stand in the ranks. Dupont asks for a truce.', src: ['ti', 'om', 'ar'] },
     { t: '17:00', who: ['juncar'], places: ['cristobal'], text: 'Vedel comes at last from the other side, attacks and is stopped by Dupont\'s written order. Three days later some 17,600 men lay down their arms.', src: ['ar', 'ti', 'om'] },
   ],
   why: [

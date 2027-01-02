@@ -1,6 +1,7 @@
-// Jena, 14 October 1806. A chapter of the textbook: format in study/README.md. Times are good to half an hour; Jomini puts Ney's fight an hour later.
+// Jena, 14 October 1806. A chapter of the textbook: format in study/README.md.
 STUDY.add('jena-1806', {
   title: 'Jena', date: '14 October 1806', start: '06:00', end: '18:00',
+  clock: 'Times are good to half an hour. Jomini puts Ney\'s fight an hour later.',
   names: { A: 'Napoleon', B: 'Prince Hohenlohe' },
   sources: {
     note: { author: 'Research note of this project', title: 'Jena, with a grade for every source', year: 2026, file: 'docs/research/battles/jena-1806.md' },
@@ -26,13 +27,13 @@ STUDY.add('jena-1806', {
     { t: '06:00', who: ['suchet', 'gazan', 'tauentzien'], places: ['closewitz', 'luetzeroda'], text: 'Suchet and Gazan step off in the fog. Tauentzien advances at the same moment to win back his evening line. They fire at flashes.', src: ['hop', 'fou'] },
     { t: '07:30', who: ['claparede', 'gazan', 'saint-hilaire'], places: ['closewitz', 'closewitz-wood', 'luetzeroda'], text: 'The fog opens for a moment. Claparède sees the wood and takes Closewitz. Gazan takes Lützeroda, and Saint-Hilaire comes up from a ravine on the right.', src: ['fou', 'hop'] },
     { t: '08:00', who: ['grawert', 'hohenlohe', 'ruchel'], places: ['kapellendorf'], text: 'Grawert has struck his tents and marches without orders. Hohenlohe stops him and then agrees. He sends a note to Rüchel and asks for all the men he can spare.', src: ['hop'] },
-    { t: '08:45', who: ['tauentzien', 'cerrini'], places: ['dornberg', 'klein-romstedt'], text: 'Tauentzien has lost about half his men and has no cartridges left. He goes back. He has held more than twice his numbers for almost three hours.', src: ['hop'] },
-    { t: '09:45', who: ['ney', 'ney-vanguard', 'colbert', 'gilsa'], places: ['vierzehnheiligen'], text: 'Ney attacks without orders with about 4,500 men. His horse takes a battery and is thrown back. His foot stands in square, alone among the Prussian horse.', src: ['pet', 'fou', 'ber'] },
-    { t: '10:15', who: ['holtzendorff', 'saint-hilaire', 'guyot', 'soult'], places: ['lohholz', 'roedigen', 'nerkewitz'], text: 'Holtzendorff comes down from the north alone and is beaten. He goes off to Apolda and takes no more part.', src: ['hop', 'fou'] },
+    { t: '08:45', about: true, who: ['tauentzien', 'cerrini'], places: ['dornberg', 'klein-romstedt'], text: 'Tauentzien has lost about half his men and has no cartridges left. He goes back. He has held more than twice his numbers for almost three hours.', src: ['hop'] },
+    { t: '09:45', about: true, who: ['ney', 'ney-vanguard', 'colbert', 'gilsa'], places: ['vierzehnheiligen'], text: 'Ney attacks without orders with about 4,500 men. His horse takes a battery and is thrown back. His foot stands in square, alone among the Prussian horse.', src: ['pet', 'fou', 'ber'] },
+    { t: '10:15', about: true, who: ['holtzendorff', 'saint-hilaire', 'guyot', 'soult'], places: ['lohholz', 'roedigen', 'nerkewitz'], text: 'Holtzendorff comes down from the north alone and is beaten. He goes off to Apolda and takes no more part.', src: ['hop', 'fou'] },
     { t: '10:30', who: ['lannes', 'ney', 'napoleon'], places: ['vierzehnheiligen'], text: 'Napoleon sends horse and Lannes\'s line to free Ney. In this fight French light foot wins Vierzehnheiligen. Jomini puts it between 11:00 and noon.', src: ['pet', 'fou', 'ber'] },
     { t: '11:00', who: ['grawert', 'hohenlohe'], places: ['vierzehnheiligen'], text: 'Grawert\'s line comes up in fine order and halts within musket shot. For two hours about 7,000 men fire volleys in the open at men behind walls.', src: ['hop'] },
     { t: '12:00', who: ['desjardins', 'dyherrn', 'augereau'], places: ['isserstedt'], text: 'Desjardins has Isserstedt for good. Hohenlohe\'s last reserve, Dyherrn\'s five battalions, goes in.', src: ['hop', 'pet'] },
-    { t: '12:15', who: ['napoleon', 'murat', 'marchand'], places: ['vierzehnheiligen'], text: 'Fresh divisions and heavy horse are up. Napoleon sends the whole line forward.', src: ['pet', 'fou'] },
+    { t: '12:15', about: true, who: ['napoleon', 'murat', 'marchand'], places: ['vierzehnheiligen'], text: 'Fresh divisions and heavy horse are up. Napoleon sends the whole line forward.', src: ['pet', 'fou'] },
     { t: '13:00', who: ['hohenlohe', 'grawert', 'winkel'], places: ['klein-romstedt'], text: 'Hohenlohe orders the retreat. It goes in order for about an hour, and then French horse turns it into a flood of fugitives.', src: ['hop', 'fou'] },
     { t: '14:30', who: ['ruchel'], places: ['kapellendorf', 'gross-romstedt'], text: 'Rüchel comes up against the stream of fugitives and attacks uphill. He gets within about 200 paces of the guns. Then fresh lines close round him, and in less than half an hour it is over.', src: ['hop'] },
     { t: '15:00', who: ['niesemeuschel', 'zeschwitz', 'heudelet', 'murat'], places: ['schnecke', 'koetschau'], text: 'The Saxons at the Schnecke have had no order to go. Heudelet comes in front and Murat behind, and about 6,000 give themselves up.', src: ['pet', 'mon'] },

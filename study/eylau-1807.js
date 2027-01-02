@@ -1,6 +1,7 @@
-// Eylau, 8 February 1807 (27 January old style). A chapter of the textbook: format in study/README.md. Hours are uncertain, above all for Augereau and Davout.
+// Eylau, 8 February 1807 (27 January old style). A chapter of the textbook: format in study/README.md.
 STUDY.add('eylau-1807', {
   title: 'Eylau', date: '8 February 1807', oldDate: '27 January 1807', start: '07:30', end: '22:00',
+  clock: 'Hours are uncertain, above all for Augereau and Davout.',
   names: { A: 'Napoleon', B: 'Bennigsen' },
   sources: {
     note: { author: 'Research note of this project', title: 'Eylau, with a grade for every source', year: 2026, file: 'docs/research/battles/eylau-1807.md' },
@@ -27,18 +28,18 @@ STUDY.add('eylau-1807', {
   hours: [
     { see: 'all', day: -1, t: '17:00', who: ['soult'], places: ['eylau', 'cemetery'], text: 'The French take the church, the cemetery and the town in a hard fight. The town changes hands again, and in the evening the Russians leave it.', src: ['h', 'p', 'b'] },
     { see: 'B', t: '05:00', who: ['bennigsen', 'dokhturov', 'kamensky'], text: 'Bennigsen draws three divisions into reserve behind his lines.', src: ['b', 'h'] },
-    { t: '07:45', who: ['bennigsen', 'tuchkov', 'legrand'], places: ['eylau'], text: 'The Russian guns on the right open fire on the town. Bennigsen wants to hold French eyes there and away from his left.', src: ['b'] },
+    { t: '07:45', about: true, who: ['bennigsen', 'tuchkov', 'legrand'], places: ['eylau'], text: 'The Russian guns on the right open fire on the town. Bennigsen wants to hold French eyes there and away from his left.', src: ['b'] },
     { t: '08:30', who: ['napoleon', 'ney'], text: 'Napoleon sees that there will be a battle and sends Fezensac to fetch Ney. He has no guide and finds him only at two in the afternoon.', src: ['f', 'h'] },
     { t: '09:00', who: ['fock', 'tuchkov', 'leval'], places: ['mill', 'windmill'], text: 'The French take a mill on their left and are driven back. That wing then stays quiet until night.', src: ['b', 'h'] },
-    { t: '09:45', who: ['augereau', 'desjardin', 'heudelet', 'saint-hilaire'], places: ['centre'], text: 'Augereau and Saint-Hilaire go forward. A squall of snow hits Augereau\'s men in the face. They lose their way and come out before seventy heavy guns. The corps is destroyed within half an hour.', src: ['h', 'p', 'b'] },
+    { t: '09:45', about: true, who: ['augereau', 'desjardin', 'heudelet', 'saint-hilaire'], places: ['centre'], text: 'Augereau and Saint-Hilaire go forward. A squall of snow hits Augereau\'s men in the face. They lose their way and come out before seventy heavy guns. The corps is destroyed within half an hour.', src: ['h', 'p', 'b'] },
     { t: '10:30', who: ['napoleon', 'bruyere', 'walther'], places: ['cemetery'], text: 'A Russian column follows up to the church, close to Napoleon himself. His guard of the day and a brigade of light horse destroy it.', src: ['h', 'l', 'dv'] },
-    { t: '10:45', who: ['murat', 'grouchy', 'dhautpoul', 'walther'], places: ['centre', 'auklappen'], text: 'Murat fills the gap with horse. Some forty squadrons break through two Russian lines and must cut their way back. D\'Hautpoul is mortally wounded.', src: ['h', 'p'] },
-    { t: '12:30', who: ['davout', 'friant', 'morand', 'osterman', 'bagovut'], places: ['serpallen', 'klein-sausgarten', 'kreegeberg'], text: 'Davout takes Serpallen and Klein Sausgarten. The Russian left has to bend back. Davout puts thirty guns on the Kreegeberg.', src: ['d', 'b', 'h'] },
+    { t: '10:45', about: true, who: ['murat', 'grouchy', 'dhautpoul', 'walther'], places: ['centre', 'auklappen'], text: 'Murat fills the gap with horse. Some forty squadrons break through two Russian lines and must cut their way back. D\'Hautpoul is mortally wounded.', src: ['h', 'p'] },
+    { t: '12:30', about: true, who: ['davout', 'friant', 'morand', 'osterman', 'bagovut'], places: ['serpallen', 'klein-sausgarten', 'kreegeberg'], text: 'Davout takes Serpallen and Klein Sausgarten. The Russian left has to bend back. Davout puts thirty guns on the Kreegeberg.', src: ['d', 'b', 'h'] },
     { t: '13:00', who: ['korff', 'pahlen', 'morand', 'klein', 'saint-hilaire'], places: ['serpallen'], text: 'Twenty Russian squadrons come out of the snow on Morand\'s flank and wreck a regiment. Klein\'s dragoons stop them.', src: ['d', 'h', 'p'] },
     { t: '14:00', who: ['tuchkov', 'kutaisov', 'lestocq'], places: ['althof', 'auklappen'], text: 'Steinheil, the quartermaster-general, asks the idle right wing for help and gets only 36 horse guns. Lestocq has come to Althof and is sent on to the left.', src: ['b', 'e', 'l'] },
-    { t: '15:15', who: ['davout', 'morand', 'friant'], places: ['auklappen', 'kutschitten'], text: 'The French hold Auklappen and Kutschitten. The Russian left stands at a right angle to the centre, and the road to Friedland is cut. The horse guns stop them with canister.', src: ['b', 'd', 'h'] },
+    { t: '15:15', about: true, who: ['davout', 'morand', 'friant'], places: ['auklappen', 'kutschitten'], text: 'The French hold Auklappen and Kutschitten. The Russian left stands at a right angle to the centre, and the road to Friedland is cut. The horse guns stop them with canister.', src: ['b', 'd', 'h'] },
     { t: '16:00', who: ['lestocq'], places: ['kutschitten'], units: ['l-vyborg', 'l-ruechel', 'l-schoening'], text: 'Lestocq has marched behind the whole Russian line. He storms Kutschitten and almost wipes out the 800 men there.', src: ['h', 'l'] },
-    { t: '16:45', who: ['lestocq', 'friant', 'gudin', 'davout'], places: ['birch-wood', 'auklappen'], text: 'Lestocq\'s foot attacks the birch wood with music and without firing. After half an hour Davout\'s men go back. He rallies them before Klein Sausgarten.', src: ['h', 'l', 'd'] },
+    { t: '16:45', about: true, who: ['lestocq', 'friant', 'gudin', 'davout'], places: ['birch-wood', 'auklappen'], text: 'Lestocq\'s foot attacks the birch wood with music and without firing. After half an hour Davout\'s men go back. He rallies them before Klein Sausgarten.', src: ['h', 'l', 'd'] },
     { t: '20:00', who: ['ney', 'liger-belair', 'bennigsen'], places: ['schloditten', 'althof'], text: 'Ney\'s first brigade takes Schloditten in the dark and beats off an attack. Later it goes back by its own choice. Bennigsen fears for the road to Königsberg.', sure: 'fair', src: ['p', 'f', 'e'] },
     { day: 1, t: '00:00', who: ['bennigsen', 'lestocq'], text: 'Against the wish of his generals Bennigsen leaves the field. He counts about 30,000 men under arms and has no bread.', src: ['p', 'h', 'b'] },
   ],

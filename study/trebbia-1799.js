@@ -1,6 +1,7 @@
-// The Trebbia, third day, 19 June 1799. A chapter of the textbook: format in study/README.md. The hours of the witnesses differ by one to two hours throughout.
+// The Trebbia, third day, 19 June 1799. A chapter of the textbook: format in study/README.md.
 STUDY.add('trebbia-1799', {
   title: 'The Trebbia', date: '19 June 1799', oldDate: '8 June 1799', start: '10:00', end: '20:25',
+  clock: 'The hours of the witnesses differ by one to two hours throughout.',
   names: { A: 'Suvorov', B: 'Macdonald' },
   sources: {
     note: { author: 'Research note of this project', title: 'The Trebbia, with a grade for every source', year: 2026, file: 'docs/research/battles/trebbia-1799.md' },
@@ -33,13 +34,13 @@ STUDY.add('trebbia-1799', {
     { t: '10:00', who: ['dombrowski', 'suvorov', 'bagration'], places: ['rivalta', 'west-right'], text: 'The French move first, and Dombrowski crosses above. Suvorov sends Bagration south against him. A gap of about one verst opens beside Shveikovsky.', src: ['m'] },
     { t: '11:00', who: ['bagration', 'dombrowski'], places: ['rivalta'], text: 'Bagration beats the Poles once more and takes about 400 men. Gachot puts this blow at two in the afternoon.', sure: 'fair', src: ['m', 'g'] },
     { t: '12:00', who: ['victor', 'rusca', 'shveikovsky'], places: ['tuna', 'casaliggio'], text: 'Victor and Rusca enter the gap with 15 battalions against five. The Rosenberg Grenadiers are surrounded and fire to front and rear.', src: ['m'] },
-    { t: '12:30', who: ['olivier', 'ott'], places: ['san-nicolo'], text: 'Olivier pushes up the high road to San Nicolo and takes two heavy guns. Melas is surprised while he forms his own attack.', src: ['m', 'g'] },
-    { t: '12:45', who: ['liechtenstein', 'montrichard'], places: ['west-centre'], text: 'Montrichard crosses late. Liechtenstein\'s horse strikes his leading regiment in flank or rear. It runs, and the other columns follow it back over the river.', src: ['m', 'c', 'j', 'g'] },
-    { t: '13:15', who: ['liechtenstein', 'olivier'], places: ['san-nicolo'], text: 'Liechtenstein charges Olivier, is thrown back by canister and charges again together with grenadiers. Olivier loses a leg, and his men go back.', src: ['m', 'g'] },
+    { t: '12:30', about: true, who: ['olivier', 'ott'], places: ['san-nicolo'], text: 'Olivier pushes up the high road to San Nicolo and takes two heavy guns. Melas is surprised while he forms his own attack.', src: ['m', 'g'] },
+    { t: '12:45', about: true, who: ['liechtenstein', 'montrichard'], places: ['west-centre'], text: 'Montrichard crosses late. Liechtenstein\'s horse strikes his leading regiment in flank or rear. It runs, and the other columns follow it back over the river.', src: ['m', 'c', 'j', 'g'] },
+    { t: '13:15', about: true, who: ['liechtenstein', 'olivier'], places: ['san-nicolo'], text: 'Liechtenstein charges Olivier, is thrown back by canister and charges again together with grenadiers. Olivier loses a leg, and his men go back.', src: ['m', 'g'] },
     { t: '14:00', who: ['suvorov', 'rosenberg', 'bagration', 'chasteler', 'rusca'], places: ['casaliggio', 'tuna'], text: 'Rosenberg and then Bagration report that their men are finished. Suvorov refuses to retreat and leads Bagration into Rusca\'s flank. Chasteler brings battalions from the centre.', src: ['m', 'pe'] },
     { t: '15:00', who: ['watrin'], places: ['calendasco'], text: 'Watrin comes to Calendasco almost without a fight. He hears the centre give way, stops and goes back.', src: ['m', 'g'] },
-    { t: '18:30', who: ['victor', 'rusca', 'suvorov'], text: 'The fighting ends with each army on its own bank. The outposts stand about thirty paces apart.', src: ['m'] },
-    { t: '22:30', who: ['macdonald'], text: 'The French council meets. The army marches off at about midnight and leaves its fires burning.', src: ['g', 'mac', 'm'] },
+    { t: '18:30', about: true, who: ['victor', 'rusca', 'suvorov'], text: 'The fighting ends with each army on its own bank. The outposts stand about thirty paces apart.', src: ['m'] },
+    { t: '22:30', about: true, who: ['macdonald'], text: 'The French council meets. The army marches off at about midnight and leaves its fires burning.', src: ['g', 'mac', 'm'] },
     { day: 1, t: '04:00', who: ['suvorov', 'melas', 'ott'], places: ['piacenza'], text: 'The allied attack finds an empty bank. At San Giorgio a French regiment of more than 1,000 men is taken.', src: ['m', 'g'] },
   ],
   why: [

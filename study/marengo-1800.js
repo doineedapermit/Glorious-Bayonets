@@ -1,6 +1,7 @@
-// Marengo, 14 June 1800. A chapter of the textbook: format in study/README.md. Times follow Herrmann; witnesses differ by one to three hours.
+// Marengo, 14 June 1800. A chapter of the textbook: format in study/README.md.
 STUDY.add('marengo-1800', {
   title: 'Marengo', date: '14 June 1800', start: '08:00', end: '22:00',
+  clock: 'Times follow Herrmann. The witnesses differ by one to three hours.',
   names: { A: 'Melas', B: 'Bonaparte' },
   sources: {
     note: { author: 'Research note of this project', title: 'Marengo, with a grade for every source', year: 2026, file: 'docs/research/battles/marengo-1800.md' },
@@ -24,24 +25,24 @@ STUDY.add('marengo-1800', {
   ],
   hours: [
     { see: 'all', day: -1, t: '18:00', who: ['gardanne', 'oreilly'], places: ['marengo', 'bridgehead'], text: 'Gardanne drives the Austrian rearguard out of Marengo and is stopped before the bridgehead.', src: ['he'] },
-    { see: 'A', day: -1, t: '23:00', who: ['melas'], text: 'The Austrian start is put off from midnight to the morning. The plan is not changed, although Marengo is lost.', src: ['hu', 'he'] },
+    { see: 'A', day: -1, t: '23:00', about: true, who: ['melas'], text: 'The Austrian start is put off from midnight to the morning. The plan is not changed, although Marengo is lost.', src: ['hu', 'he'] },
     { t: '08:00', who: ['melas', 'frimont', 'hadik'], places: ['bridgehead'], text: 'The Austrian army files over two bridges and out of a single gate.', src: ['he', 'hu'] },
     { t: '09:00', who: ['frimont', 'gardanne'], places: ['pietrabona'], text: 'First clash at Pietrabona: 16 Austrian guns against two. Gardanne falls back on Marengo.', src: ['he'] },
-    { t: '09:15', who: ['melas'], text: 'A report says that French troops are coming up from the south. Melas sends 2,341 hussars there. The force was a few hundred horse, and the hussars stand idle all day.', src: ['hu', 'he'] },
+    { t: '09:15', about: true, who: ['melas'], text: 'A report says that French troops are coming up from the south. Melas sends 2,341 hussars there. The force was a few hundred horse, and the hussars stand idle all day.', src: ['hu', 'he'] },
     { t: '09:30', who: ['bonaparte', 'boudet'], text: 'Bonaparte still thinks that Melas is leaving. He sends Boudet to Pozzolo Formigaro and another division back over the Po.', src: ['he', 'bo'] },
     { t: '10:00', who: ['hadik', 'chambarlhac', 'victor'], places: ['ditch', 'marengo'], text: 'Hadik attacks at the ditch. Nobody has looked at it or brought planks. His men halt under close fire and break, and he is mortally wounded.', src: ['he', 'hu'] },
     { t: '11:00', who: ['kaim', 'bonaparte', 'desaix', 'lannes'], places: ['ditch', 'la-barbotta'], text: 'Kaim fails in the same way. Now Bonaparte sees that this is the battle. He calls up the Guard and Monnier and sends after Desaix. Lannes lengthens the line.', src: ['he', 'ti'] },
     { t: '11:30', who: ['pilati', 'kellermann'], places: ['ditch'], text: 'Nine Austrian squadrons cross the ditch in single file on the French left. Kellermann lets them form, charges at 50 paces and throws them back into it.', src: ['ke', 'hu', 'he'] },
     { t: '12:00', who: ['ott', 'schellenberg', 'lannes'], places: ['castel-ceriolo'], text: 'Ott takes Castel Ceriolo and finds the road to Sale empty. On his own judgement he turns to the sound of the guns, against the French right.', src: ['he', 'hu'] },
-    { t: '12:45', who: ['kaim', 'champeaux', 'mainoni'], places: ['la-barbotta'], text: 'The Austrians have a foothold over the ditch, and pioneers bridge it at last. Champeaux charges to win time and is mortally wounded.', src: ['he'] },
+    { t: '12:45', about: true, who: ['kaim', 'champeaux', 'mainoni'], places: ['la-barbotta'], text: 'The Austrians have a foothold over the ditch, and pioneers bridge it at last. Champeaux charges to win time and is mortally wounded.', src: ['he'] },
     { t: '14:00', who: ['lattermann', 'chambarlhac', 'bonaparte', 'monnier'], places: ['marengo', 'castel-ceriolo'], text: 'Marengo falls to the grenadiers. French cartridges are nearly gone. Bonaparte arrives and puts his reserve in on the right.', src: ['he', 'ti'] },
     { t: '15:00', who: ['guard', 'frimont', 'vogelsang'], places: ['li-poggi', 'castel-ceriolo'], text: 'The foot Guard holds off dragoons and then fights two battalions in front. Frimont\'s horse rides into its rear. It loses its guns and many men.', src: ['hu', 'mu', 'he'] },
-    { t: '15:45', who: ['victor', 'lannes', 'kellermann'], places: ['spinetta', 'cascina-grossa'], text: 'The whole French army goes back. Kellermann covers it at a walk.', src: ['ke', 'he'] },
+    { t: '15:45', about: true, who: ['victor', 'lannes', 'kellermann'], places: ['spinetta', 'cascina-grossa'], text: 'The whole French army goes back. Kellermann covers it at a walk.', src: ['ke', 'he'] },
     { t: '16:00', who: ['melas', 'kaim', 'lattermann'], places: ['marengo'], text: 'Melas is 71 years old and bruised. He thinks the battle won and rides to Alessandria. Kaim commands, and Zach leads the head of the pursuit down the high road.', src: ['hu', 'he'] },
     { t: '17:00', who: ['desaix', 'boudet', 'marmont'], places: ['san-giuliano-vecchio'], text: 'Desaix is back with Boudet. Marmont gathers 12 to 18 guns. Witnesses put the arrival anywhere between two and five o\'clock.', sure: 'fair', src: ['ti', 'bo', 'he'] },
     { t: '18:00', who: ['desaix', 'boudet', 'marmont', 'kellermann', 'lattermann'], places: ['san-giuliano-vecchio'], units: ['F-B1'], text: 'Desaix attacks and is shot dead. His first regiment gives way. Three guns fire canister, and Kellermann\'s 400 to 600 horse strike the grenadiers\' open flank. Zach is taken.', src: ['ke', 'bo', 'he', 'hu'] },
-    { t: '18:30', who: ['nobili', 'kaim'], places: ['cascina-grossa', 'spinetta'], text: 'The dragoons on the Austrian flank flee through their own main body. It breaks before it can form.', src: ['hu', 'he'] },
-    { t: '19:30', who: ['weidenfeld', 'oreilly', 'ott'], places: ['spinetta', 'marengo', 'castel-ceriolo'], text: 'Weidenfeld\'s fresh grenadiers and O\'Reilly stand and save the army. Ott cuts his way back from the north.', src: ['he', 'hu'] },
+    { t: '18:30', about: true, who: ['nobili', 'kaim'], places: ['cascina-grossa', 'spinetta'], text: 'The dragoons on the Austrian flank flee through their own main body. It breaks before it can form.', src: ['hu', 'he'] },
+    { t: '19:30', about: true, who: ['weidenfeld', 'oreilly', 'ott'], places: ['spinetta', 'marengo', 'castel-ceriolo'], text: 'Weidenfeld\'s fresh grenadiers and O\'Reilly stand and save the army. Ott cuts his way back from the north.', src: ['he', 'hu'] },
     { t: '22:00', who: ['victor'], places: ['marengo', 'bridgehead'], text: 'Victor is in Marengo again, and the fire ends. Next day Melas asks for terms.', src: ['he', 'hu'] },
   ],
   why: [

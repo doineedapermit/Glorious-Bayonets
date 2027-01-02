@@ -28,7 +28,8 @@ Or simply link to the page: `study/read.html#waterloo-1815/A` (before the battle
 - `sources`: `{ id: { author, title, year, url | file } }`. Every claim has `src: [ids]`. `note` is the project's own research file, which grades each source. A Wikipedia year is the year it was read.
 - A source may have `before`: a title to show before the battle when the real one tells the end. `STUDY.view` then gives that one without a link, and before the battle only the sources of what it shows.
 - `setting`: `{ text, src, see }`. How things stood before the battle.
-- `hours`: `{ t: 'HH:MM', day, till, places, who, units, text, src, see, sure }`. `places`, `who`, `units` are ids of the engine (`ground.places`, `commanders`, `units[].mark` or `units[].id`). `day: -1` is the day before.
+- `clock`: one or two sentences on how far the hours can be trusted. Show it only after the battle.
+- `hours`: `{ t: 'HH:MM', about, day, till, places, who, units, text, src, see, sure }`. `places`, `who`, `units` are ids of the engine (`ground.places`, `commanders`, `units[].mark` or `units[].id`). `day: -1` is the day before. `about: true`: no source gives this hour exactly, so say "about". A decision's hour is always "about".
 - `decisions`: `{ side, who, t, day, title, knew, notKnew, chose, why, options: [{ what, for, against }], lesson, src, see }`. For and against are judgements of this book, built on the sources named. `by`: the man's name where the game has no commander for him (Joubert at Novi); show it instead of the name of `who`. `guess: true`: the man left no reason that we found, so `why` is our reading; say so wherever it is shown.
 - `disputes`: `{ text, views: [{ who, says, src }] }`.
 - `numbers`: `{ side, name, what, values: [{ n | [low, high], note, src }], engine, marks, note }`. `engine` is the number in the game; the checker compares it. For losses it is the range against which games are measured.

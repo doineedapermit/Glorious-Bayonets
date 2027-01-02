@@ -1,6 +1,7 @@
-// The Katzbach, 26 August 1813. A chapter of the textbook: format in study/README.md. Clock times differ by an hour or more between witnesses.
+// The Katzbach, 26 August 1813. A chapter of the textbook: format in study/README.md.
 STUDY.add('katzbach-1813', {
   title: 'The Katzbach', date: '26 August 1813', start: '14:00', end: '22:00',
+  clock: 'Clock times differ by an hour or more between witnesses.',
   names: { A: 'Blücher', B: 'Macdonald' },
   sources: {
     note: { author: 'Research note of this project', title: 'The Katzbach, with a grade for every source', year: 2026, file: 'docs/research/battles/katzbach-1813.md' },
@@ -27,19 +28,19 @@ STUDY.add('katzbach-1813', {
     { see: 'A', t: '11:00', who: ['bluecher', 'katzler'], places: ['kroitsch', 'brechtelshof'], text: 'Blücher orders a general attack for two o\'clock. In the same hour French horse strikes his outposts at Kroitsch.', src: ['f', 'b'] },
     { see: 'A', t: '12:30', who: ['langeron', 'rudzevich', 'kaptsevich'], places: ['peterwitz', 'hennersdorf'], text: 'Langeron sees strong columns in the south. His heavy guns have gone back, and he sends a corps back to Peterwitz as well.', src: ['f', 'lf'] },
     { see: 'B', t: '13:30', who: ['meunier', 'sebastiani'], places: ['plateau', 'krayn-bridge'], text: 'The first French battalions are on the plateau. Horse, guns and foot jam at the bridge and in the lanes.', src: ['f', 'lf'] },
-    { see: 'A', t: '13:55', who: ['bluecher', 'sacken', 'yorck'], places: ['plateau', 'taubenberg'], text: 'Gneisenau and Müffling ride out in the rain. They see about 3,000 horse and some guns. Fewer than 20,000 men can be up within the hour.', src: ['m', 'f'] },
+    { see: 'A', t: '13:55', about: true, who: ['bluecher', 'sacken', 'yorck'], places: ['plateau', 'taubenberg'], text: 'Gneisenau and Müffling ride out in the rain. They see about 3,000 horse and some guns. Fewer than 20,000 men can be up within the hour.', src: ['m', 'f'] },
     { t: '14:15', who: ['sacken', 'bluecher'], places: ['taubenberg'], units: ['S9', 'S11'], text: 'Sacken already has heavy guns on the Taubenberg. His answer to the order is one word: hurrah. In time 92 allied guns face about 40.', src: ['f', 'b'] },
-    { t: '14:20', who: ['lauriston', 'langeron', 'korff'], places: ['hennersdorf', 'hermannsdorf'], text: 'In the south Lauriston tries to get round Langeron\'s left. Russian horse stops him.', src: ['b'] },
+    { t: '14:20', about: true, who: ['lauriston', 'langeron', 'korff'], places: ['hennersdorf', 'hermannsdorf'], text: 'In the south Lauriston tries to get round Langeron\'s left. Russian horse stops him.', src: ['b'] },
     { t: '15:00', who: ['yorck', 'huenerbein', 'bluecher'], places: ['plateau'], units: ['Y7', 'Y8'], text: 'Yorck\'s foot goes forward in columns. A battalion of the Brandenburg Regiment destroys a French one with bayonet and butt, for no musket fires.', src: ['f'] },
-    { t: '15:10', who: ['macdonald', 'souham'], places: ['krayn-bridge', 'hennersdorf'], text: 'Macdonald hears fire in the south and rides there. He leaves Souham some advice. Nobody now commands on the plateau.', src: ['lf', 'mac'] },
+    { t: '15:10', about: true, who: ['macdonald', 'souham'], places: ['krayn-bridge', 'hennersdorf'], text: 'Macdonald hears fire in the south and rides there. He leaves Souham some advice. Nobody now commands on the plateau.', src: ['lf', 'mac'] },
     { t: '15:30', who: ['juergass', 'sebastiani', 'katzler', 'mecklenburg'], places: ['plateau'], text: 'Jürgass charges the French guns too early and with too few squadrons. He is thrown back, and French horse comes up to Yorck\'s foot. Four battalions fill the hole.', src: ['f'] },
     { t: '16:00', who: ['gerard', 'lauriston', 'langeron'], places: ['hennersdorf', 'weinberg', 'steinberg'], text: 'The French take Hennersdorf and then the Steinberg and the Weinberg. Blücher\'s left is in danger.', src: ['f', 'lf', 'b'] },
     { t: '17:00', who: ['sacken', 'lanskoy', 'karpov', 'yurkovsky', 'neverovsky', 'sebastiani'], places: ['eichholz', 'klein-tinz', 'plateau'], text: 'Sacken sees that nobody stands beside the French left. His horse charges in flank, rear and front, with foot behind it. The French horse breaks and rides over its own foot.', src: ['b', 'f'] },
-    { t: '17:45', who: ['brayer', 'souham', 'bluecher', 'yorck'], places: ['krayn-bridge', 'nieder-krayn'], text: 'The head of Souham\'s corps checks the pursuit for a moment and then goes too. Wagons block the lanes, guns are left, and many men drown in the swollen rivers.', src: ['f', 'j'] },
+    { t: '17:45', about: true, who: ['brayer', 'souham', 'bluecher', 'yorck'], places: ['krayn-bridge', 'nieder-krayn'], text: 'The head of Souham\'s corps checks the pursuit for a moment and then goes too. Wagons block the lanes, guns are left, and many men drown in the swollen rivers.', src: ['f', 'j'] },
     { t: '18:00', who: ['langeron', 'olsufiev', 'meshcherinov', 'steinmetz', 'macdonald'], places: ['weinberg', 'steinberg', 'schlaupe'], text: 'Langeron hears of the victory and takes both hills back. Steinmetz comes over the Neisse into the French flank. Macdonald stops his attack.', src: ['b', 'f', 'lf'] },
     { t: '18:30', who: ['albert', 'ricard', 'sacken'], places: ['schmogwitz-ford'], text: 'Two French divisions wade the Katzbach hip deep in the north. They do not know that all is lost. In the dark they turn back.', src: ['f', 'j'] },
     { t: '21:30', who: ['bluecher', 'yorck', 'horn'], places: ['nieder-krayn'], text: 'Blücher orders a pursuit with the bayonet for two in the morning. The lanes are blocked, and next day the flood stops most of his men.', src: ['f'] },
-    { day: 3, t: '12:00', who: ['langeron', 'macdonald'], text: 'The flood that stopped the Prussians ruins the French. A whole division under Puthod is caught against the Bober and destroyed.', src: ['w', 'f'] },
+    { day: 3, t: '12:00', about: true, who: ['langeron', 'macdonald'], text: 'The flood that stopped the Prussians ruins the French. A whole division under Puthod is caught against the Bober and destroyed.', src: ['w', 'f'] },
   ],
   why: [
     { text: 'Blücher struck when a part of the enemy was up and the rest was still in the lanes. He counted time and road space, and not heads.', src: ['f', 'm', 'note'] },

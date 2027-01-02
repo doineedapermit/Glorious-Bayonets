@@ -1,6 +1,7 @@
-// Novi, 15 August 1799. A chapter of the textbook: format in study/README.md. The accounts differ by up to four hours; the times with the best support are used.
+// Novi, 15 August 1799. A chapter of the textbook: format in study/README.md.
 STUDY.add('novi-1799', {
   title: 'Novi', date: '15 August 1799', oldDate: '4 August 1799', start: '04:45', end: '19:40',
+  clock: 'The accounts differ by up to four hours. The times with the best support are used.',
   names: { A: 'Suvorov', B: 'Joubert and Moreau' },
   sources: {
     note: { author: 'Research note of this project', title: 'Novi, with a grade for every source', year: 2026, file: 'docs/research/battles/novi-1799.md' },
@@ -26,22 +27,22 @@ STUDY.add('novi-1799', {
   hours: [
     { see: 'A', day: -1, t: '20:00', who: ['suvorov', 'kray'], text: 'Kray has his order: attack the French left at daybreak and drive it over Novi. He answers at eight that he is marching.', src: ['m'] },
     { see: 'B', day: -1, t: '22:00', places: ['novi'], text: 'Joubert hears the sound of wheels and hopes that Suvorov is leaving.', src: ['o'] },
-    { see: 'all', t: '03:20', who: ['kray'], places: ['left-crest'], text: 'Outposts fire at each other under a low moon.', src: ['m', 'st', 'gr'] },
+    { see: 'all', t: '03:20', about: true, who: ['kray'], places: ['left-crest'], text: 'Outposts fire at each other under a low moon.', src: ['m', 'st', 'gr'] },
     { t: '05:00', who: ['bellegarde', 'ott', 'lemoine'], places: ['left-crest', 'mid-crest'], text: 'Kray attacks with two divisions. Only Lemoine is in line, and no French gun on this side is ready.', src: ['j', 'cl', 'h'] },
     { t: '06:00', who: ['moreau', 'lemoine'], places: ['mid-crest'], text: 'Joubert rides into the skirmish line to steady it and is shot. Moreau takes command at once, and the death is kept quiet.', src: ['m', 'j'] },
     { t: '07:00', who: ['ott', 'bellegarde', 'colli', 'clausel', 'partouneaux', 'richepanse'], places: ['left-crest', 'mid-crest'], text: 'Ott gets on to the crest. Fresh French columns from the centre and the rear strike his tired men, and the Austrians go back down.', src: ['m', 'j'] },
     { t: '08:00', who: ['kray', 'bagration'], text: 'Kray asks Bagration for help again and again. Bagration will not attack without an order from Suvorov.', src: ['m'] },
     { t: '09:00', who: ['bagration', 'gardanne', 'quesnel', 'suvorov'], places: ['novi', 'belvedere'], text: 'Bagration attacks Novi on Suvorov\'s order. His light guns cannot break the wall. He shifts to the Belvedere and is stopped there too.', src: ['m', 'h', 'cl'] },
     { t: '10:00', who: ['watrin', 'miloradovich', 'gardanne'], places: ['bettole', 'novi'], text: 'Watrin comes back late from the plain and strikes the open Russian left. Miloradovich\'s regiments are spent to stop him.', src: ['m', 'o', 'j'] },
-    { t: '10:15', who: ['kray', 'partouneaux'], places: ['mid-crest'], text: 'Kray\'s second attack fails. Partouneaux runs after the Austrians into the plain. Horse scatters his men and takes him.', src: ['m', 'j'] },
+    { t: '10:15', about: true, who: ['kray', 'partouneaux'], places: ['mid-crest'], text: 'Kray\'s second attack fails. Partouneaux runs after the Austrians into the plain. Horse scatters his men and takes him.', src: ['m', 'j'] },
     { t: '12:00', who: ['derfelden', 'watrin', 'suvorov'], places: ['belvedere', 'east-ridge'], text: 'Derfelden arrives in great heat and all Russians attack. Watrin is pushed up on to the ridge, but the Belvedere holds.', src: ['m'] },
-    { t: '12:10', who: ['melas'], places: ['rivalta'], text: 'Melas is on the march with about 8,800 fresh men. Did he start on his own or on an order? That is disputed.', sure: 'fair', src: ['m', 'o', 'h'] },
+    { t: '12:10', about: true, who: ['melas'], places: ['rivalta'], text: 'Melas is on the march with about 8,800 fresh men. Did he start on his own or on an order? That is disputed.', sure: 'fair', src: ['m', 'o', 'h'] },
     { t: '13:00', text: 'Both armies are worn out by heat and thirst, and the fire dies down.', src: ['m', 'st'] },
     { t: '15:00', who: ['suvorov', 'kray', 'derfelden', 'melas'], places: ['belvedere', 'novi', 'east-ridge'], text: 'The third general attack begins. Kray and the Russians are held again, but they pin the French while Melas goes for the right.', src: ['m', 'j'] },
-    { t: '15:30', who: ['lusignan', 'loudon', 'mittrowsky', 'nobili', 'watrin'], places: ['east-ridge', 'east-ridge-2'], text: 'Lusignan takes the first height and waits for his guns. Then he storms the second without a shot. Two columns go round the end of the ridge.', src: ['h', 'm'] },
+    { t: '15:30', about: true, who: ['lusignan', 'loudon', 'mittrowsky', 'nobili', 'watrin'], places: ['east-ridge', 'east-ridge-2'], text: 'Lusignan takes the first height and waits for his guns. Then he storms the second without a shot. Two columns go round the end of the ridge.', src: ['h', 'm'] },
     { t: '16:30', who: ['watrin', 'saint-cyr', 'guerin', 'lusignan'], places: ['east-ridge-2'], text: 'Watrin\'s division breaks. Saint-Cyr throws in the 106th, stops the grenadiers and takes the wounded Lusignan. That saves the retreat of the right.', src: ['h', 'm', 'j'] },
-    { t: '17:15', who: ['moreau', 'derfelden', 'bagration'], places: ['novi'], text: 'Moreau orders the retreat. The Russians break into Novi from north and east.', src: ['m', 'j'] },
-    { t: '18:30', who: ['bellegarde', 'perignon', 'grouchy'], places: ['ravine', 'pasturana'], text: 'A small Austrian party fires on the sunken road at Pasturana. Wagons overturn and the road is blocked. Most of the guns are lost, and Pérignon and Grouchy are cut down and taken.', src: ['m', 'gr', 'j'] },
+    { t: '17:15', about: true, who: ['moreau', 'derfelden', 'bagration'], places: ['novi'], text: 'Moreau orders the retreat. The Russians break into Novi from north and east.', src: ['m', 'j'] },
+    { t: '18:30', about: true, who: ['bellegarde', 'perignon', 'grouchy'], places: ['ravine', 'pasturana'], text: 'A small Austrian party fires on the sunken road at Pasturana. Wagons overturn and the road is blocked. Most of the guns are lost, and Pérignon and Grouchy are cut down and taken.', src: ['m', 'gr', 'j'] },
     { day: 1, t: '08:00', who: ['suvorov'], text: 'The pursuit is weak. There are few mules for the hills, and Vienna orders 8,000 men to Tuscany.', src: ['m'] },
   ],
   why: [
