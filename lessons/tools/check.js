@@ -5,8 +5,8 @@
 // Each line of fault says which lesson no longer works and how. Ends with 1 if there is any.
 const path = require('path'), args = process.argv.slice(2), option = (k, d) => { const a = args.find(a => a.startsWith(k + '=')); return a ? a.slice(k.length + 1) : d; };
 const WAR = require(path.join(path.resolve(option('war', path.join(__dirname, '../../war'))), 'load.js'))(); if (WAR.problems.length) { console.error('The engine itself is broken:\n' + WAR.problems.join('\n')); process.exit(2); }
-const L = require('../lessons.js')(WAR), { ways, play } = require('./ways.js')(WAR), SEEDS = +option('seeds', 20), FROM = +option('from', 1), which = (args.find(a => !a.includes('=')) || 'all').split(',');
-const LEAST = 0.8, MOST = 0.45, MEAN = 0.3;      // the sensible way wins at least so often; one foolish way wins at most so often, and all of them together on average
+const L = require('../lessons.js')(WAR), { ways, play } = require('./ways.js')(WAR, L), SEEDS = +option('seeds', 20), FROM = +option('from', 1), which = (args.find(a => !a.includes('=')) || 'all').split(',');
+const LEAST = { sound: 0.8, helped: 0.8, hints: 0.8, slow: 0.6 }, MOST = 0.45, MEAN = 0.3;      // each sensible way wins at least so often; one foolish way wins at most so often, and all of them together on average
 const PAUSE = { order: 12, hint: 9, stop: 8 };      // s a beginner thinks with the clock stopped: to give an order, to read a hint, to read a letter that stops the clock; estimates
 let faults = 0; const fault = (key, text) => { faults++; console.log(`  FAULT ${key}: ${text}`); };
 
@@ -34,10 +34,10 @@ for (const { key, number, title, minutes, side: me } of L.list()) {
   const shown = new Set(), rates = []; let first = null;
   try {
     for (const [name, way] of Object.entries(set)) {
-      const good = name === 'sound' || name === 'helped', games = Array.from({ length: SEEDS }, (_, i) => once(short, way, FROM + i)), won = games.filter(g => g.v.won).length / SEEDS; if (name === 'sound') first = games; else if (good) ; else rates.push(won);
+      const good = name in LEAST, games = Array.from({ length: SEEDS }, (_, i) => once(short, way, FROM + i)), won = games.filter(g => g.v.won).length / SEEDS; if (name === 'sound') first = games; else if (good) ; else rates.push(won);
       for (const g of games) for (const id of Object.keys(g.hints)) shown.add(id);
       console.log(`  ${good ? 'sensible' : 'foolish '} ${name.padEnd(11)} wins ${pc(won).padStart(4)}   lost ${pc(mean(games.map(g => g.lost[0])))} against ${pc(mean(games.map(g => g.lost[1])))}   real play about ${mean(games.map(g => g.real)).toFixed(0)} min   orders ${mean(games.map(g => g.orders)).toFixed(1)}, stops ${mean(games.map(g => g.stops)).toFixed(1)}, hints ${mean(games.map(g => Object.keys(g.hints).length)).toFixed(1)}`);
-      if (good && won < LEAST) fault(short, `the sensible way wins only ${pc(won)} of ${SEEDS} games (should be ${pc(LEAST)} or more): what the hints advise no longer works`);
+      if (good && won < LEAST[name]) fault(short, `"${name}", a sensible way, wins only ${pc(won)} of ${SEEDS} games (should be ${pc(LEAST[name])} or more): what the hints advise no longer works`);
       if (!good && won > MOST) fault(short, `"${name}" wins ${pc(won)} (should be ${pc(MOST)} or less): a player can win without what the lesson teaches`);
       if (games.some(g => g.refused.length)) fault(short, `"${name}": an order is refused: ${games.find(g => g.refused.length).refused[0]}`);
       if (games.some(g => g.most > 1)) fault(short, 'two hints at the same time');

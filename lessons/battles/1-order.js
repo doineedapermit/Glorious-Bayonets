@@ -29,7 +29,7 @@ F-A1|Foot battery, 7th regiment|Perrin|footGun|||6|-1750|870|0
 F-3|37th Line|Duclos|line|2|1300||-1750|-1350|0
 F-4|56th Line|Duclos|line|2|1250||-1850|-1500|0
 F-A2|Foot battery, 5th regiment|Duclos|footGun|||6|-1950|-1430|0
-F-H|5th Hussars|Moret|lightCav|4|500||1700|-700|0` }, { men: 7300, guns: 12, units: `
+F-H|5th Hussars|Moret|lightCav|4|500||1700|-700|0` }, { men: 5800, guns: 12, units: `
 A-1|Infantry regiment 15|Hohenfels|line|3|1850||3900|720|180
 A-A1|Brigade battery|Hohenfels|footGun|||6|3900|720|180
 A-2|Infantry regiment 20|Weyer|line|3|2100||3900|-1420|180
@@ -47,15 +47,17 @@ A-H|Light horse|Kessel|lightCav|4|450||3900|-400|180` }] },
         { to: 'kessel', task: { do: 'hold', x: 3500, y: -400, facing: 180 } }, { to: 'hohenfels', task: { do: 'attack', place: 'altdorf', effort: 0.6 } }, { to: 'weyer', task: { do: 'attack', place: 'mill', effort: 0.7 } }] } } }],
   }),
   hints: [
-    { id: 'send', when: a => !a.orders(['perrin', 'duclos']).length, done: a => a.orders(['perrin', 'duclos']).length > 0,
+    { id: 'send', when: a => !a.orders(['perrin', 'duclos']).length, done: a => a.orders(['perrin', 'duclos']).length > 0, most: 2400,
       text: 'The Austrians are marching on Altdorf. Send General Perrin there now, to hold the village.', how: 'Tap Perrin, then Altdorf, then "Hold it". Then let time run.' },
     { id: 'rider', most: 480, when: a => a.orders(['perrin', 'duclos']).some(o => !o.receipt), done: a => a.orders(['perrin', 'duclos']).some(o => o.receipt) || ['perrin', 'duclos'].some(id => a.own(id).state === 'marching'),
       text: 'The gold dot is your officer with the order. He rides, he looks for the general, the men fall in: about ten minutes before the first man moves.' },
-    { id: 'second', when: a => !toMill(a) && a.foes(2600, -1400, 1700, { arm: 'foot' }).length > 0, done: toMill,
+    { id: 'second', when: a => !toMill(a) && a.foes(2600, -1400, 1700, { arm: 'foot' }).length > 0, done: toMill, most: 2400,
       at: a => middle(a.foes(2600, -1400, 1700, { arm: 'foot' })),
       text: 'Troops in the south as well! Nobody can say yet how many. They can be at the mill in less than an hour. Your own men need nearly as long. Who shall hold the mill?' },
     { id: 'ride', when: a => a.t > a.v0 + 1800 && toMill(a) && a.orders(['perrin', 'duclos']).length > 1, done: a => a.orders('valory').length > 0 || BRIDGES.some(p => a.near(a.v.chief, p.x, p.y, 1100)),
       text: 'You are far from both bridges. From here each new order takes a quarter of an hour. Ride nearer to the one that worries you more.', how: 'Tap yourself, then a place, then "Ride there".', most: 600 },
+    { id: 'moret', when: a => toMill(a) && a.own('moret') && a.own('moret').x > 900 && !a.orders('moret').length && a.foes(a.own('moret').x + 300, a.own('moret').y, 1000, { arm: 'foot' }).length > 0, done: a => a.orders('moret').length > 0, most: 900,
+      text: 'Moret has shown you what you had to know, and now their foot is close to him. Five hundred hussars cannot stop it. Bring them back over the river.', how: 'Tap Moret, then open ground on your side of the river, then "March there".' },
     { id: 'help', when: a => a.told('help', ['perrin', 'duclos'], a.t - 600).length > 0, done: (a, from) => a.orders(null).some(o => o.given >= from), most: 480,
       text: 'One of your generals asks for help. Help takes as long to come as everything else. What is near him, and is it free?' },
   ],

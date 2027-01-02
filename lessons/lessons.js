@@ -69,12 +69,14 @@ const make = WAR => {
   const words = {
     clock: t => `${String(Math.floor(t / 3600)).padStart(2, '0')}:${String(Math.floor(t / 60 + 1e-6) % 60).padStart(2, '0')}`,
     men: n => n < 1 ? 'no' : n >= 950 ? `${Math.floor(round(n / 100) / 10)},${String(round(n / 100) % 10)}00` : String(n >= 100 ? round(n / 50) * 50 : n >= 20 ? round(n / 10) * 10 : n),
+    above: (n, most) => round(n / 50) * 50 > most ? words.men(n) : `a few more than ${most}`,
+    unlucky: 'You did what could be done, and still it went wrong this time. That happens in war, and the same plan wins more often than not. Try it once more.',
     minutes: s => { const n = max(1, round(s / 60)); return n === 1 ? 'one minute' : `${n} minutes`; },
     share: q => q < 0.05 ? 'hardly anybody' : q < 0.15 ? 'one man in ten' : q < 0.225 ? 'one man in five' : q < 0.29 ? 'one man in four' : q < 0.4 ? 'one man in three' : 'about half of his men',
   };
 
-  // for every lesson: one rider in thirty does not arrive, and nobody tells the sender
-  const silent = a => a.orders().find(o => o.overdue && !['replaced', 'refused', 'done', 'acting'].includes(o.state) && !a.orders(o.to).some(q => q.given > o.given));
+  // for every lesson: one rider in thirty does not arrive, and nobody tells the sender. Not so if the man is seen or heard to be at it: then only his answer is late, as it is when the general has ridden elsewhere
+  const silent = a => a.orders().find(o => o.overdue && o.to !== (a.v.own.find(c => c.rank === 'army') || {}).id && ((a.own(o.to) || {}).task || {}).order !== o.id && !['replaced', 'refused', 'done', 'acting'].includes(o.state) && !a.orders(o.to).some(q => q.given > o.given));
   const COMMON = [{ id: 'silent', when: a => !!silent(a), done: a => !silent(a), most: 900, text: a => `${(a.own((silent(a) || {}).to) || { name: 'He' }).name} has not answered your order, and it is long overdue. Riders fall, lose their way or are caught. Send it once more.` }];
 
   const add = (key, lesson) => {
@@ -89,11 +91,11 @@ const make = WAR => {
   // ---------- while it runs ----------
   const sideOf = (b, l) => b.sides.findIndex(s => s.id === l.side);
   const memory = b => b.mind.lesson ||= { on: null, past: {}, free: b.start, facts: {}, end: null, kept: false };
-  const think = (b, l, m, side) => {                         // one hint at a time; what has gone does not come back; what he has understood by himself is never said
+  const think = (b, l, m, side) => {                         // one hint at a time; what has gone does not come back, unless only its moment had passed (`off`); what he has understood by himself is never said
     const a = ask(b.mods.know.view(b, side, 'reports'), b.start), now = b.now, all = l.hints.concat(COMMON), h = all.find(q => q.id === m.on);
-    if (h) { const from = m.past[h.id].from; if (h.done(a, from)) { m.past[h.id].how = 'understood'; m.on = null; m.free = now + 30; } else if (now - from >= (h.most || 900)) { m.past[h.id].how = 'late'; m.on = null; m.free = now + 120; } if (m.on) return; m.past[h.id].to = now; }
+    if (h) { const from = m.past[h.id].from; if (h.done(a, from)) { m.past[h.id].how = 'understood'; m.on = null; m.free = now + 30; } else if (h.off && h.off(a)) { m.past[h.id].how = 'passed'; m.on = null; m.free = now + 60; } else if (now - from >= (h.most || 900)) { m.past[h.id].how = 'late'; m.on = null; m.free = now + 120; } if (m.on) return; m.past[h.id].to = now; }
     if (now < m.free) return;
-    for (const q of all) { if (m.past[q.id] || !q.when(a)) continue; if (q.done(a, now)) { m.past[q.id] = { from: now, to: now, how: 'known' }; continue; } m.past[q.id] = { from: now }; m.on = q.id; return; }
+    for (const q of all) { const old = m.past[q.id]; if (old && !(old.how === 'passed' && old.times < 3) || !q.when(a) || q.off && q.off(a)) continue; if (q.done(a, now)) { m.past[q.id] = { from: now, to: now, how: 'known' }; continue; } m.past[q.id] = { from: now, times: (old ? old.times : 0) + 1 }; m.on = q.id; return; }
   };
   const observe = (b, l) => {
     const m = memory(b), side = sideOf(b, l), tick = s => b.tick % max(1, round(s / b.dt)) === 0;
@@ -109,13 +111,13 @@ const make = WAR => {
   };
   const hints = (b, side) => {
     const l = of(b); if (!l || side !== undefined && side !== sideOf(b, l)) return []; const m = memory(b), h = !m.end && l.hints.concat(COMMON).find(q => q.id === m.on); if (!h) return [];
-    const a = ask(b.mods.know.view(b, sideOf(b, l), 'reports'), b.start); return h.done(a, m.past[h.id].from) ? [] : [{ id: h.id, text: typeof h.text === 'function' ? h.text(a) : h.text, how: typeof h.how === 'function' ? h.how(a) : h.how || null, at: h.at ? h.at(a) : null, since: m.past[h.id].from }];
+    const a = ask(b.mods.know.view(b, sideOf(b, l), 'reports'), b.start); return h.done(a, m.past[h.id].from) || h.off && h.off(a) ? [] : [{ id: h.id, text: typeof h.text === 'function' ? h.text(a) : h.text, how: typeof h.how === 'function' ? h.how(a) : h.how || null, at: h.at ? h.at(a) : null, since: m.past[h.id].from }];
   };
   const verdict = (b, side) => {
     const l = of(b); if (!l) return null; const m = memory(b), me = sideOf(b, l); if (side !== undefined && side !== me) return null;
     if (!m.end && b.over) observe(b, l);                      // the battle ends after the last module has run
     if (!m.end) return { done: false, won: null };
-    const j = l.judge(look(b, me), m.facts, m.end, words), out = { done: true, won: !!m.end.won, t: m.end.t, title: j.title, well: j.well.filter(Boolean), badly: j.badly.filter(Boolean), why: l.why, history: l.history };
+    const j = l.judge(look(b, me), m.facts, m.end, words); if (!m.end.won && !j.badly.some(Boolean)) j.badly.push(words.unlucky); const out = { done: true, won: !!m.end.won, t: m.end.t, title: j.title, well: j.well.filter(Boolean), badly: j.badly.filter(Boolean), why: l.why, history: l.history };
     if (!m.kept) { m.kept = true; keep(l.key, out.won); } return out;
   };
 
