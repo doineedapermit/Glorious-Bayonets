@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Two players, one battle</title><link rel="icon" href="../icon.svg">
+<style>
+:root { --paper: #f3ecda; --card: #fbf7ec; --ink: #2b2a25; --soft: #6d6756; --line: #cfc4a6; --blue: #27517f; --red: #a33a2c; --gold: #b5770d; }
+* { box-sizing: border-box; } [hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); font: 16px/1.4 system-ui, sans-serif; }
+body { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+h1, h2 { font-family: Palatino, Georgia, serif; margin: 0 0 8px; } p { margin: 0 0 10px; } small { color: var(--soft); }
+button, select, input { font: inherit; color: inherit; border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: 7px 12px; min-height: 40px; } button { cursor: pointer; }
+button.main { background: var(--blue); border-color: var(--blue); color: #fff; } button.on { background: var(--ink); color: var(--card); }
+#bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 7px 14px; background: var(--card); border-bottom: 1px solid var(--line); min-height: 56px; }
+#say { flex: 1 1 300px; } #say.you { color: var(--gold); font-weight: 600; } #say.bad { color: var(--red); font-weight: 600; } #time { font-size: 22px; font-variant-numeric: tabular-nums; }
+#sheet { overflow: auto; padding: 24px 16px; } #sheet > div { max-width: 720px; margin: 0 auto; } #sheet section { border-top: 1px solid var(--line); padding: 16px 0; }
+.set { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 8px; align-items: center; margin-bottom: 8px; } .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .code { font-size: 40px; letter-spacing: .15em; font-weight: 600; }
+#field { display: grid; grid-template-columns: minmax(0, 1fr) 340px; min-height: 0; } #map { position: relative; min-height: 0; overflow: hidden; } canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+#hint { position: absolute; left: 10px; bottom: 10px; right: 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; pointer-events: none; } #hint > * { pointer-events: auto; } #hint span { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; }
+#news { overflow: auto; border-left: 1px solid var(--line); padding: 10px 12px; } #news article { border-bottom: 1px solid var(--line); padding: 8px 0; } #news article.ask { background: #fbedcd; } #news button { display: block; width: 100%; text-align: left; margin-top: 6px; } #note { color: var(--red); }
+@media (max-width: 700px) { #field { grid-template: minmax(0, 1fr) 38% / minmax(0, 1fr); } #news { border-left: 0; border-top: 1px solid var(--line); } .set { grid-template-columns: 1fr; gap: 2px; } }
+</style>
+</head>
+<body>
+<header id="bar"><span id="time"></span><span id="say" role="status">Two players, one battle</span><span id="buttons" class="row"></span></header>
+<main id="sheet"><div></div></main>
+<main id="field" hidden><div id="map"><canvas></canvas><div id="hint"></div></div><aside id="news"><p id="note"></p><div></div></aside></main>
+<script src="../config.js"></script>
+<script src="../war/load.js"></script>
+<script src="wire.js"></script>
+<script src="words.js"></script>
+<script src="check.js"></script>
+<script src="keep.js"></script>
+<script src="room.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
