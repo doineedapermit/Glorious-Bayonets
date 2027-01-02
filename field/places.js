@@ -1,0 +1,64 @@
+// Battlefields that have a file of their own: places/KEY.js, where KEY is the engine's name of the battle (war/battles/KEY.js). Read when the battle is opened, never before.
+// How to make one, step by step: places/README.md. The three oldest fields still live in maps.js.
+// Gives: FIELD.place(key, {...}) which a place's file calls; FIELD.REGIONS, the styles of country; FIELD.built, where builders say which styles they have finished.
+(() => {
+const F = FIELD, { lanes, furlongs } = F.mapParts, SPEC = {};
+
+// ---------- the battles that may have a field ----------
+for (const [key, name] of Object.entries({ 'kagul-1770': 'Kagul, 1 August 1770', 'rymnik-1789': 'Rymnik, 22 September 1789', 'pyramids-1798': 'The Pyramids, 21 July 1798', 'trebbia-1799': 'The Trebbia, 19 June 1799', 'novi-1799': 'Novi, 15 August 1799', 'marengo-1800': 'Marengo, 14 June 1800', 'jena-1806': 'Jena, 14 October 1806', 'auerstedt-1806': 'Auerstedt, 14 October 1806', 'eylau-1807': 'Eylau, 8 February 1807', 'friedland-1807': 'Friedland, 14 June 1807', 'bailen-1808': 'Bailén, 19 July 1808', 'aspern-1809': 'Aspern-Essling, 21 May 1809', 'wagram-1809': 'Wagram, 6 July 1809', 'katzbach-1813': 'The Katzbach, 26 August 1813', 'waterloo-1815': 'Waterloo, 18 June 1815' })) F.PLACE[key] = { name, own: 1 };
+
+// ---------- styles of country ----------
+// houses: what buildings.js builds until somebody has made the style itself; plants: what plants.js grows until then. Who finishes a style adds its name to FIELD.built.houses or FIELD.built.plants (in a file loaded after this one and before the field is opened) and is then handed the name itself as village.style or map.region.
+// fields: metres of a furlong along the road and away from it, width of the strips, share of common pasture. harvest: day of the year on which the corn begins to fall. corn: the winter and the spring corn of the country.
+F.REGIONS = {
+  moravia:              { houses: 'moravia',   plants: 'centre',   fields: { along: [150, 480], deep: [170, 400], wide: [13, 30], common: .06 }, harvest: 195, corn: [{ rye: 3, wheat: 3 }, { oats: 5, clover: 1 }] },
+  russia:               { houses: 'russia',    plants: 'russia',   fields: { along: [140, 460], deep: [150, 360], wide: [9, 24], common: .17 },  harvest: 205, corn: [{ rye: 6 }, { oats: 5 }] },
+  castile:              { houses: 'castile',   plants: 'iberia',   fields: { along: [110, 330], deep: [75, 250], wide: [12, 42], common: .13 },  harvest: 172, corn: [{ wheat: 5, rye: 1 }, { oats: 3, fallow: 2 }] },
+  'saxony-thuringia':   { houses: 'saxony',    plants: 'centre',   fields: { along: [150, 460], deep: [150, 360], wide: [12, 30], common: .07 }, harvest: 200, corn: [{ rye: 4, wheat: 2 }, { oats: 5, clover: 1 }] },
+  silesia:              { houses: 'silesia',   plants: 'centre',   fields: { along: [160, 500], deep: [180, 420], wide: [14, 36], common: .09 }, harvest: 202, corn: [{ rye: 4, wheat: 2 }, { oats: 4, clover: 2 }] },
+  'east-prussia':       { houses: 'prussia',   plants: 'centre',   fields: { along: [180, 560], deep: [180, 420], wide: [14, 40], common: .16 }, harvest: 207, corn: [{ rye: 6, wheat: 1 }, { oats: 5 }] },
+  'piedmont-lombardy':  { houses: 'lombardy',  plants: 'italy',    fields: { along: [110, 300], deep: [90, 220], wide: [18, 42], common: .05 },  harvest: 172, corn: [{ wheat: 6, rye: 1 }, { oats: 2, clover: 3 }] },
+  belgium:              { houses: 'brabant',   plants: 'flanders', fields: { along: [150, 430], deep: [140, 340], wide: [22, 60], common: .04 }, harvest: 200, corn: [{ rye: 5, wheat: 3 }, { oats: 4, clover: 3 }] },
+  'danube-marchfeld':   { houses: 'austria',   plants: 'centre',   fields: { along: [180, 560], deep: [180, 420], wide: [14, 34], common: .12 }, harvest: 188, corn: [{ rye: 4, wheat: 2 }, { oats: 5 }] },
+  andalusia:            { houses: 'spain',     plants: 'iberia',   fields: { along: [120, 360], deep: [90, 270], wide: [16, 50], common: .18 },  harvest: 160, corn: [{ wheat: 6 }, { oats: 2, fallow: 3 }] },
+  egypt:                { houses: 'egypt',     plants: 'iberia',   fields: { along: [90, 260], deep: [80, 200], wide: [14, 36], common: .04 },   harvest: 110, corn: [{ wheat: 5 }, { clover: 4 }] },
+  'moldavia-wallachia': { houses: 'wallachia', plants: 'danube',   fields: { along: [160, 480], deep: [150, 360], wide: [12, 34], common: .5 },   harvest: 190, corn: [{ wheat: 3, rye: 1 }, { oats: 3, grass: 2 }] },
+};
+F.built = { houses: [], plants: [] };
+const style = (name, what) => { const r = F.REGIONS[name]; return !r || F.built[what].includes(name) ? name : r[what]; };
+// the three great fields of a village (winter corn, spring corn, fallow) as they stand on a day of the year. Only a likely picture: a place may give its own `fields.courses`
+const courses = (r, day) => { const [w, s] = r.corn, h = r.harvest, ripe = k => Object.fromEntries(Object.entries(k).map(([c, v]) => [c, v])), cut = (k, n) => ({ stubble: n, ...Object.fromEntries(Object.entries(k).map(([c, v]) => [c, v * (10 - n) / 20])) });
+  return day < 75 || day > h + 105 ? [{ wintercorn: 6, plough: 2 }, { stubble: 3, plough: 4, fallow: 1 }, { fallow: 3, plough: 3, grass: 1 }] : day < 128 ? [{ wintercorn: 7, clover: .6 }, { plough: 6, clover: 1 }, { fallow: 5, grass: 1, plough: 1.5 }] : day < h ? [ripe(w), ripe(s), { fallow: 5, plough: 1.5, clover: 1, grass: .5 }] : day < h + 30 ? [cut(w, 7), cut(s, 4), { fallow: 4, plough: 3 }] : [{ stubble: 7, plough: 2, fallow: .6 }, { stubble: 7, oats: .3, fallow: 1 }, { plough: 5, wintercorn: day > h + 62 ? 4 : 0, fallow: 2 }]; };
+
+// ---------- a place ----------
+// turn: compass bearing of the engine's +y, in degrees, where the engine's battle is not drawn north up (Kagul: -25). Then x and y everywhere are the engine's, and the sun is turned with them
+const metres = (p, lat, lon) => { const e = (lon - p.lon) * 111320 * Math.cos(p.lat * Math.PI / 180), n = (lat - p.lat) * 111132, a = (p.turn || 0) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return [e * c - n * s, e * s + n * c]; };
+F.at = (key, lat, lon) => metres(F.PLACE[key], lat, lon);
+F.latlon = (key, x, y) => { const p = F.PLACE[key], a = (p.turn || 0) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), e = x * c + y * s, n = y * c - x * s; return [p.lat + n / 111132, p.lon + e / (111320 * Math.cos(p.lat * Math.PI / 180))]; };
+let turned = 0; const sun = F.sun; F.sun = (...a) => { const v = sun(...a); if (turned) { const c = Math.cos(turned), s = Math.sin(turned), e = v.x, n = -v.z; v.x = e * c - n * s; v.z = -(e * s + n * c); } return v; };
+F.place = (key, p) => { const r = F.REGIONS[p.region] || {}; if (p.size % 200) F.problems.push(key + ': the size must be a multiple of 200 m'); SPEC[key] = p; F.PLACE[key] = { season: 'summer', start: 9 * 3600, ...p, own: 1, heights: 1 }; F.mapParts.USE[key] = { ...(r.fields || F.mapParts.USE.plain), ...(r.corn ? { courses: courses(r, p.day) } : {}), ...p.fields }; };
+// what a place's map() is handed: the pen for its lines
+const pen = (key, p) => { const at = (lat, lon) => metres(p, lat, lon), curve = F.curve, houses = style(p.region, 'houses'), put = (name, [x, y], n, r, o) => ({ name, x, y, houses: n, r, style: houses, ...o });
+  return { at, curve, style: houses, road: (kind, width, pts, name, o) => ({ kind, width, name, pts: curve(pts), ...o }), village: (name, lat, lon, n, r, o) => put(name, at(lat, lon), n, r, o), spot: (name, x, y, n, r, o) => put(name, [x, y], n, r, o),
+    ring: (x, y, rx, ry, seed = 1, n = 14) => { const q = F.random(seed); return Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2, k = .75 + q() * .4; return [x + Math.cos(a) * rx * k, y + Math.sin(a) * ry * k]; }); },
+    box: (x, y, l, w, deg = 0) => { const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [x + i * l / 2 * c - j * w / 2 * s, y + i * l / 2 * s + j * w / 2 * c]); } }; };      // l along the direction deg (anticlockwise from east)
+
+// heights: every number is what its western, southern and south-western neighbours do not foretell, one byte each, 127 = the next two bytes of the long list
+F.unfold = async h => { const d = new Int8Array((await F.unzip(h.z)).buffer.slice(0)), n = h.n, N = n * n, v = new Int32Array(N), z = new Float32Array(N); for (let i = 0, k = N; i < N; i++) { const x = i % n, w = x ? v[i - 1] : 0, s = i >= n ? v[i - n] : 0, q = x && i >= n ? v[i - n - 1] : 0; let e = d[i]; if (e === 127) { e = (d[k] & 255) | d[k + 1] << 8; k += 2; } v[i] = e + w + s - q; z[i] = (v[i] + h.low) * h.unit; } return z; };
+// the plan of a large field: which furlong a cell belongs to is 0 (as its western neighbour), 1 (as its southern) or 2 (the next number in q.edge)
+F.unfoldPlan = async (q, G, parts) => { const o = { n: q.n }; for (const [k, A] of parts) if (k !== 'own') o[k] = new A((await F.unzip(q[k])).buffer.slice(0)); const b = await F.unzip(q.own), e = new Uint16Array((await F.unzip(q.edge)).buffer.slice(0)), v = o.own = new Uint16Array(G * G); for (let i = 0, k = 0; i < v.length; i++) v[i] = b[i] === 0 ? v[i - 1] : b[i] === 1 ? v[i - G] : e[k++]; return o; };
+// field paths far out, where the lay-out of maps.js has no line to hold on to
+const outer = m => { const r = F.random(F.hash(m.name) + 3), out = [], R = Math.floor(m.size / 3400), near = (x, y) => [...m.roads, ...m.lanes, ...out, ...m.water.filter(w => w.pts)].some(q => F.near(q.pts, x, y)[0] < 560); if (m.size <= 12800) return out;
+  for (let j = -R; j <= R; j++) for (let i = -R; i <= R; i++) { if (Math.max(Math.abs(i), Math.abs(j)) < 4) continue; const x = i * 1700 + (r() - .5) * 700, y = j * 1700 + (r() - .5) * 700; if (near(x, y) || m.villages.some(v => Math.hypot(v.x - x, v.y - y) < v.r + 400)) continue; const a = r() * 6.3, c = Math.cos(a), s = Math.sin(a), pts = []; for (let t = -700; t <= 700; t += 70) { const o = 50 * Math.sin(t / 260), X = x + c * t + s * o, Y = y + s * t - c * o; if (Math.max(Math.abs(X), Math.abs(Y)) < m.size / 2) pts.push([X, Y]); } if (pts.length > 4) out.push({ kind: 'path', width: 1.4, pts }); } return out; };
+const older = F.map; F.map = async key => { const q = F.PLACE[key]; turned = 0; if (!q || !q.own) return older(key); if (!SPEC[key]) try { await F.need('places/' + key + '.js'); } catch (e) { throw Object.assign(Error('This battle has no landscape yet. Play it on the map.'), { plain: true }); }
+  const p = F.PLACE[key]; await F.need('data/' + key + '-heights.js'); const h = F.assets['heights/' + key], { map, survey, fields, ...rest } = p, m = { water: [], roads: [], woods: [], villages: [], works: [], mounds: [], ...rest, region: style(p.region, 'plants'), ...map(pen(key, p)) };
+  if (h.size !== p.size || h.lat !== p.lat || h.lon !== p.lon || (h.turn || 0) !== (p.turn || 0)) F.problems.push(key + ': the heights were cut for another place or size. Run tools/heights.js again');
+  Object.assign(m, { n: h.n, z: await F.unfold(h), far: { size: h.far.size, n: h.far.n, z: await F.unfold(h.far) }, more: p.size > 16000 ? 1.5 : 1 }); m.water.push(...h.water.map(w => ({ ...w, pts: w.pts.map(c => c.slice()) }))); turned = (p.turn || 0) * Math.PI / 180;
+  m.lanes = lanes(m, F.hash(key)); m.lanes.push(...outer(m)); Object.assign(m, await furlongs(m, key, F.hash(key))); if (m.extra) m.extra(m, F); return m; };
+
+// ---------- what is cut into the ground or heaped on it along a line: sunken lanes, dykes, dams ----------
+// map.cuts: [{ pts, width (of the floor or the crown), depth (metres; below nought = heaped up), side (metres of the slope, 5) }]. land.js calls this when its fine grid stands. Where the grid is too coarse to hold it, it is left out
+F.carve = (m, z, N) => { const S = m.size, cell = S / (N - 1), { clamp, ease } = F; if (!m.cuts || cell > 9) return; for (const c of m.cuts) { const P = c.pts, side = Math.max(c.side || 5, cell * .8), half = Math.max(c.width / 2, cell * .55), R = half + side, best = new Map(); let run = 0, all = 0; for (let i = 1; i < P.length; i++) all += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]);
+    for (let i = 1; i < P.length; i++) { const [ax, ay] = P[i - 1], [bx, by] = P[i], dx = bx - ax, dy = by - ay, l = Math.hypot(dx, dy) || 1, g = v => Math.round((v / S + .5) * (N - 1)); for (let y = Math.max(0, g(Math.min(ay, by) - R)); y <= Math.min(N - 1, g(Math.max(ay, by) + R)); y++) for (let x = Math.max(0, g(Math.min(ax, bx) - R)); x <= Math.min(N - 1, g(Math.max(ax, bx) + R)); x++) { const X = x * cell - S / 2, Y = y * cell - S / 2, t = clamp(((X - ax) * dx + (Y - ay) * dy) / l / l), d = Math.hypot(X - ax - dx * t, Y - ay - dy * t), o = y * N + x; if (d < R && !(best.get(o) && best.get(o)[0] <= d)) best.set(o, [d, run + t * l]); } run += l; }
+    for (const [o, [d, s]] of best) z[o] -= c.depth * (1 - ease(half, R, d)) * ease(0, c.fade ?? 40, Math.min(s, all - s)); } };
+})();

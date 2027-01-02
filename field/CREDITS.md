@@ -58,3 +58,6 @@ All pictures are CC0 (public domain dedication); nothing else was taken from out
 
 ## Infantry, second pass (men*.js, uniforms.js)
 - Everything is still made in code; nothing downloaded. Read only, through search summaries and not the pages themselves: for the Russian greatcoat rolled over the left shoulder (order of July 1808) and linen trousers in one piece with their gaiters, Viskovatov as quoted on marksrussianmilitaryhistory.info, vonpeterhimself.com and scribd.com; for British plumes by company, britishempire.co.uk and theminiaturespage.com.
+
+## Battlefields with a file of their own (places/*.js)
+- Waterloo: heights from Terrain Tiles on AWS (skadi, tile N50E004; same terms as above); farms and villages from Wikidata (CC0); roads, woods, hedges and hamlets read by eye from W. B. Craan, Plan du champ de bataille de Waterloo, Brussels 1816 (public domain). The mound of 1826, motorway, ring road and railway are taken out by tools/mend.js.

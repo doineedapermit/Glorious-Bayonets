@@ -2,7 +2,7 @@
 // It decides nothing: it hands TABLE.picture, which is WAR.show in the words of field/CONTRACT.md, to FIELD, and hands taps on the ground back to the map.
 (() => {
 const $ = id => document.getElementById(id), query = new URLSearchParams(location.search), here = document.currentScript.src.replace(/[^/]*$/, '');
-const FILES = ['lib/three', 'shared', 'maps', 'core', 'standin', 'land', 'sky', 'water', 'weather', 'plants', 'buildings', 'uniforms', 'men', 'horses', 'guns', 'formations', 'crowd', 'smoke', 'fire', 'camera', 'picture'];
+const FILES = ['lib/three', 'shared', 'maps', 'places', 'core', 'standin', 'land', 'sky', 'water', 'weather', 'plants', 'buildings', 'uniforms', 'men', 'horses', 'guns', 'formations', 'crowd', 'smoke', 'fire', 'camera', 'picture'];
 let field = null, scene = '', busy = null, on = false, want = query.get('view') !== 'map', known = null, tags = new Map();
 
 const script = src => new Promise((done, fail) => { const s = document.createElement('script'); s.src = src; s.charset = 'utf-8'; s.onload = done; s.onerror = () => fail(Error(`${src.split('/').pop()} could not be fetched`)); document.head.append(s); });
