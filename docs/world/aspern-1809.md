@@ -39,6 +39,7 @@ Pasetti drew fifty years after the battle but before the Danube was regulated (1
 - Which house burnt. Shares only: Aspern four in ten, Essling three in ten.
 - The swell from Breitenlee to Raasdorf, which hid the Austrian columns: the record speaks of a few metres. 1.6 m are added to what the survey has left of it.
 - The kinds of trees on the islands: black poplar, aspen, elm, oak, alder and willow grew there. The program has no black poplar; the broad crown of the lime stands for it and for the elm, the birch for the alder.
+- The trees along the road between the villages: Pasetti draws a row, its kind is not known. Lombardy poplars stand there.
 - That the low ground inside the line of the floods was all meadow, pasture and wood. Pasetti draws his flood line of 1830 and 1862; the old plans show no ploughland inside it.
 - Mühlgrund and Mühlhaufel by the upper arm are drawn as brush: Timlich has meadow and bushes, Pasetti has wood, and Hiller's men stood there in formed bodies.
 - Field strips: laid out by the program in the manner of the country, not from a cadastre.
