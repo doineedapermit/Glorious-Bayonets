@@ -7,11 +7,12 @@ class nd:      # tiling gaussian blur by FFT
         ky,kx=np.fft.fftfreq(a.shape[0])[:,None],np.fft.fftfreq(a.shape[1])[None]; g=np.exp(-2*np.pi**2*((ky*sig[0])**2+(kx*sig[1])**2)); g=g[...,None] if a.ndim==3 else g
         return np.fft.ifft2(np.fft.fft2(a,axes=(0,1))*g,axes=(0,1)).real
 src,out=sys.argv[1],sys.argv[2]; N=640
+FULL='pantile barrel slate shingle log plank brick ashlar'.split()      # smooth faces seen close: at 60 WebP leaves only 14 steps of relief, and each shows as a contour line
 order='thatch shingle barrel pantile slate plaster clay brick log plank rubble ashlar earth'.split(); tot=0; s='// Made by tools/buildings-pack.py from CC0 textures of polyhaven.com (see CREDITS.md). Colour in rgb, relief in alpha.\n'; sheet=Image.new('RGB',(7*320,2*320))
 def save(n,c,h,i,q=74):
     global s,tot
     h=(h-np.percentile(h,1))/(np.percentile(h,99)-np.percentile(h,1)+1e-6); a=(128+np.clip(h,0,1)*127).astype(np.uint8)
-    im=Image.fromarray(np.dstack([c.astype(np.uint8),a]),'RGBA'); b=io.BytesIO(); im.save(b,'WEBP',quality=q,alpha_quality=60,method=6); b=b.getvalue(); tot+=len(b); print(n,len(b)//1024)
+    im=Image.fromarray(np.dstack([c.astype(np.uint8),a]),'RGBA'); b=io.BytesIO(); im.save(b,'WEBP',quality=q,alpha_quality=100 if n in FULL else 60,method=6); b=b.getvalue(); tot+=len(b); print(n,len(b)//1024)
     s+=f"FIELD.asset('buildings/{n}', 'data:image/webp;base64,{base64.b64encode(b).decode()}');\n"; sheet.paste(Image.fromarray(c.astype(np.uint8)).resize((320,320)),(i%7*320,i//7*320))
 for i,n in enumerate(order):
     c=Image.open(f'{src}/{n}-c').convert('RGB'); h=Image.open(f'{src}/{n}-h'); h=Image.fromarray(np.asarray(h).astype(np.float32) if np.asarray(h).ndim==2 else np.asarray(h)[...,0].astype(np.float32))
