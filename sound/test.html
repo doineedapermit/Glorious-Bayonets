@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The sounds of the field</title><link rel="icon" href="data:,">
+<style>
+body{margin:0;background:#23241f;color:#ece6d6;font:16px/1.45 Georgia,serif}main{max-width:1180px;margin:0 auto;padding:14px 18px 50px}h1{font-size:25px;margin:8px 0}h2{font-size:18px;margin:18px 0 6px}p{margin:4px 0 8px;color:#c9c2b0}
+button,select{font:inherit;font-size:14px;color:inherit;background:#3b3c33;border:1px solid #6a6a58;border-radius:3px;padding:4px 9px;margin:0 4px 5px 0;cursor:pointer}button:hover{background:#4a4b40}button.on{background:#7a5a2c}input[type=range]{accent-color:#c79a4e}
+canvas{display:block;width:100%;background:#4a5238;border:1px solid #6a6a58;touch-action:none;cursor:crosshair}#cols{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px}@media(max-width:860px){#cols{grid-template-columns:1fr}}#say{font:12px/1.5 monospace;white-space:pre-wrap;color:#b8c29a}small{color:#a59f8e}
+.row{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+</style></head><body><main>
+<h1>The sounds of the field</h1>
+<p>Every sound is made in code. Press a button to hear it. Headphones show the distance and the direction best.</p>
+<div id="cols"><div>
+<div class="row"><label>Distance <input id="far" type="range" min="0" max="1" step=".01" value=".25"></label><span id="farText"></span><label>Direction <input id="side" type="range" min="-180" max="180" value="-40"></label><span id="sideText"></span></div>
+<div id="buttons"></div>
+<h2>Drums, fifes, trumpets, bands</h2><p><small>Each says where its notes come from. "Free" means our own invention.</small></p><div id="tunes"></div><p id="from"></p>
+<h2>A real battle</h2><p>Drag on the map to walk about; the line shows where you look (turn with the slider).</p>
+<div class="row"><select id="battle"></select><button id="go">Open</button><span id="speeds"></span><button id="stop">Stop the clock</button><button id="back">Back 10 minutes</button><label>Look <input id="yaw" type="range" min="-180" max="180" value="0"></label><label>Height <input id="high" type="range" min="2" max="1500" value="3"></label><span id="highText"></span></div>
+<canvas id="map" width="1400" height="900"></canvas>
+</div><div><h2>Loudness</h2><div id="panel"></div><canvas id="scope" width="290" height="150" style="margin-top:12px"></canvas><p id="say"></p></div></div>
+</main>
+<script src="../war/load.js"></script><script src="forge.js"></script><script src="scores.js"></script><script src="ears.js"></script><script src="test.js"></script>
+</body></html>

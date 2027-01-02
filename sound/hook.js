@@ -1,0 +1,12 @@
+// Joins the ears to battle.html without a change in battle.js: it looks at what battle.js and war/play.js show to everybody (TABLE.picture, LAND.field.camera) and hands it on, once a frame.
+// On the flat map one hears from above the middle of the map: the closer the map, the nearer the sound. Away from the battle (menu, a page over the table) it is silent.
+(() => {
+const view = { x: 0, y: 0, h: 100, yaw: Math.PI / 2, pitch: -1.2 };
+const loop = () => {
+  requestAnimationFrame(loop); const T = globalThis.TABLE, L = globalThis.LAND, s = T && T.game && T.picture; if (!s) return EARS.quiet();
+  const sheet = document.getElementById('sheet'); if (sheet && !sheet.hidden) return;      // not called, so it falls asleep by itself
+  if (L && L.on && L.field && L.field.camera) return EARS.hear(s, L.field.camera.view);
+  const m = T.look; view.x = m.x; view.y = m.y; view.h = Math.max(20, m.m * 90); EARS.hear(s, view);
+};
+requestAnimationFrame(loop); EARS.load();
+})();
