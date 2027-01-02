@@ -20,12 +20,12 @@ const V = E.values = {
   spread: 5,                  // s of battle time: the engine stamps all shots of a 5 s step with one moment; far off they are strewn over it, near by they stay with their flash
   // how loud close by, metres at which it has lost half, and how steeply it falls. The true fall (twelve-pounder 160 dB at 10 m, 100 dB at 3 km) is twice as steep: no loudspeaker in a room can show it
   law: { gun: [1, 190, 0.95], far: [0.85, 260, 0.9], shell: [0.8, 130, 1], caisson: [1.2, 260, 0.9], volley: [0.72, 120, 1], volleyFar: [0.55, 260, 1], shot: [0.3, 60, 1.05], fire: [0.42, 110, 1.1], pass: [0.6, 9, 1.1], thud: [0.5, 30, 1.2],
-    step: [0.3, 26, 1.25], hoof: [0.42, 48, 1.15], wheel: [0.2, 34, 1.2], steel: [0.3, 45, 1.2], mob: [0.3, 60, 1.2], flight: [0.26, 50, 1.2], cheer: [0.42, 120, 1.05], drum: [0.34, 110, 1.05], call: [0.3, 170, 1], blaze: [0.2, 35, 1.2] },
+    step: [0.3, 26, 1.25], hoof: [0.42, 48, 1.15], wheel: [0.32, 34, 1.2], steel: [0.3, 45, 1.2], mob: [0.3, 60, 1.2], flight: [0.26, 50, 1.2], cheer: [0.42, 120, 1.05], drum: [0.34, 110, 1.05], call: [0.3, 170, 1], blaze: [0.2, 35, 1.2] },
   floor: { gun: 0.02, volley: 0.02, shot: 0.016 },      // fainter than this it only feeds the murmur
   starts: { gun: 5, volley: 3.5, shot: 7 },             // so many a second are heard one by one; the nearer and louder first, the rest feeds the murmur
   voices: 40,                 // single sounds at one time
   most: { fire: 6, step: 5, hoof: 4, wheel: 3, steel: 3, mob: 2, flight: 2, blaze: 2 },      // lasting sounds at one time
-  beds: { guns: 0.5, foot: 1, most: 0.13 },
+  beds: { guns: 0.3, foot: 0.8, most: 0.16 },
   ease: [0.03, 0.55, 8],      // the ear grows used to noise: above this much sound (mean loudness squared, a second) all of the battle is turned down by this power, over so many seconds
   rest: [14, 38],             // s of real time without field music between two pieces
   skim: 130,                  // battle seconds a second: beyond this nothing single is heard
@@ -214,7 +214,7 @@ E.make = (ac, { clock = () => performance.now() / 1000, live = true } = {}) => {
   let seen = new WeakSet(), known = new Map(), now = null, real = null, rate = 1, still = 0, paused = true, asleep = false, jumps = 0, skim = -9, hushed = true;
   const name = e => `${e.kind}|${e.t}|${Math.round(e.x)}|${Math.round(e.y)}|${e.gun ?? ''}|${e.unit ?? ''}`;
   const forget = (s, old) => { for (const e of s.events || []) if (e.t <= s.now) { seen.add(e); if (e.t > s.now - 400) known.set(name(e), e.t); } };      // all that is past counts as heard
-  const clear = () => { due.length = 0; for (const v of [...voices]) end(v, .05); for (const o of [...lasting.values()]) shut(o, .06); tune = null; pending = null; hot.clear(); acts.clear(); moved.clear(); for (const b of beds) b.e = 0; rest = P + 2 + R() * 3; };
+  const clear = () => { due.length = 0; for (const v of [...voices]) end(v, .05); for (const o of [...lasting.values()]) shut(o, .06); tune = null; pending = null; hot.clear(); acts.clear(); moved.clear(); tired = min(tired, .04); for (const b of beds) b.e = 0; rest = P + 2 + R() * 3; };
   const sleep = () => { if (paused) return; paused = true; glide(gate.gain, 0, .05); still = clock(); };
   const wake = () => { if (!paused) return; paused = false; if (asleep && live) { asleep = false; waking = clock(); ac.resume(); } gate.gain.cancelScheduledValues(T()); glide(gate.gain, 1, .1); };
   const doze = t => { if (paused && !asleep && live && t - still > .45 && !menuOn && ac.state === 'running') { asleep = true; ac.suspend(); } };
@@ -247,7 +247,7 @@ E.make = (ac, { clock = () => performance.now() / 1000, live = true } = {}) => {
   let menuSrc = null; const menuTune = key => { if (menuSrc) { const o = menuSrc; menuSrc = null; menuOn = false; glide(o.g.gain, 0, .5); try { o.q.stop(T() + 3); } catch { /* over */ } } if (!key) return; menuOn = true; const go = tries => { if (!menuOn) return; const b = tuneOf(key); if (!b) { if (tries) setTimeout(go, 200, tries - 1); return; } if (live && ac.state === 'suspended') { asleep = false; ac.resume(); } const q = ac.createBufferSource(), g = gain(0, menuBus); q.buffer = b; q.connect(g); g.gain.setTargetAtTime(.5, T(), .5); q.start(); menuSrc = { q, g }; q.onended = () => { if (menuSrc && menuSrc.q === q) { menuSrc = null; menuOn = false; } }; }; go(50); };
 
   set({});
-  return { ac, hear, quiet, set, get vol() { return vol; }, menuTune, sleep, gate, say, later, where, law, play, stats: () => ({ voices: voices.size, lasting: lasting.size, due: due.length, started, dropped, stolen, peak: T_.peak, tired: +tired.toFixed(3), habit: +habit.gain.value.toFixed(2), rate, paused, asleep, P, tune: tune && tune.key, beds: beds.map(b => +b.g.gain.value.toFixed(3)), gates: Object.fromEntries(Object.entries(gates).map(([k, g]) => [k, +g.n.toFixed(1)])) }),
+  return { ac, hear, quiet, set, get vol() { return vol; }, menuTune, sleep, nap() { sleep(); doze(clock()); }, gate, say, later, where, law, play, stats: () => ({ voices: voices.size, lasting: lasting.size, due: due.length, started, dropped, stolen, peak: T_.peak, tired: +tired.toFixed(3), habit: +habit.gain.value.toFixed(2), rate, paused, asleep, P, tune: tune && tune.key, beds: beds.map(b => +b.g.gain.value.toFixed(3)), gates: Object.fromEntries(Object.entries(gates).map(([k, g]) => [k, +g.n.toFixed(1)])) }),
     // for the test page: one sound at a place, without a battle
     try(what, q) { wake(); still = clock(); stand(q.view || ear, {}); if (what === 'tune') { const go = n => { const b = tuneOf(q.key); if (!b) return n && setTimeout(go, 100, n - 1); play(b, { L: law('drum', where(q.x, q.y)) * 1.5, pan: spot.pan, lp: spot.lp * 1.3, send: .15, to: musicDuck, stay: true }); }; go(80); return; } if (what === 'stream') { const d = where(q.x, q.y); play(bank.get(q.name), { L: law(q.kind, d), pan: spot.pan, lp: spot.lp * 1.3, send: .12, to: duck }); return; } say[what](q, lag(where(q.x ?? q.e.x, q.y ?? q.e.y))); } };
 };
@@ -264,7 +264,7 @@ if (typeof document !== 'undefined') {
   for (const e of ['pointerdown', 'keydown', 'touchend']) addEventListener(e, unlock, { passive: true, capture: true });
   // a tab nobody looks at is silent; and when the page stops calling (a dialog, another view), so is the battle
   document.addEventListener('visibilitychange', () => { if (me) { if (document.hidden) { me.sleep(); me.ac.suspend(); } else if (!me.stats().asleep) me.ac.resume(); } if (song) document.hidden ? song.pause() : song.play().catch(() => {}); });
-  setInterval(() => { if (me && heard && performance.now() - heard > 700) me.sleep(); }, 250);
+  setInterval(() => { if (me && heard && performance.now() - heard > 1000) me.nap(); }, 250);
   const FILE = { fr: 'fr', uk: 'gb', gb: 'gb', pt: 'gb', ru: 'ru', tr: 'ot', ot: 'ot', at: 'at', pr: 'pr', bw: 'pr', es: 'es', pl: 'pl' };
   E.menu = key => {
     clearInterval(sink); wanted = null; const old = song; song = null; if (old) { const t = setInterval(() => { if (old.volume > .02) old.volume -= .02; else { old.pause(); old.src = ''; clearInterval(t); } }, 60); } if (me) me.menuTune(null); if (!key) return;

@@ -1,6 +1,6 @@
 // Nobody can listen here, so the ears are measured. Renders scenes without loudspeakers in Chromium, writes WAV files and prints numbers.
 // node sound/tools/measure.js --out FOLDER [--only guns,battle,...] [--battle borodino] [--after 7200] [--secs 40]
-// guns: one shot at many distances: delay, loudness, centre of its spectrum, side. battle: 1x 10x 60x. jump: back, forward, pause. field: each thing a unit can do, alone.
+// guns: one shot at many distances: delay, loudness, centre of its spectrum, side. battle: 1x 10x 60x. jump: back, forward, pause. long: a whole day at --speed 60, in one piece. field: each thing a unit can do, alone.
 const fs = require('fs'), path = require('path'), http = require('http'), { execFileSync } = require('child_process'), { chromium } = require('playwright');
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i < 0 ? d : process.argv[i + 1]; }, out = arg('out', 'sound-out'), only = (arg('only', 'guns,field,jump,battle')).split(','), root = path.resolve(__dirname, '../..');
 fs.mkdirSync(out, { recursive: true });
@@ -33,5 +33,6 @@ const measure = (r, file) => { const { L, R, sr } = r; let pk = 0, el = 0, er = 
       const P = { pause: 's < 8 ? from + s : s < 14 ? from + 8 : from + 8 + (s - 14)', back: 's < 8 ? from + 300 + s : from + (s - 8)', forward: 's < 8 ? from + s : from + 290 + s', skip: 's < 5 ? from + s : from + 5 + (s - 5) * 1500 / 30 * 2', scrub: 's < 6 ? from + 200 + s : from + 206 - (s - 6) * 40' };
       for (const k in P) { const m = await scene('jump-' + k, play, { secs: 20 - (k === 'scrub' ? 9 : 0) - (k === 'skip' ? 11 : 0), speed: k === 'skip' ? 60 : 20, path: P[k] }); show('jump ' + k, m); console.log('   each second', Array.from({ length: m.log.length / 2 | 0 }, (x, i) => loud('jump-' + k, i, i + 1)).join(' ')); } }
   }
+  if (only.includes('long')) { const speed = +arg('speed', 60), m = await scene(`${key}-day`, `async X => { const W = await TEST.begin(X.key, 60); let a = TEST.show(), b = a; const from = W.now; const g = W.live.filter(u => u.side === 0), eye = { x: g.reduce((s, u) => s + u.x, 0) / g.length, y: g.reduce((s, u) => s + u.y, 0) / g.length, h: 6, yaw: 0, pitch: 0 }; return TEST.render(X.secs, n => { const t = from + n / 30 * X.speed; while (b.now < t && !W.over) { a = b; TEST.step(); b = TEST.show(); } const near = b.events.filter(e => e.t > b.now - 60 && e.kind === 'volley'); if (n % 300 === 0 && near.length) { const e = near[near.length >> 1]; eye.x = e.x - 250 * Math.cos(e.facing); eye.y = e.y - 250 * Math.sin(e.facing); eye.yaw = e.facing; } return { s: W.over ? b : WAR.between(a, b, Math.min(1, (t - a.now) / 5)), view: eye }; }, { sr: 32000 }); }`, { key, speed, secs }); show('day', m); fs.writeFileSync(path.join(out, key + '-day.json'), JSON.stringify(m.log)); }
   await browser.close(); server.close();
 })().catch(e => { console.error(e); process.exit(1); });
