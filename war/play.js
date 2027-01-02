@@ -487,7 +487,8 @@ for (const [x, t] of [[10, 'Slow'], [30, 'Normal'], [60, 'Fast']]) { const b = d
 const stop = () => { game.running = false; game.skip = false; game.until = null; refresh(); };
 $('play').onclick = () => game.running ? stop() : go('clock'); for (const b of document.querySelectorAll('[data-turn]')) b.onclick = () => go(+b.dataset.turn); $('skip').onclick = () => game.skip ? stop() : go('skip'); $('menu').onclick = menu;
 addEventListener('keydown', e => { if (/INPUT|SELECT/.test(e.target.tagName) || !game || !$('sheet').hidden) return; if (e.key === 'Escape') { game.whom = null; choose(null); } if (e.key === ' ') { e.preventDefault(); if (game.running) { if (game.mode === 'clock') stop(); } else go(game.mode === 'clock' ? 'clock' : 10); } });
-globalThis.TABLE = { get game() { return game; }, get view() { return view; }, get draft() { return draft; }, get look() { return look; }, set look(v) { look = v; }, X, Y, choose, go, step, answers, open, strength, doing, short };       // for tests of this page
+globalThis.TABLE = { get game() { return game; }, get view() { return view; }, get draft() { return draft; }, get look() { return look; }, set look(v) { look = v; }, get picture() { return picture; }, tap(x, y) { const kept = look, m = 2; look = { x, y, m }; draw(); spots = spots.filter(s => !s.box); const mine = look; click(W / 2, H / 2); if (look === mine) look = kept; }      // from the 3D field: fine to the metre, whatever the scale of the map
+  , X, Y, choose, go, step, answers, open, strength, doing, short };       // for tests of this page
 requestAnimationFrame(frame);
 if (query.get('go')) fetched(setup.battle).then(begin).catch(trouble); else if (query.get('battle') && query.get('side')) brief(); else if (query.get('battle')) chooseSide(setup.battle); else chooseBattle();
 })();
